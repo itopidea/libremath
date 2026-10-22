@@ -46,6 +46,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 物体在光线的照射下，在某个平面上得到的图形叫投影。照射的光线叫投影线，承受投影的平面叫投影面。
@@ -122,6 +124,9 @@ $$\frac{h}{1.8}=\frac{8}{1.2},$$
 $$S=\frac12\times2\pi r\times l=\pi rl.$$
 
 例：圆锥底面半径 $r=3$，母线 $l=5$，则侧面积
+
+<GeoFigure slug="zhejiao-jiuxia-tou-ying-yu-san-shi-tu-tu" caption="底面半径 3、高 4 的圆锥展开后，侧面是半径 5、弧长 6π 的扇形，侧面积 15π。" maxWidth={380} />
+
 $$S_{\text{侧}}=\pi\times3\times5=15\pi,$$
 全面积
 $$S_{\text{全}}=15\pi+\pi\times3^2=24\pi.$$

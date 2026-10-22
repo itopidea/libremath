@@ -45,6 +45,8 @@ solve_strategy:
 problems: [fen-duan-ji-fei-fang-an-mu-ti]
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 计费规则随用量「换挡」：第一档内的量按第一价，超出部分按第二价。费用是用量的一条折线，每一段都是一次函数。
@@ -87,6 +89,8 @@ $$y=\begin{cases}k_1 x, & 0 \le x \le a, \\ k_1 a+k_2(x-a), & x>a.\end{cases}$$
 $$900+7t=1040,$$
 
 解得 $t=20$。用水量 $180+20=200$ 立方米。检验：$180 \times 5+20 \times 7=1040$，一致。
+
+<GeoFigure slug="fen-duan-ji-fei-mo-xing-tu" caption="180 立方米内单价 5 元，超出单价 7 元，200 立方米水费 1040 元。" maxWidth={400} />
 
 家长可以直接复述的算法：先交满第一档「封顶价」900 元，剩下的 140 元全是第二档按 7 元一档买的，$140 \div 7=20$ 立方米，180 加 20 就是总用量。
 

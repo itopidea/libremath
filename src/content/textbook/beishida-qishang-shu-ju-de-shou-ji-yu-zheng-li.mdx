@@ -41,6 +41,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 本章的学习主线：**认识数据 → 收集数据 → 整理数据 → 表示数据 → 读取数据**。
@@ -101,6 +103,8 @@ updated: 2026-10-22
 画频数直方图要先分组：确定最大值与最小值，决定组距和组数，统计各组频数，再画图。组距要合适，组数过多或过少都不利于观察分布。
 
 读图时注意三件事：坐标轴表示什么，纵轴是否从 $0$ 开始，图中的数据是数量还是百分比。统计图能帮助判断，但不能代替对数据来源的审查。
+
+<GeoFigure slug="beishida-qishang-shu-ju-de-shou-ji-yu-zheng-li-tu" caption="条形统计图用条形高低比较各类数量，纵轴必须从 0 开始，否则差距会被夸大。" maxWidth={380} />
 
 ## 本章的三条主线结论
 

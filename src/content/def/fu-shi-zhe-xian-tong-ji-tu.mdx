@@ -40,6 +40,8 @@ status: published
 updated: 2026-10-17
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **复式折线统计图**：在同一个统计图中，用两条或两条以上的折线表示两组或多组数据的变化情况。
@@ -56,6 +58,8 @@ updated: 2026-10-17
 ## 典例精析
 
 **例 1** 甲、乙两市 1–6 月平均气温画成复式折线图，甲市用实线、乙市用虚线。3 月时两市气温相同，图上怎么看？
+
+<GeoFigure slug="fu-shi-zhe-xian-tong-ji-tu-tu" caption="示意甲、乙两市1—6月气温折线，两线在3月相交于16℃，该月气温相同。" maxWidth={460} />
 
 两条折线在 3 月处相交，交点表示两市气温相同。
 

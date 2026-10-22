@@ -40,6 +40,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **按比分配**：把一个总量按照一定的比分成几个部分。
@@ -57,6 +59,8 @@ updated: 2026-10-10
 各部分 = 总量 × 各部分占总量的分率（份数/总份数）
 
 **例** 把 100 本图书按 $3:2$ 分给甲、乙两班。
+
+<GeoFigure slug="an-bi-fen-pei-tu" caption="线段图把 100 本分成甲 60 本、乙 40 本两段，60:40 化简就是 3:2。" maxWidth={360} />
 
 - 总份数：$3+2=5$
 - 每份：$100\div5=20$（本）

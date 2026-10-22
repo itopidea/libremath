@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-12
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 | 曲线 | 标准方程（焦点在 x 轴） | 参数关系 | 离心率 | 几何要素 |
@@ -65,6 +67,8 @@ $$a^2=b^2+c^2$$
 **例 1**（椭圆）离心率 $e=\frac{3}{5}$、长轴长为 10 的椭圆（焦点在 x 轴）。
 
 $a=5$，$c=ae=3$，$b^2=a^2-c^2=16$，方程 $\frac{x^2}{25}+\frac{y^2}{16}=1$。
+
+<GeoFigure slug="yuan-zhui-qu-xian-biao-zhun-fang-cheng-yu-li-xin-lv-tu" caption="椭圆长半轴 5、短半轴 4，两焦点相距 6，离心率为 0.6。" maxWidth={360} />
 
 **例 2**（双曲线）$\frac{x^2}{4}-\frac{y^2}{5}=1$ 的离心率与渐近线。
 

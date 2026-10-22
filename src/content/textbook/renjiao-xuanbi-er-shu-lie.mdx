@@ -46,6 +46,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **数列**是按照确定顺序排列的一列数，记为 $\{a_n\}$，其中 $a_n$ 是第 $n$ 项。从函数观点看，数列是定义在正整数集 $\mathbb{N}^{*}$（或其有限子集 $\{1,2,\dots,n\}$）上的函数 $a_n=f(n)$，这是本章的总视角。
@@ -81,6 +83,8 @@ updated: 2026-10-10
 $$a_n=a_1+(n-1)d.$$
 
 它是关于 $n$ 的一次函数（$d=0$ 时为常数列）。**等差中项**：若 $a,A,b$ 成等差数列，则 $A=\dfrac{a+b}{2}$。
+
+<GeoFigure slug="renjiao-xuanbi-er-shu-lie-tu" caption="等差数列a_n=3n-1的六项为2、5、8、11、14、17，各点落在同一直线上" maxWidth={400} />
 
 **前 $n$ 项和**（倒序相加法，高斯求和的推广）：
 

@@ -40,6 +40,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **长方体**：由 6 个长方形（特殊情况有两个相对的面是正方形）围成的立体图形。有 6 个面、12 条棱、8 个顶点；相对的面完全相同，相对的棱长度相等。
@@ -94,6 +96,8 @@ $$S_{长}=2(ab+ah+bh)\qquad S_{正}=6a^2$$
 ### 3.4 长方体和正方体的体积
 
 **推导**：用体积为 $1\ \mathrm{cm}^3$ 的小正方体摆长方体，总个数 = 每行个数 × 行数 × 层数，即长 × 宽 × 高。
+
+<GeoFigure slug="renjiao-wuxia-chang-fang-ti-he-zheng-fang-ti-tu" caption="长方体有6个面、12条棱，体积按长×宽×高计算，如5×3×2=30" maxWidth={340} />
 
 $$V_{长}=abh\qquad V_{正}=a^3$$
 

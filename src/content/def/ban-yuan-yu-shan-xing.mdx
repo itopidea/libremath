@@ -43,6 +43,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **半圆**：圆的一半。它的边界由一段弧和一条直径组成。
@@ -50,6 +52,8 @@ updated: 2026-10-10
 $$C_{\text{半圆}}=\pi r+2r\qquad S_{\text{半圆}}=\frac{1}{2}\pi r^2$$
 
 **扇形**：圆上两条半径和一段弧围成的图形，圆心角 $n$ 决定它占圆的比例。
+
+<GeoFigure slug="ban-yuan-yu-shan-xing-tu" caption="圆心角90°、半径6的扇形，弧长是圆周长的四分之一，周长还要加两条半径。" maxWidth={320} />
 
 $$\text{弧长}=\frac{n}{360}\times2\pi r\qquad S_{\text{扇形}}=\frac{n}{360}\times\pi r^2$$
 

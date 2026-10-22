@@ -44,6 +44,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 在一定条件下，必然发生的事件叫必然事件，必然不发生的事件叫不可能事件，可能发生也可能不发生的事件叫随机事件。
@@ -85,6 +87,9 @@ $$0\le P(A)\le1.$$
 $$P(\text{点数大于4})=\frac{2}{6}=\frac13.$$
 
 例 2：同时掷两枚均匀硬币，所有等可能结果为（正，正）、（正，反）、（反，正）、（反，反）四种。“恰好一正一反”包含（正，反）、（反，正）两种，所以
+
+<GeoFigure slug="zhejiao-jiushang-sui-ji-shi-jian-de-gai-lv-tu" caption="掷两枚硬币的树状图共 4 条等可能路径，一正一反占 2 条，概率为 1/2。" maxWidth={400} />
+
 $$P(\text{一正一反})=\frac{2}{4}=\frac12.$$
 
 例 3：袋中 2 个红球、3 个白球，共 5 个球，每个球被摸到的机会相同，所以摸到红球的概率为 $\dfrac{2}{5}$。

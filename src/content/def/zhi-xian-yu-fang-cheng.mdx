@@ -41,11 +41,15 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **倾斜角**：在平面直角坐标系中，对于一条与 $x$ 轴相交的直线，把 $x$ 轴正方向沿逆时针方向旋转到与直线重合时所转的最小正角 $\alpha$ 叫作直线的倾斜角。规定 $\alpha\in[0,\pi)$。
 
 **斜率**：当倾斜角 $\alpha\ne\dfrac{\pi}{2}$ 时，$\tan\alpha$ 叫直线的斜率，记 $k=\tan\alpha$。$\alpha=\dfrac{\pi}{2}$ 时斜率不存在（直线与 $y$ 轴平行）。
+
+<GeoFigure slug="zhi-xian-yu-fang-cheng-tu" caption="直线 y=2x−1 的斜率为 2，纵截距为 −1，且经过点 (1,1)。" maxWidth={360} />
 
 过两点 $P_1(x_1,y_1)$、$P_2(x_2,y_2)$（$x_1\ne x_2$）的直线斜率：
 

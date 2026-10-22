@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 商品销售中，价格变动同时影响**每件利润**和**销售量**，总利润
@@ -94,6 +96,8 @@ $x_0$ 落在可行区间（$0\le x\le p-c$，且销量非负）内时，最大�
 ## 典例精析
 
 某商品进价每件 40 元，售价 60 元时每周可卖 300 件；市场调查：每件每涨价 1 元每周少卖 10 件。定价多少时周利润最大？
+
+<GeoFigure slug="er-ci-han-shu-yu-li-run-zui-da-hua-tu" caption="涨价 0、5、10 元时利润 6000、6250、6000 元，5 元处最高，对应抛物线顶点。" maxWidth={360} />
 
 设每件涨价 $x$ 元，则每件利润 $(20+x)$ 元、销量 $(300-10x)$ 件：
 

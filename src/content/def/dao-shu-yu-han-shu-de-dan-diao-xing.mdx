@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-12
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 设函数 $f(x)$ 在区间 $(a,b)$ 内可导：
@@ -46,6 +48,8 @@ updated: 2026-10-12
 - 若 $f^\prime(x)<0$，则 $f(x)$ 在 $(a,b)$ 上**单调递减**。
 
 几何意义：导数是切线斜率，斜率为正曲线上升，斜率为负曲线下降。
+
+<GeoFigure slug="dao-shu-yu-han-shu-de-dan-diao-xing-tu" caption="以 y=−x²/4 为例，x 取负值时曲线上升、取正值时下降，导数由正变负。" maxWidth={360} />
 
 ## 注意事项
 

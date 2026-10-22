@@ -45,6 +45,8 @@ status: published
 updated: '2026-10-22'
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **条形统计图**：用直条的长短表示数量的多少。直条越长，数量越多；便于比较不同类别数量的多少。
@@ -111,6 +113,8 @@ updated: '2026-10-22'
 **例**：六（1）班 40 人参加社团，体育 16 人、艺术 12 人、科技 8 人、其他 4 人。画出扇形统计图，并计算各部分的圆心角。
 
 先算百分比：体育 $16\div40=40\%$，艺术 $12\div40=30\%$，科技 $8\div40=20\%$，其他 $4\div40=10\%$。再算圆心角：
+
+<GeoFigure slug="beishida-liushang-shu-ju-de-biao-shi-he-fen-xi-san-tu" caption="体育 16 人占 40%，艺术 12 人占 30%，科技 8 人占 20%，其他 4 人占 10%。" maxWidth={360} />
 
 | 社团 | 人数 | 占总数的百分比 | 圆心角 |
 | --- | --- | --- | --- |

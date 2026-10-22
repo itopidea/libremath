@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 由直角三角形中除直角外的**已知元素**（边或锐角），求出其余未知元素的过程叫**解直角三角形**。
@@ -51,6 +53,8 @@ updated: 2026-10-10
 $$\sin A=\frac{a}{c},\quad \cos A=\frac{b}{c},\quad \tan A=\frac{a}{b}$$
 
 五个元素（三条边、两个锐角）中，只要已知**两个（且至少含一条边）**，就能求出其余三个。
+
+<GeoFigure slug="jie-zhi-jiao-san-jiao-xing-tu" caption="直角边6、8，斜边10；已知两边先用勾股定理求第三边，再求锐角。" maxWidth={320} />
 
 **为什么至少要一条边**：只给两个锐角（如 $\angle A=30^\circ$、$\angle B=60^\circ$）只能确定三角形的**形状**，不能确定**大小**——把图形放大缩小，角度不变而边长全变，有无数个解。所以「至少含一条边」是解存在且唯一的关键。
 

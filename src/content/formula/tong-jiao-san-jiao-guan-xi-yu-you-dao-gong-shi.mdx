@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-12
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **同角三角函数的基本关系**（角为 α，$\cos\alpha\ne 0$）：
@@ -64,6 +66,8 @@ $$\sin^2\alpha+\cos^2\alpha=1 \qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}$$
 **同角关系**：设角 α 终边与单位圆交于 $P(x,y)$，按定义 $\sin\alpha=y$、$\cos\alpha=x$。点在单位圆上满足 $x^2+y^2=1$，代入即得平方关系；比值 $\frac{y}{x}$ 即 $\tan\alpha$，得商数关系。$\blacksquare$
 
 **诱导公式**：全部由单位圆的对称性得出——
+
+<GeoFigure slug="tong-jiao-san-jiao-guan-xi-yu-you-dao-gong-shi-tu" caption="30°、150°、210° 的终边落在单位圆对称位置，正余弦符号随象限改变。" maxWidth={340} />
 
 - $-\alpha$ 的终边与 α 的终边关于 x 轴对称，纵坐标变号：$\sin(-\alpha)=-\sin\alpha$、$\cos(-\alpha)=\cos\alpha$；
 - $\pi+\alpha$ 的终边与 α 关于原点对称，横纵坐标都变号；

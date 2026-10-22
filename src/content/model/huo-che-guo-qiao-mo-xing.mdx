@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 人过桥可以当成一个点，火车不行——它自己就有长度。把这段长度算进路程，是火车过桥模型的核心。
@@ -87,6 +89,8 @@ $$t=\frac{L_{桥}+L_{车}}{v_{车}}$$
 **例**：一列火车长 200 米，以每秒 25 米的速度通过一座长 800 米的桥。从车头上桥到车尾离桥共需多少秒？
 
 **解**：过桥行驶的路程 = 桥长 + 车长：
+
+<GeoFigure slug="huo-che-guo-qiao-mo-xing-tu" caption="桥长 800 米加车长 200 米共 1000 米，按 25 米每秒得 40 秒。" maxWidth={380} />
 
 $$800+200=1000\text{（米）}$$
 

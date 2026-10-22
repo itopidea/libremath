@@ -48,6 +48,8 @@ solve_strategy:
 problems: [nong-du-hun-he-mu-ti]
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 浓度 = 溶质占溶液的百分比。变化过程（加水、蒸发、混合）改变的只是溶液总量，抓住「什么没变」，方程自然就列出来了。
@@ -87,6 +89,8 @@ $$\text{浓度}=\frac{\text{溶质质量}}{\text{溶液质量}}\times 100\%,\qqu
 **例 1（稀释）**：把 20 克糖完全溶入 100 克水中。求糖水浓度；再加 30 克水，浓度变为多少？
 
 **解**：糖水质量 $100+20=120$ 克，浓度 $20\div 120\approx 16.7\%$。加 30 克水后糖水 $150$ 克，糖仍是 20 克：
+
+<GeoFigure slug="nong-du-mo-xing-tu" caption="糖 20 克溶于水 100 克，糖水共 120 克，溶质占溶液的 16.7%。" maxWidth={360} />
 
 $$20\div 150\approx 13.3\%$$
 

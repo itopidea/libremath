@@ -46,6 +46,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 研究数据的一般过程：
@@ -105,6 +107,8 @@ $$\text{圆心角}=\text{百分比}\times360^\circ.$$
 各部分百分比之和为 $100\%$，各扇形圆心角之和为 $360^\circ$。
 
 例：某班 50 名学生最喜欢的球类运动：篮球 20 人，足球 15 人，其他 15 人。
+
+<GeoFigure slug="zhejiao-qixia-shu-ju-yu-tong-ji-tu-biao-tu" caption="篮球 20 人占 40%，足球与其他各 15 人各占 30%，三个扇形圆心角为 144°、108°、108°。" maxWidth={360} />
 
 - 篮球占 $20\div50=40\%$，圆心角 $0.4\times360^\circ=144^\circ$；
 - 足球占 $15\div50=30\%$，圆心角 $0.3\times360^\circ=108^\circ$；

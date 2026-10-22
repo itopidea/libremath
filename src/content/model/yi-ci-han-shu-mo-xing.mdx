@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 「起点 + 匀速」是现实中最常见的变化方式。一次函数把这种变化写成 $y=kx+b$：$b$ 告诉你从哪出发，$k$ 告诉你走多快。
@@ -93,6 +95,8 @@ $$y=8+2(x-3)=2x+2\quad(x>3)$$
 $$y=2\times 10+2=22\text{（元）}$$
 
 检验：起步 8 元 + 超出 7 千米 × 2 元 = 22 元，一致。答：10 千米车费 22 元。
+
+<GeoFigure slug="yi-ci-han-shu-mo-xing-tu" caption="车费 y=2x+2，起步价 8 元含 3 千米，行驶 10 千米车费 22 元。" maxWidth={380} />
 
 家长可以直接复述的算法：先把起步价里的 3 千米「扣掉」，剩下的每千米 2 元；或者记成 $2x+2$，但代入前要想清楚 8 元已经包含了前 3 千米。
 

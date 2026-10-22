@@ -40,6 +40,8 @@ status: published
 updated: 2026-10-09
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **可能性的大小**：随机事件的每种结果发生的可能性可能不同，所占数量越多，可能性越大；所占数量越少，可能性越小。
@@ -47,6 +49,8 @@ updated: 2026-10-09
 ## 用摸棋子理解
 
 盒子里放 4 个红棋子、1 个蓝棋子，摸一个再放回，重复 20 次。
+
+<GeoFigure slug="ke-neng-xing-de-da-xiao-tu" caption="盒中4红1蓝，红棋子多、条形更高，摸到红的可能性大，但不一定摸到。" maxWidth={400} />
 
 **预测**：红棋子占 5 个里的 4 个，摸出红棋子的可能性大，蓝棋子的可能性小。
 

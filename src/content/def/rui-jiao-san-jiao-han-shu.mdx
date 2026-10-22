@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 在直角三角形中，锐角 $A$ 的三角函数：
@@ -49,6 +51,8 @@ updated: 2026-10-10
 | 正切 | $\angle A$ 的对边与邻边的比 | $\tan A=\dfrac{a}{b}$ | tangent |
 
 其中 $a$ 是 $\angle A$ 的**对边**，$b$ 是 $\angle A$ 的**邻边**（指那条直角边），$c$ 是**斜边**。
+
+<GeoFigure slug="rui-jiao-san-jiao-han-shu-tu" caption="直角三角形中，锐角的对边比斜边、邻边比斜边、对边比邻边，分别是sin、cos、tan。" maxWidth={320} />
 
 定位三条边的顺序是固定的：先找斜边——它是最长的边，也是直角所对的边；再找目标角的对边——它在角的正对面；剩下那条直角边就是邻边。三角形怎么旋转摆放都不影响这套判定。
 

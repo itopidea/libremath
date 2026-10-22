@@ -1,10 +1,28 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Breadcrumbs from '~/components/Breadcrumbs.astro';
 import { getAllEntries, COLLECTION_TYPES, CATEGORY_GROUPS, COLLECTION_LABELS } from '~/utils/collections';
 
 const all = await getAllEntries();
 const entries = COLLECTION_TYPES.flatMap((t) => all[t]);
+
+// 图示统计取构建期真实文件，避免关于页数字随内容增长而过时
+const contentDir = path.join(process.cwd(), 'src', 'content');
+const figurePages = fs
+  .readdirSync(contentDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .flatMap((d) =>
+    fs
+      .readdirSync(path.join(contentDir, d.name))
+      .filter((f) => f.endsWith('.mdx'))
+      .map((f) => path.join(contentDir, d.name, f)),
+  )
+  .filter((p) => fs.readFileSync(p, 'utf-8').includes('<GeoFigure')).length;
+const figureCount = fs
+  .readdirSync(path.join(process.cwd(), 'public', 'geo', 'models'))
+  .filter((f) => f.endsWith('.svg')).length;
 const total = entries.length;
 
 const inRange = (min: number, max: number) =>
@@ -75,8 +93,12 @@ const groups = CATEGORY_GROUPS.map((g) => ({
       <li><strong>正例与反例</strong>：对的样本，以及错的样本长什么样</li>
       <li><strong>高频误解与易错</strong>：考试里最容易踩的坑</li>
       <li><strong>常见问题</strong>：3–5 组问答，直接回应真实疑问</li>
+      <li><strong>按需配图</strong>：几何、函数、统计与小学数感页配一张 SVG 图示，图注说明它支持的结论</li>
     </ul>
-    <p>公式全部用 LaTeX 源码书写并由 KaTeX 构建期渲染，不用图片，因此可被复制、检索与再利用。</p>
+    <p>
+      公式全部用 LaTeX 源码书写并由 KaTeX 构建期渲染；几何与统计图示由 GeoFigure 按模板生成 SVG 后内联。
+      两者都可复制、检索、打印，不是一张无法复用的截图。
+    </p>
 
     <h2>学段覆盖（按年级标注）</h2>
     <div class="seg-grid">
@@ -90,10 +112,25 @@ const groups = CATEGORY_GROUPS.map((g) => ({
       }
     </div>
     <p class="note">
-      初中主体已成体系（七至九年级），小学与高中主干概念持续加厚；
-      教材同步栏目已覆盖人教版全部 {all['textbook']?.length ?? 0} 个章节，按学期与审定年份标注。
+      初中主体已成体系（七至九年级），小学与高中主干概念持续加厚。
+      教材同步栏目现有 {all['textbook']?.length ?? 0} 个章节页，覆盖 5 个教材版本：
+      人教版（小学、初中）、人教A版（高中）、北师大版（小学 9 册 + 初中 6 册）、
+      苏科版（初中 6 册）、浙教版（初中 6 册），按学期与审定年份标注。
       内容依据课标「领域·主题」归类，引用教材均注明版本。
     </p>
+
+    <h2>配图：需要看图的地方才配图</h2>
+    <p>
+      图示不是装饰：只有当一张图能替代一段解释时才配。全站现有 {figureCount} 张构建期缓存的 SVG 图示，
+      分布在 {figurePages} 个页面，覆盖三角形与四边形的性质、函数图象、统计图表、概率树状图、
+      立体图形与展开图，以及小学的数线、十格阵、分数条、面积模型、天平与线段图。
+    </p>
+    <ul>
+      <li><strong>免费且可复用</strong>：图示由 <a href="https://www.geofigure.cn" target="_blank" rel="noopener">GeoFigure</a> 按模板参数渲染，本站缓存 SVG 后直接内联，不请求第三方图片服务</li>
+      <li><strong>零客户端脚本</strong>：图随 HTML 一起到达，离线、打印、收进讲义都不缺图，也不产生额外请求</li>
+      <li><strong>图注讲结论</strong>：每张图下方写明它支持的判断，例如「k 为负时 y 随 x 增大而减小」，而不是只写「如图所示」</li>
+      <li><strong>只为理解服务</strong>：纯符号推演、证明步骤与复习清单不强配图，避免把版面塞满无关图形</li>
+    </ul>
 
     <h2>使用指南：角色攻略与学段学习地图</h2>
     <p>
@@ -144,15 +181,16 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     <ol>
       <li>
         <strong>初中数学（主体已成体系）</strong>——七、八、九年级共 {inRange(7, 9)}{' '}
-        篇覆盖全部核心知识块，教材同步已对齐人教版全部章节
+        篇覆盖全部核心知识块；教材同步已上线人教版、北师大版、苏科版、浙教版初中全部册次
       </li>
       <li>
         <strong>小学与高中（持续加厚）</strong>——小学已有 {inRange(1, 6)} 篇、高中已有{' '}
-        {inRange(10, 12)} 篇，正围绕运算、几何、函数、概率统计等主干补核心概念页
+        {inRange(10, 12)} 篇；北师大版小学 9 册与人教版小学已上线，高中以人教A版为主，
+        正围绕运算、几何、函数、概率统计等主干补核心概念页
       </li>
       <li>
-        <strong>扩展其他教材版本</strong>——北师大版、苏教版等，
-        由使用该版本的教师认领维护（版本列表见仓库 <code>src/data/editions.yaml</code>）
+        <strong>扩展其他教材版本</strong>——苏教版、华师大版、湘教版等已在版本字典登记，
+        待使用该版本的教师认领后按册补齐（版本列表见仓库 <code>src/data/editions.yaml</code>）
       </li>
     </ol>
     <p class="note">

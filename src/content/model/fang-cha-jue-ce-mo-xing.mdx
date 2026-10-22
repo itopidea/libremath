@@ -47,6 +47,8 @@ solve_strategy:
 problems: [fang-cha-jue-ce-mu-ti]
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 两个射手平均环数一样，教练带谁去比赛？看谁发挥稳。稳定性用量化指标衡量，就是方差。
@@ -90,6 +92,8 @@ $$s^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2$$
 | 乙 | 10 | 6 | 10 | 6 | 8 |
 
 **解**：甲平均 $\bar{x}_甲=(8+8+7+9+8)\div 5=8$，偏差平方和 $0+0+1+1+0=2$：
+
+<GeoFigure slug="fang-cha-jue-ce-mo-xing-tu" caption="甲的五枪都贴近 8 环，乙在 6 与 10 环间大起大落，甲方差更小。" maxWidth={400} />
 
 $$s^2_甲=2\div 5=0.4$$
 

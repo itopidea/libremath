@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 分东西不一定平均分。按 2:3 分就是「甲 2 份、乙 3 份」——把比翻译成份数，分配问题就变成了除法与乘法。
@@ -89,6 +91,8 @@ $$\text{每份}=\frac{T}{a+b},\qquad \text{第 }i\text{ 部分}=\frac{T}{a+b}\ti
 $$300\div 5=60\text{（本）}$$
 
 五年级 $60\times 2=120$ 本，六年级 $60\times 3=180$ 本。检验：$120+180=300$。答：五年级 120 本，六年级 180 本。
+
+<GeoFigure slug="an-bi-li-fen-pei-mo-xing-tu" caption="300 本按 2:3 分成 120 本与 180 本，两段长度比就是份数比。" maxWidth={360} />
 
 家长可以直接复述的算法：300 本分成 5 份，每份 60 本，五年级拿 2 份是 120 本，六年级拿 3 份是 180 本。
 

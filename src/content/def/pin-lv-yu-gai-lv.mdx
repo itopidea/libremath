@@ -36,6 +36,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 在相同条件下重复 $n$ 次试验，事件 $A$ 发生了 $n_A$ 次，则
@@ -53,6 +55,8 @@ $$f_n(A)=\frac{n_A}{n}$$
 | 联系 | 大量试验时稳定于概率 | 频率的稳定值 |
 
 **大数定律**保证了：独立重复试验中，频率随次数增多越来越接近概率。
+
+<GeoFigure slug="pin-lv-yu-gai-lv-tu" caption="抛硬币次数增多，正面频率从0.61降到0.5附近并趋稳，可用频率估计概率。" maxWidth={440} />
 
 ## 典例精析
 

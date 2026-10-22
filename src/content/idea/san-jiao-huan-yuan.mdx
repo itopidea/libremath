@@ -41,6 +41,8 @@ manifestation:
 problems: [qinghua-qiangji-x-y-zui-zhi]
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 三角换元三步走
 
 | 步骤 | 操作 | 本题示范 |
@@ -58,6 +60,8 @@ problems: [qinghua-qiangji-x-y-zui-zhi]
 **例 1（标准三角换元）** 已知 $x^2+y^2=1$，求 $x-y$ 的范围。
 
 直接令 $x=\cos\theta$、$y=\sin\theta$，则 $x-y=\cos\theta-\sin\theta=\sqrt2\cos\left(\theta+\dfrac{\pi}{4}\right)$，故 $|x-y|\leq\sqrt2$。这是无交叉项时的最简情形，换元一步到位。
+
+<GeoFigure slug="san-jiao-huan-yuan-tu" caption="单位圆上 P(cosθ,sinθ)，正弦线与余弦线正好是 y 与 x 的坐标。" maxWidth={340} />
 
 **例 2（先配方再换元）** 在 $x^2+y^2+xy=1$ 下求 $x-y$ 的最值。
 

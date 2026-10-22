@@ -40,6 +40,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 设点 $P(x,y)$，常见运动后的对应点坐标规律：
@@ -70,6 +72,8 @@ updated: 2026-10-10
 ## 典例精析
 
 $\triangle ABC$ 顶点为 $A(1,1)$、$B(4,1)$、$C(2,3)$，求它关于 $y$ 轴对称的三角形顶点坐标，并判断两三角形的关系。
+
+<GeoFigure slug="tu-xing-yun-dong-de-zuo-biao-gui-lv-tu" caption="△ABC 与关于 y 轴对称的像，对应点连线被 y 轴垂直平分。" maxWidth={360} />
 
 逐点把横坐标变号：$A'(-1,1)$、$B'(-4,1)$、$C'(-2,3)$。轴对称是全等变换，故 $\triangle A'B'C'\cong\triangle ABC$，且对应点连线 $AA'$、$BB'$、$CC'$ 都被 $y$ 轴垂直平分。
 

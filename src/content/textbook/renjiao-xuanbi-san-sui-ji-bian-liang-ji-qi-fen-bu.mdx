@@ -47,6 +47,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **随机变量**是把随机试验的结果数量化的变量：试验的每个基本结果对应一个实数 $X$。本章只讨论取值可以一一列出的**离散型随机变量**。把随机现象「变量化」之后，就能用分布列、均值、方差系统地刻画与比较随机现象。
@@ -83,6 +85,8 @@ $$P(B)=\sum_{i=1}^n P(A_i)\,P(B\vert A_i).$$
 ### 7.2 离散型随机变量及其分布列
 
 随机变量 $X$ 取值为 $x_1,x_2,\dots,x_n$，对应概率 $p_i=P(X=x_i)$，列表即**分布列**。两条基本性质（规范性检验标准）：
+
+<GeoFigure slug="renjiao-xuanbi-san-sui-ji-bian-liang-ji-qi-fen-bu-tu" caption="随机变量X取0、1、2时的概率分别为0.3、0.5、0.2，三者之和为1" maxWidth={360} />
 
 $$p_i\ge0\ (i=1,2,\dots,n),\qquad p_1+p_2+\cdots+p_n=1.$$
 

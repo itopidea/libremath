@@ -44,6 +44,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **圆的周长** $C$：绕圆一周的曲线长度。
@@ -68,6 +70,8 @@ $$S=\pi r^2$$
 ## 半圆的周长：最容易漏的一条边
 
 半圆的周长**不是**圆周长的一半。围出一个半圆，需要一段弧**再加一条直径**封口：
+
+<GeoFigure slug="yuan-de-zhou-chang-yu-mian-ji-tu" caption="半径 4 的半圆，弧长 πr，封口还需一条直径 2r，周长 20.56。" maxWidth={320} />
 
 $$C_{\text{半圆}}=\frac{2\pi r}{2}+2r=\pi r+2r$$
 

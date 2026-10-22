@@ -37,6 +37,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 若两个事件 $A,B$ 满足
@@ -46,6 +48,8 @@ $$P(AB)=P(A)\,P(B)$$
 则称 $A$ 与 $B$ **相互独立**。直观含义：$A$ 发生与否，**不改变** $B$ 发生的概率。
 
 抛两枚硬币：第一枚的结果不影响第二枚——两者独立。从袋中**放回**摸球：第一次结果不影响第二次——独立；**不放回**则受影响——不独立。
+
+<GeoFigure slug="shi-jian-de-xiang-hu-du-li-xing-tu" caption="两枚硬币的四个结果各为 1/4，由 1/2×1/2 得到，说明两次互不影响。" maxWidth={360} />
 
 ## 独立 vs 互斥：一对易混概念
 

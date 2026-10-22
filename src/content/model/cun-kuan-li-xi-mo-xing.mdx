@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 把钱存入银行，钱会「长大」。长大多少由三个量决定：本金（存了多少）、利率（涨的快慢）、期数（存多久）。
@@ -89,6 +91,8 @@ $$\text{利息}=P\times r\times n,\qquad \text{本息和}=P\,(1+rn)$$
 $$\text{利息}=10000\times 2.35\%\times 2=470\text{（元）}$$
 
 本息和 $10000+470=10470$ 元。检验：一年利息 235 元，两年 470 元，合理。
+
+<GeoFigure slug="cun-kuan-li-xi-mo-xing-tu" caption="每年利息 235 元，3 年累计 705 元，利息随年数成直线增长。" maxWidth={400} />
 
 **例 2（逆推）**：小李想在到期时获得 940 元利息，按年利率 2.35% 存 2 年，至少要存入多少元？
 

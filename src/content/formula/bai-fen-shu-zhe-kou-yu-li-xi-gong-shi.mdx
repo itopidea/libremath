@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-11
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **百分数三句式**（单位「1」的量为 A，百分率 p%）：
@@ -59,6 +61,8 @@ $$\text{利息}=\text{本金}\times\text{利率}\times\text{存期} \qquad \text
 ## 推导
 
 **折扣即百分数应用**：「打八五折」就是现价是原价的 85%，把原价看作单位「1」，现价=原价×85%，与求部分量公式同源。$\blacksquare$
+
+<GeoFigure slug="bai-fen-shu-zhe-kou-yu-li-xi-gong-shi-tu" caption="原价看作 100 份，打九折后现价占 90 份，便宜部分占 10 份。" maxWidth={360} />
 
 **利息公式的来源**：利率是「每单位存期的利息占本金的百分比」。存 1 年的利息=本金×年利率；存 t 年按单利逐期累计，利息=本金×年利率×t。$\blacksquare$
 

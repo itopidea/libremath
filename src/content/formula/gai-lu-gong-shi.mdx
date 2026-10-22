@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-12
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **等可能事件概率**：
@@ -71,6 +73,8 @@ $$P=\frac{2}{4}=\frac{1}{2}$$
 **例 2**（树状图 + 不放回）袋中 2 红球 1 白球，摸出一球不放回再摸一球，求两球都是红球的概率。
 
 树状图：第一次 3 种、第二次各 2 种共 6 种等可能结果，两红路径有 2 条（红₁红₂、红₂红₁）：
+
+<GeoFigure slug="gai-lu-gong-shi-tu" caption="2 红 1 白不放回摸两球，6 条等可能路径中两红占 2 条。" maxWidth={380} />
 
 $$P=\frac{2}{6}=\frac{1}{3}$$
 

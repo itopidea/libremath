@@ -45,6 +45,8 @@ status: published
 updated: '2026-10-22'
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **求一个数的几分之几**：已知单位「1」的量，求它的几分之几是多少，用乘法。数量关系是「单位「1」的量 × 分率 = 对应量」。
@@ -114,6 +116,8 @@ $$180\times\frac23=120\text{（棵）}$$
 **例 1**：小明看了一本书的 $\frac25$，正好看了 60 页。这本书共有多少页？
 
 设全书有 $x$ 页，则 $\frac25x=60$，解得 $x=60\div\frac25=150$ 页。算术方法：$60\div\frac25=60\times\frac52=150$ 页。
+
+<GeoFigure slug="beishida-liushang-fen-shu-de-ying-yong-tu" caption="全书平均分成 5 份，涂色 2 份是 60 页，空白 3 份是 90 页，全书 150 页。" maxWidth={400} />
 
 **例 2**：一批水泥用去 $\frac38$，还剩 50 吨。这批水泥原有多少吨？
 

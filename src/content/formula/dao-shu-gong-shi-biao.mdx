@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-12
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **导数定义式**（公式表的来源）：
@@ -70,6 +72,8 @@ $$f^\prime(x)=\lim_{\Delta x\to 0}\frac{f(x+\Delta x)-f(x)}{\Delta x}$$
 **例 1**（整式函数）$f(x)=x^3-2x+1$，求 $f^\prime(1)$ 与曲线在 $x=1$ 处切线斜率。
 
 $f^\prime(x)=3x^2-2$，故 $f^\prime(1)=1$——切线斜率就是它。
+
+<GeoFigure slug="dao-shu-gong-shi-biao-tu" caption="曲线在 x=1 处的切线斜率等于 f′(1)=1，正好是导数值。" maxWidth={380} />
 
 **例 2**（含根号与分式）求 $y=\sqrt{x}-\frac{1}{x}$ 的导数。
 

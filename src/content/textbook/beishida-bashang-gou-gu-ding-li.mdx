@@ -41,6 +41,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 本章的学习主线：**发现三边关系 → 用三边关系判定直角 → 用关系解决实际问题**。
@@ -71,6 +73,8 @@ $$a^2+b^2=c^2.$$
 - 已知斜边和一条直角边，求另一条直角边：$a=\sqrt{c^2-b^2}$
 
 例如直角边为 $6$ 和 $8$，斜边为 $\sqrt{6^2+8^2}=\sqrt{100}=10$。
+
+<GeoFigure slug="beishida-bashang-gou-gu-ding-li-tu" caption="直角边 6、8 的直角三角形，斜边为 10，三边满足 a²+b²=c²，勾股定理把形转化为数。" maxWidth={360} />
 
 如果题目只说“直角三角形两边长为 $3$ 和 $4$”，并没有说明 $4$ 是直角边还是斜边，就要分类讨论：若 $3$、$4$ 都是直角边，第三边为 $5$；若 $4$ 是斜边，第三边为 $\sqrt{4^2-3^2}=\sqrt7$。
 

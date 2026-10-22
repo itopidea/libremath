@@ -47,6 +47,8 @@ solve_strategy:
 problems: [fang-cha-jue-ce-mu-ti]
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 平均数回答「整体水平」，但当各部分分量不同时，简单平均会给出失真的答案。加权平均让「话语权」大的数据多贡献一点。
@@ -89,6 +91,8 @@ $$\bar{x}=\frac{w_1x_1+w_2x_2+\cdots+w_nx_n}{w_1+w_2+\cdots+w_n}$$
 $$\bar{x}=90\times 0.4+80\times 0.6=36+48=84\text{（分）}$$
 
 家长可以直接复述的算法：90 的四成是 36，80 的六成是 48，加起来 84。期末权重更大，所以 80 分把总评拉向自己。
+
+<GeoFigure slug="jia-quan-ping-jun-mo-xing-tu" caption="平时 90 分占四成得 36，期末 80 分占六成得 48，总评 84 分。" maxWidth={360} />
 
 **例 2（按人数加权）**：一班 45 人均分 82，二班 55 人均分 85，年级平均是多少？
 

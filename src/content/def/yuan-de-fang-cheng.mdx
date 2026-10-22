@@ -41,6 +41,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **圆的标准方程**：以 $C(a,b)$ 为圆心、$r$ 为半径的圆的方程为
@@ -67,6 +69,8 @@ $$x^2+y^2+Dx+Ey+F=0$$
 | 一般 → 标准 | 配方：$\left(x+\dfrac{D}{2}\right)^2+\left(y+\dfrac{E}{2}\right)^2=\dfrac{D^2+E^2-4F}{4}$ |
 
 **直线与圆的位置关系**（设圆心到直线距离为 $d$、半径 $r$）：
+
+<GeoFigure slug="yuan-de-fang-cheng-tu" caption="圆心到直线距离 d 等于半径 3 时相切，此时判别式 Δ=0，只有一个公共点。" maxWidth={340} />
 
 | 关系 | 几何条件 | 代数条件（联立 $\Delta$） |
 | --- | --- | --- |

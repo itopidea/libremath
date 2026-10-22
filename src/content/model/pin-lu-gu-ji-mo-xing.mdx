@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 有些概率「数不出来」：图钉落地钉尖朝上的可能性、种子的发芽率、射手的命中率。办法只有一个——重复做，让频率自己说话。
@@ -90,6 +92,8 @@ $$P(A)\approx\frac{m}{n}\quad(n\ \text{足够大})$$
 $$P(\text{发芽})\approx\frac{64}{200}=0.32$$
 
 播种 1000 粒约发芽 $1000\times 0.32=320$ 粒。答：估计发芽概率约 0.32，1000 粒约发 320 芽（估计值）。
+
+<GeoFigure slug="pin-lu-gu-ji-mo-xing-tu" caption="两批种子各 100 粒，发芽 31、33 粒，共 64 粒，发芽率约 0.32。" maxWidth={340} />
 
 家长可以直接复述的算法：200 粒里发了 64 粒，每 100 粒约发 32 粒——多试几批都在三成上下，就把三成当发芽率来备种。
 

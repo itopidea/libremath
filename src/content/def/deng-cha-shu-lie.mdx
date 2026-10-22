@@ -42,6 +42,8 @@ updated: 2026-10-10
 story: gao-si-qiu-he-de-gu-shi
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **等差数列**：若数列 $\{a_n\}$ 满足 $a_{n+1}-a_n=d$（常数）对任意 $n\in\mathbb{N}^*$ 成立，则称 $\{a_n\}$ 为等差数列，$d$ 叫公差。
@@ -57,6 +59,8 @@ $$2b=a+c\quad\text{即}\quad b=\frac{a+c}{2}$$
 $$a_n=a_1+(n-1)d$$
 
 推导：由 $a_n-a_{n-1}=d$ 累加得 $a_n=a_1+(n-1)d$。
+
+<GeoFigure slug="deng-cha-shu-lie-tu" caption="各项 1、4、7、10、13 每次增加 3，公差 3 就是相邻两项之差。" maxWidth={360} />
 
 **前 $n$ 项和公式**：
 

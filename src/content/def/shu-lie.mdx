@@ -41,6 +41,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **数列**：按一定次序排列的一列数叫数列，记作 $a_1,a_2,a_3,\ldots,a_n,\ldots$，简记 $\{a_n\}$。
@@ -96,6 +98,8 @@ $n=1$ 时 $a_1=S_1=3$。
 $n\ge 2$ 时 $a_n=S_n-S_{n-1}=n^2+2n-[(n-1)^2+2(n-1)]=n^2+2n-[n^2-2n+1+2n-2]=n^2+2n-[n^2-1]=2n+1$。
 
 检验 $n=1$：$a_1=2\times 1+1=3$，符合，故通项 $a_n=2n+1$（$n\in\mathbb{N}^*$）。
+
+<GeoFigure slug="shu-lie-tu" caption="数列 3、5、7、9、11 随序号 n 均匀增大，通项 a_n=2n+1 直接给出第 n 项。" maxWidth={360} />
 
 ## 对比
 

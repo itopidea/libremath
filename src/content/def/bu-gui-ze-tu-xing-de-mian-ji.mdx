@@ -40,6 +40,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **不规则图形**：不能用学过的规则图形（长方形、正方形、平行四边形、三角形、梯形）直接描述的图形。
@@ -73,6 +75,8 @@ $$
 把不规则图形近似看成某个规则图形，用规则图形公式估算。
 
 **例** 一个湖泊的轮廓近似梯形：
+
+<GeoFigure slug="bu-gui-ze-tu-xing-de-mian-ji-tu" caption="湖泊轮廓近似看成上底20、下底30、高15的梯形，面积约375平方米。" maxWidth={360} />
 
 - 看成梯形：上底 $20$ m、下底 $30$ m、高 $15$ m
 - 面积约 $(20+30)\times15\div2 = 375$（平方米）

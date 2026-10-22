@@ -42,6 +42,8 @@ status: published
 updated: 2026-10-18
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **长度**（相邻进率 10，km 到 m 进率 1000）：
@@ -63,6 +65,8 @@ $$1\text{ t}=1000\text{ kg} \qquad 1\text{ kg}=1000\text{ g} \qquad 1\text{ 时}
 ## 推导
 
 **十进制进率的来源**：长度单位按十进制设计（分米是 0.1 米）。面积是长度的平方，1 m² 是边长 1 m 的正方形，每行 10 dm、共 10 行，故 $1\text{ m}^2=10\times 10=100\text{ dm}^2$；体积再乘一次，进率 1000。$\blacksquare$
+
+<GeoFigure slug="chang-yong-dan-wei-huan-suan-biao-tu" caption="10×10 个分米小格共 100 格，故 1 平方米=100 平方分米。" maxWidth={320} />
 
 **体积单位与容积单位的对应**：1 dm³ 的容器恰能装 1 L 水，1 cm³ 恰装 1 mL，所以两套单位一一对应，可以互换。$\blacksquare$
 

@@ -44,6 +44,8 @@ status: published
 updated: 2026-09-21
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **条件概率**：设 $A$、$B$ 为两个事件，且 $P(A)>0$，在事件 $A$ 发生的条件下事件 $B$ 发生的概率，记 $P(B|A)$，
@@ -69,6 +71,8 @@ $$P(B)=\sum_{i=1}^{n}P(A_i)P(B|A_i)$$
 $$E(X)=\sum x_i p_i,\quad D(X)=\sum (x_i-E(X))^2 p_i=E(X^2)-E^2(X)$$
 
 **二项分布**：在 $n$ 次独立重复试验中，每次成功概率为 $p$，记 $X$ 为成功次数，则 $X$ 服从二项分布，记 $X\sim B(n,p)$，分布列
+
+<GeoFigure slug="tiao-jian-gai-lv-yu-er-xiang-fen-bu-tu" caption="2 红 1 白有放回摸两次，各步概率相乘，两红路径为 2/3×2/3=4/9。" maxWidth={420} />
 
 $$P(X=k)=C_n^k p^k(1-p)^{n-k},\quad k=0,1,\ldots,n$$
 

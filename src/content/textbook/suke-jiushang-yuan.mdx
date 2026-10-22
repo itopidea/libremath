@@ -46,6 +46,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 平面上到定点 $O$ 的距离等于定长 $r$ 的所有点组成的图形叫圆，记作 $\odot O$，其中 $O$ 叫圆心，$r$ 叫半径。
@@ -166,6 +168,9 @@ $$l=\frac{n\pi R}{180}.$$
 $$S=\frac{n\pi R^2}{360}=\frac12 lR.$$
 
 例：半径为 6、圆心角为 $60^\circ$ 的扇形，弧长为
+
+<GeoFigure slug="suke-jiushang-yuan-tu" caption="半径 6、圆心角 60° 的扇形，弧长为 2π，面积为 6π，面积也可由 ½lR 求得。" maxWidth={340} />
+
 $$l=\frac{60\pi\times6}{180}=2\pi,$$
 面积为
 $$S=\frac12\times2\pi\times6=6\pi.$$

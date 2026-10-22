@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 「照这样计算」背后藏着一个不变量：归一问题里一份不变，归总问题里总量不变。抓住不变量，先求它，再推广。
@@ -96,6 +98,8 @@ $$180\div 3=60\text{（千米/时）}$$
 $$60\times 5=300\text{（千米）}$$
 
 综合算式 $180\div 3\times 5=300$。答：5 小时行驶 300 千米。
+
+<GeoFigure slug="gui-yi-gui-zong-mo-xing-tu" caption="3 小时行 180 千米，再行 2 小时添 120 千米，共 300 千米。" maxWidth={360} />
 
 **例 2（归总）**：一批苹果，每人分 4 个可以分给 6 个人。如果每人分 3 个，可以分给几个人？
 

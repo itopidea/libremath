@@ -43,6 +43,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 生活中有一大类百分数，结构完全一样：**部分量占总量的百分之几。**
@@ -90,6 +92,8 @@ $$\text{百分率}=\frac{\text{部分量}}{\text{总量}}\times100\%$$
 $$\frac{48}{50}=0.96=96\%$$
 
 用缺勤率验算：缺勤 2 人，缺勤率 $\frac{2}{50}=4\%$，$96\%+4\%=100\%$ ✓
+
+<GeoFigure slug="chang-jian-bai-fen-lv-tu" caption="出勤率 96% 与缺勤率 4% 合计 100%，部分率不会超过整体。" maxWidth={360} />
 
 **例 2** 试验种子 300 粒，发芽 285 粒，求发芽率。
 

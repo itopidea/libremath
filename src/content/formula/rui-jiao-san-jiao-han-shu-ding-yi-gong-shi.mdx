@@ -36,6 +36,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 import FormulaBlock from '~/components/FormulaBlock.astro';
 
 ## 定义
@@ -57,6 +59,8 @@ import FormulaBlock from '~/components/FormulaBlock.astro';
 ## 边的名称
 
 在 $\text{Rt}\triangle ABC$ 中，$\angle C=90^\circ$：
+
+<GeoFigure slug="rui-jiao-san-jiao-han-shu-ding-yi-gong-shi-tu" caption="三边 3、4、5 的直角三角形，对边比斜边、邻边比斜边给出正余弦。" maxWidth={320} />
 
 - **斜边**：直角所对的边 $AB$（最长边）
 - **对边**：相对于锐角 $A$，对面的直角边 $BC$

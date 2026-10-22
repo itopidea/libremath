@@ -43,6 +43,8 @@ status: published
 updated: '2026-10-22'
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **长度单位**是量长度时统一使用的标准。两个人用不同的东西量同一张桌子，结果可能不一样，所以要有统一的单位。
@@ -97,6 +99,8 @@ updated: '2026-10-22'
 **例 3**：用断尺量纸条。
 
 纸条左端对准刻度 2，右端对着刻度 9。纸条的长度不是 9 厘米，而是 $9-2=7$（厘米）。
+
+<GeoFigure slug="beishida-ershang-ce-liang-yi-tu" caption="从刻度 2 到刻度 9，中间正好 7 个 1 厘米，所以纸条长 9-2=7 厘米。" maxWidth={400} />
 
 **例 4**：画一条 5 厘米长的线段。
 

@@ -46,6 +46,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 工作总量往往不是「多少个零件」这种具体数，而是一道完整的工程。把整体看作单位 1，每队的效率就用「一天完成全工程的几分之几」来表示。
@@ -88,6 +90,8 @@ $$\left(\frac{1}{a}+\frac{1}{b}\right)t=1,\qquad t=\frac{ab}{a+b}$$
 $$\frac{1}{10}+\frac{1}{15}=\frac{3}{30}+\frac{2}{30}=\frac{5}{30}=\frac{1}{6},$$
 
 合作天数 $1 \div \frac{1}{6}=6$ 天。检验：6 天比 10 天、15 天都短，合理。
+
+<GeoFigure slug="gong-cheng-mo-xing-tu" caption="合作 6 天，甲完成 3/5、乙完成 2/5，效率比 3:2 把总量分成五份。" maxWidth={360} />
 
 **变式**：先合作 3 天，剩下的甲独做还需几天？已完成 $3 \times \frac{1}{6}=\frac{1}{2}$，剩 $\frac{1}{2}$，甲独做 $\frac{1}{2} \div \frac{1}{10}=5$ 天。
 

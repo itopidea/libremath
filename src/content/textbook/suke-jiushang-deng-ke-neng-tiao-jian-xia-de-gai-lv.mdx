@@ -46,6 +46,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 在一次试验中，如果所有可能的结果只有有限个，并且每个结果出现的可能性相同，那么这些结果是等可能的。
@@ -88,6 +90,9 @@ $$P(A)=\frac mn.$$
 | 反 | 反正 | 反反 |
 
 一正一反包含“正反”“反正”2 个结果，所以
+
+<GeoFigure slug="suke-jiushang-deng-ke-neng-tiao-jian-xia-de-gai-lv-tu" caption="掷两枚硬币共 4 个等可能结果，一正一反占 2 个，所以概率为 2/4=1/2。" maxWidth={380} />
+
 $$P(\text{一正一反})=\frac24=\frac12.$$
 
 **树状图**适合多个步骤的试验。画树状图时，每一层表示一个步骤，每条路径表示一个结果。

@@ -42,6 +42,8 @@ manifestation:
 problems: [qinghua-qiangji-x-y-zui-zhi, xing-cheng-xiang-yu-zhui-ji-mu-ti, nong-du-hun-he-mu-ti, fen-duan-ji-fei-fang-an-mu-ti, fang-cha-jue-ce-mu-ti]
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 常见「代数—几何」对照
 
 | 代数对象 | 几何图像 | 典型用途 |
@@ -58,6 +60,8 @@ problems: [qinghua-qiangji-x-y-zui-zhi, xing-cheng-xiang-yu-zhui-ji-mu-ti, nong-
 ## 典例精析
 
 **例 1（以形助数：用图象解方程根的个数）** 讨论方程 $x^2-2x+k=0$ 在 $(0,3)$ 内根的个数。
+
+<GeoFigure slug="shu-xing-jie-he-tu" caption="抛物线与 x 轴交于 0、2，顶点 (1,−1)，交点个数决定根数。" maxWidth={380} />
 
 画 $y=x^2-2x=(x-1)^2-1$ 的抛物线，顶点 $(1,-1)$，与 $x$ 轴交于 $(0,0)$、$(2,0)$，在 $x=3$ 处函数值为 $3$。水平直线 $y=-k$ 与抛物线在开区间 $(0,3)$ 内的交点数即原方程的根数：$0<k<1$ 有两根；$k=1$（重根 $x=1$）、$k=0$（根为 $x=0$、$x=2$，但 $x=0$ 在开区间端点，只剩 $x=2$）、$-3<k<0$（一根落在 $(2,3)$ 内，另一根为负）各有一根；$k>1$ 或 $k\leq-3$（$k=-3$ 时根为 $x=3$、$x=-1$，均不在 $(0,3)$ 内）无根。这里图形一眼定方向，代数再给精确临界值。
 

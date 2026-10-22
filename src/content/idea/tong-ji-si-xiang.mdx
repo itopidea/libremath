@@ -45,6 +45,8 @@ manifestation:
 problems: [fang-cha-jue-ce-mu-ti]
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 统计思想的三个层次
 
 | 层次 | 做什么 | 工具 |
@@ -60,6 +62,8 @@ problems: [fang-cha-jue-ce-mu-ti]
 **例 1（描述统计）** 某班 $40$ 人数学成绩按区间分组如下，求平均分的估计值。
 
 $[60,70)$ 有 $5$ 人、$[70,80)$ 有 $12$ 人、$[80,90)$ 有 $18$ 人、$[90,100)$ 有 $5$ 人。取每区间中点为代表值，加权平均 $\bar{x}=\dfrac{65\times5+75\times12+85\times18+95\times5}{40}=80.75$。这里用「分组+加权」把数据压缩为可读的统计量；用组中点代表整组，得到的是平均分的估计值而非精确值。
+
+<GeoFigure slug="tong-ji-si-xiang-tu" caption="40 人成绩分组频数，[80,90) 人数最多，加权平均约 80.75 分。" maxWidth={380} />
 
 **例 2（推断统计）** 抽样 $1000$ 人支持率为 $52\%$，估计总体支持率。
 

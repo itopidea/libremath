@@ -43,6 +43,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 本章的学习主线：**平行四边形 → 按边特殊化得菱形 → 按角特殊化得矩形 → 两者合流得正方形**。
@@ -99,6 +101,8 @@ updated: 2026-10-22
 - 四条边都相等的四边形。
 
 面积：$S=\text{底}\times\text{高}=\dfrac12 d_1d_2$，其中 $d_1$、$d_2$ 为两条对角线。
+
+<GeoFigure slug="beishida-jiushang-te-shu-ping-xing-si-bian-xing-tu" caption="菱形两条对角线长 6、8，互相垂直平分，面积等于对角线乘积的一半，边长为 5。" maxWidth={340} />
 
 例：菱形 $ABCD$ 的对角线 $AC=6$，$BD=8$，则面积
 $$S=\frac12\times6\times8=24.$$

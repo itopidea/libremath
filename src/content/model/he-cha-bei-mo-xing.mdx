@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 两个数之间最常见的关系就三种：和、差、倍。知道其中两个，就能求出这两个数——这就是和差倍三兄弟。
@@ -89,6 +91,8 @@ $$\text{和差：大数}=\frac{和+差}{2},\qquad \text{和倍：小数}=\frac{�
 $$\text{大数}=\frac{56+12}{2}=34,\qquad \text{小数}=\frac{56-12}{2}=22$$
 
 检验：$34+22=56$，$34-22=12$。答：两数是 34 和 22。
+
+<GeoFigure slug="he-cha-bei-mo-xing-tu" caption="两数和 56、差 12，大数 34、小数 22，线段图同时显示和与差。" maxWidth={360} />
 
 **例 2（和倍）**：果园里苹果树与梨树共 56 棵，苹果树是梨树的 3 倍，各有多少棵？
 

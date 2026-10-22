@@ -48,6 +48,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 翻倍、连打折扣、利滚利——变化率不是加出来的而是乘出来的，累积速度呈指数级。等比数列把「乘得猛」这件事精确化。
@@ -91,6 +93,8 @@ $$a_n=a_1q^{n-1},\qquad S_n=\frac{a_1(1-q^n)}{1-q}\quad(q\ne 1)$$
 $$a_{11}=1\times 2^{11-1}=2^{10}=1024\text{（个）}$$
 
 10 小时内各小时新分裂的数量依次是 $1,2,4,\ldots,512$ 个，累计新产生：
+
+<GeoFigure slug="deng-bi-shu-lie-ying-yong-mo-xing-tu" caption="每小时新分裂数从 1 起逐次翻倍到 512，后一项总是前一项的两倍。" maxWidth={420} />
 
 $$S_{10}=\frac{1\times(1-2^{10})}{1-2}=2^{10}-1=1023\text{（个）}$$
 

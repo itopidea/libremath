@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 把每个可能结果都数出来，再看想要的占几成——概率就是「想要的结果数 ÷ 全部结果数」，前提是每个结果机会均等。
@@ -83,6 +85,8 @@ $$P(A)=\frac{m}{n}$$
 ## 典例精析
 
 **例**：同时掷两枚质地均匀的硬币，求「恰好一枚正面朝上」的概率。
+
+<GeoFigure slug="gu-dian-gai-xing-mo-xing-tu" caption="两枚硬币共 4 种等可能结果，恰一正一反占 2 种，概率为 1/2。" maxWidth={360} />
 
 **解**：列表枚举全部结果：
 

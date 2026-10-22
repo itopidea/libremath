@@ -47,6 +47,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 牛在吃、草在长，这是一个「一边进、一边出」的动态问题。不把每天长多少算进去，永远对不上。
@@ -89,6 +91,8 @@ $$G+g\cdot t=n\cdot t$$
 ## 典例精析
 
 **例**：一片草地，10 头牛 20 天吃完，15 头牛 10 天吃完。25 头牛几天能吃完？（设每头牛每天吃 1 份草）
+
+<GeoFigure slug="niu-chi-cao-mo-xing-tu" caption="原有草 100 份、每天长 5 份，25 头牛每天吃 25 份，第 5 天吃完。" maxWidth={400} />
 
 **解**：设原有草量 $G$ 份，每天长 $g$ 份。
 

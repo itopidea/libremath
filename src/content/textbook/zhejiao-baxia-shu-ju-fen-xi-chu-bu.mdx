@@ -46,6 +46,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 平均数、中位数、众数刻画一组数据的**集中趋势**，方差、标准差刻画数据的**波动程度**。
@@ -106,6 +108,8 @@ $$s_{\text{乙}}^2=\frac{(-1)^2+(-1)^2+0^2+1^2+1^2}{5}=\frac45=0.8,$$
 标准差 $s_{\text{乙}}=\sqrt{0.8}\approx0.89$。
 
 两组平均数相同，乙组方差更小，说明乙组数据更集中、更稳定。
+
+<GeoFigure slug="zhejiao-baxia-shu-ju-fen-xi-chu-bu-tu" caption="甲、乙两组平均数同为 6，甲组条形起伏更大，方差 8 远大于乙组的 0.8。" maxWidth={400} />
 
 提醒：初中阶段方差的分母是数据个数 $n$；标准差是方差的算术平方根。比较稳定性时，先确认两组数据的平均数接近，否则只看方差会误导。
 

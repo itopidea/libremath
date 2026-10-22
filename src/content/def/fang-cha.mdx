@@ -41,6 +41,8 @@ status: published
 updated: 2026-10-18
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 对 $n$ 个数据 $x_1,x_2,\ldots,x_n$，设平均数为 $\bar x$，**方差**定义为
@@ -66,6 +68,8 @@ $$\frac1n\sum_{i=1}^{n}x_i^2\ge\left(\frac1n\sum_{i=1}^{n}x_i\right)^2$$
 ## 典例精析
 
 **例 1**：甲、乙两名射击运动员各打 5 发，成绩（环）为甲：$9,8,10,7,6$；乙：$7,8,8,8,9$，平均数相同，比较稳定性。
+
+<GeoFigure slug="fang-cha-tu" caption="甲、乙各打5发：乙方差0.4、条形起伏小；甲方差2、起伏大，乙更稳定。" maxWidth={440} />
 
 甲的平均 $\bar x=8$，方差 $s_甲^2=\frac{1+0+4+1+4}{5}=2$；乙的平均 $\bar x=8$，方差 $s_乙^2=\frac{1+0+0+0+1}{5}=0.4$。$s_乙^2<s_甲^2$，乙发挥更稳定。
 

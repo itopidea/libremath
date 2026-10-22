@@ -46,9 +46,13 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 有一个角是直角的平行四边形叫矩形；一组邻边相等的平行四边形叫菱形；一组邻边相等并且有一个角是直角的平行四边形叫正方形。
+
+<GeoFigure slug="zhejiao-baxia-te-shu-ping-xing-si-bian-xing-tu" caption="正方形四边相等、四个角都是直角，是矩形与菱形逐级加条件后的共同特例。" maxWidth={320} />
 
 三者的共同起点都是平行四边形，区别只在追加的条件：矩形追加「直角」，菱形追加「邻边相等」，正方形把两个条件都加上。因此性质是逐级增加，判定则要逐级补足条件。
 

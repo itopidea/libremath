@@ -48,6 +48,8 @@ solve_strategy:
 problems: []
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 模型结构
 
 凡是「每一步都加同样多」的累加过程——阶梯座位、等额存款、匀加速里程计数——都在等差数列的轨道上。
@@ -87,6 +89,8 @@ $$a_n=a_1+(n-1)d,\qquad S_n=\frac{n(a_1+a_n)}{2}$$
 **例**：某礼堂共有 15 排座位，第一排 20 个，后一排都比前一排多 2 个。这个礼堂共有多少个座位？
 
 **解**：$a_1=20$，$d=2$，$n=15$。末排座位：
+
+<GeoFigure slug="deng-cha-shu-lie-ying-yong-mo-xing-tu" caption="15 排座位从 20 个起每排多 2 个，末排 48 个，总数 510 个。" maxWidth={420} />
 
 $$a_{15}=20+(15-1)\times 2=48\text{（个）}$$
 
