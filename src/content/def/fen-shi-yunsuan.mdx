@@ -1,0 +1,106 @@
+---
+title: 分式的运算
+slug: fen-shi-yunsuan
+aliases: [分式乘除, 分式加减, 通分约分]
+summary: '分式乘法 $\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{ac}{bd}$、除法变乘除式的倒数；同分母加减合并分子，异分母先通分后加减；结果须化为最简分式或整式。'
+tags: [初中, 八年级, 分式, 运算, 易错]
+grade: 8
+term: 上
+concepts: [分式, 因式分解]
+prerequisites:
+  - '已掌握分式的基本性质及约分、通分方法'
+  - '已熟练因式分解（提公因式、平方差、完全平方等公式）'
+pitfalls:
+  - '异分母分式加减未先通分，直接把分子分母分别相加，如 $\dfrac{1}{x}+\dfrac{1}{y}\ne\dfrac{2}{x+y}$'
+  - '约分时把不同变量的同次幂误当公因式，如把 $\dfrac{x^2}{x^2+y^2}$ 中的 $x^2$ 约成 1 得到 $\dfrac{1}{1+y^2}$'
+  - '除法未把除式分子分母颠倒位置就相乘，漏掉这一步导致符号或分母出错'
+  - '加减合并分子后未通分母化最简，结果保留可约因式'
+examples:
+  positive:
+    - '$\dfrac{x^2-1}{x+1}\cdot\dfrac{1}{x-1}=\dfrac{(x-1)(x+1)}{(x+1)(x-1)}=1$（$x\ne\pm 1$）'
+    - '$\dfrac{1}{x}+\dfrac{1}{x-1}=\dfrac{x-1}{x(x-1)}+\dfrac{x}{x(x-1)}=\dfrac{2x-1}{x(x-1)}$'
+  negative:
+    - '写 $\dfrac{1}{a}+\dfrac{1}{b}=\dfrac{2}{a+b}$ 是错的，应通分为 $\dfrac{a+b}{ab}$'
+    - '写 $\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a\div c}{b\div d}$ 是错的，应化为 $\dfrac{ad}{bc}$'
+faq:
+  - q: 分式乘除法的运算顺序是什么？
+    a: '先把除法变为乘除式的倒数（分子分母颠倒），再按乘法法则：分子乘分子、分母乘分母，最后约分化简。'
+  - q: 异分母分式加减为什么要先通分？
+    a: '同分母才能合并分子（分母不变）。异分母时单位不同，必须先通分统一分母（最简公分母）再合并。'
+  - q: 分式运算结果必须化简到什么程度？
+    a: '分子分母约去所有公因式得到最简分式；若分子分母整除可化为整式（如 $\dfrac{x^2-1}{x-1}=x+1$）。'
+  - q: $\dfrac{x}{x+y}+\dfrac{y}{x+y}$ 等于多少？
+    a: '同分母，直接合并分子：$\dfrac{x+y}{x+y}=1$（$x\ne -y$）。'
+related: [分式, 分式方程, 因式分解]
+curriculum: [数与代数·数与式]
+evidence:
+  - 人教版（2024 审定）八年级上册 第十八章《分式》§18.2-18.3
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+## 定义
+
+**分式的运算**：在分式基本性质支撑下，对分式进行的乘、除、加、减四类运算，结果须化为最简分式或整式。
+
+## 推导
+
+**乘法法则**：分式乘分式，用分子的积作为积的分子，分母的积作为积的分母。
+
+$$\frac{a}{b}\cdot\frac{c}{d}=\frac{a\cdot c}{b\cdot d}\quad(b\ne 0,\ d\ne 0)$$
+
+**除法法则**：分式除以分式，把除式的分子、分母颠倒位置后，与被除式相乘。
+
+$$\frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}=\frac{a\cdot d}{b\cdot c}\quad(b\ne 0,\ c\ne 0,\ d\ne 0)$$
+
+**加减法法则**：
+
+- 同分母分式相加减，分母不变，把分子相加减：
+
+$$\frac{a}{c}\pm\frac{b}{c}=\frac{a\pm b}{c}\quad(c\ne 0)$$
+
+- 异分母分式相加减，先通分变为同分母分式，再加减：
+
+$$\frac{a}{b}\pm\frac{c}{d}=\frac{ad\pm bc}{bd}\quad(b\ne 0,\ d\ne 0)$$
+
+**乘方法则**：分式乘方是把分子、分母分别乘方。
+
+$$\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}\quad(b\ne 0,\ n\in\mathbb{Z}^+)$$
+
+## 典例精析
+
+**例 1（乘除混合）**：计算 $\dfrac{x^2-4}{x+1}\cdot\dfrac{x+1}{x-2}\div\dfrac{1}{x+2}$。
+
+先把除法变乘法：
+
+$$\frac{x^2-4}{x+1}\cdot\frac{x+1}{x-2}\cdot\frac{x+2}{1}$$
+
+约分：
+
+$$\frac{(x+2)(x-2)}{x+1}\cdot\frac{x+1}{x-2}\cdot(x+2)=(x+2)^2$$
+
+故结果为 $(x+2)^2$（$x\ne -1,\ x\ne 2,\ x\ne -2$）。
+
+**例 2（异分母加减）**：计算 $\dfrac{1}{x-1}+\dfrac{1}{x+1}-\dfrac{2}{x^2-1}$。
+
+注意到 $x^2-1=(x-1)(x+1)$，最简公分母为 $(x-1)(x+1)$，通分：
+
+$$\frac{x+1}{(x-1)(x+1)}+\frac{x-1}{(x-1)(x+1)}-\frac{2}{(x-1)(x+1)}$$
+
+合并分子：
+
+$$\frac{(x+1)+(x-1)-2}{(x-1)(x+1)}=\frac{2x-2}{(x-1)(x+1)}=\frac{2(x-1)}{(x-1)(x+1)}=\frac{2}{x+1}$$
+
+故结果为 $\dfrac{2}{x+1}$（$x\ne \pm 1$）。
+
+## 对比
+
+| 运算 | 公式 | 关键操作 |
+| --- | --- | --- |
+| 乘法 | $\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{ac}{bd}$ | 分子相乘、分母相乘、约分 |
+| 除法 | $\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{ad}{bc}$ | 除式颠倒位置变乘法 |
+| 同分母加减 | $\dfrac{a}{c}\pm\dfrac{b}{c}=\dfrac{a\pm b}{c}$ | 分母不变、合并分子 |
+| 异分母加减 | $\dfrac{a}{b}\pm\dfrac{c}{d}=\dfrac{ad\pm bc}{bd}$ | 先通分后加减 |
+| 乘方 | $\left(\dfrac{a}{b}\right)^n=\dfrac{a^n}{b^n}$ | 分子分母分别乘方 |

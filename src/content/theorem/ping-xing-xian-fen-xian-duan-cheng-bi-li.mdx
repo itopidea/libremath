@@ -1,0 +1,110 @@
+---
+title: 平行线分线段成比例定理
+slug: ping-xing-xian-fen-xian-duan-cheng-bi-li
+aliases: [平行线分线段成比例, A字型, 8字型, 三角形一边平行线]
+summary: 两条直线被一组平行线所截，对应线段成比例；三角形中平行于一边的直线截另两边，所得对应线段成比例（A 字型/8 字型）。
+tags: [初中, 九年级, 相似, 平行线, 比例线段]
+grade: 9
+term: 下
+concepts: [平行线分线段成比例定理]
+prerequisites:
+  - 比例的基本性质
+  - 相似三角形的判定（平行 → 相似）
+pitfalls:
+  - 对应线段配对错：上比下等于上比下，不是上比全等于下比全
+  - A 字型与 8 字型中线段位置不同，比例式要对照图形写
+  - 逆定理要求截得的线段对应成比例才能推平行，比例写错推不出
+examples:
+  positive:
+    - '△ABC 中 DE∥BC（D 在 AB、E 在 AC），则 AD/DB=AE/EC'
+    - 'l₁∥l₂∥l₃ 截两直线，则对应线段成比例'
+  negative:
+    - 'DE∥BC 时 AD/AB=AE/AC 成立，但 AD/DB=DE/BC 不成立'
+    - '截出的线段不成比例时不能用逆定理断定平行'
+faq:
+  - q: A 字型和 8 字型有什么区别？
+    a: A 字型平行线段在三角形内部（顶点同侧）；8 字型交点在两平行线之间，比例方向相反。
+  - q: 定理和相似三角形什么关系？
+    a: 平行于三角形一边的直线截出的小三角形与原三角形相似，成比例是相似的直接结论。
+  - q: 黄金分割与这个定理有关吗？
+    a: 黄金比可以由成比例线段定义：较长段/全段 = 较短段/较长段，但属于独立应用。
+related: [相似三角形, 三角形中位线定理, 平行线的判定与性质]
+curriculum: [图形与几何·图形的变化]
+evidence:
+  - 人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-09
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+**平行线分线段成比例定理**：两条直线被一组（三条或更多）平行线所截，所得的对应线段成比例。
+
+<GeoFigure slug="ping-xing-xian-fen-xian-duan-cheng-bi-li" caption="平行于三角形一边的直线截其他两边，所得对应线段成比例" />
+
+
+**三角形中的形式**：$\triangle ABC$ 中，直线 $DE \parallel BC$，$D$ 在 $AB$ 上、$E$ 在 $AC$ 上，则
+
+$$\frac{AD}{DB}=\frac{AE}{EC},\qquad \frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$$
+
+**逆定理**：若直线 $DE$ 截 $AB$、$AC$ 所得对应线段成比例 $\frac{AD}{DB}=\frac{AE}{EC}$，则 $DE \parallel BC$。
+
+## 推导
+
+**三角形中（用相似）**：$DE \parallel BC$，则
+
+$$\angle ADE=\angle ABC,\quad \angle AED=\angle ACB \quad (\text{同位角相等})$$
+
+故 $\triangle ADE \backsim \triangle ABC$（两角对应相等），相似比为 $\frac{AD}{AB}$：
+
+$$\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$$
+
+由分比性质（分子分母同减对应项）：
+
+$$\frac{AD}{AB-AD}=\frac{AE}{AC-AE} \implies \frac{AD}{DB}=\frac{AE}{EC} \qquad \blacksquare$$
+
+**一般形式（三条平行线截两直线）**：$l_1 \parallel l_2 \parallel l_3$ 截直线 $a$ 于 $A$、$B$、$C$，截直线 $b$ 于 $D$、$E$、$F$。平移直线 $b$ 使 $D$ 与 $A$ 重合，图形化为三角形中「两边被平行线所截」的情形，由上面的结论得
+
+$$\frac{AB}{BC}=\frac{DE}{EF} \qquad \blacksquare$$
+
+**逆定理**：$\frac{AD}{DB}=\frac{AE}{EC}$ 时，假设 $DE$ 不平行于 $BC$，可过 $D$ 作 $DE' \parallel BC$ 交 $AC$ 于 $E'$，由正定理 $\frac{AD}{DB}=\frac{AE'}{E'C}$，与 $\frac{AD}{DB}=\frac{AE}{EC}$ 比较，由比例的唯一性 $E'$ 与 $E$ 重合，故 $DE \parallel BC$。$\blacksquare$
+
+## 典例精析
+
+**例 1**（A 字型分段）$\triangle ABC$ 中 $DE \parallel BC$，$AD=4$、$DB=6$、$AE=3$，求 $EC$ 和 $AC$。
+
+由 $\frac{AD}{DB}=\frac{AE}{EC}$：
+
+$$\frac{4}{6}=\frac{3}{EC} \implies EC=\frac{18}{4}=\frac{9}{2}$$
+
+$$AC=AE+EC=3+\frac{9}{2}=\frac{15}{2}$$
+
+**例 2**（逆定理判断平行）$\triangle ABC$ 中，$D$ 在 $AB$ 上、$E$ 在 $AC$ 上，$AD=5$、$DB=10$、$AE=4$、$EC=8$，判断 $DE$ 与 $BC$ 是否平行。
+
+比较对应线段的比：
+
+$$\frac{AD}{DB}=\frac{5}{10}=\frac{1}{2},\qquad \frac{AE}{EC}=\frac{4}{8}=\frac{1}{2}$$
+
+两比相等，由**逆定理**，$DE \parallel BC$。
+
+> **注意**：比例要「上比下」对上比下（$\frac{AD}{DB}$ 对 $\frac{AE}{EC}$），不能拿 $\frac{AD}{DB}$ 去对 $\frac{AE}{AC}$。判断平行只验证分段比即可。
+
+## 对比
+
+| 基本图形 | 比例式 |
+| --- | --- |
+| A 字型（$DE \parallel BC$） | $\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$ |
+| A 字型（分段） | $\frac{AD}{DB}=\frac{AE}{EC}$ |
+| 8 字型（对顶两三角形） | $\frac{PA}{PB}=\frac{PC}{PD}=\frac{AC}{BD}$ |
+| 三条平行线 | $\frac{AB}{BC}=\frac{DE}{EF}$ |
+
+## 与其他知识的联系
+
+- **相似三角形的判定**：$DE\parallel BC$ 直接给出 $\triangle ADE\backsim\triangle ABC$（AA），本定理是相似判定的"平行线触发器"，也是相似三角形性质中对应边成比例的直接来源。
+- **三角形中位线**：中位线是 $D$、$E$ 都为中点时的特例（$\frac{AD}{DB}=\frac{AE}{EC}=1$），中位线平行且等于第三边一半。
+- **比例的基本性质**：由 $\frac{AD}{AB}=\frac{AE}{AC}$ 推出 $\frac{AD}{DB}=\frac{AE}{EC}$，用的是合比/分比性质，二者是代数工具与几何结论的结合。
+- **平行线等分线段**：当比值为 $1$（$AD=DB$）时，本定理退化为平行线等分线段定理，等分是成比例的特例。

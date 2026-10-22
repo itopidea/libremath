@@ -1,0 +1,122 @@
+# 教材版本字典
+# 用途：textbook[].version 与 evidence 中引用的教材版本必须在此登记，由校验规则 18 强制。
+# 版本名以教材封面/版权页署名为准；regions 为常见使用区域，不排除跨区选用。
+#
+# 重要：本字典登记「版本存在」，不代表本站已覆盖。
+# 实际覆盖情况见 status 字段与 textbook-map.yaml——当前覆盖人教版初中、高中，北师大版初中、苏科版初中与浙教版初中；北师大版高中待补。
+
+meta:
+  subject: 数学
+  note: |
+    版本名一律用字典中的 id 或 alias，不要自造简称。
+    写成「人教版」或「人教版（2024 审定）」均可，审定年份不参与字典比对。
+  current_target: 人教版、北师大版、苏科版、浙教版
+
+editions:
+  - id: 人教版
+    slug: renjiao
+    publisher: 人民教育出版社
+    alias: [人教, 统编, 部编]
+    regions: [全国大部分省份]
+    priority: 最高
+    status: 建设中
+
+  - id: 人教A版
+    slug: renjiao-a
+    publisher: 人民教育出版社
+    alias: [人教A, 人教版A版, 高中人教版]
+    regions: [全国大部分省份]
+    priority: 最高
+    status: 建设中
+    note: 高中数学必修+选择性必修，2019年版课程标准教材
+
+  - id: 北师大版
+    slug: beishida
+    publisher: 北京师范大学出版社
+    alias: [北师]
+    regions: [北京, 山东, 陕西, 河南部分, 安徽部分]
+    priority: 最高
+    status: 建设中
+    note: 义务教育 2024 审定教材 + 高中 2019 课标教材；小学一上至六上（9 册）与初中七上至九下已覆盖，四下、五下、六下待新教材发布，高中待补
+
+  - id: 苏科版
+    slug: suke
+    publisher: 江苏凤凰科学技术出版社
+    alias: [苏科]
+    regions: [江苏]
+    priority: 高
+    status: 建设中
+    note: 义务教育 2024 审定教材；初中七上至九下已覆盖，章号按学年连续编排
+
+  - id: 苏教版
+    slug: sujiao
+    publisher: 江苏凤凰教育出版社
+    alias: [苏教]
+    regions: [江苏, 安徽部分]
+    priority: 高
+    status: 未开始
+
+  - id: 华师大版
+    slug: huashida
+    publisher: 华东师范大学出版社
+    alias: [华师]
+    regions: [河南, 福建, 上海部分]
+    priority: 中
+    status: 未开始
+
+  - id: 湘教版
+    slug: xiangjiao
+    publisher: 湖南教育出版社
+    alias: [湘教]
+    regions: [湖南, 广东部分]
+    priority: 中
+    status: 未开始
+
+  - id: 沪科版
+    slug: huke
+    publisher: 上海科学技术出版社
+    alias: [沪科]
+    regions: [上海, 安徽部分]
+    priority: 中
+    status: 未开始
+
+  - id: 浙教版
+    slug: zhejiao
+    publisher: 浙江教育出版社
+    alias: [浙教]
+    regions: [浙江]
+    priority: 中
+    status: 建设中
+    note: 义务教育 2024 审定教材；初中七上至九下已覆盖，章号按册编排
+
+  - id: 鲁教版
+    slug: lujiao
+    publisher: 山东教育出版社
+    alias: [鲁教]
+    regions: [山东部分]
+    priority: 中
+    status: 未开始
+
+  - id: 北京版
+    slug: beijing
+    publisher: 北京出版社
+    alias: []
+    regions: [北京]
+    priority: 中
+    status: 未开始
+
+  - id: 冀教版
+    slug: jijiao
+    publisher: 河北教育出版社
+    alias: [冀教]
+    regions: [河北]
+    priority: 低
+    status: 未开始
+
+  - id: 西南师大版
+    slug: xinandashi
+    publisher: 西南师范大学出版社
+    alias: [西师]
+    regions: [重庆, 四川部分]
+    priority: 低
+    status: 未开始

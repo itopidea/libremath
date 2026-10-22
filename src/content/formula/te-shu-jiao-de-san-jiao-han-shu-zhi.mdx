@@ -1,0 +1,88 @@
+---
+title: 特殊角的三角函数值
+slug: te-shu-jiao-de-san-jiao-han-shu-zhi
+aliases: [30度45度60度三角函数值, 特殊三角函数值表, 三角函数表]
+summary: 30°、45°、60° 的正弦余弦正切值由等边三角形和等腰直角三角形直接推出；sin 与 cos 互换、tan 用商求，是口算基础。
+tags: [初中, 九年级, 特殊角, 三角函数值]
+grade: 9
+term: 下
+concepts: [特殊角的三角函数值]
+prerequisites:
+  - 锐角三角函数的定义
+  - 含30°角的直角三角形三边比 1:√3:2
+  - 等腰直角三角形三边比 1:1:√2
+pitfalls:
+  - sin30°=1/2 与 cos30°=√3/2 记混——sin 随角增大而增大，cos 反而减小
+  - tan60°=√3 与 tan30°=√3/3 互为倒数，别记成一样
+  - sin60° 是 √3/2 不是 √2/2（√2/2 是 45° 的值）
+examples:
+  positive:
+    - 'sin30°=1/2，cos60°=1/2（互余两角的正弦等于另一角的余弦）'
+    - 'tan45°=1'
+  negative:
+    - '认为 sin45°=1/2——1/2 是 sin30°，sin45°=√2/2'
+    - 'tan90° 有值——tan90° 无定义（分母 cos90°=0）'
+faq:
+  - q: 怎么快速记住这张表？
+    a: 正弦值记作 √1/2、√2/2、√3/2（角度递增根号里 1、2、3）；余弦倒序；tan 用 sin/cos 现算。
+  - q: 为什么 sin A = cos(90°-A)？
+    a: 在直角三角形中，角 A 的对边恰是角 B=90°-A 的邻边。
+  - q: 30° 的值是怎么得到的？
+    a: 取边长为 2 的等边三角形作高，分成斜边 2、短直角边 1、长直角边 √3 的两个直角三角形。
+related: [锐角三角函数, 解直角三角形, 含30°角的直角三角形]
+curriculum: [图形与几何·图形的变化]
+evidence:
+  - 人教版（2024 审定）九年级下册 第三十二章《锐角三角函数》（2027 春起使用）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+## 定义
+
+$30^\circ$、$45^\circ$、$60^\circ$ 的锐角三角函数值：
+
+| $\alpha$ | $\sin\alpha$ | $\cos\alpha$ | $\tan\alpha$ |
+| --- | --- | --- | --- |
+| $30^\circ$ | $\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{3}}{3}$ |
+| $45^\circ$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{2}}{2}$ | $1$ |
+| $60^\circ$ | $\frac{\sqrt{3}}{2}$ | $\frac{1}{2}$ | $\sqrt{3}$ |
+
+## 推导
+
+**30° 与 60°**：取边长为 $2$ 的等边三角形，作一条高，由三线合一分成两个全等直角三角形，其斜边为 $2$、$30^\circ$ 对的短直角边为 $1$（见含 30° 角的直角三角形定理）、长直角边为 $\sqrt{2^2-1^2}=\sqrt{3}$。
+
+对 $30^\circ$ 角：
+
+$$\sin30^\circ=\frac{\text{对边}}{\text{斜边}}=\frac{1}{2},\quad \cos30^\circ=\frac{\sqrt{3}}{2},\quad \tan30^\circ=\frac{1}{\sqrt{3}}=\frac{\sqrt{3}}{3}$$
+
+对 $60^\circ$ 角（对边与邻边互换）：
+
+$$\sin60^\circ=\frac{\sqrt{3}}{2},\quad \cos60^\circ=\frac{1}{2},\quad \tan60^\circ=\frac{\sqrt{3}}{1}=\sqrt{3} \qquad \blacksquare$$
+
+**45°**：等腰直角三角形三边比为 $1:1:\sqrt{2}$。设两直角边为 $1$、斜边为 $\sqrt{2}$：
+
+$$\sin45^\circ=\cos45^\circ=\frac{1}{\sqrt{2}}=\frac{\sqrt{2}}{2},\quad \tan45^\circ=\frac{1}{1}=1 \qquad \blacksquare$$
+
+**一般恒等式（互余关系）**：在任意 Rt$\triangle$ 中 $\angle B=90^\circ-\angle A$，角 $A$ 的对边恰是角 $B$ 的邻边，故
+
+$$\sin A=\cos B=\cos(90^\circ-A),\qquad \tan A=\frac{\sin A}{\cos A}$$
+
+这解释了表中正弦、余弦列倒序相同。
+
+## 典例精析
+
+计算 $\sin^2 30°+\cos^2 30°-\tan45°$：
+
+$$\left(\frac{1}{2}\right)^2+\left(\frac{\sqrt{3}}{2}\right)^2-1=\frac{1}{4}+\frac{3}{4}-1=0$$
+
+（恒等式 $\sin^2\alpha+\cos^2\alpha=1$ 的直接验证。）
+
+## 对比
+
+| 角 | 所在直角三角形 | 三边比（对:邻:斜） |
+| --- | --- | --- |
+| 30° | 等边三角形作高 | $1:\sqrt3:2$ |
+| 45° | 等腰直角三角形 | $1:1:\sqrt2$ |
+| 60° | 同 30° 三角形 | $\sqrt3:1:2$ |

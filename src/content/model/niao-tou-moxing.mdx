@@ -1,0 +1,101 @@
+---
+title: '鸟头模型（共角模型）：共角三角形面积比等于夹边乘积比'
+slug: niao-tou-moxing
+aliases: [鸟头模型, 共角模型, 共角定理]
+summary: '鸟头模型（共角定理）给出有一个角相等或互补的两个三角形，面积比等于夹这个角的两组对应边乘积之比；当截线平行于底边时退化为相似三角形，是面积比与线段比互化的常用模型。'
+tags: [数学模型, 几何模型, 面积比, 共角定理, 相似三角形]
+grade: 9
+term: 下
+concepts: [相似三角形, 三角形面积与等积变换]
+prerequisites:
+  - '两个三角形必须有一个公共角（或等角、补角），结论中的两组边必须恰好夹住这个角'
+  - '面积比等于「两组夹边乘积之比」，不是单条边之比；只有截线平行时才退化为相似比的平方'
+priorConcepts: [相似三角形, 三角形面积与等积变换, 比例]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '只除一组边：共角比是 $AD\cdot AE:AB\cdot AC$，两组边都要乘，漏一组是最高发错误'
+  - '对应边夹错角：比例里的边必须夹同一个角，共的是补角时方向要辨认准'
+  - '与相似混淆：一般鸟头（$DE$ 不平行 $BC$）不相似，不能用边长连比'
+examples:
+  positive:
+    - '图中 $D$ 在 $AB$ 上、$E$ 在 $AC$ 上，则 $S_{\triangle ADE}:S_{\triangle ABC}=AD\cdot AE:AB\cdot AC$；若 $DE\parallel BC$ 则等于 $(AD:AB)^2$'
+  negative:
+    - '$D$、$E$ 没取在夹公共角 $A$ 的两条边上时，不能写夹边乘积比'
+faq:
+  - q: '鸟头模型为什么叫「鸟头」？'
+    a: '公共顶角 $A$ 像鸟头，截线 $DE$ 与底边 $BC$ 像鸟喙的上下两片，小三角形套在大三角形顶角上，形如鸟头。'
+  - q: '面积比为什么是两组边乘积的比？'
+    a: '连辅助线 $BE$：三角形 $ADE$ 与 $ABE$ 同高（从 $E$ 看 $AB$），面积比 $=AD:AB$；三角形 $ABE$ 与 $ABC$ 同高（从 $B$ 看 $AC$），面积比 $=AE:AC$。两式相乘，中间量 $S_{\triangle ABE}$ 约掉，得乘积比。'
+  - q: '鸟头和相似、A 字模型什么关系？'
+    a: '$DE\parallel BC$ 时鸟头就是 A 字形相似，此时两组夹边比相同，乘积比退化为相似比平方；一般鸟头不要求平行，是比相似更宽的面积结论。'
+related: [相似三角形, A字模型, 反A字模型, 沙漏模型, 三角形面积与等积变换]
+evidence:
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）（相似三角形的面积）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-06
+structure: '三角形 $ABC$ 中，$D$ 在腰 $AB$ 上、$E$ 在腰 $AC$ 上，连接 $DE$；小三角形 $ADE$ 与大三角形 $ABC$ 共顶角 $A$，图中 $DE\parallel BC$。'
+standard_form: '共角两三角形面积比等于夹等角（补角）的两组对应边乘积之比。'
+solve_strategy:
+  - '找共角：辨认公共角（或等角、补角），如顶角 $A$'
+  - '列夹边：列出小、大三角形夹该角的两组边 $AD,AE$ 与 $AB,AC$'
+  - '写乘积：$S_{\triangle ADE}:S_{\triangle ABC}=AD\cdot AE:AB\cdot AC$'
+  - '看平行：若 $DE\parallel BC$，可直接用相似比平方互化'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，三角形 $ABC$ 中，$D$ 在边 $AB$ 上、$E$ 在边 $AC$ 上，连接 $DE$。小三角形 $ADE$ 与大三角形 $ABC$ 共用顶角 $A$；本图中 $DE\parallel BC$，是鸟头模型的平行特例。
+
+<GeoFigure slug="niao-tou-moxing" caption="D、E 分别在 AB、AC 上，小三角形 ADE 与大三角形 ABC 共顶角 A，面积比为夹边乘积比" />
+
+## 核心结论与推导
+
+**结论（共角定理）**：
+
+$$\frac{S_{\triangle ADE}}{S_{\triangle ABC}}=\frac{AD\cdot AE}{AB\cdot AC}.$$
+
+当 $DE\parallel BC$ 时，$\dfrac{AD}{AB}=\dfrac{AE}{AC}$，上式退化为
+
+$$\frac{S_{\triangle ADE}}{S_{\triangle ABC}}=\left(\frac{AD}{AB}\right)^2.$$
+
+**推导**：连接辅助线 $BE$。三角形 $ADE$ 与 $ABE$ 同以 $E$ 到直线 $AB$ 的距离为高：
+
+$$\frac{S_{\triangle ADE}}{S_{\triangle ABE}}=\frac{AD}{AB}.$$
+
+三角形 $ABE$ 与 $ABC$ 同以 $B$ 到直线 $AC$ 的距离为高：
+
+$$\frac{S_{\triangle ABE}}{S_{\triangle ABC}}=\frac{AE}{AC}.$$
+
+两式相乘，中间三角形 $ABE$ 的面积约去：
+
+$$\frac{S_{\triangle ADE}}{S_{\triangle ABC}}=\frac{AD}{AB}\cdot\frac{AE}{AC}=\frac{AD\cdot AE}{AB\cdot AC}.\quad\blacksquare$$
+
+## 典例精析
+
+**例**：如图，$D$、$E$ 分别在 $AB$、$AC$ 上，$AD=4$，$DB=2$，$AE=3$，$EC=3$。求 $S_{\triangle ADE}:S_{\triangle ABC}$。
+
+**解**：$AB=4+2=6$，$AC=3+3=6$。由鸟头模型，
+
+$$\frac{S_{\triangle ADE}}{S_{\triangle ABC}}=\frac{4\times 3}{6\times 6}=\frac{1}{3}.$$
+
+这里 $AD:AB=4:6=2:3$，$AE:AC=3:6=1:2$，两组比不相等，故 $DE$ 不平行 $BC$，两三角形不相似，必须用夹边乘积比，不能用相似比平方。
+
+## 常见变式
+
+1. **补角鸟头**：两个三角形有一个角互补时，结论同样成立（夹补角两边乘积比），常见于折叠、旋转出的图形。
+2. **平行鸟头**：$DE\parallel BC$，直接按相似处理，面积比为相似比平方。
+3. **嵌套鸟头**：图形中多组共角三角形连用，连续乘比例求面积。
+
+## 对比与联系
+
+| 模型 | 条件 | 面积比 |
+| --- | --- | --- |
+| 鸟头（一般） | 共角，不平行 | 两夹边乘积比 |
+| A 字模型 | 截线平行底边 | 相似比平方 |
+| 等高模型 | 同高 | 底边比 |
+| 蝴蝶模型 | 对角线交四翅 | 对顶乘积相等 |

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 420 260" width="420" height="260" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="A店八折与B店满100减30的两条费用直线，在150元处相交，低于150元选B，高于150元选A">
+  <title>两种优惠方案的临界点</title>
+  <line x1="50" y1="225" x2="400" y2="225" stroke="#374151" stroke-width="1.6" />
+  <line x1="60" y1="245" x2="60" y2="35" stroke="#374151" stroke-width="1.6" />
+  <line x1="60" y1="225" x2="380" y2="76" stroke="#2563eb" stroke-width="2.4" />
+  <line x1="188" y1="170" x2="380" y2="62" stroke="#dc2626" stroke-width="2.4" />
+  <circle cx="252" cy="134" r="5" fill="#111827" />
+  <g fill="#111827" font-size="13">
+    <text x="262" y="116">交点 150 元</text>
+  </g>
+  <g font-size="14">
+    <text x="336" y="140" fill="#2563eb">A 店 8 折</text>
+    <text x="300" y="52" fill="#dc2626">B 店满 100 减 30</text>
+  </g>
+  <g fill="#6b7280" font-size="13">
+    <text x="88" y="72">100–150 元：B 便宜</text>
+    <text x="62" y="208">低于 100 元：A 便宜</text>
+    <text x="268" y="150">高于 150 元：A 便宜</text>
+  </g>
+  <text x="220" y="250" fill="#6b7280" font-size="13" text-anchor="middle">两条直线的交点把用量分成两段，每段各选较低的那条</text>
+</svg>

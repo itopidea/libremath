@@ -1,0 +1,93 @@
+---
+title: '半角模型：正方形中的45°角'
+slug: ban-jiao-moxing
+aliases: [半角旋转模型, 正方形半角模型]
+summary: '半角模型指正方形内从顶点引出的 45° 角（直角的一半），两边分别交两邻边于 E、F，则 EF 恒等于 BE 与 DF 之和，证法是把一个三角形绕顶点旋转 90° 拼合。'
+tags: [数学模型, 几何模型, 旋转, 正方形]
+grade: 9
+term: 上
+concepts: [旋转的性质, 全等三角形的判定, 正方形的性质与判定]
+prerequisites:
+  - '外层必须是正方形（或含直角的等腰结构），否则旋转后拼不合'
+  - '小角必须恰为外层大角（顶角）的一半，$45°$ 配 $90°$、$60°$ 配 $120°$ 同理，这里不是内角与外角的关系'
+priorConcepts: [旋转的性质, 全等三角形的判定, 正方形的性质与判定]
+curriculum: [图形与几何·图形的变化]
+pitfalls:
+  - '旋转方向选反：要把含 $DF$ 的三角形转向 $BC$ 所在一侧，转反了拼不到同一直线上'
+  - '忘记证 $G$、$B$、$E$ 共线：旋转后三点共线是拼合的前提，需用 $\angle ABG=90°$ 说明'
+  - '结论记反边：是 $EF=BE+DF$，不是 $EF=BE+CF$，注意 $F$ 在 $CD$ 上、对应段是 $DF$'
+examples:
+  positive:
+    - '正方形 $ABCD$ 中 $\angle EAF=45°$，$E \in BC$、$F \in CD$，则 $EF=BE+DF$'
+  negative:
+    - '$\angle EAF$ 不是 $45°$ 时也套 $EF=BE+DF$：半角条件缺失，结论一般不再成立'
+faq:
+  - q: '为什么旋转 $90°$ 就能拼合？'
+    a: '正方形给出 $AD=AB$ 且 $\angle DAB=90°$，绕 $A$ 把 $\triangle ADF$ 旋转 $90°$，$AD$ 落到 $AB$，$DF$ 落到 $BC$ 的延长线上，$G$、$B$、$E$ 共线，两段拼成一段。'
+  - q: '第二次全等靠什么？'
+    a: 'SAS：$AG=AF$（旋转保持），$\angle GAE=90°-45°=45°=\angle FAE$，$AE$ 公共，故 $\triangle GAE \cong \triangle FAE$。'
+  - q: '模型还有什么推论？'
+    a: '$\triangle CEF$ 的周长恰为正方形边长的两倍；$A$ 到 $EF$ 的距离等于边长；$EA$、$FA$ 分别平分 $\angle BEF$、$\angle DFE$。'
+  - q: '能脱离正方形推广吗？'
+    a: '可以。等腰直角三角形直角顶点引 $45°$ 角、顶角 $120°$ 的等腰三角形内引 $60°$ 角，都是同一「半角」结构的变体，证法同为旋转拼合。'
+related: [旋转的性质, 全等三角形的判定, 手拉手模型, 勾股定理]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十八章《旋转》（2026 秋起使用）'
+  - '人教版（2024 审定）八年级下册 第二十一章《四边形》（正方形）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '正方形 $ABCD$ 中，$E$ 在 $BC$ 上、$F$ 在 $CD$ 上，$\angle EAF=45°$，恰为直角 $\angle BAD$ 的一半，连接 $EF$。'
+standard_form: '正方形 $ABCD$ 中 $\angle EAF=45°$（$E \in BC$，$F \in CD$），则 $EF=BE+DF$。'
+solve_strategy:
+  - '旋转拼合：把 $\triangle ADF$ 绕 $A$ 旋转 $90°$，使 $AD$ 落到 $AB$，$F$ 落到 $CB$ 延长线上的 $G$'
+  - '证共线：由 $\angle ABG=90°$ 说明 $G$、$B$、$E$ 在同一直线上'
+  - '二次全等：$\triangle GAE \cong \triangle FAE$（SAS），得 $EF=GE=GB+BE=DF+BE$'
+  - '活推论：$\triangle CEF$ 周长等于两倍边长，常用于反向求边'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+正方形 $ABCD$ 中，$E$ 在 $BC$ 上、$F$ 在 $CD$ 上，从顶点 $A$ 引出的 $\angle EAF=45°$，恰好是直角 $\angle BAD$ 的一半——「半角」由此得名。
+
+<GeoFigure slug="ban-jiao-moxing" caption="正方形 ABCD 中 ∠EAF=45°，E 在 BC、F 在 CD" />
+
+## 核心结论与推导
+
+**结论**：$EF=BE+DF$。
+
+**证明**：把 $\triangle ADF$ 绕 $A$ 顺时针旋转 $90°$，则 $AD$ 落到 $AB$，$F$ 落到 $CB$ 延长线上的点 $G$，且 $BG=DF$，$AG=AF$。
+
+- 由 $\angle ABG=\angle ADF=90°$ 与 $\angle ABE=90°$，知 $G$、$B$、$E$ 共线；
+- $\angle GAE=\angle GAB+\angle BAE=\angle FAD+\angle BAE=90°-45°=45°=\angle FAE$；
+- 故 $\triangle GAE \cong \triangle FAE$（SAS：$AG=AF$，夹角同为 $45°$，$AE$ 公共）。
+
+于是 $EF=GE=GB+BE=DF+BE$。$\blacksquare$
+
+## 典例精析
+
+**例**：正方形 $ABCD$ 边长为 $6$，$\angle EAF=45°$，$BE=2$，求 $DF$。
+
+**解**：设 $DF=x$，由结论 $EF=2+x$。又 $CE=4$，$CF=6-x$，在直角 $\triangle CEF$ 中由勾股定理：
+
+$$4^{2}+(6-x)^{2}=(2+x)^{2} \Rightarrow 16+36-12x+x^{2}=4+4x+x^{2} \Rightarrow x=3.$$
+
+**点评**：半角结论把斜边 $EF$ 翻译成两直角边的关系，再交给勾股定理列方程，是本模型的标准解题链。
+
+## 常见变式
+
+1. **反向给件**：已知 $EF=BE+DF$，反推 $\angle EAF=45°$（结论可逆，证法同为旋转）。
+2. **等腰直角版**：等腰直角三角形直角顶点引 $45°$ 角，结论与证法平移成立。
+3. **周长版**：求 $\triangle CEF$ 周长，直接答两倍边长，是填空压轴常客。
+
+## 对比与联系
+
+| 模型 | 旋转角 | 核心结论 |
+| --- | --- | --- |
+| 半角模型 | $90°$（正方形） | $EF=BE+DF$ |
+| 手拉手模型 | 等边三角形的 $60°$ | 拉手线等长 |
+| 截长补短模型 | 不依赖旋转 | 和差化相等再全等 |

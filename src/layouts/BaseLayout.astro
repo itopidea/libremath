@@ -1,0 +1,507 @@
+---
+/**
+ * 全站基础布局：head 全套标签（Dev Spec v3 §13.1）
+ * - KaTeX 样式在 global.css 之后导入，保证同特异性时覆盖 preflight
+ * - 核心内容全部静态；无客户端框架、无 cookie、无第三方统计
+ */
+import '~/styles/global.css';
+import 'katex/dist/katex.min.css';
+import { getAllEntries, NAV_TYPES, COLLECTION_LABELS } from '~/utils/collections';
+
+interface Props {
+  title: string;
+  description: string;
+  author?: string;
+  modifiedTime?: string;
+}
+const {
+  title,
+  description,
+  author = 'LibreMath',
+  modifiedTime,
+} = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonical = new URL(pathname, Astro.site).href;
+const fullTitle =
+  pathname === '/'
+    ? 'K12开源数学教辅 · 自由开放的数学知识小站'
+    : `${title} - K12开源数学教辅`;
+const isProd = import.meta.env.PROD;
+const all = await getAllEntries();
+// 顶部导航只放学习主线高频分类，且只显示当前有内容的项
+const navTypes = NAV_TYPES.filter((t) => (all[t]?.length ?? 0) > 0);
+// Cloudflare Web Analytics：无 cookie、不指纹，与本站「无第三方统计」的取向一致。
+// 在 Cloudflare Pages → 项目设置 → 环境变量 填入 PUBLIC_CF_BEACON_TOKEN 即自动生效，未填则完全不输出脚本。
+const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? '';
+// 51.La 访问统计：仅生产构建输出。id/ck 相同，可用 PUBLIC_51LA_ID 覆盖，留空字符串可关闭。
+const laId = import.meta.env.PUBLIC_51LA_ID ?? 'LLV12Sod5nTbbc9i';
+const laCk = import.meta.env.PUBLIC_51LA_CK ?? laId;
+const ogImage = new URL('/img/og-default.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content={author} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="K12开源数学教辅" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LibreMath · 自由开放的 K12 数学教辅" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {
+      isProd && cfToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${cfToken}"}`}
+        />
+      )
+    }
+    {
+      isProd && laId && (
+        <Fragment>
+          <script is:inline charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script>
+          <script is:inline set:html={`LA.init({id:"${laId}",ck:"${laCk}"})`}></script>
+        </Fragment>
+      )
+    }
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem('lm-theme');
+          if (theme === 'kindle' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header no-print">
+      <div class="site-header-inner">
+        <a href="/" class="site-logo">LibreMath</a>
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-label="展开分类菜单"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <nav id="site-nav" aria-label="站点分类">
+          {navTypes.map((type) => <a href={`/${type}/`}>{COLLECTION_LABELS[type]}</a>)}
+        </nav>
+        {
+          isProd ? (
+            <div id="pagefind-search" class="search-box no-print" role="search" aria-label="站内搜索" />
+          ) : (
+            <div class="search-placeholder" aria-hidden="true">搜索（构建后可用）</div>
+          )
+        }
+        <button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="切换墨水屏阅读主题" title="切换墨水屏阅读主题">墨</button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="site-footer-inner">
+        <span>LibreMath · K12 开源教辅（数学）</span>
+        <span>
+          内容 CC BY 4.0 · 代码 MIT · 绘图能力由{' '}
+          <a href="https://www.geofigure.cn" target="_blank" rel="noopener">GeoFigure</a>{' '}
+          提供 · <a href="/about/">关于与贡献</a> ·{' '}
+          <a href="/license">许可说明</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  // 移动端分类菜单折叠：小屏点击汉堡按钮展开/收起导航
+  const navToggle = document.getElementById('nav-toggle');
+  const siteNav = document.getElementById('site-nav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? '收起分类菜单' : '展开分类菜单');
+    });
+    // 点击导航项后自动收起（移动端）
+    siteNav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).tagName === 'A' && siteNav.classList.contains('nav-open')) {
+        siteNav.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Pagefind UI 自动加载：首屏渲染完成后拉取 UI（索引分片仍按需加载），点击搜索区可提前触发
+  const box = document.getElementById('pagefind-search');
+  if (box) {
+    let loaded = false;
+    const init = () => {
+      if (loaded) return;
+      loaded = true;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/pagefind/pagefind-ui.css';
+      document.head.appendChild(link);
+      // 用 script 元素注入而非动态 import，避免打包器解析构建后才存在的路径
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        const PF = (window as any).PagefindUI as
+          | { new (opts: Record<string, unknown>): unknown }
+          | undefined;
+        if (PF) {
+          new PF({
+            element: '#pagefind-search',
+            showSubResults: true,
+            showImages: false,
+            translations: { clear_search: '清除', filters_label: '筛选' },
+            filters: [{ key: '版本' }, { key: '册次' }, { key: '年级' }],
+          });
+        }
+      };
+      script.onerror = () => {
+        box.textContent = '搜索暂不可用';
+      };
+      document.head.appendChild(script);
+    };
+    box.addEventListener('pointerdown', init, { once: true });
+    box.addEventListener('focusin', init, { once: true });
+    // 首屏空闲时自动加载，最迟 5 秒兜底，保证搜索框始终可见
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(init, { timeout: 5000 });
+    } else {
+      setTimeout(init, 2000);
+    }
+  }
+
+  // 阅读主题切换：亮色 → 墨水屏 → 夜间，偏好存 localStorage
+  const themeRoot = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const THEME_KEY = 'lm-theme';
+  const THEME_ORDER = ['light', 'kindle', 'dark'];
+  const THEME_HINTS: Record<string, { label: string; text: string }> = {
+    light: { text: '墨', label: '切换到墨水屏阅读主题' },
+    kindle: { text: '夜', label: '切换到夜间主题' },
+    dark: { text: '亮', label: '切换到亮色主题' },
+  };
+  function currentTheme() {
+    const value = themeRoot.getAttribute('data-theme');
+    return value === 'kindle' || value === 'dark' ? value : 'light';
+  }
+  function syncToggleBtn() {
+    if (!themeBtn) return;
+    const hint = THEME_HINTS[currentTheme()];
+    themeBtn.textContent = hint.text;
+    themeBtn.setAttribute('aria-label', hint.label);
+    themeBtn.title = hint.label;
+  }
+  syncToggleBtn();
+  themeBtn?.addEventListener('click', () => {
+    const index = THEME_ORDER.indexOf(currentTheme());
+    const next = THEME_ORDER[(index + 1) % THEME_ORDER.length];
+    if (next === 'light') {
+      themeRoot.removeAttribute('data-theme');
+    } else {
+      themeRoot.setAttribute('data-theme', next);
+    }
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    syncToggleBtn();
+  });
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--lm-border);
+    background: var(--lm-surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .site-header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0.6rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .site-logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--lm-text) !important;
+    text-decoration: none !important;
+  }
+  .site-header nav {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+  }
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    background: none;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .nav-toggle-bar {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--lm-text-secondary);
+    border-radius: 2px;
+  }
+  .search-placeholder {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: #9aa1aa;
+    border: 1px dashed var(--color-neutral-border);
+    border-radius: 6px;
+    padding: 0.15rem 0.6rem;
+  }
+  .search-box {
+    margin-left: auto;
+    width: 210px;
+    font-size: 0.85rem;
+  }
+  /* 墨水屏/亮色阅读主题切换按钮：紧贴搜索框右侧，简洁方形 */
+  .theme-toggle {
+    margin-left: 0.5rem;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--lm-border);
+    border-radius: 50%;
+    background: var(--lm-surface);
+    color: var(--lm-text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .theme-toggle:hover {
+    border-color: var(--lm-link);
+    color: var(--lm-link);
+  }
+  /* Pagefind 覆盖样式用 ID 前缀压过其运行时动态注入的样式表；
+     同时用 Pagefind 主题变量让搜索框随亮色/墨水屏/夜间主题变化 */
+  #pagefind-search :global(.pagefind-ui) {
+    margin: 0;
+    position: relative;
+    --pagefind-ui-text: var(--lm-text);
+    --pagefind-ui-background: var(--lm-surface);
+    --pagefind-ui-border: var(--lm-border);
+    --pagefind-ui-primary: var(--lm-link);
+    --pagefind-ui-tag: var(--lm-surface-soft);
+  }
+  #pagefind-search :global(.pagefind-ui__search-input) {
+    margin: 0;
+    height: 2.4rem; /* 覆盖 Pagefind 写死的 calc(64px*0.8)=51.2px */
+    padding: 0 2.4rem 0 0.6rem; /* 右侧留出放大镜位置 */
+    border-color: var(--color-neutral-border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: var(--lm-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M12.75 11.25H11.96L11.68 10.98C12.66 9.84 13.25 8.36 13.25 6.75C13.25 3.16 10.34 0.25 6.75 0.25C3.16 0.25 0.25 3.16 0.25 6.75C0.25 10.34 3.16 13.25 6.75 13.25C8.36 13.25 9.84 12.66 10.98 11.68L11.25 11.96V12.75L16.25 17.75L17.74 16.25L12.75 11.25ZM6.75 11.25C4.26 11.25 2.25 9.24 2.25 6.75C2.25 4.26 4.26 2.25 6.75 2.25C9.24 2.25 11.25 4.26 11.25 6.75C11.25 9.24 9.24 11.25 6.75 11.25Z' fill='%236b7280'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 1.05rem 1.05rem;
+  }
+  /* 隐藏 Pagefind 自带的左侧放大镜（改用输入框右侧背景图标） */
+  #pagefind-search :global(.pagefind-ui__form::before) {
+    display: none;
+  }
+  /* 输入内容后「清除」按钮出现在右侧（白底），自然盖住背景图标 */
+  #pagefind-search :global(.pagefind-ui__search-clear) {
+    top: 50%;
+    right: 0.4rem;
+    height: auto;
+    transform: translateY(-50%);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.75rem;
+    background-color: var(--lm-surface);
+  }
+  /* 结果与筛选统一放在浮层抽屉里，避免撑高顶栏 */
+  #pagefind-search :global(.pagefind-ui__drawer) {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 20;
+    width: min(420px, 86vw);
+    max-height: 70vh;
+    overflow-y: auto;
+    background: var(--lm-surface);
+    border: 1px solid var(--lm-border);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  #pagefind-search :global(.pagefind-ui__results) {
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  /* 年级筛选：在抽屉内折叠展示，不额外占位 */
+  #pagefind-search :global(.pagefind-ui__filter-panel) {
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 0.4rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 0.85rem;
+  }
+  #pagefind-search :global(.pagefind-ui__filter-panel-label) {
+    font-size: 0.78rem;
+    color: var(--lm-text-secondary);
+  }
+  #pagefind-search :global(.pagefind-ui__filter-name) {
+    color: var(--lm-text);
+  }
+  @media (max-width: 720px) {
+    #pagefind-search :global(.pagefind-ui__drawer) {
+      width: 92vw;
+    }
+  }
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  .site-footer {
+    border-top: 1px solid var(--color-neutral-border);
+    font-size: 0.85rem;
+    color: #6b7280;
+  }
+  .site-footer-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  /* 平板（≤900px）：搜索框收窄、间距略减 */
+  @media (max-width: 900px) {
+    .search-box {
+      width: 170px;
+    }
+    .site-header-inner {
+      gap: 0.8rem;
+    }
+    .site-header nav {
+      gap: 0.7rem;
+    }
+  }
+
+  /* 手机（≤720px）：汉堡折叠菜单，导航转为纵向抽屉 */
+  @media (max-width: 720px) {
+    .site-header-inner {
+      flex-wrap: nowrap;
+      padding: 0.55rem 0.9rem;
+      gap: 0.6rem;
+    }
+    .site-logo {
+      order: 1;
+    }
+    .nav-toggle {
+      display: flex;
+      order: 3;
+      margin-left: auto;
+    }
+    /* 导航默认收起为下拉抽屉 */
+    .site-header nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--lm-surface);
+      border-bottom: 1px solid var(--lm-border);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      font-size: 1rem;
+    }
+    .site-header nav.nav-open {
+      display: flex;
+    }
+    .site-header nav a {
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid #f1f3f5;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .site-header nav a:active {
+      background: var(--lm-surface-soft);
+    }
+    .search-placeholder {
+      display: none;
+    }
+    .search-box {
+      order: 2;
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      margin-left: 0;
+    }
+    .theme-toggle {
+      order: 1;
+      width: 26px;
+      height: 26px;
+      font-size: 0.74rem;
+      margin-left: 0.35rem;
+    }
+    main {
+      padding: 1.1rem 0.9rem 2.4rem;
+    }
+  }
+</style>

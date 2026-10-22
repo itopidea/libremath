@@ -1,0 +1,86 @@
+---
+title: 基本初等函数导数公式表
+slug: dao-shu-gong-shi-biao
+aliases: [求导公式表, 常用导数公式]
+summary: '基本初等函数求导速查表：幂函数 $(x^\alpha)^\prime=\alpha x^{\alpha-1}$、指数、对数、正余弦共 8 条，$(e^x)^\prime=e^x$。'
+tags: [高中, 高二, 导数, 公式表]
+grade: 11
+term: 下
+concepts: [基本初等函数导数公式表]
+prerequisites:
+  - 函数在所求点处可导（先看定义域内是否连续光滑）
+  - 幂函数公式中 α 为任意实常数
+pitfalls:
+  - '$(x^\alpha)^\prime=\alpha x^{\alpha-1}$ 是「指数降一次、原指数作系数」，$(x^2)^\prime=2x$ 不是 2'
+  - '$(\cos x)^\prime=-\sin x$ 带负号，与 $(\sin x)^\prime=\cos x$ 符号行为不同'
+  - '$(a^x)^\prime=a^x\ln a$ 不要漏乘 $\ln a$；只有 $(e^x)^\prime=e^x$ 保持自身不变'
+examples:
+  positive:
+    - '$f(x)=x^3-2x+1$：$f^\prime(x)=3x^2-2$，故 $f^\prime(1)=1$'
+    - '$y=\sqrt{x}$：$y^\prime=\frac{1}{2}x^{-\frac{1}{2}}=\frac{1}{2\sqrt{x}}$'
+  negative:
+    - '$(2^x)^\prime=2^x$——漏乘 $\ln 2$，应为 $2^x\ln 2$'
+    - '把 $(\log_a x)^\prime$ 与 $(\ln x)^\prime$ 混淆——前者是 $\frac{1}{x\ln a}$，只有 $\ln x$ 的导数才是 $\frac{1}{x}$'
+faq:
+  - q: √x 与 1/x² 的导数怎么记？
+    a: 都化成幂函数：$\sqrt{x}=x^{\frac{1}{2}}$ 得 $\frac{1}{2\sqrt{x}}$；$\frac{1}{x^2}=x^{-2}$ 得 $-2x^{-3}=-\frac{2}{x^3}$。一条公式覆盖所有整数、分数指数。
+  - q: 为什么只有 $e^x$ 的导数是它自己？
+    a: 由 $(a^x)^\prime=a^x\ln a$，要使 $\ln a=1$ 需 $a=e$。e 正是让指数函数「变化率等于函数值」的那个底数。
+  - q: 公式表之外的函数怎么办？
+    a: 用四则运算法则与链式法则把复杂函数拆成公式表内的基本函数处理（见导数运算法则页）。
+related: [导数, 导数的运算, 导数四则运算法则与链式法则]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）选择性必修第二册 第五章《一元函数的导数及其应用》§5.2
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-12
+---
+
+## 定义
+
+**导数定义式**（公式表的来源）：
+
+$$f^\prime(x)=\lim_{\Delta x\to 0}\frac{f(x+\Delta x)-f(x)}{\Delta x}$$
+
+**基本初等函数导数公式表**（c、a 为常数，$a>0$，$a\ne 1$）：
+
+| 原函数 | 导函数 | 备注 |
+| --- | --- | --- |
+| $y=c$ | $y^\prime=0$ | 常数不变化 |
+| $y=x^\alpha$ | $y^\prime=\alpha x^{\alpha-1}$ | 幂函数，含 $\sqrt{x}$、$\frac{1}{x}$ |
+| $y=a^x$ | $y^\prime=a^x\ln a$ | 底数不变、多乘 $\ln a$ |
+| $y=e^x$ | $y^\prime=e^x$ | 特例：导数等于自身 |
+| $y=\log_a x$ | $y^\prime=\frac{1}{x\ln a}$ | $x>0$ |
+| $y=\ln x$ | $y^\prime=\frac{1}{x}$ | 特例 |
+| $y=\sin x$ | $y^\prime=\cos x$ | |
+| $y=\cos x$ | $y^\prime=-\sin x$ | 注意负号 |
+
+## 推导
+
+**幂函数公式**（以 $\alpha=2$ 为例）：平均变化率 $\frac{(x+\Delta x)^2-x^2}{\Delta x}=2x+\Delta x$，令 $\Delta x\to 0$ 得 $2x$，与 $\alpha x^{\alpha-1}$ 相符。一般 α 由二项式展开或对数求导法说明。$\blacksquare$
+
+**$(\ln x)^\prime=\frac{1}{x}$**：平均变化率 $\frac{\ln(x+\Delta x)-\ln x}{\Delta x}=\frac{1}{\Delta x}\ln\left(1+\frac{\Delta x}{x}\right)$，令 $\frac{\Delta x}{x}\to 0$，用重要极限 $\ln(1+t)\sim t$ 得极限为 $\frac{1}{x}$。$\blacksquare$
+
+其余各条同样由定义式配合重要极限推出，教材在 §5.2 直接给出表格供查用。
+
+## 典例精析
+
+**例 1**（整式函数）$f(x)=x^3-2x+1$，求 $f^\prime(1)$ 与曲线在 $x=1$ 处切线斜率。
+
+$f^\prime(x)=3x^2-2$，故 $f^\prime(1)=1$——切线斜率就是它。
+
+**例 2**（含根号与分式）求 $y=\sqrt{x}-\frac{1}{x}$ 的导数。
+
+化成幂函数：$y=x^{\frac{1}{2}}-x^{-1}$，
+
+$$y^\prime=\frac{1}{2}x^{-\frac{1}{2}}+x^{-2}=\frac{1}{2\sqrt{x}}+\frac{1}{x^2}$$
+
+## 对比
+
+| 函数对 | 导函数关系 | 记忆点 |
+| --- | --- | --- |
+| $e^x$ 与 $a^x$ | 前者保持自身，后者多乘 $\ln a$ | e 是「变化率=函数值」的底 |
+| $\ln x$ 与 $\log_a x$ | 前者 $\frac{1}{x}$，后者 $\frac{1}{x\ln a}$ | ln 是最简情形 |
+| $\sin x$ 与 $\cos x$ | 分别得 $\cos x$、$-\sin x$ | 奇偶互换 + cos 带负号 |

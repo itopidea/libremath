@@ -1,0 +1,91 @@
+---
+title: '三角换元：让正弦余弦代管平方和'
+slug: san-jiao-huan-yuan
+aliases: [三角代换]
+summary: '三角换元是在「平方和为定值」时，用 $\sin\theta$、$\cos\theta$ 替换变量，把代数最值转化为三角函数振幅问题的技巧。'
+tags: [思想方法, 三角换元]
+concepts: [三角换元, 锐角三角函数, 换元思想, 数形结合]
+prerequisites:
+  - '最常用于条件可化为「若干平方之和为正常数」的情形，本质是单位圆的参数化；若是平方差为定值，则改用 $\sec\theta$、$\tan\theta$（见文末对照表）'
+  - '换元时必须写明角度范围，保证每个原变量取值都能被取到（不多也不少）'
+priorConcepts: [锐角三角函数, 换元思想]
+curriculum: [数与代数·函数]
+pitfalls:
+  - '系数没配平就换元：$\dfrac{3}{4}y^2$ 对应的是 $\dfrac{\sqrt3}{2}y=\sin\theta$，不是 $y=\sin\theta$'
+  - '换元后忘记 $\theta$ 的范围，导致最值取不到或多出假解'
+  - '辅助角公式用错符号：$\cos\theta-\sqrt3\sin\theta=2\cos\left(\theta+\dfrac{\pi}{3}\right)$，不是减号'
+examples:
+  positive:
+    - '由 $\left(x+\dfrac{y}{2}\right)^2+\dfrac{3}{4}y^2=1$ 令两平方项分别为 $\cos\theta$、$\sin\theta$，$x-y$ 化为 $2\cos\left(\theta+\dfrac{\pi}{3}\right)$'
+  negative:
+    - '令 $x=\cos\theta,y=\sin\theta$ 直接代入 $x^2+y^2+xy=1$：没有先配方，换元后交叉项依旧纠缠'
+faq:
+  - q: '什么信号提示该用三角换元？'
+    a: '看到 $a^2+b^2=r^2$、$\sqrt{r^2-x^2}$ 或「平方和为定值」的条件，就想到让正弦余弦代管。'
+  - q: '三角换元与数形结合是什么关系？'
+    a: '三角换元就是单位圆这一几何图形的代数参数化，二者是同一件事的两种说法。'
+  - q: '和差换元与三角换元选哪个？'
+    a: '目标式是关于和差的线性式时和差换元更直接；条件复杂、交叉项多时三角换元的角度自由度更好用。'
+related: [换元思想, 数形结合, 锐角三角函数, 条件最值]
+evidence:
+  - '人教 A 版高中数学必修第一册（2019 审定）第五章《三角函数》：同角三角函数的基本关系'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+essence: '平方和为定值就是圆，圆上的点本来就该用角度描述——三角换元只是把这个事实写成公式。'
+manifestation:
+  - '配方后令各平方项分别为 $\cos\theta$ 与 $\sin\theta$'
+  - '用辅助角公式把线性组合合成单个余弦'
+  - '由余弦振幅直接读出最大值与最小值'
+problems: [qinghua-qiangji-x-y-zui-zhi]
+---
+
+## 三角换元三步走
+
+| 步骤 | 操作 | 本题示范 |
+| --- | --- | --- |
+| 配方 | 把条件写成平方和 $=1$ | $\left(x+\dfrac{y}{2}\right)^2+\dfrac34 y^2=1$ |
+| 换元 | 两项分别令为 $\cos\theta$、$\sin\theta$ | $x+\dfrac{y}{2}=\cos\theta$ |
+| 合成 | 目标式用辅助角公式合并 | $x-y=2\cos\left(\theta+\dfrac{\pi}{3}\right)$ |
+
+## 为什么它能压住最值
+
+余弦函数的值域是 $[-1,1]$，振幅已知。一旦把目标式写成 $A\cos(\theta+\varphi)$，最大值 $|A|$ 立即到手，而且等号条件 $\theta=-\varphi$ 同时给出——范围与取等一步完成，这正是三角换元省心之处。
+
+## 典例精析
+
+**例 1（标准三角换元）** 已知 $x^2+y^2=1$，求 $x-y$ 的范围。
+
+直接令 $x=\cos\theta$、$y=\sin\theta$，则 $x-y=\cos\theta-\sin\theta=\sqrt2\cos\left(\theta+\dfrac{\pi}{4}\right)$，故 $|x-y|\leq\sqrt2$。这是无交叉项时的最简情形，换元一步到位。
+
+**例 2（先配方再换元）** 在 $x^2+y^2+xy=1$ 下求 $x-y$ 的最值。
+
+不能直接令 $x=\cos\theta$、$y=\sin\theta$（交叉项 $xy$ 会纠缠）。先配方：$\left(x+\dfrac{y}{2}\right)^2+\dfrac{3}{4}y^2=1$。再换元：令 $x+\dfrac{y}{2}=\cos\theta$、$\dfrac{\sqrt3}{2}y=\sin\theta$，则
+
+$$
+x-y=\cos\theta-\dfrac{3}{2}\cdot\dfrac{2}{\sqrt3}\sin\theta=\cos\theta-\sqrt3\sin\theta=2\cos\left(\theta+\dfrac{\pi}{3}\right)
+$$
+
+故 $|x-y|\leq2$。配方 → 换元 → 合成三步走是标准连招。
+
+**例 3（含根式的换元）** 化简 $\sqrt{4-x^2}$。
+
+由 $4-x^2\geq0$ 知 $|x|\leq2$，令 $x=2\sin\theta$（$\theta\in\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$ 保证 $\cos\theta\geq0$），则 $\sqrt{4-x^2}=\sqrt{4-4\sin^2\theta}=2\cos\theta$。这里换元把根式化为三角式，是积分计算的常用预处理。
+
+## 辨析与提醒
+
+- **系数没配平就换元**：例 2 中 $\dfrac{3}{4}y^2$ 对应 $\dfrac{\sqrt3}{2}y=\sin\theta$，不是 $y=\sin\theta$。系数错了，整个换元失真，最值算出来与原式无关。
+- **角度范围忘写**：例 3 中 $\theta$ 必须限制在 $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$，否则 $\cos\theta$ 可能为负，$\sqrt{4-x^2}=2\cos\theta$ 不成立。换元时的角度范围要保证每个原变量取值都被取到（不多也不少）。
+- **辅助角公式用错符号**：$\cos\theta-\sqrt3\sin\theta=2\cos\left(\theta+\dfrac{\pi}{3}\right)$，不是 $2\cos\left(\theta-\dfrac{\pi}{3}\right)$。辅助角公式 $a\cos\theta+b\sin\theta=\sqrt{a^2+b^2}\cos(\theta-\varphi)$ 中 $\tan\varphi=\dfrac{b}{a}$，符号要由 $a$、$b$ 的正负定。
+
+## 三角换元的几何根
+
+| 条件形状 | 几何意义 | 换元 |
+| --- | --- | --- |
+| $x^2+y^2=r^2$ | 圆 | $x=r\cos\theta$，$y=r\sin\theta$ |
+| $x^2-y^2=r^2$ | 双曲线 | $x=r\sec\theta$，$y=r\tan\theta$ |
+| $\sqrt{r^2-x^2}$ | 圆的纵标 | $x=r\sin\theta$ |
+| $\sqrt{x^2-r^2}$ | 双曲线横标 | $x=r\sec\theta$ |
+
+三角换元的主要依据是「平方关系 $\sin^2\theta+\cos^2\theta=1$」——这是圆方程的参数化。看到平方和为定值，就想到圆；看到圆，就想到角度。这是数形结合在换元上的具体化，也是这类换元在平方和条件下奏效的真正原因。

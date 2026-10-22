@@ -1,0 +1,86 @@
+---
+title: 导数四则运算法则与链式法则
+slug: dao-shu-yun-suan-fa-ze
+aliases: [导数运算法则, 链式法则]
+summary: '求导四则 $(uv)^\prime=u^\prime v+uv^\prime$、$(\frac{u}{v})^\prime=\frac{u^\prime v-uv^\prime}{v^2}$ 与复合函数链式法则的速查与推导。'
+tags: [高中, 高二, 导数, 运算法则]
+grade: 11
+term: 下
+concepts: [导数四则运算法则与链式法则]
+prerequisites:
+  - 参与运算的函数 u、v 在所求点处均可导
+  - 商法则要求分母 $v\ne 0$；复合函数需能正确分解成内外两层
+pitfalls:
+  - '$(uv)^\prime\ne u^\prime v^\prime$，乘法法则不是「各自求导相乘」'
+  - 商法则分子是「上导下不导 − 上不导下导」，顺序与符号不能颠倒
+  - 链式法则求完外层导数后要乘内层导数，漏乘 $g^\prime(x)$ 是最高频错误
+examples:
+  positive:
+    - '$f(x)=x^2e^x$：$f^\prime(x)=2xe^x+x^2e^x=(x^2+2x)e^x$'
+    - '$y=\ln(2x+1)$：外层 $\ln u$ 得 $\frac{1}{2x+1}$，内层导数为 2，故 $y^\prime=\frac{2}{2x+1}$'
+  negative:
+    - '$(x^2\cdot x)^\prime=2x\cdot 1=2x$——错，应为 $(x^3)^\prime=3x^2$；乘法法则会给出 $2x\cdot x+x^2\cdot 1=3x^2$'
+    - '$(\sin 3x)^\prime=\cos 3x$——漏乘内层导数 3，应为 $3\cos 3x$'
+faq:
+  - q: 复合函数怎么分解？
+    a: 由外向内剥层：$y=\ln(2x+1)$ 看成 $y=\ln u$、$u=2x+1$；求导时 $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$，即外层导 × 内层导。
+  - q: sin 2x 的导数是 2cos 2x 吗？
+    a: 是。链式法则直接得 $2\cos 2x$；先用二倍角化成 $2\sin x\cos x$ 再用乘法法则，结果一致，可互相验证。
+  - q: 商法则记不住怎么办？
+    a: 口诀「上导下不导，减上不导下导，除以下方平方」：$(u^\prime v-uv^\prime)/v^2$。也可写 $u\cdot v^{-1}$ 用乘法法则推。
+related: [导数的运算, 基本初等函数导数公式表, 导数]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）选择性必修第二册 第五章《一元函数的导数及其应用》§5.2
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-11
+---
+
+## 定义
+
+**四则运算法则**（u、v 可导）：
+
+$$(u\pm v)^\prime=u^\prime\pm v^\prime \qquad (uv)^\prime=u^\prime v+uv^\prime \qquad \left(\frac{u}{v}\right)^\prime=\frac{u^\prime v-uv^\prime}{v^2}\ (v\ne 0)$$
+
+**链式法则**（复合函数 $y=f(g(x))$，f、g 均可导）：
+
+$$\left[f(g(x))\right]^\prime=f^\prime(g(x))\cdot g^\prime(x) \qquad \text{即}\quad \frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$$
+
+## 推导
+
+**乘法法则**：由导数定义，给 $uv$ 一点增量并「加减同一项」$u(x+\Delta x)v(x)$：
+
+$$\frac{u(x+\Delta x)v(x+\Delta x)-u(x)v(x)}{\Delta x}=\frac{u(x+\Delta x)-u(x)}{\Delta x}v(x)+u(x+\Delta x)\cdot\frac{v(x+\Delta x)-v(x)}{\Delta x}$$
+
+令 $\Delta x\to 0$，两项分别趋于 $u^\prime v$ 与 $uv^\prime$。$\blacksquare$
+
+**链式法则**：设 $y=f(u)$、$u=g(x)$，当 $\Delta u\ne 0$ 时变化率传递：
+
+$$\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x} \implies \frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$$
+
+直观理解：y 随 u 变的速率乘上 u 随 x 变的速率。（$\Delta u=0$ 的情形用增量性质另行处理。）$\blacksquare$
+
+## 典例精析
+
+**例 1**（商法则）求 $f(x)=\dfrac{x}{x+1}$ 的导数。
+
+$$f^\prime(x)=\frac{1\cdot(x+1)-x\cdot 1}{(x+1)^2}=\frac{1}{(x+1)^2}$$
+
+**例 2**（两次法则连用）求 $y=(3x+1)^2$ 的导数。
+
+链式：外层平方函数、内层 $3x+1$，
+
+$$y^\prime=2(3x+1)\cdot 3=6(3x+1)=18x+6$$
+
+（展开为 $9x^2+6x+1$ 后逐项求导验证一致。）
+
+## 对比
+
+| 运算 | 法则 | 易错点 |
+| --- | --- | --- |
+| 加减 | 逐项求导 | 无 |
+| 乘法 | $u^\prime v+uv^\prime$ | 误当 $u^\prime v^\prime$ |
+| 除法 | $\frac{u^\prime v-uv^\prime}{v^2}$ | 分子两项顺序颠倒 |
+| 复合 | 外层导 × 内层导 | 漏乘内层导数 |

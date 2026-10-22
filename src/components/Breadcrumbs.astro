@@ -1,0 +1,44 @@
+---
+/** 面包屑（BreadcrumbList JSON-LD 在 T6 注入） */
+interface Crumb {
+  name: string;
+  href?: string;
+}
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs no-print" aria-label="面包屑">
+  <ol>
+    {
+      items.map((item, i) => (
+        <li>
+          {item.href ? <a href={item.href}>{item.name}</a> : <span aria-current="page">{item.name}</span>}
+          {i < items.length - 1 && <span class="sep" aria-hidden="true">/</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 0.8rem;
+  }
+  .breadcrumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin: 0;
+    padding: 0;
+  }
+  .sep {
+    margin-left: 0.4em;
+    color: #b6bcc4;
+  }
+</style>

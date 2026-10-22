@@ -1,0 +1,17 @@
+---
+/** 输出一个或多个 JSON-LD 数据图（位置在 body 内，schema.org 允许） */
+interface Props {
+  data: object | object[];
+}
+const { data } = Astro.props;
+const items = Array.isArray(data) ? data : [data];
+---
+
+{
+  items.map((item) => (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(item)}
+    />
+  ))
+}

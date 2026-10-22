@@ -1,0 +1,11 @@
+<svg viewBox="0 0 300 110" width="300" height="110" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="分数条：把一条平均分成4份，涂3份就是四分之三">
+  <title>3/4 的分数条</title>
+  <g fill="#bfdbfe" stroke="#374151" stroke-width="1.5">
+    <rect x="60" y="30" width="50" height="40" /><rect x="110" y="30" width="50" height="40" /><rect x="160" y="30" width="50" height="40" />
+  </g>
+  <g fill="none" stroke="#374151" stroke-width="1.5">
+    <rect x="60" y="30" width="200" height="40" />
+    <line x1="110" y1="30" x2="110" y2="70" /><line x1="160" y1="30" x2="160" y2="70" /><line x1="210" y1="30" x2="210" y2="70" />
+  </g>
+  <g fill="#111827" font-size="20" text-anchor="end"><text x="48" y="57">3/4</text></g>
+</svg>

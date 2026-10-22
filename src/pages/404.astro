@@ -1,0 +1,49 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getAllEntries, CATEGORY_GROUPS, COLLECTION_LABELS } from '~/utils/collections';
+
+const all = await getAllEntries();
+// 按使用场景分组的分类顺序，过滤掉空分类
+const types = CATEGORY_GROUPS.flatMap((g) => g.types).filter(
+  (t) => (all[t]?.length ?? 0) > 0,
+);
+---
+
+<BaseLayout title="页面未找到" description="你访问的页面不存在。">
+  <article class="not-found">
+    <h1>404 · 页面未找到</h1>
+    <p>你访问的页面可能已移动或尚未创建，可以从分类入口继续浏览：</p>
+    <ul class="cat-links">
+      {
+        types.map((type) => (
+          <li>
+            <a href={`/${type}/`}>{COLLECTION_LABELS[type]}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      或回到 <a href="/">首页</a>。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    margin: 3rem auto;
+    text-align: center;
+  }
+  .not-found h1 {
+    font-size: 1.7rem;
+  }
+  .cat-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+</style>

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 380 320" width="380" height="320" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="约束x方加y方加xy等于1是一条斜椭圆，目标x减y的平行线在相切处取到最大值2">
+  <title>约束边界上的最优解</title>
+  <line x1="30" y1="160" x2="350" y2="160" stroke="#374151" stroke-width="1.4" />
+  <line x1="190" y1="300" x2="190" y2="20" stroke="#374151" stroke-width="1.4" />
+  <ellipse cx="190" cy="160" rx="72" ry="42" transform="rotate(45 190 160)" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <line x1="190" y1="260" x2="340" y2="110" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+  <circle cx="241" cy="211" r="4" fill="#dc2626" />
+  <line x1="140" y1="210" x2="290" y2="60" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="4 3" />
+  <g fill="#dc2626" font-size="14">
+    <text x="255" y="140">x − y = 2（相切）</text>
+  </g>
+  <g fill="#6b7280" font-size="13">
+    <text x="296" y="68">x − y = 0</text>
+  </g>
+  <text x="190" y="312" fill="#6b7280" font-size="13" text-anchor="middle">平移目标直线，最后离开约束区域的位置就是最优解</text>
+</svg>

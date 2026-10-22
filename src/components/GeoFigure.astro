@@ -1,0 +1,34 @@
+---
+// GeoFigure 图形组件：构建期内联 public/geo/ 下缓存的 SVG，零客户端 JS。
+// 用法：<GeoFigure slug="chui-jing-ding-li" caption="图注" />
+// slug 对应 public/geo/models/<slug>.svg（由 scripts/geo-fetch 从 GeoFigure API 缓存）
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  slug: string;
+  caption?: string;
+  maxWidth?: number;
+}
+
+const { slug, caption, maxWidth = 360 } = Astro.props;
+
+let svg = '';
+try {
+  svg = fs.readFileSync(path.join(process.cwd(), 'public', 'geo', 'models', `${slug}.svg`), 'utf-8');
+} catch {
+  // 图片未缓存时静默跳过，不阻断构建
+}
+---
+
+{svg && (
+  <figure style={`max-width:${maxWidth}px;margin:1.25rem auto;text-align:center`}>
+    <Fragment set:html={svg} />
+    <figcaption style="font-size:.85rem;color:#6b7280;margin-top:.375rem">
+      {caption && <span style="display:block">{caption}</span>}
+      <span style="display:block;font-size:.75rem;color:#9ca3af;margin-top:.25rem">
+        绘图能力由 <a href="https://www.geofigure.cn" target="_blank" rel="noopener" style="color:inherit">GeoFigure（www.geofigure.cn）</a>提供
+      </span>
+    </figcaption>
+  </figure>
+)}

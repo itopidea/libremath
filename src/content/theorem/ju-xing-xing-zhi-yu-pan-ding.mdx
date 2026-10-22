@@ -1,0 +1,91 @@
+---
+title: 矩形的性质与判定
+slug: ju-xing-xing-zhi-yu-pan-ding
+aliases: [矩形, 矩形判定, 矩形的性质]
+summary: 矩形是有一个直角的平行四边形；四角都是直角，对角线相等；判定有三法，是证明线段相等的重要工具。
+tags: [初中, 八年级, 矩形, 平行四边形]
+grade: 8
+term: 下
+concepts: [矩形的性质与判定, 矩形, 矩形的性质, 矩形的判定]
+prerequisites:
+  - 平行四边形的性质与判定
+  - 全等三角形判定（SAS）
+pitfalls:
+  - 矩形对角线「相等」但不一定垂直（正方形除外）
+  - 三个直角已足以直接判定矩形（第四角必为直角）；但「对角线相等」单独不够，必须先证平行四边形
+  - 直角三角形斜边中线定理是矩形性质的推论，别忽略对角线相等且平分
+examples:
+  positive:
+    - '平行四边形 ABCD 中 ∠A=90°，则 ABCD 是矩形，AC=BD'
+    - '对角线相等的平行四边形是矩形'
+  negative:
+    - '只有两个角是直角的四边形不一定是矩形——要有三个直角（第四角由内角和自动为直角）才能直接判定'
+    - '对角线相等的四边形不一定是矩形（等腰梯形对角线也相等）'
+faq:
+  - q: 矩形的对角线分成几个等腰三角形？
+    a: 两条对角线相交分成四个等腰三角形（OA=OB=OC=OD）。
+  - q: 判定矩形最常用的方法？
+    a: 先证平行四边形，再证一个直角或对角线相等。
+  - q: 矩形和长方形是同一概念吗？
+    a: 是，长方形是小学名称，初中统一称矩形；正方形是特殊矩形。
+related: [平行四边形的性质与判定, 菱形的性质与判定, 直角三角形斜边中线定理]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）八年级下册第二十一章《四边形》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-11
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+**矩形**：有一个角是直角的平行四边形。
+
+**性质**：矩形的四个角都是直角；对角线相等。
+
+**判定**：
+
+1. 有一个角是直角的平行四边形（定义）
+2. 对角线相等的平行四边形
+3. 有三个角是直角的四边形
+
+## 推导
+
+**性质 1：四个角都是直角**。设平行四边形 $ABCD$ 中 $\angle A=90°$。
+
+由平行四边形对角相等：$\angle C=\angle A=90°$；由邻角互补：$\angle B=180°-\angle A=90°$，$\angle D=90°$。$\blacksquare$
+
+<GeoFigure slug="ju-xing-xing-zhi-yu-pan-ding" caption="矩形 ABCD：∠B=90°，△ABC≌△DCB（SAS）得对角线 AC=DB" />
+
+**性质 2：对角线相等**。在 $\triangle ABC$ 与 $\triangle DCB$ 中：
+
+$$\begin{cases}AB=DC\ (\text{平行四边形对边})\\ \angle ABC=\angle DCB=90°\\ BC=CB\ (\text{公共边})\end{cases}$$
+
+$\therefore \triangle ABC \cong \triangle DCB$（SAS），故 $AC=DB$。$\blacksquare$
+
+**判定 2（对角线相等的平行四边形）**：平行四边形 $ABCD$ 中 $AC=BD$。仍由上面的图，由 SSS 得 $\triangle ABC \cong \triangle DCB$（$AB=DC$、$BC=CB$、$AC=DB$），故 $\angle ABC=\angle DCB$；又 $AB \parallel CD$，这两个角互补，故各为 $90°$，由定义 $ABCD$ 是矩形。$\blacksquare$
+
+**判定 3（三个直角的四边形）**：三个内角为 $90°$，由四边形内角和 $360°$，第四个角也是 $90°$，两组对角分别相等，故是平行四边形，再由定义是矩形。$\blacksquare$
+
+## 典例精析
+
+矩形 $ABCD$ 对角线交于 $O$，$\angle AOD=120°$，$AB=4$，求对角线长。
+
+矩形对角线相等且互相平分：$OA=OD$，$\triangle AOD$ 是等腰三角形，
+
+$$\angle OAD=\angle ODA=\frac{180°-120°}{2}=30°$$
+
+在 Rt$\triangle ABD$ 中 $\angle ADB=30°$，$30°$ 角对的直角边 $AB$ 是斜边 $BD$ 的一半（见含 30° 角的直角三角形定理）：
+
+$$BD=2AB=8$$
+
+## 对比
+
+| | 平行四边形 | 矩形 |
+| --- | --- | --- |
+| 角 | 对角相等 | 四角皆直角 |
+| 对角线 | 互相平分 | 互相平分且相等 |
+| 对称性 | 中心对称 | 中心对称 + 轴对称（两条） |

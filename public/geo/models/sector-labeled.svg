@@ -1,0 +1,16 @@
+<svg viewBox="0 0 330 290" width="330" height="290" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="半径为r、圆心角为n度的扇形，弧长为l；扇形面积占整圆面积的n比360">
+  <title>半径 r、圆心角 n° 的扇形</title>
+  <path d="M70 160 L98.5 266.2 A110 110 0 0 0 176.2 131.5 Z" fill="#bfdbfe" stroke="#374151" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M76.7 185.1 A26 26 0 0 0 95.1 153.3" fill="none" stroke="#dc2626" stroke-width="1.6" />
+  <g fill="#dc2626" font-size="15">
+    <text x="103" y="152">n°</text>
+    <text x="84" y="220">r</text>
+    <text x="156" y="224">l</text>
+  </g>
+  <g fill="#111827" font-size="15" text-anchor="middle">
+    <text x="58" y="156">O</text>
+  </g>
+  <g fill="#6b7280" font-size="13">
+    <text x="196" y="252">弧长 l 是这段弧的长度</text>
+  </g>
+</svg>

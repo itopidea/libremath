@@ -1,0 +1,261 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { getAllEntries, COLLECTION_TYPES, CATEGORY_GROUPS, COLLECTION_LABELS } from '~/utils/collections';
+
+const all = await getAllEntries();
+const entries = COLLECTION_TYPES.flatMap((t) => all[t]);
+const total = entries.length;
+
+const inRange = (min: number, max: number) =>
+  entries.filter((e) => {
+    const g = e.data.grade ?? 0;
+    return g >= min && g <= max;
+  }).length;
+
+const segs = [
+  { name: '小学（1–6 年级）', n: inRange(1, 6) },
+  { name: '初中（7–9 年级）', n: inRange(7, 9) },
+  { name: '高中（10–12 年级）', n: inRange(10, 12) },
+];
+
+// 各栏目实际页数，按使用场景分组展示
+const groups = CATEGORY_GROUPS.map((g) => ({
+  label: g.label,
+  items: g.types.map((t) => ({
+    type: t,
+    name: COLLECTION_LABELS[t],
+    n: all[t]?.length ?? 0,
+  })),
+}));
+---
+
+<BaseLayout
+  title="关于 LibreMath"
+  description="LibreMath 是覆盖小学到高中的开源数学教辅：内容 CC BY 4.0、代码 MIT，可自由阅读、打印、下载与二次开发。"
+>
+  <article class="prose about-page">
+    <Breadcrumbs items={[{ name: '首页', href: '/' }, { name: '关于' }]} />
+    <h1>关于 LibreMath</h1>
+
+    <p class="lead">
+      LibreMath 是一套 <strong>K12 开源教辅</strong>：覆盖小学到高中的数学内容，
+      按课标与教材组织，内容以 CC BY 4.0 开放授权、代码以 MIT 开放。
+      任何人都可以免费阅读、打印、下载、改编，用于教学、自学或二次开发。
+    </p>
+
+    <h2>十个栏目，按使用场景组织</h2>
+    <p>
+      全站 {total} 篇内容分属 10 个栏目，按「学习主线 → 应用拓展 → 兴趣阅读 → 站点帮助」组织：
+    </p>
+    <div class="cat-groups">
+      {
+        groups.map((g) => (
+          <div class="cat-group-block">
+            <h3 class="cat-group-label">{g.label}</h3>
+            <ul class="cat-list">
+              {g.items.map((it) => (
+                <li>
+                  <a href={`/${it.type}/`}>{it.name}</a>
+                  <span class="cat-n">{it.n} 篇</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2>每页包含什么</h2>
+    <p>
+      每个知识页除正文外，都用结构化字段固定承载四块内容，这也是它和一般词条的区别：
+    </p>
+    <ul>
+      <li><strong>适用前提与边界</strong>：结论在什么条件下才成立</li>
+      <li><strong>正例与反例</strong>：对的样本，以及错的样本长什么样</li>
+      <li><strong>高频误解与易错</strong>：考试里最容易踩的坑</li>
+      <li><strong>常见问题</strong>：3–5 组问答，直接回应真实疑问</li>
+    </ul>
+    <p>公式全部用 LaTeX 源码书写并由 KaTeX 构建期渲染，不用图片，因此可被复制、检索与再利用。</p>
+
+    <h2>学段覆盖（按年级标注）</h2>
+    <div class="seg-grid">
+      {
+        segs.map((s) => (
+          <div class="seg-card">
+            <span class="seg-name">{s.name}</span>
+            <span class="seg-n">{s.n} 篇</span>
+          </div>
+        ))
+      }
+    </div>
+    <p class="note">
+      初中主体已成体系（七至九年级），小学与高中主干概念持续加厚；
+      教材同步栏目已覆盖人教版全部 {all['textbook']?.length ?? 0} 个章节，按学期与审定年份标注。
+      内容依据课标「领域·主题」归类，引用教材均注明版本。
+    </p>
+
+    <h2>使用指南：角色攻略与学段学习地图</h2>
+    <p>
+      不确定从哪入手？<a href="/guide/">使用指南</a>栏目有两类指南：按角色写的攻略，与按学段整理的学习地图。
+    </p>
+    <h3>角色攻略</h3>
+    <ul>
+      <li><a href="/guide/student"><strong>学生</strong></a>：用四块内容做预习复习、三条学习路线、打印复习单</li>
+      <li><a href="/guide/parent"><strong>家长</strong></a>：不懂数学也能用易错点帮孩子找错因</li>
+      <li><a href="/guide/teacher"><strong>教师</strong></a>：正反例用于备课提问、CC BY 合规改编讲义</li>
+      <li><a href="/guide/developer"><strong>开发者</strong></a>：四类数据文件、字段速查、系统对接方案</li>
+    </ul>
+    <h3>学段学习地图</h3>
+    <ul>
+      <li><a href="/guide/xiaoxue"><strong>小学</strong></a>：一到六年级核心知识关系图与年级衔接</li>
+      <li><a href="/guide/chuzhong"><strong>初中</strong></a>：七到九年级知识关系图与两次思维跃迁</li>
+      <li><a href="/guide/gaozhong"><strong>高中</strong></a>：高一至高三知识关系图与函数主线</li>
+    </ul>
+
+    <h2>授权</h2>
+    <ul>
+      <li>
+        <strong>内容：CC BY 4.0</strong>。可自由共享与改编，须注明出处并链接回原页面。
+        AI 检索与训练语料同样适用署名要求。详见 <a href="/license">许可说明</a>。
+      </li>
+      <li><strong>代码：MIT</strong>。组件、构建脚本、样式与数据模型均可自由使用。</li>
+    </ul>
+
+    <h2>数据下载（二次开发用）</h2>
+    <ul>
+      <li>
+        <a href="/libremath.json"><code>libremath.json</code></a>
+        ：全站结构化数据，含每页的前提、正反例、易错、FAQ 等全部字段与分类统计
+      </li>
+      <li>
+        <a href="/libremath.csv"><code>libremath.csv</code></a>
+        ：轻量清单（类型 / 年级 / 标题 / 链接 / 摘要），表格工具可直接打开
+      </li>
+      <li>
+        <a href="/llms.txt"><code>llms.txt</code></a> 与{' '}
+        <a href="/llms-full.txt"><code>llms-full.txt</code></a>
+        ：面向 AI 的页面索引与保留 LaTeX 源码的全文
+      </li>
+    </ul>
+
+    <h2>当前阶段与路线</h2>
+    <p>教辅最容易犯的错是一上来铺全学段、全教材版本，结果每个都没做透。我们的顺序是：</p>
+    <ol>
+      <li>
+        <strong>初中数学（主体已成体系）</strong>——七、八、九年级共 {inRange(7, 9)}{' '}
+        篇覆盖全部核心知识块，教材同步已对齐人教版全部章节
+      </li>
+      <li>
+        <strong>小学与高中（持续加厚）</strong>——小学已有 {inRange(1, 6)} 篇、高中已有{' '}
+        {inRange(10, 12)} 篇，正围绕运算、几何、函数、概率统计等主干补核心概念页
+      </li>
+      <li>
+        <strong>扩展其他教材版本</strong>——北师大版、苏教版等，
+        由使用该版本的教师认领维护（版本列表见仓库 <code>src/data/editions.yaml</code>）
+      </li>
+    </ol>
+    <p class="note">
+      教材版本宁可少而精：一个版本做透，胜过八个版本都半吊子。新增版本请先开 Issue 认领。
+    </p>
+
+    <h2>我们的承诺</h2>
+    <ul>
+      <li><strong>无门槛</strong>：所有内容直接可读可下载，不设分享解锁、拉新任务或打卡门槛</li>
+      <li><strong>无广告</strong>：不投放广告，不跳转第三方</li>
+      <li><strong>不收集个人信息</strong>：无需注册登录，无 Cookie、无账号体系、无后端数据库</li>
+      <li><strong>长期可获取</strong>：内容 CC BY 4.0，即使本项目停止维护，已有内容仍可被自由镜像与再分发</li>
+    </ul>
+
+    <h2>参与贡献</h2>
+    <p>
+      内容开源，欢迎纠错与补写。新增一页的流程见仓库 README「如何新增一个知识页」；
+      提交前请跑通本地校验，页面必须写满四块结构化内容，不得留占位文案。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .about-page {
+    max-width: 760px;
+    margin: 0.5rem auto;
+  }
+  .about-page h1 {
+    font-size: 1.7rem;
+    margin: 0.2rem 0 1rem;
+  }
+  .lead {
+    font-size: 1.02rem;
+    color: #374151;
+  }
+  .cat-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .cat-group-block {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    background: var(--lm-surface);
+  }
+  .cat-group-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-brand);
+    margin: 0 0 0.5rem;
+  }
+  .cat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .cat-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+  }
+  .cat-n {
+    color: #9aa1aa;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .seg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin: 1rem 0;
+  }
+  .seg-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    background: var(--lm-surface);
+  }
+  .seg-name {
+    font-size: 0.88rem;
+    color: #6b7280;
+  }
+  .seg-n {
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+  .note {
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+  @media (max-width: 640px) {
+    .seg-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

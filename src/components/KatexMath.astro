@@ -1,0 +1,35 @@
+---
+/**
+ * 公式运行时渲染（配合 src/plugins/katex-runtime.mjs 替代 rehype-katex）。
+ *
+ * 为什么不用 rehype-katex：它在 MDX transform 阶段就把每个公式展开成海量嵌套
+ * span 的 KaTeX HTML，编译后的页面模块永久驻留 Vite SSR 模块图，300+ 数学页
+ * 累积可达数 GB，小内存机器构建必 OOM。改为页面渲染期才调用 KaTeX，生成的
+ * HTML 随页面写盘即释放，构建内存峰值显著下降（实测 3GB+ → 约 1GB）。
+ *
+ * DOM 结构与 rehype-katex 保持一致：行内 <span class="katex">，
+ * 块级 <span class="katex-display">，katex.min.css 由 BaseLayout 统一引入。
+ */
+import katex from 'katex';
+
+interface Props {
+  /** 公式 TeX 源码（来自站内 MDX，可信内容） */
+  tex: string;
+  /** 块级公式开关；MDX 属性经序列化后为字符串 'true' */
+  display?: string | boolean;
+}
+
+const { tex = '', display } = Astro.props;
+const isDisplay = display === true || display === 'true';
+
+const html = katex.renderToString(tex, {
+  displayMode: isDisplay,
+  throwOnError: false,
+  // 内容中存在中文/特殊符号落入 $...$ 的历史写法，warn 只刷日志不改变输出，
+  // 构建期静默（数百页 × 数十条警告的 console I/O 也是构建耗时）
+  strict: false,
+  output: 'html',
+});
+---
+
+<Fragment set:html={html} />

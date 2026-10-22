@@ -1,0 +1,48 @@
+{
+  "name": "libremath",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "NODE_OPTIONS=--max-old-space-size=3072 astro build && node scripts/geo-files.mjs && node scripts/export-data.mjs && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate": "node scripts/validate-content.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:size": "node scripts/size-report.mjs",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/sitemap": "^3.2.0",
+    "@geofigure/astro": "file:../geofigure-astro",
+    "@tailwindcss/typography": "^0.5.15",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.0.0",
+    "fast-glob": "^3.3.3",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0",
+    "katex": "^0.16.11",
+    "pagefind": "^1.2.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-slug": "^6.0.0",
+    "remark-math": "^6.0.0",
+    "remark-mdx": "^3.1.0",
+    "remark-parse": "^11.0.0",
+    "tailwindcss": "^4.0.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pinyin-pro": "^3.29.4",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

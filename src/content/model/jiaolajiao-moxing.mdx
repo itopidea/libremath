@@ -1,0 +1,96 @@
+---
+title: '脚拉脚模型：共顶点等腰出全等'
+slug: jiaolajiao-moxing
+aliases: [脚拉脚, 共顶点等腰模型]
+summary: '脚拉脚模型指两个等腰三角形共用顶点且顶角相等，交叉连接两组底角端点（脚拉脚）后由SAS得全等，对应连线相等，夹角等于顶角。'
+tags: [数学模型, 几何模型, 全等, 旋转]
+grade: 8
+term: 上
+concepts: [全等三角形的判定, 等腰三角形的性质与判定, 旋转的性质]
+prerequisites:
+  - '两组等腰边必须共用顶点（如 $OA=OB$、$OC=OD$），且顶角 $\angle AOB$ 与 $\angle COD$ 相等、张开方向相同（保证能用公共角和差推出 $\angle AOD=\angle BOC$）'
+  - '连线必须是「脚拉脚」式交叉连接 $AD$、$BC$，连错对象全等不出现'
+priorConcepts: [全等三角形的判定, 等腰三角形的性质与判定]
+curriculum: [图形与几何·图形的变化]
+pitfalls:
+  - '夹角凑错：SAS 的夹角是 $\angle AOD$ 与 $\angle BOC$，需用公共角加减同一角推出相等，不能凭空写等'
+  - '和手拉手的等边条件混淆：脚拉脚只要求等腰加等顶角，不要求等边，适用范围更广'
+  - '漏掉夹角结论：连线相等之外，$AD$ 与 $BC$ 的夹角等于顶角，这一半常被忽略却正是压轴考点'
+examples:
+  positive:
+    - '$OA=OB$、$OC=OD$、$\angle AOB=\angle COD=60°$，则 $\triangle AOD \cong \triangle BOC$，$AD=BC$ 且 $AD$ 与 $BC$ 夹角为 $60°$'
+  negative:
+    - '仅由 $OA=OB$、$OC=OD$ 就写 $AD=BC$：顶角不相等时 SAS 的角条件缺失，全等不成立'
+faq:
+  - q: '为什么叫脚拉脚？'
+    a: '把两个等腰三角形想成两个「人」头顶头站在公共顶点，各自的底角端点是脚，交叉连接 $AD$、$BC$ 就像两人的脚互相拉住，形象好记。'
+  - q: '和手拉手模型怎么区分？'
+    a: '手拉手是两个等边三角形共顶点，是脚拉脚在顶角 $60°$、腰全等等价时的特例；脚拉脚只要求等腰加等顶角，手拉手是其加强版，结论的夹角都是旋转角。'
+  - q: '怎么想到连 $AD$、$BC$？'
+    a: '模型目标就是把分散的等边关系拧成全等：$OA=OB$、$OD=OC$ 分居两个三角形，只有把 $A$ 与 $D$、$B$ 与 $C$ 连起来，等边才落进同一对三角形里。'
+  - q: '夹角结论怎么证最快？'
+    a: '把 $\triangle AOD$ 绕 $O$ 旋转顶角大小可使 $OA$ 重合于 $OB$、$OD$ 重合于 $OC$（当顶角相等且方向相当时），旋转保距、对应方向差等于旋转角，故连线夹角等于顶角。'
+related: [全等三角形的判定, 等腰三角形的性质与判定, 旋转的性质, 手拉手模型, 婆罗摩笈多模型, 半角模型]
+evidence:
+  - '人教版（2024 审定）八年级上册 第十四章《全等三角形》'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '图中 $O$ 为公共顶点，$D$ 在射线 $OB$ 上，$C$ 在 $\angle AOB$ 外侧，满足 $OA=OB$、$OC=OD$，$\angle AOB=\angle COD=60°$（两等腰三角形同向张开）；交叉连接 $AD$、$BC$（脚拉脚）后构成全等对象。'
+standard_form: '$OA=OB$，$OC=OD$，$\angle AOB=\angle COD \Rightarrow \triangle AOD \cong \triangle BOC \ (\text{SAS}) \Rightarrow AD=BC$，且 $AD$ 与 $BC$ 的夹角等于顶角。'
+solve_strategy:
+  - '认结构：共顶点、双等腰、等顶角，锁定脚拉脚'
+  - '凑夹角：用公共角推出 $\angle AOD=\angle BOC$'
+  - '证全等：SAS 得 $\triangle AOD \cong \triangle BOC$，取 $AD=BC$'
+  - '用夹角：连线夹角等于顶角，配合角度计算或垂直判定收尾'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$O$ 是公共顶点，两条射线 $OA$、$OB$ 张成 $60°$ 角；$D$ 在射线 $OB$ 上，$C$ 在 $\angle AOB$ 外侧并使 $\angle COD=60°$，且 $OA=OB$、$OC=OD$。两个等腰三角形 $\triangle OAB$ 与 $\triangle OCD$ 同顶点、同顶角、同向张开，交叉连接「脚」$A$ 与 $D$、$B$ 与 $C$，全等即刻现身。
+
+<GeoFigure slug="jiaolajiao-moxing" caption="OA=OB、OC=OD，顶角同为 60°、同向张开，脚拉脚连 AD、BC 得全等" />
+
+## 核心结论与推导
+
+**结论**：$\triangle AOD \cong \triangle BOC$，$AD=BC$，且 $AD$ 与 $BC$ 的夹角等于顶角。
+
+**证明**：由 $\angle AOB=\angle COD$，两边同加 $\angle BOD$ 的公共部分（或按图形位置作差），得
+
+$$\angle AOD=\angle BOC.$$
+
+在 $\triangle AOD$ 与 $\triangle BOC$ 中，$OA=OB$、$\angle AOD=\angle BOC$、$OD=OC$，故
+
+$$\triangle AOD \cong \triangle BOC \ (\text{SAS}) \Rightarrow AD=BC.$$
+
+夹角结论用旋转看得最直接：把 $\triangle AOD$ 绕 $O$ 旋转顶角 $\theta=\angle AOB$，则 $OA$ 与 $OB$ 重合（$OA=OB$）、$OD$ 与 $OC$ 重合（$OD=OC$ 且 $\angle DOC=\theta$），线段 $AD$ 整体转到 $BC$，故 $AD$ 与 $BC$ 的夹角等于旋转角 $\theta$（即顶角）。$\blacksquare$
+
+## 典例精析
+
+**例**：$OA=OB$，$OC=OD$，$\angle AOB=\angle COD=60°$（$D$ 在射线 $OB$ 上、$C$ 在 $\angle AOB$ 外侧，两三角形同向张开），$OA=4$，$OC=1.5$。求 $AD$ 的长及 $AD$ 与 $BC$ 的夹角。
+
+**解**：由模型，$\triangle AOD \cong \triangle BOC$，$AD=BC$。在 $\triangle AOD$ 中，$OA=4$、$OD=OC=1.5$、$\angle AOD=60°$，由余弦定理（或作高用含 $30°$ 角的直角三角形）：
+
+$$AD^{2}=4^{2}+1.5^{2}-2 \times 4 \times 1.5 \cos 60°=16+2.25-6=12.25,$$
+
+$AD=3.5$。夹角等于顶角 $60°$。
+
+**点评**：顶角 $60°$ 时也可用「补成等边」的技巧：延长 $OD$ 方向取等边三角形，把余弦计算化为勾股计算，考场更快。
+
+## 常见变式
+
+1. **顶角为直角**：顶角换成 $90°$ 时连线垂直，即退化为婆罗摩笈多位形的结论。
+2. **等边特化**：两三角形都是等边时回到手拉手模型，夹角 $60°$。
+3. **中点追问**：取 $AD$、$BC$ 中点连线，结合中点性质继续命题，是全等之后的常规加问。
+
+## 对比与联系
+
+| 模型 | 条件强度 | 旋转角 | 结论特色 |
+| --- | --- | --- | --- |
+| 手拉手模型 | 两等边三角形 | $60°$ | 连线相等、夹角 $60°$ |
+| 脚拉脚模型 | 两等腰加等顶角 | 顶角 $\theta$ | 连线相等、夹角 $\theta$ |
+| 婆罗摩笈多模型 | 等腰直角结构 | $90°$ | 连线相等且垂直 |

@@ -1,0 +1,90 @@
+---
+title: '猪蹄模型：平行线间同向拐点'
+slug: zhu-ti-moxing
+aliases: [M型模型, 平行线拐点模型]
+summary: '猪蹄模型研究两条平行线之间的同向拐点折线：拐点朝同一侧开口时，中间角等于两端角之和，过拐点作平行线用内错角一分为二即可证明。'
+tags: [数学模型, 几何模型, 平行线, 角度计算]
+grade: 7
+term: 下
+concepts: [平行线的判定与性质, 三角形内角和定理]
+prerequisites:
+  - '必须有两条平行线，且折线两端点分别落在两条平行线上'
+  - '拐点朝向决定公式：同向开口（M 型）用和，反向开口（铅笔型）用 $360°$ 或差，先辨方向再套'
+priorConcepts: [平行线的判定与性质, 对顶角相等]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '方向看错：拐点朝右（M 型）是 $\angle APC=\angle A+\angle C$，拐点夹在两线反侧（铅笔型）则是 $\angle A+\angle APC+\angle C=360°$，两式不可混用'
+  - '角度归属错：公式用的是「朝向拐点那一侧」的角，即图中 $\angle NAP$ 与 $\angle ECP$，不是另一侧的补角'
+  - '辅助线乱添：标准做法是过拐点 $P$ 作已知平行线的平行线，一条辅助线就够，别拆三角形绕弯'
+examples:
+  positive:
+    - '$MN \parallel FE$，$A$ 在 $MN$ 上、$C$ 在 $FE$ 上，$P$ 为向右拐点，$\angle NAP=30°$、$\angle ECP=45°$，则 $\angle APC=75°$'
+  negative:
+    - '把铅笔型（拐点朝内）也按 $\angle APC=\angle A+\angle C$ 算：方向不同结论不同，先画草图判朝向'
+faq:
+  - q: '为什么叫猪蹄模型？'
+    a: '两条平行线加上向右凸出的折线 $A$—$P$—$C$，整体轮廓像一只猪蹄（或字母 M 放倒），拐点 $P$ 是蹄尖。'
+  - q: '证明为什么只要一条辅助线？'
+    a: '过 $P$ 作 $MN$ 的平行线，把 $\angle APC$ 分成上下两半：上半与 $\angle NAP$ 是内错角，下半与 $\angle ECP$ 是内错角，两式相加即结论。'
+  - q: '和铅笔模型怎么统一记？'
+    a: '同向拐点（M 型）中间角等于两角之和；反向拐点（铅笔型）中间角加两角等于 $360°$。统一口诀：凸向决定和或补。'
+related: [平行线的判定与性质, 铅笔模型, 飞镖模型, 三角形内角和定理]
+evidence:
+  - '人教版（2024 审定）七年级下册 第七章《相交线与平行线》'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '图中 $MN \parallel FE$（上、下两条水平线），$A$ 在 $MN$ 上、$C$ 在 $FE$ 上，折线 $A \to P \to C$ 的拐点 $P$ 向右侧凸出，形成 M 型（猪蹄）结构。'
+standard_form: '$MN \parallel FE$，$A \in MN$、$C \in FE$，拐点 $P$ 朝右 $\Rightarrow \angle APC=\angle NAP+\angle ECP$。'
+solve_strategy:
+  - '辨方向：看拐点凸向，M 型（同向）用和，铅笔型（反向）用 $360°$'
+  - '添辅助线：过 $P$ 作平行线的平行线'
+  - '拆角：内错角把 $\angle APC$ 拆成 $\angle NAP$ 与 $\angle ECP$'
+  - '合成：两式相加或整体求补，得目标角'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$MN$ 与 $FE$ 是两条平行线，$A$ 在上线上、$C$ 在下线上，折线从 $A$ 出发经拐点 $P$ 折到 $C$，$P$ 向两线右侧凸出，形如放倒的 M（猪蹄）。研究对象是凹口处的角 $\angle APC$。
+
+<GeoFigure slug="zhu-ti-moxing" caption="MN∥FE，折线 A-P-C 向右凸出，∠APC=∠NAP+∠ECP" />
+
+## 核心结论与推导
+
+**结论**：$\angle APC=\angle NAP+\angle ECP$（拐点同向凸出时，中间角等于两端角之和）。
+
+**证明**：过 $P$ 作直线 $l \parallel MN$（则 $l \parallel FE$），在 $l$ 上 $P$ 的左侧取点 $Q$。射线 $PQ$ 把 $\angle APC$ 分成 $\angle APQ$（上半）与 $\angle QPC$（下半）两部分。由平行线内错角相等：
+
+$$\angle APQ=\angle NAP,\quad \angle QPC=\angle ECP,$$
+
+两式相加即得 $\angle APC=\angle NAP+\angle ECP$。$\blacksquare$
+
+一句话记忆：猪蹄尖角等于两个蹄根角之和。
+
+## 典例精析
+
+**例**：$MN \parallel FE$，折线 $A$—$P$—$C$ 向右凸出，$\angle NAP=30°$，$\angle ECP=45°$。求 $\angle APC$。
+
+**解**：由猪蹄模型，
+
+$$\angle APC=\angle NAP+\angle ECP=30°+45°=75°.$$
+
+**点评**：若保持拐点在两线之间，而把下端点移到拐点另一侧，使两端点分居拐点两侧（铅笔型），结论变为 $\angle MAP+\angle APC+\angle FCP=360°$；动笔前务必先画草图确认折线方向。
+
+## 常见变式
+
+1. **多拐点锯齿**：多个拐点左右相间排列时，所有朝右的角之和等于所有朝左的角之和（锯齿模型）。
+2. **角平分线加码**：$AP$、$CP$ 上再接角平分线，把角度关系代入平分角继续求值。
+3. **与飞镖联动**：去掉平行线条件、把 $A$、$C$ 收到同一点附近，模型退化为飞镖模型的角度和结构。
+
+## 对比与联系
+
+| 模型 | 平行线 | 拐点朝向 | 核心等式 |
+| --- | --- | --- | --- |
+| 猪蹄模型 | 有 | 同向凸出 | $\angle P=\angle A+\angle C$ |
+| 铅笔模型 | 有 | 反向内凹 | 三角之和为 $360°$ |
+| 飞镖模型 | 无 | 凹点 | $\angle P=\angle A+\angle ABP+\angle ACP$ |

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 420 250" width="420" height="250" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="阶梯水价：20吨以内每吨3元，超过20吨的部分每吨5元，图象在20吨处折起">
+  <title>阶梯水价的折线</title>
+  <line x1="55" y1="220" x2="400" y2="220" stroke="#374151" stroke-width="1.6" />
+  <line x1="60" y1="240" x2="60" y2="35" stroke="#374151" stroke-width="1.6" />
+  <path d="M60 220 L220 160 L380 60" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" />
+  <line x1="220" y1="160" x2="220" y2="220" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3" />
+  <line x1="60" y1="160" x2="220" y2="160" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3" />
+  <g fill="#111827" font-size="14">
+    <text x="48" y="165" text-anchor="end">60</text>
+    <text x="220" y="240" text-anchor="middle">20</text>
+    <text x="352" y="240" text-anchor="middle">40 吨</text>
+    <text x="34" y="48">水费/元</text>
+  </g>
+  <g fill="#dc2626" font-size="13">
+    <text x="112" y="148">20 吨内每吨 3 元</text>
+    <text x="268" y="112">超出部分每吨 5 元</text>
+  </g>
+  <text x="220" y="262" fill="#6b7280" font-size="13" text-anchor="middle">折点前后单价不同，但前后两段首尾相接，仍是一个分段函数</text>
+</svg>

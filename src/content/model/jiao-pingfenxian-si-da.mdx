@@ -1,0 +1,95 @@
+---
+title: '角平分线四大模型：一平分四法宝'
+slug: jiao-pingfenxian-si-da
+aliases: [角平分线模型, 角平分线辅助线]
+summary: '角平分线四大模型汇总角平分线的四种标准用法：向两边作垂线得等距、沿平分线翻折截等段出全等、平分线遇平行出等腰、分对边成比例，一张图看清何时用哪招。'
+tags: [数学模型, 几何模型, 角平分线, 全等]
+grade: 8
+term: 上
+concepts: [角平分线的性质, 角平分线定理, 全等三角形的判定]
+prerequisites:
+  - '必须有明确的角平分线条件（图形标注或文字说明），仅有「过顶点的线」不可套用'
+  - '四招各有适用场景：求距离用作垂，证和差用翻折，见平行想等腰，算比例用定理'
+priorConcepts: [角平分线的性质, 全等三角形的判定, 等腰三角形的性质与判定]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '性质定理用错方向：是「平分线上的点到两边距离相等」（$DE=DF$），不是到两顶点等距'
+  - '比例定理记反：$\frac{BD}{DC}=\frac{AB}{AC}$（左比左、右比右），写成 $\frac{BD}{DC}=\frac{AC}{AB}$ 就颠倒'
+  - '翻折后忘写全等链：截等段或翻折只是开局，必须接 SAS 全等与线段转移才算走完'
+examples:
+  positive:
+    - '$AD$ 平分 $\angle BAC$，$DE \perp AB$ 于 $E$、$DF \perp AC$ 于 $F$，则 $DE=DF$；且 $\frac{BD}{DC}=\frac{AB}{AC}$'
+  negative:
+    - '由 $AD$ 平分 $\angle BAC$ 直接写 $BD=DC$：平分角不等于平分边，只有 $AB=AC$（等腰）时才有 $BD=DC$'
+faq:
+  - q: '四大模型是哪四个？'
+    a: '① 作垂模型：平分线上点向两边作垂线，$DE=DF$；② 翻折模型：沿平分线翻折或在两边截等段，出全等；③ 等腰模型：平分线遇平行线交出等腰三角形；④ 比例模型：角平分线定理 $\frac{BD}{DC}=\frac{AB}{AC}$。'
+  - q: '怎么快速判断用哪一招？'
+    a: '看所求：求点到边距离或面积用①；证线段和差用②；图中已有平行线或要造等腰用③；涉及对边分段比例用④。'
+  - q: '比例定理怎么证明？'
+    a: '面积法最简：$\frac{S_{\triangle ABD}}{S_{\triangle ACD}}=\frac{BD}{DC}$（同高），又等于 $\frac{AB \cdot DE}{AC \cdot DF}=\frac{AB}{AC}$（$DE=DF$），两式相等即得定理。'
+related: [角平分线的性质, 角平分线定理, 全等三角形的判定, 截长补短模型, 等腰三角形的性质与判定]
+evidence:
+  - '人教版（2024 审定）八年级上册 第十四章《全等三角形》'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-03
+structure: '图中 $\triangle ABC$ 的角平分线 $AD$ 交 $BC$ 于 $D$，$DE \perp AB$ 于 $E$，$DF \perp AC$ 于 $F$；$DE=DF$（等距），$\frac{BD}{DC}=\frac{AB}{AC}$（比例）。'
+standard_form: '$AD$ 平分 $\angle BAC$，$D \in BC \Rightarrow$ ① $DE=DF$（$DE \perp AB$、$DF \perp AC$）；② 翻折出全等；③ 遇平行出等腰；④ $\frac{BD}{DC}=\frac{AB}{AC}$。'
+solve_strategy:
+  - '认平分线：确认 $AD$ 平分 $\angle BAC$'
+  - '求距离面积：作 $DE \perp AB$、$DF \perp AC$，用 $DE=DF$'
+  - '证和差：沿 $AD$ 翻折或截等段，凑 SAS 全等'
+  - '算比例：$\frac{BD}{DC}=\frac{AB}{AC}$ 直接分段，见平行则转等腰'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$\triangle ABC$ 中，$AD$ 平分 $\angle BAC$ 交 $BC$ 于 $D$；从 $D$ 向两边作垂线，$DE \perp AB$ 于 $E$、$DF \perp AC$ 于 $F$。这一张图同时装着四大模型的前两招：$DE=DF$（等距）与 $\frac{BD}{DC}=\frac{AB}{AC}$（比例）。
+
+<GeoFigure slug="jiao-pingfenxian-si-da" caption="AD 平分∠BAC，DE⊥AB、DF⊥AC，DE=DF 且 BD/DC=AB/AC" />
+
+## 核心结论与推导
+
+**结论①（性质定理）**：$DE=DF$。
+
+**证明**：$AD$ 平分 $\angle BAC$，故 $\angle EAD=\angle FAD$；又 $\angle AED=\angle AFD=90°$，$AD$ 公共，
+
+$$\triangle AED \cong \triangle AFD \ (\text{AAS}) \Rightarrow DE=DF.$$
+
+**结论④（角平分线定理）**：$\frac{BD}{DC}=\frac{AB}{AC}$。
+
+**证明**：$\triangle ABD$ 与 $\triangle ACD$ 对 $BC$ 同高，故 $\frac{S_{\triangle ABD}}{S_{\triangle ACD}}=\frac{BD}{DC}$；又以 $AB$、$AC$ 为底时高分别为 $DE$、$DF$，且 $DE=DF$，故 $\frac{S_{\triangle ABD}}{S_{\triangle ACD}}=\frac{AB}{AC}$。两式相等即
+
+$$\frac{BD}{DC}=\frac{AB}{AC}.$$
+
+$\blacksquare$
+
+## 典例精析
+
+**例**：$\triangle ABC$ 中 $AB=9$，$AC=6$，$BC=10$，$AD$ 平分 $\angle BAC$ 交 $BC$ 于 $D$。求 $BD$、$DC$。
+
+**解**：由角平分线定理 $\frac{BD}{DC}=\frac{AB}{AC}=\frac{9}{6}=\frac{3}{2}$，又 $BD+DC=10$，故
+
+$$BD=10 \times \frac{3}{5}=6,\quad DC=10 \times \frac{2}{5}=4.$$
+
+**点评**：比例定理把「角平分」翻译成「边分段比」，是代数化处理角平分线条件的标准动作。
+
+## 常见变式
+
+1. **翻折截段**：在 $AB$ 上截 $AE=AC$（或翻折 $\triangle ACD$），证 $\triangle AED \cong \triangle ACD$，转移线段证和差，与截长补短模型联动。
+2. **遇平行出等腰**：过 $C$ 作 $AD$ 的平行线交 $BA$ 延长线于 $G$，则 $\triangle ACG$ 为等腰（$\angle G=\angle BAD=\angle DAC=\angle ACG$）。
+3. **外角平分线**：外角平分线分对边外分比 $\frac{BD}{DC}=\frac{AB}{AC}$（$D$ 在 $BC$ 延长线上），结构与内角版对偶。
+
+## 对比与联系
+
+| 招式 | 辅助动作 | 产出 | 典型场景 |
+| --- | --- | --- | --- |
+| 作垂模型 | 向两边作垂线 | $DE=DF$ | 距离、面积 |
+| 翻折模型 | 截等段或翻折 | 全等三角形 | 线段和差 |
+| 等腰模型 | 作平分线的平行线 | 等腰三角形 | 导角、证等边 |
+| 比例模型 | 直接用定理 | 对边分段比 | 长度计算 |

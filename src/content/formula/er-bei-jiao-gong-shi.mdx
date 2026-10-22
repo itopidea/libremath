@@ -1,0 +1,137 @@
+---
+title: 二倍角公式
+slug: er-bei-jiao-gong-shi
+aliases: [二倍角的三角函数, 倍角公式]
+summary: 'sin2α=2sinαcosα，cos2α=cos²α-sin²α=2cos²α-1=1-2sin²α，tan2α=2tanα/(1-tan²α)。'
+tags: [高中, 高一上, 三角函数, 恒等变换]
+grade: 10
+term: 上
+concepts: [三角函数]
+prerequisites:
+  - 掌握两角和的三角函数公式
+  - 熟悉 sin²α+cos²α=1
+pitfalls:
+  - 把 sin2α 写成 2sinα——漏乘 cosα
+  - cos2α 的三个形式记混，特别是 2cos²α-1 和 1-2sin²α
+  - 降幂公式符号搞反
+examples:
+  positive:
+    - 'sin2α=2sinαcosα'
+    - 'cos2α=2cos²α-1=1-2sin²α'
+  negative:
+    - '把 sin2α 写成 2sinα——应为 2sinαcosα'
+faq:
+  - q: 二倍角公式怎么来的？
+    a: 在和角公式中令 β=α，就得到二倍角公式。
+  - q: cos2α 为什么有三个形式？
+    a: 由 sin²α+cos²α=1 可以互相转化，根据题目条件选择最方便的形式。
+  - q: 降幂公式是什么？
+    a: cos²α=(1+cos2α)/2，sin²α=(1-cos2α)/2，由 cos2α 的公式反解得到。
+related: [两角和与差的三角函数公式, 辅助角公式]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第一册 第五章 5.5《三角恒等变换》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-18
+---
+
+import FormulaBlock from '~/components/FormulaBlock.astro';
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+<GeoFigure slug="unit-circle-angle-sum" caption="令和角公式中的 β 等于 α，两条终边重合，就得到二倍角公式；sin2α 是两项相乘，不是 2sinα" maxWidth={340} />
+
+**正弦二倍角**：
+
+<FormulaBlock latex="\sin 2\alpha=2\sin\alpha\cos\alpha" plain="sin 2α = 2·sinα·cosα" />
+
+**余弦二倍角**（三种等价形式）：
+
+<FormulaBlock latex="\cos 2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha" plain="cos 2α = cos²α-sin²α = 2cos²α-1 = 1-2sin²α" />
+
+**正切二倍角**：
+
+<FormulaBlock latex="\tan 2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}" plain="tan 2α = 2tanα/(1-tan²α)" />
+
+## 推导
+
+在和角公式中令 $\beta=\alpha$：
+
+正弦：
+
+$$\sin(\alpha+\alpha)=\sin\alpha\cos\alpha+\cos\alpha\sin\alpha=2\sin\alpha\cos\alpha$$
+
+余弦：
+
+$$\cos(\alpha+\alpha)=\cos\alpha\cos\alpha-\sin\alpha\sin\alpha=\cos^2\alpha-\sin^2\alpha$$
+
+利用 $\sin^2\alpha+\cos^2\alpha=1$ 替换，可得另外两种形式。
+
+## 降幂公式
+
+由余弦二倍角公式反解，得到**降幂公式**（升幂公式的逆）：
+
+$$\cos^2\alpha=\frac{1+\cos2\alpha}{2},\qquad \sin^2\alpha=\frac{1-\cos2\alpha}{2}$$
+
+降幂公式用于把二次三角函数降为一次，便于降次、化简与求值。
+
+## 典例精析
+
+**例 1** 已知 $\sin\alpha=\frac{3}{5}$，$\alpha$ 为第二象限角，求 $\sin2\alpha$、$\cos2\alpha$。
+
+先求 $\cos\alpha$：第二象限 $\cos\alpha<0$，
+
+$$\cos\alpha=-\sqrt{1-\sin^2\alpha}=-\sqrt{1-\frac{9}{25}}=-\frac{4}{5}$$
+
+$$\sin2\alpha=2\sin\alpha\cos\alpha=2\times\frac{3}{5}\times\left(-\frac{4}{5}\right)=-\frac{24}{25}$$
+
+$$\cos2\alpha=1-2\sin^2\alpha=1-2\times\frac{9}{25}=\frac{7}{25}$$
+
+（这里选 $1-2\sin^2\alpha$ 形式最方便，因为已知 $\sin\alpha$。）
+
+**例 2** 化简 $\frac{2\tan15^\circ}{1-\tan^2 15^\circ}$。
+
+这正是正切二倍角公式的右边，角是 $2\times15^\circ=30^\circ$：
+
+$$=\tan30^\circ=\frac{\sqrt{3}}{3}$$
+
+**例 3** 用降幂公式化简 $\sin^2 x+\cos^2 x$。
+
+$$\sin^2 x+\cos^2 x=\frac{1-\cos2x}{2}+\frac{1+\cos2x}{2}=1$$
+
+（这也验证了恒等式 $\sin^2 x+\cos^2 x=1$。）
+
+## 对比
+
+| 公式 | 形式 | 用途 |
+| --- | --- | --- |
+| $\sin2\alpha$ | $2\sin\alpha\cos\alpha$ | 升幂、化简 |
+| $\cos2\alpha$ | $\cos^2\alpha-\sin^2\alpha$ | 基本形式 |
+| $\cos2\alpha$ | $2\cos^2\alpha-1$ | 已知 $\cos\alpha$ 时方便 |
+| $\cos2\alpha$ | $1-2\sin^2\alpha$ | 已知 $\sin\alpha$ 时方便 |
+
+## 注意事项
+
+**$\sin2\alpha\neq 2\sin\alpha$**：必须有 $\cos\alpha$。用 $\alpha=30^\circ$ 检验：$\sin60^\circ=\frac{\sqrt{3}}{2}$，而 $2\sin30^\circ=1$，显然不等。
+
+**$\cos2\alpha$ 的三个形式**：
+- $\cos^2\alpha-\sin^2\alpha$：对称，最基本
+- $2\cos^2\alpha-1$：只用 $\cos\alpha$
+- $1-2\sin^2\alpha$：只用 $\sin\alpha$
+
+选哪个取决于题目已知哪个量。
+
+**正切公式定义域**：当 $\alpha=\frac{\pi}{4}+k\frac{\pi}{2}$ 时，$\tan\alpha$ 或 $\tan2\alpha$ 无意义，正切二倍角公式不适用。
+
+## 给家长的讲法
+
+让孩子把一张正方形纸沿对角线对折再展开，观察折出的角是原角的两倍。再用计算器算 30° 和 60° 的正弦、余弦，验证二倍角关系。三分钟。一句话可复述：二倍角公式就是和角公式里两个角取相同值，sin2α 等于 2sinαcosα。
+
+## 课堂提示
+
+- **本页难点**：sin2α 漏乘 cosα，cos2α 三种形式记混。
+- **一句提问**：cos2α 的三个表达式为什么能互相转化？
+- **板书/操作**：写出和角公式，令 β＝α 现场推出三条二倍角公式。

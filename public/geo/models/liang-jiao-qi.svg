@@ -1,0 +1,40 @@
+<svg viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg" width="100%" height="auto">
+  <g font-family="sans-serif">
+    <!-- 量角器本体：圆心 (165,150) 半径 110 -->
+    <path d="M 55 150 A 110 110 0 0 1 275 150 Z" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+    <!-- 内半圆装饰 -->
+    <path d="M 85 150 A 80 80 0 0 1 245 150" fill="none" stroke="#d1d5db" stroke-width="1"/>
+    <!-- 刻度（每 15°）与数字（每 30°） -->
+    <g stroke="#6b7280" stroke-width="1">
+      <line x1="165" y1="150" x2="275" y2="150"/>
+      <line x1="165" y1="150" x2="260.6" y2="95"/>
+      <line x1="165" y1="150" x2="241.6" y2="54.7"/>
+      <line x1="165" y1="150" x2="210" y2="25"/>
+      <line x1="165" y1="150" x2="170.7" y2="10.4"/>
+      <line x1="165" y1="150" x2="128.4" y2="10.4"/>
+      <line x1="165" y1="150" x2="89.1" y2="25"/>
+      <line x1="165" y1="150" x2="57.5" y2="54.7"/>
+      <line x1="165" y1="150" x2="38.3" y2="95"/>
+      <line x1="165" y1="150" x2="55" y2="150"/>
+    </g>
+    <g font-size="9.5" fill="#6b7280" text-anchor="middle">
+      <text x="252" y="146">0</text>
+      <text x="234.7" y="72">30</text>
+      <text x="201.8" y="42">60</text>
+      <text x="165" y="32">90</text>
+      <text x="128.2" y="42">120</text>
+      <text x="95.3" y="72">150</text>
+      <text x="78" y="146">180</text>
+    </g>
+
+    <!-- 被测角：顶点 O，一边沿 0° 线向右，另一边指向 60° -->
+    <line x1="165" y1="150" x2="258" y2="150" stroke="#1d4ed8" stroke-width="2.5"/>
+    <line x1="165" y1="150" x2="211.5" y2="69.3" stroke="#1d4ed8" stroke-width="2.5"/>
+    <!-- 角弧 60° -->
+    <path d="M 205 150 A 40 40 0 0 0 185 115.4" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text x="196" y="132" font-size="13" fill="#dc2626">60°</text>
+    <!-- 中心点 O -->
+    <circle cx="165" cy="150" r="3" fill="#111827"/>
+    <text x="158" y="166" font-size="12" fill="#111827">O</text>
+  </g>
+</svg>

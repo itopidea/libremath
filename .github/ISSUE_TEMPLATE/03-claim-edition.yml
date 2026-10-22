@@ -1,0 +1,57 @@
+name: 认领教材版本
+description: 认领并维护某个教材版本的内容（第三阶段扩展用）
+title: '[认领版本] '
+labels: ['edition', 'long-term']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本站当前只做「人教版」。扩展其他版本的前提是**有人能持续维护**——
+        认领即表示你愿意负责该版本的内容正确性，而不只是建几个页面。
+        版本清单见 `src/data/editions.yaml`。
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 要认领的版本
+      options:
+        - 北师大版
+        - 苏教版
+        - 华师大版
+        - 湘教版
+        - 沪科版
+        - 浙教版
+        - 鲁教版
+        - 北京版
+        - 冀教版
+        - 西南师大版
+        - 其他（在下面说明）
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: 你所在的地区与学校类型
+      placeholder: 江苏南京，初中
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 计划覆盖的范围
+      description: 例如「七年级上下册全部章节」，建议先窄后宽
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 你的学科背景
+      description: 在职教师 / 教研员 / 师范生 / 家长等，以及教龄
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读 CONTRIBUTING，了解内容红线（禁止搬运付费教辅与教材原文）
+        - label: 我理解这是长期维护承诺，版本内容错误由我负责复核

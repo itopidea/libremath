@@ -1,0 +1,81 @@
+---
+title: '切线长定理模型：圆外一点两切线相等'
+slug: qie-xian-chang-ding-li-moxing
+aliases: ["切线长定理模型", "两切线相等"]
+summary: '切线长定理模型给出：从圆外一点引圆的两条切线，切线长相等；是圆外点与切线关系的核心结论。'
+tags: [数学模型, 几何模型, 圆, 切线长定理, 切线]
+grade: 9
+term: 上
+concepts: [切线长定理, 切线的判定与性质]
+prerequisites:
+  - '两条直线必须都是圆的切线，且从同一点出发'
+  - '切线长指从点到切点的线段长，不是整条直线'
+priorConcepts: [切线长定理, 切线的判定与性质, 全等三角形的判定]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '切线当割线：定理只对切线成立，割线段不相等'
+  - '切线长与半径混：切线长是点到切点的距离，不是半径'
+  - '圆心连线方向错：$OP$ 平分两条切线的夹角，且垂直平分切点连线'
+examples:
+  positive:
+    - '圆外一点 $P$ 引两切线 $PA$、$PB$，则 $PA=PB$'
+  negative:
+    - '一条切线一条割线时，两线段不相等'
+faq:
+  - q: '切线长定理的核心是什么？'
+    a: '从圆外一点引圆的两条切线，切线长相等。即「圆外一点，两切线等长」。'
+  - q: '切线长定理怎么证明？'
+    a: '连接圆心 $O$ 与切点 $A$、$B$，$OA\perp PA$，$OB\perp PB$，$OA=OB$（半径），$OP$ 公共，由 HL 证 $\triangle OAP\cong\triangle OBP$，得 $PA=PB$。'
+  - q: '切线长定理有什么用？'
+    a: '证线段相等、求切线长、配合切线性质求角度。'
+related: [切线长定理, 切线的判定与性质, 弦切角模型, 圆幂定理模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第三十章《直线与圆的位置关系》（2026 秋起使用；切线长定理）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-06
+structure: '圆 $O$，圆外一点 $P$，两切线 $PA$、$PB$ 切圆于 $A$、$B$，$OP$ 为虚线。'
+standard_form: '从圆外一点引圆的两条切线，切线长相等。'
+solve_strategy:
+  - '认切线：确认两条直线都是圆的切线'
+  - '找切点：确定切点 $A$、$B$'
+  - '用定理：$PA=PB$'
+  - '连圆心：$OP$ 平分两切线夹角，$OP\perp AB$'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，圆 $O$ 外一点 $P$，两切线 $PA$、$PB$ 切圆于 $A$、$B$，$OP$ 为虚线（平分两切线夹角）。
+
+<GeoFigure slug="qie-xian-chang-ding-li" caption="圆外一点 P 引两切线 PA、PB，则 PA = PB" />
+
+## 核心结论与推导
+
+**结论（切线长定理）**：$PA=PB$，且 $OP$ 平分 $\angle APB$，$OP\perp AB$。
+
+**推导**：连接 $OA$、$OB$，则 $OA\perp PA$，$OB\perp PB$（切线垂直于过切点的半径），$OA=OB$（半径），$OP$ 公共。由 HL 判定 $\triangle OAP\cong\triangle OBP$，故 $PA=PB$，$\angle APO=\angle BPO$。$\blacksquare$
+
+## 典例精析
+
+**例**：圆外一点 $P$ 引两切线 $PA$、$PB$，$PA=6$，$\angle APB=60°$。求 $PB$ 与 $\angle APO$。
+
+**解**：由切线长定理，$PB=PA=6$；$OP$ 平分 $\angle APB$，故 $\angle APO=30°$。
+
+## 常见变式
+
+1. **切线四边形**：四边形四边都是圆的切线，对边和相等（切线长定理的推论）。
+2. **切线与弦**：切线长配合弦切角定理求角度。
+3. **切线长求半径**：已知切线长和圆外点到圆心距离，用勾股定理求半径。
+
+## 对比与联系
+
+| 模型 | 条件 | 结论 |
+| --- | --- | --- |
+| 切线长定理 | 圆外一点两切线 | 切线长相等 |
+| 圆幂定理 | 点与圆 | 线段乘积为定值 |
+| 弦切角 | 切线与弦 | 弦切角等于圆周角 |
+

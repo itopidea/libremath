@@ -1,0 +1,20 @@
+<svg viewBox="0 0 420 220" width="420" height="220" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="两组数据平均数相同，上面一组集中，下面一组分散，分散的一组方差更大">
+  <title>方差比较两组数据的分散程度</title>
+  <line x1="50" y1="60" x2="390" y2="60" stroke="#374151" stroke-width="1.2" />
+  <line x1="50" y1="160" x2="390" y2="160" stroke="#374151" stroke-width="1.2" />
+  <line x1="220" y1="40" x2="220" y2="180" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" />
+  <g fill="#2563eb">
+    <circle cx="190" cy="60" r="6" /><circle cx="205" cy="60" r="6" /><circle cx="220" cy="60" r="6" />
+    <circle cx="235" cy="60" r="6" /><circle cx="250" cy="60" r="6" />
+  </g>
+  <g fill="#b45309">
+    <circle cx="120" cy="160" r="6" /><circle cx="160" cy="160" r="6" /><circle cx="220" cy="160" r="6" />
+    <circle cx="280" cy="160" r="6" /><circle cx="320" cy="160" r="6" />
+  </g>
+  <g fill="#111827" font-size="13">
+    <text x="50" y="42">甲组：成绩集中</text>
+    <text x="50" y="196">乙组：成绩分散</text>
+    <text x="226" y="196" fill="#dc2626">平均数相同</text>
+  </g>
+  <text x="210" y="24" fill="#6b7280" font-size="13" text-anchor="middle">两组平均数都在这条红线上，但乙组离它更远，方差更大</text>
+</svg>

@@ -1,0 +1,94 @@
+---
+title: '截长补短模型：线段和差的全等转化'
+slug: jie-chang-duan-duan-moxing
+aliases: [截长补短法, 线段和差模型]
+summary: '截长补短模型处理求证一条线段等于另两条线段之和差的题目：在长线段上截取等段（截长）或把短线段延长补齐（补短），把和差关系化为相等关系再证全等。'
+tags: [数学模型, 几何模型, 全等, 辅助线]
+grade: 8
+term: 上
+concepts: [全等三角形的判定, 角平分线的性质, 含30°角的直角三角形]
+prerequisites:
+  - '结论必须是线段和差形式（$a=b+c$ 型），比例或乘积形式不适用'
+  - '截取或延长后必须能凑出全等三角形，否则换方向或改用其他模型'
+priorConcepts: [全等三角形的判定, 角平分线的性质]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '截错位置：截长要截在「结论里的长线段」上，并保证剩余段能与另一短段证相等'
+  - '只截不证：截出等段后必须接上全等证明，光画辅助线不写全等链等于没做'
+  - '角平分线条件闲置：题目给了角平分线，截长补短的对称轴往往就是它，务必用上'
+examples:
+  positive:
+    - '$\triangle ABC$ 中 $\angle A=90°$、$\angle B=2\angle C$，$AD$ 平分 $\angle BAC$，在 $AC$ 上截 $AE=AB$，可证 $AC=AB+BD$'
+  negative:
+    - '在 $AC$ 上随意截一段再试图证全等：截取段必须等于某条已知短边，否则全等条件凑不齐'
+faq:
+  - q: '截长和补短怎么选？'
+    a: '一般先试截长：在长线段上截出等于短段的部分，证明余下部分等于另一段；截长走不通（如截点落在延长线上）就改补短，把短段延长后证整体相等。'
+  - q: '为什么角平分线常配合本模型？'
+    a: '角平分线两侧关于平分线对称（沿平分线翻折，两条边能重合），沿截点翻折即得全等。截 $AE=AB$ 后，$AD$ 作为公共边与角平分线恰好撑起 SAS 全等。'
+  - q: '怎么想到要截长补短？'
+    a: '看结论形式：凡是「证某线段等于两线段之和或差」，第一反应就是截长补短，把和差等式改写成相等等式。'
+  - q: '和倍长中线什么关系？'
+    a: '倍长中线本质是「补短」：把中线延长一倍，拼出可证全等的大三角形。两者都是化归思想下的添辅助线技术。'
+related: [全等三角形的判定, 角平分线的性质, 含30°角的直角三角形, 中点四大模型, 一线三等角模型]
+evidence:
+  - '人教版（2024 审定）八年级上册 第十四章《全等三角形》'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '图中 $\triangle ABC$ 为 $\angle A=90°$、$\angle B=60°$、$\angle C=30°$ 的直角三角形，$AD$ 平分 $\angle BAC$ 交 $BC$ 于 $D$，在 $AC$ 上截取 $AE=AB$，连接 $DE$。'
+standard_form: '求证 $a=b+c$ 型关系：在 $a$ 上截取等于 $b$ 的段、证余段等于 $c$（截长）；或把 $c$ 延长使与 $b$ 合成一段、证总长等于 $a$（补短）。'
+solve_strategy:
+  - '看结论：确认目标为 $a=b+c$ 型线段和差'
+  - '选方向：优先截长，截在长线段上且截取段等于已知短段'
+  - '证全等：利用角平分线、公共边等条件凑 SAS 或 AAS'
+  - '换段：由全等把余下段换成目标短段，拼出结论'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$\triangle ABC$ 中 $\angle A=90°$、$\angle B=60°$、$\angle C=30°$（即 $\angle B=2\angle C$），$AD$ 平分 $\angle BAC$ 交 $BC$ 于 $D$。在较长的直角边 $AC$ 上截取 $AE=AB$，连接 $DE$——这一「截」就是全题的眼。
+
+<GeoFigure slug="jie-chang-duan-duan-moxing" caption="Rt△ABC 中 AD 平分∠A，在 AC 上截 AE=AB，连 DE" />
+
+## 核心结论与推导
+
+**结论**：上图配置下 $AC=AB+BD$。
+
+**证明**：$AD$ 平分 $\angle BAC$，故 $\angle BAD=\angle EAD=45°$。又 $AB=AE$（截取），$AD$ 公共，故
+
+$$\triangle ABD \cong \triangle AED \ (\text{SAS}) \Rightarrow BD=ED,\ \angle AED=\angle B=60°.$$
+
+于是 $\angle DEC=180°-60°=120°$，在 $\triangle DEC$ 中 $\angle EDC=180°-120°-30°=30°=\angle C$，故 $ED=EC$。代回：
+
+$$AC=AE+EC=AB+ED=AB+BD.$$
+
+$\blacksquare$
+
+截出 $AE=AB$ 把「和」藏进 $AC$，再用全等与等腰把余段 $EC$ 换成 $BD$，是截长法的完整示范。
+
+## 典例精析
+
+**例**：$\triangle ABC$ 中 $\angle B=2\angle C$，$AD$ 是 $\angle BAC$ 的平分线。求证：$AC=AB+BD$（一般形式，不限直角）。
+
+**证**：在 $AC$ 上截取 $AE=AB$，连 $DE$。由 $AD$ 平分 $\angle BAC$ 得 $\triangle ABD \cong \triangle AED$（SAS），故 $BD=ED$，$\angle AED=\angle B=2\angle C$。又 $\angle AED$ 是 $\triangle DEC$ 的外角，$\angle AED=\angle EDC+\angle C$，故 $\angle EDC=\angle C$，$ED=EC$。于是 $AC=AE+EC=AB+BD$。$\blacksquare$
+
+**点评**：注意本例不要求 $\angle A=90°$——直角只是上图的特例，「$\angle B=2\angle C$ + 角平分线」才是模型的真正骨架。
+
+## 常见变式
+
+1. **补短方向**：延长 $AB$ 至 $F$ 使 $BF=BD$，证 $AF=AC$，适用于截长不便时。
+2. **差的形式**：证 $a=b-c$，化为 $a+c=b$ 后同样截长补短。
+3. **角平分线翻折版**：沿角平分线翻折三角形，与截长补短等价，动态视角更好想。
+
+## 对比与联系
+
+| 模型 | 目标形式 | 核心动作 |
+| --- | --- | --- |
+| 截长补短 | $a=b+c$ | 截等段、证全等 |
+| 倍长中线 | 中线相关 | 延长一倍、拼全等 |
+| 一线三等角 | 线段比例 | 等角共线、出相似 |

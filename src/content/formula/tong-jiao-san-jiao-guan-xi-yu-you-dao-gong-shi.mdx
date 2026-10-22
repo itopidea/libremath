@@ -1,0 +1,97 @@
+---
+title: 同角三角函数关系与诱导公式表
+slug: tong-jiao-san-jiao-guan-xi-yu-you-dao-gong-shi
+aliases: [同角关系速查, 诱导公式表]
+summary: '同角关系 $\sin^2\alpha+\cos^2\alpha=1$、$\tan\alpha=\frac{\sin\alpha}{\cos\alpha}$，配八组诱导公式，口诀「奇变偶不变，符号看象限」。'
+tags: [高中, 高一, 三角函数, 诱导公式]
+grade: 10
+term: 上
+concepts: [同角三角函数关系与诱导公式表]
+prerequisites:
+  - 角 α 是任意角，三角函数按单位圆上坐标定义
+  - 使用商数关系 $\tan\alpha=\frac{\sin\alpha}{\cos\alpha}$ 时须 $\cos\alpha\ne 0$
+pitfalls:
+  - 平方关系开方时符号由角所在象限决定，不能默认取正
+  - 「把 α 当锐角看象限」只是确定符号的记忆技巧，α 本身可以是任意角
+  - $\alpha=\frac{\pi}{2}+k\pi$ 时 $\tan\alpha$ 无意义，商数关系在此处不适用
+examples:
+  positive:
+    - '化简 $\sin 1500°$：$1500°-4×360°=60°$，故原式 $=\sin 60°=\frac{\sqrt{3}}{2}$'
+    - '已知 $\sin\alpha=\frac{3}{5}$ 且 $\alpha\in(\frac{\pi}{2},\pi)$，则 $\cos\alpha=-\frac{4}{5}$、$\tan\alpha=-\frac{3}{4}$'
+  negative:
+    - '由 $\sin\alpha=\frac{3}{5}$ 直接写 $\cos\alpha=\frac{4}{5}$——漏了象限定符号，第二象限应为负'
+    - '把 $\tan(\pi+\alpha)$ 写成 $-\tan\alpha$——函数名「偶不变」，第三象限正切为正，结果仍是 $\tan\alpha$（注意 $\pi-\alpha$ 才得 $-\tan\alpha$）'
+faq:
+  - q: 诱导公式怎么记？
+    a: 口诀「奇变偶不变，符号看象限」：k·(π/2)±α 中 k 为奇数时函数名变为对偶函数（正弦变余弦），偶数时不变；符号把 α 当锐角、看结果角所在象限的该函数值符号。
+  - q: 已知 sin α 求 cos α 为什么有两解？
+    a: 平方关系开方得 $\cos\alpha=\pm\sqrt{1-\sin^2\alpha}$，两个符号对应两个象限，必须由 α 的范围（或附加条件）确定其中一个。
+  - q: tan(π/2−α) 为什么变成 1/tan α？
+    a: 由商数关系 $\tan\left(\frac{\pi}{2}-\alpha\right)=\frac{\cos\alpha}{\sin\alpha}=\frac{1}{\tan\alpha}$，这正是「奇变」：正切变为对偶函数的倒数形式。
+related: [三角函数, 两角和与差的三角函数公式, 三角恒等变换]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第一册 第五章《三角函数》§5.2-5.3
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-12
+---
+
+## 定义
+
+**同角三角函数的基本关系**（角为 α，$\cos\alpha\ne 0$）：
+
+$$\sin^2\alpha+\cos^2\alpha=1 \qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}$$
+
+**诱导公式表**（任意角化归到 $[0,\frac{\pi}{2}]$ 的速查表）：
+
+| 角 | sin | cos | tan |
+| --- | --- | --- | --- |
+| $\alpha+2k\pi$（k 为整数） | $\sin\alpha$ | $\cos\alpha$ | $\tan\alpha$ |
+| $-\alpha$ | $-\sin\alpha$ | $\cos\alpha$ | $-\tan\alpha$ |
+| $\pi-\alpha$ | $\sin\alpha$ | $-\cos\alpha$ | $-\tan\alpha$ |
+| $\pi+\alpha$ | $-\sin\alpha$ | $-\cos\alpha$ | $\tan\alpha$ |
+| $\frac{\pi}{2}-\alpha$ | $\cos\alpha$ | $\sin\alpha$ | $\frac{1}{\tan\alpha}$ |
+| $\frac{\pi}{2}+\alpha$ | $\cos\alpha$ | $-\sin\alpha$ | $-\frac{1}{\tan\alpha}$ |
+| $\frac{3\pi}{2}-\alpha$ | $-\cos\alpha$ | $-\sin\alpha$ | $\frac{1}{\tan\alpha}$ |
+| $\frac{3\pi}{2}+\alpha$ | $-\cos\alpha$ | $\sin\alpha$ | $-\frac{1}{\tan\alpha}$ |
+
+表中 $\frac{1}{\tan\alpha}$ 即余切（人教 A 版教材不引入余切符号，速查时用倒数形式书写）。
+
+## 推导
+
+**同角关系**：设角 α 终边与单位圆交于 $P(x,y)$，按定义 $\sin\alpha=y$、$\cos\alpha=x$。点在单位圆上满足 $x^2+y^2=1$，代入即得平方关系；比值 $\frac{y}{x}$ 即 $\tan\alpha$，得商数关系。$\blacksquare$
+
+**诱导公式**：全部由单位圆的对称性得出——
+
+- $-\alpha$ 的终边与 α 的终边关于 x 轴对称，纵坐标变号：$\sin(-\alpha)=-\sin\alpha$、$\cos(-\alpha)=\cos\alpha$；
+- $\pi+\alpha$ 的终边与 α 关于原点对称，横纵坐标都变号；
+- $\pi-\alpha$ 先取 $-\alpha$ 再加 π，叠加两条对称性；
+- $\frac{\pi}{2}-\alpha$ 的终边与 α 关于直线 $y=x$ 对称，横纵坐标互换；$\frac{\pi}{2}+\alpha=\pi-(\frac{\pi}{2}-\alpha)$ 再叠加一次 π−β 的对称性，故两组函数名均「奇变」。
+
+每条等式两边再按商数关系相除即得 tan 列。$\blacksquare$
+
+## 典例精析
+
+**例 1**（化简）求 $\dfrac{\sin(\pi-\alpha)\cos(\pi+\alpha)}{\tan(\pi/2+\alpha)}$。
+
+分子：$\sin(\pi-\alpha)=\sin\alpha$、$\cos(\pi+\alpha)=-\cos\alpha$；分母：$\tan(\frac{\pi}{2}+\alpha)=-\frac{1}{\tan\alpha}$。原式：
+
+$$\frac{\sin\alpha\cdot(-\cos\alpha)}{-1/\tan\alpha}=\sin\alpha\cos\alpha\cdot\tan\alpha=\sin^2\alpha$$
+
+**例 2**（给值求值）已知 $\sin\alpha=\frac{3}{5}$，$\alpha\in(\frac{\pi}{2},\pi)$，求 $\tan\alpha$。
+
+第二象限 $\cos\alpha<0$：
+
+$$\cos\alpha=-\sqrt{1-\sin^2\alpha}=-\sqrt{1-\frac{9}{25}}=-\frac{4}{5}$$
+
+$$\tan\alpha=\frac{\sin\alpha}{\cos\alpha}=\frac{3/5}{-4/5}=-\frac{3}{4}$$
+
+## 对比
+
+| 记忆维度 | 偶（不变名） | 奇（变名） |
+| --- | --- | --- |
+| 形式 | $2k\pi\pm\alpha$、$\pi\pm\alpha$ | $\frac{\pi}{2}\pm\alpha$、$\frac{3\pi}{2}\pm\alpha$ |
+| 函数名 | sin、cos、tan 保持 | 正余互换（tan 变 $1/\tan$） |
+| 符号 | 把 α 当锐角，看结果角象限 | 同左 |

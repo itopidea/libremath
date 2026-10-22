@@ -1,0 +1,21 @@
+<svg viewBox="0 0 300 220" width="300" height="220" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="92除以30的竖式：商3写在个位，30乘3得90，余2，余数比除数小">
+  <title>92÷30 的竖式</title>
+  <g stroke="#374151" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M100 52 H232" />
+    <path d="M100 52 V150" />
+    <path d="M100 52 q-6 0 -6 8" />
+    <line x1="112" y1="140" x2="196" y2="140" />
+  </g>
+  <g fill="#111827" font-size="28" text-anchor="middle">
+    <text x="55" y="100">3</text><text x="88" y="100">0</text>
+    <text x="130" y="100">9</text><text x="163" y="100">2</text>
+    <text x="163" y="48">3</text>
+    <text x="130" y="132">9</text><text x="163" y="132">0</text>
+    <text x="163" y="172">2</text>
+  </g>
+  <g fill="#6b7280" font-size="15" text-anchor="start">
+    <text x="182" y="43">← 商写在个位</text>
+    <text x="205" y="132">← 30×3</text>
+    <text x="182" y="172">← 余数 2＜30</text>
+  </g>
+</svg>

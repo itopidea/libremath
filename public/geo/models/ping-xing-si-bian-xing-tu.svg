@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="平行四边形ABCD：底为a，从D向底边作垂线，垂线段h就是高">
+  <title>平行四边形 ABCD 的底 a 与高 h</title>
+  <polygon points="50,155 210,155 250,55 90,55" fill="#eff6ff" stroke="#374151" stroke-width="2" />
+  <line x1="90" y1="55" x2="90" y2="155" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M90 145 h10 v10" fill="none" stroke="#dc2626" stroke-width="1.5" />
+  <g fill="#111827" font-size="17">
+    <text x="36" y="174">A</text><text x="214" y="174">B</text>
+    <text x="256" y="50">C</text><text x="76" y="46">D</text>
+  </g>
+  <g fill="#dc2626" font-size="17">
+    <text x="126" y="177">a</text>
+    <text x="96" y="110">h</text>
+  </g>
+</svg>

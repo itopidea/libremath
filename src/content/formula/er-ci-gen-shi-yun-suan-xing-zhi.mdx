@@ -1,0 +1,76 @@
+---
+title: 二次根式运算性质
+slug: er-ci-gen-shi-yun-suan-xing-zhi
+aliases: [二次根式化简, 根式运算]
+summary: '$\sqrt{ab}=\sqrt{a}\cdot\sqrt{b}$、$\sqrt{a^2}=\lvert a\rvert$、$(\sqrt{a})^2=a$ 等二次根式性质的速查与推导。'
+tags: [初中, 八年级, 二次根式, 运算]
+grade: 8
+term: 下
+concepts: [二次根式运算性质]
+prerequisites:
+  - 被开方数非负：$\sqrt{a}$ 有意义要求 $a\ge 0$
+  - 乘除性质中除法要求分母（除式）不为 0
+pitfalls:
+  - '$\sqrt{a^2}=\lvert a\rvert$ 不是 a：a 为负时要取绝对值，如 $\sqrt{(-3)^2}=3$'
+  - '$\sqrt{a+b}$ 一般不等于 $\sqrt{a}+\sqrt{b}$：根号对和差不能随便分配（仅 $a=0$ 或 $b=0$ 等特殊情形相等）'
+  - 化简要把被开方数中能开尽方的因式移到根号外，结果化为最简二次根式
+examples:
+  positive:
+    - '$\sqrt{12}=\sqrt{4\times 3}=2\sqrt{3}$；$\sqrt{50}\times\sqrt{2}=\sqrt{100}=10$'
+    - '$\sqrt{27}-\sqrt{12}=3\sqrt{3}-2\sqrt{3}=\sqrt{3}$（先化简再合并同类二次根式）'
+  negative:
+    - '$\sqrt{9+16}=\sqrt{9}+\sqrt{16}=7$——错，左边 $=\sqrt{25}=5$'
+    - '$\sqrt{(-4)^2}=-4$——应为 $\lvert-4\rvert=4$，二次根式结果非负'
+faq:
+  - q: 最简二次根式的标准是什么？
+    a: 被开方数不含能开尽方的因式、不含分母、分母中不含根号。如 $\sqrt{8}=2\sqrt{2}$、$\frac{1}{\sqrt{2}}=\frac{\sqrt{2}}{2}$。
+  - q: 分母有理化怎么做？
+    a: 分子分母同乘分母的有理化因式：$\frac{1}{\sqrt{3}}=\frac{\sqrt{3}}{\sqrt{3}\times\sqrt{3}}=\frac{\sqrt{3}}{3}$，利用 $(\sqrt{a})^2=a$ 消去分母的根号。
+  - q: $\sqrt{a^2}$ 与 $(\sqrt{a})^2$ 有什么区别？
+    a: $(\sqrt{a})^2=a$ 要求 $a\ge 0$（先开方再平方）；$\sqrt{a^2}=\lvert a\rvert$ 对任意实数成立（先平方再开方，结果非负）。条件不同，不能混用。
+related: [勾股定理]
+curriculum: [数与代数·数与式]
+evidence:
+  - 人教版（2024 审定）八年级下册 第十九章《二次根式》（2026 春起使用）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-12
+---
+
+## 定义
+
+**基本性质**（$a\ge 0$，$b\ge 0$）：
+
+$$\sqrt{ab}=\sqrt{a}\cdot\sqrt{b} \qquad \sqrt{\frac{a}{b}}=\frac{\sqrt{a}}{\sqrt{b}}\ (b>0) \qquad (\sqrt{a})^2=a \qquad \sqrt{a^2}=\lvert a\rvert$$
+
+**化简结果**：最简二次根式——被开方数无开尽方因式、无分母。
+
+## 推导
+
+**乘法性质**：$(\sqrt{a}\cdot\sqrt{b})^2=(\sqrt{a})^2\cdot(\sqrt{b})^2=ab$，且 $\sqrt{a}\cdot\sqrt{b}\ge 0$，而 $\sqrt{ab}$ 是非负数 ab 的算术平方根，由算术平方根的唯一性得两者相等。$\blacksquare$
+
+**$\sqrt{a^2}=\lvert a\rvert$**：当 $a\ge 0$ 时 $\sqrt{a^2}=a$；当 $a<0$ 时 $\sqrt{a^2}>0$ 而 $a<0$，只能等于 $-a=\lvert a\rvert$。本质是「平方再开方」要把结果拉回非负。$\blacksquare$
+
+**$(\sqrt{a})^2=a$**：算术平方根的定义直接给出（$a\ge 0$）。$\blacksquare$
+
+## 典例精析
+
+**例 1**（化简）化简 $\sqrt{48}$ 与 $\sqrt{\dfrac{2}{3}}$。
+
+$$\sqrt{48}=\sqrt{16\times 3}=4\sqrt{3} \qquad \sqrt{\frac{2}{3}}=\frac{\sqrt{2}}{\sqrt{3}}=\frac{\sqrt{6}}{3}$$
+
+**例 2**（混合运算）计算 $\left(\sqrt{5}+2\right)\left(\sqrt{5}-2\right)$。
+
+用平方差公式：
+
+$$=(\sqrt{5})^2-2^2=5-4=1$$
+
+## 对比
+
+| 式子 | 条件 | 结果 |
+| --- | --- | --- |
+| $(\sqrt{a})^2$ | $a\ge 0$ | $a$ |
+| $\sqrt{a^2}$ | a 任意 | $\lvert a\rvert$ |
+| $\sqrt{ab}$ | $a,b\ge 0$ | $\sqrt{a}\sqrt{b}$ |
+| $\sqrt{a+b}$ | — | 不能拆成 $\sqrt{a}+\sqrt{b}$ |

@@ -1,0 +1,91 @@
+---
+title: 权方和不等式
+slug: quan-fang-he-bu-deng-shi
+aliases: [权方和, Engel 不等式, 柯西不等式分式形态]
+summary: '权方和不等式 $\frac{x^2}{m}+\frac{y^2}{n}\ge\frac{(x+y)^2}{m+n}$ 是柯西的分式形态，等号当 $\frac{x}{m}=\frac{y}{n}$ 时取得；分式求和最值一步到位。'
+tags: [高中, 高二, 权方和不等式, 强基计划, 竞赛拓展]
+grade: 11
+term: 上
+concepts: [权方和不等式, 柯西不等式, 基本不等式]
+prerequisites:
+  - '分母必须为正数：$m>0$、$n>0$，否则放缩方向不能保证'
+  - '本页只讲二维形态；分子的幂次恰比分母高一次（$x^2$ 对一次分母）'
+  - '取等后必须回代约束验证，分式相等要在可行范围内'
+pitfalls:
+  - 分母为负或为零时直接套用，放缩方向反转或式子无意义
+  - 分子写成一次、分母也写成一次，幂次不匹配，不是权方和
+  - 记反等号条件，写成 $\frac{x}{y}=\frac{m}{n}$，正确为 $\frac{x}{m}=\frac{y}{n}$
+  - 三项以上擅自推广为同样形式，三维形态分母相加规则相同但需重新核对幂次
+examples:
+  positive:
+    - '$\frac{3^2}{2}+\frac{5^2}{3}\ge\frac{8^2}{5}=12.8$，等号当 $\frac32=\frac53$ 不成立，故实际严格大于'
+    - '正数 $x,y$ 满足 $x^2+3xy+4y^2=7$，写成权方和形态一步得 $x+2y\le2\sqrt2$，等号当 $x=2y$'
+  negative:
+    - '$\frac{x^2}{-1}+\frac{y^2}{2}\ge\frac{(x+y)^2}{1}$ 是错的，分母为负不能套权方和'
+faq:
+  - q: 权方和不等式的名字怎么来的？
+    a: '一般形态 $\sum\frac{x_i^{m+1}}{y_i^m}\ge\frac{(\sum x_i)^{m+1}}{(\sum y_i)^m}$ 中，分子幂次比分母「权」一次，中文形象地称为权方和；二维 $m=1$ 就是本页公式。'
+  - q: 考试可以直接用吗？
+    a: '高考中它不是教材黑体定理，解答题建议先写一行由柯西不等式推出；选择题、填空题可直接使用，强基与竞赛中可直接引用。'
+  - q: 和柯西选哪个？
+    a: '目标式是「两个分式相加求最值」用权方和最顺手；目标式是「线性式」配平方和用柯西。两者本质相同。'
+related: [柯西不等式, 基本不等式, 条件最值]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第二册 第六章《平面向量及其应用》（柯西不等式的向量依据）
+  - 本结论为柯西不等式的等价变形，属强基计划与数学竞赛拓展内容
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-02
+---
+
+## 定义
+
+**权方和不等式（二维形态）**：对任意实数 $x,y$ 和正数 $m,n$，
+
+$$\frac{x^2}{m}+\frac{y^2}{n}\ge\frac{(x+y)^2}{m+n}$$
+
+等号当且仅当 $\dfrac{x}{m}=\dfrac{y}{n}$ 时成立。
+
+三维形态同理：当 $m,n,p>0$ 时，
+
+$$\frac{x^2}{m}+\frac{y^2}{n}+\frac{z^2}{p}\ge\frac{(x+y+z)^2}{m+n+p}$$
+
+## 推导
+
+它是柯西不等式的直接变形。由柯西：
+
+$$\left(\frac{x^2}{m}+\frac{y^2}{n}\right)(m+n)=\left[\left(\frac{x}{\sqrt m}\right)^2+\left(\frac{y}{\sqrt n}\right)^2\right]\left[(\sqrt m)^2+(\sqrt n)^2\right]\ge(x+y)^2$$
+
+两边除以正数 $m+n$：
+
+$$\frac{x^2}{m}+\frac{y^2}{n}\ge\frac{(x+y)^2}{m+n}$$
+
+等号当两组成比例 $\dfrac{x/\sqrt m}{\sqrt m}=\dfrac{y/\sqrt n}{\sqrt n}$，即 $\dfrac{x}{m}=\dfrac{y}{n}$。$\blacksquare$
+
+## 典例精析
+
+**例 1**：已知正数 $x,y$ 满足 $x^2+3xy+4y^2=7$，求 $x+2y$ 的最大值。
+
+配方 $7=\left(x+\frac{3y}{2}\right)^2+\frac{7y^2}{4}$，改写成分子二次、分母一次的形式：
+
+$$7=\frac{\left(x+\frac{3y}{2}\right)^2}{1}+\frac{\left(\frac y2\right)^2}{\frac17}\ge\frac{\left(x+\frac{3y}{2}+\frac y2\right)^2}{1+\frac17}=\frac{(x+2y)^2}{\frac87}$$
+
+故 $(x+2y)^2\le 8$，$x+2y\le 2\sqrt2$。等号当 $\dfrac{x+\frac{3y}{2}}1=\dfrac{\frac y2}{\frac17}$，即 $x=2y$。
+
+**例 2**：已知正数 $a,b$ 满足 $a+b=1$，求 $\dfrac1a+\dfrac4b$ 的最小值。
+
+把分子补成平方：
+
+$$\frac1a+\frac4b=\frac{1^2}{a}+\frac{2^2}{b}\ge\frac{(1+2)^2}{a+b}=9$$
+
+等号当 $\dfrac1a=\dfrac2b$，即 $b=2a$，结合 $a+b=1$ 得 $a=\dfrac13$，$b=\dfrac23$，最小值为 $9$。
+
+## 对比
+
+| 工具 | 形式特征 | 等号条件 | 适用信号 |
+| --- | --- | --- | --- |
+| 权方和 | 平方除以正数分母相加 | $\frac{x}{m}=\frac{y}{n}$ | 分式求和、分子凑目标和 |
+| 柯西 | 两组平方和相乘 | $ad=bc$ | 线性目标＋平方和约束 |
+| 基本不等式 | 和与积互化 | $a=b$ | 和定积大、积定和小 |

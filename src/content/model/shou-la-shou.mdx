@@ -1,0 +1,90 @@
+---
+title: '手拉手模型：共顶点旋转出全等'
+slug: shou-la-shou
+aliases: [共顶点旋转模型, 手拉手全等]
+summary: '手拉手模型指两个等边三角形（或等腰三角形）共顶点放置，连接两对拉手线必得一组旋转全等，拉手线等长且夹角等于旋转角，是旋转全等的标志性图形。'
+tags: [数学模型, 几何模型, 全等, 旋转]
+grade: 9
+term: 上
+concepts: [旋转的性质, 全等三角形的判定, 等腰三角形的性质与判定]
+prerequisites:
+  - '两个三角形必须有公共顶点，且绕该顶点旋转后能重合（边边成对相等）'
+  - '拉手线必须按「同一旋转方向」连接，接错对象全等不成立'
+priorConcepts: [旋转的性质, 全等三角形的判定]
+curriculum: [图形与几何·图形的变化]
+pitfalls:
+  - '拉手线连错：$AE$ 与 $DC$ 才是同向拉手线，连成 $AC$、$DE$ 就得不出全等'
+  - '只证边等不证角等：拉手线的夹角等于旋转角，这一结论常被漏写而被扣分'
+  - '共线条件误用：$A$、$B$、$C$ 共线是图示特例，模型本身只要求共顶点，不要求共线'
+examples:
+  positive:
+    - '等边 $\triangle ABD$ 与等边 $\triangle CBE$ 共顶点 $B$，则 $\triangle ABE \cong \triangle DBC$（SAS），$AE=DC$'
+  negative:
+    - '只凭「两个等边三角形摆在一起」就连接 $AD$、$CE$ 宣称相等：它们不是同向拉手线，一般不相等'
+faq:
+  - q: '为什么叫手拉手？'
+    a: '两个三角形像两个人，共用顶点 $B$ 是「身体」，向外伸出的两对对应顶点连线 $AE$、$DC$ 像拉起来的两只手，形象好记。'
+  - q: '全等用什么判定？'
+    a: 'SAS：$BA=BD$、$BE=BC$，夹角 $\angle ABE=\angle DBC$（都等于旋转角加上公共部分 $\angle DBE$）。'
+  - q: '拉手线的夹角怎么求？'
+    a: '等于旋转角。等边三角形情形旋转角为 $60°$，所以 $AE$ 与 $DC$ 的夹角恒为 $60°$，与 $D$、$E$ 的位置无关。'
+  - q: '只能是等边三角形吗？'
+    a: '推广版是顶角相同的等腰三角形（等腰直角、顶角 $120°$ 等），全等照样成立；再推广为相似三角形即得旋转相似模型。'
+related: [全等三角形的判定, 旋转的性质, 半角模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十八章《旋转》（2026 秋起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '两个等边三角形 $\triangle ABD$ 与 $\triangle CBE$ 共顶点 $B$，连接同向拉手线 $AE$ 与 $DC$，构成旋转全等结构。'
+standard_form: '等边 $\triangle ABD$ 与等边 $\triangle CBE$ 共顶点 $B$，则 $\triangle ABE \cong \triangle DBC$，$AE=DC$，且 $AE$ 与 $DC$ 的夹角为 $60°$。'
+solve_strategy:
+  - '找共顶点：确认两个等边（或等腰）三角形的公共顶点 $B$'
+  - '辨拉手线：按同一旋转方向连接对应顶点，得到 $AE$ 与 $DC$'
+  - '证全等：SAS，夹角由「旋转角 + 公共角」拼出相等'
+  - '用结论：拉手线等长、夹角等于旋转角，常配合求角度或证垂直'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+等边 $\triangle ABD$ 与等边 $\triangle CBE$ 共用顶点 $B$（图中 $A$、$B$、$C$ 恰好共线）。从 $B$ 看出去，$A$ 的对应点是 $D$，$E$ 的对应点是 $C$，连接两对「拉手线」$AE$ 与 $DC$，全等关系立刻浮现。
+
+<GeoFigure slug="shou-la-shou" caption="等边△ABD 与等边△CBE 共顶点 B，拉手线 AE 与 DC" />
+
+## 核心结论与推导
+
+**结论**：$\triangle ABE \cong \triangle DBC$，从而 $AE=DC$，且直线 $AE$ 与 $DC$ 的夹角等于旋转角 $60°$。
+
+**证明**：$BA=BD$，$BE=BC$（等边三角形的边）。又
+
+$$\angle ABE=\angle ABD+\angle DBE=60°+\angle DBE=\angle EBC+\angle DBE=\angle DBC,$$
+
+故 $\triangle ABE \cong \triangle DBC$（SAS），$AE=DC$。$\blacksquare$
+
+夹角结论：全等意味着把 $\triangle ABE$ 绕 $B$ 旋转 $60°$ 得到 $\triangle DBC$，对应直线 $AE$ 与 $DC$ 的夹角即旋转角 $60°$。
+
+## 典例精析
+
+**例**：如图配置，$\triangle ABD$、$\triangle CBE$ 均为等边三角形，$AE$ 与 $DC$ 交于点 $O$。求证：点 $B$ 到直线 $AE$、$DC$ 的距离相等（这也等价于 $OB$ 平分 $\angle AOC$）。
+
+**证**：由 $\triangle ABE \cong \triangle DBC$ 知 $AE=DC$，且两三角形面积相等。以 $AE$、$DC$ 为底，设 $B$ 到两直线的距离分别为 $h_1$、$h_2$，则 $\frac{1}{2} \cdot AE \cdot h_1=S_{\triangle ABE}=S_{\triangle DBC}=\frac{1}{2} \cdot DC \cdot h_2$，由 $AE=DC$ 得 $h_1=h_2$。$\blacksquare$
+
+「全等 → 面积等 → 底等 → 高等」是手拉手模型最常用的推论链。
+
+## 常见变式
+
+1. **等腰直角版**：两个等腰直角三角形共直角顶点，拉手线垂直且相等（旋转角 $90°$）。
+2. **正方形版**：两个正方形共顶点，拉手线相等且夹角 $90°$。
+3. **旋转相似版**：把「等边」放宽为「相似」，拉手线之比等于相似比，升级为旋转相似模型。
+
+## 对比与联系
+
+| 模型 | 变换 | 核心结论 |
+| --- | --- | --- |
+| 手拉手模型 | 旋转（等边/等腰） | 拉手线等长，夹角为旋转角 |
+| 半角模型 | 旋转 $90°$ 补形 | $EF=BE+DF$ |
+| 旋转相似模型 | 旋转 + 放缩 | 拉手线成比例 |

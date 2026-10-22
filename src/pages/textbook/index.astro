@@ -1,0 +1,459 @@
+---
+/**
+ * 教材同步入口：版本优先。
+ * 用户先选教材版本，再进版本页选册次；未开始版本只登记不生成死链。
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { getTextbookStatusMap } from '~/utils/collections';
+import {
+  editionHref,
+  editionStats,
+  getEditions,
+  getEditionRevisions,
+  volumeHref,
+  volumeStats,
+  volumeTitle,
+} from '~/utils/textbook-map.mjs';
+
+const statusMap = await getTextbookStatusMap();
+
+const editions = getEditions()
+  .filter((edition) => edition.slug)
+  .map((edition) => {
+    const revisions = getEditionRevisions(edition.slug).map((group) => ({
+      ...group,
+      volumes: group.volumes.map((volume) => ({
+        ...volume,
+        stats: volumeStats(volume, statusMap),
+      })),
+    }));
+    return {
+      ...edition,
+      stats: editionStats(edition.slug, statusMap),
+      revisions,
+    };
+  });
+
+const active = editions.filter((edition) => edition.stats.volumes > 0);
+const inactive = editions.filter((edition) => edition.stats.volumes === 0);
+
+function statusOf(stats: { total: number; published: number; review: number; draft: number }) {
+  if (stats.total > 0 && stats.published === stats.total) return { label: '已上线', tone: 'live' };
+  if (stats.published > 0) return { label: '部分上线', tone: 'partial' };
+  if (stats.review > 0) return { label: '审校中', tone: 'progress' };
+  if (stats.draft > 0) return { label: '整理中', tone: 'progress' };
+  return { label: '目录已录入', tone: 'catalog' };
+}
+
+function percentOf(stats: { total: number; published: number }) {
+  return stats.total ? Math.round((stats.published / stats.total) * 100) : 0;
+}
+---
+
+<BaseLayout
+  title="教材同步"
+  description="按教材版本与册次组织的 K12 数学同步目录：人教版、人教A版、北师大版，章节页与概念页互相打通。"
+>
+  <article class="textbook-hub">
+    <Breadcrumbs items={[{ name: '首页', href: '/' }, { name: '教材同步' }]} />
+
+    <header class="hub-head">
+      <p class="eyebrow">教材同步</p>
+      <h1 data-pagefind-weight="9">按你的课本，顺着章节学</h1>
+      <p class="lead">
+        先选教材版本，再按册次进入章节目录。概念、定理与公式页跨版本共用；在概念页里会标出它在你所选版本中的位置。
+      </p>
+    </header>
+
+    <section class="my-edition" data-my-edition hidden aria-live="polite">
+      <span class="my-edition-label">我的教材</span>
+      <a data-my-edition-link href="/textbook/">查看目录 →</a>
+      <button type="button" class="text-button" data-clear-edition>更换</button>
+      <span class="my-edition-hint">只保存在本机浏览器</span>
+    </section>
+
+    <section class="edition-list" aria-label="已收录教材版本">
+      {
+        active.map((edition) => {
+          const status = statusOf(edition.stats);
+          return (
+            <article
+              class="edition-card"
+              data-edition={edition.slug}
+              data-edition-name={edition.id}
+            >
+              <header class="edition-head">
+                <div>
+                  <h2>
+                    <a href={editionHref(edition.slug)}>{edition.id}</a>
+                  </h2>
+                  <p class="edition-meta">
+                    {edition.publisher}
+                    {edition.regions?.length ? ` · ${edition.regions.join('、')}` : ''}
+                  </p>
+                </div>
+                <span class:list={['status-badge', `is-${status.tone}`]}>{status.label}</span>
+              </header>
+
+              <div class="coverage">
+                <div class="coverage-bar" aria-hidden="true">
+                  <span style={`width:${percentOf(edition.stats)}%`}></span>
+                </div>
+                <p class="coverage-text">
+                  {edition.stats.volumes} 册 · {edition.stats.total} 章 · 已上线{' '}
+                  {edition.stats.published} 章
+                  {edition.stats.review > 0 && ` · 审校中 ${edition.stats.review} 章`}
+                  {edition.stats.draft > 0 && ` · 整理中 ${edition.stats.draft} 章`}
+                </p>
+              </div>
+
+              <ul class="revision-list">
+                {edition.revisions.map((group) => (
+                  <li>
+                    <span class="revision-label">
+                      {group.label}
+                      <span class="stage-label">{group.stage}</span>
+                    </span>
+                    <span class="revision-volumes">
+                      {group.volumes.map((volume, index) => (
+                        <span>
+                          {index > 0 && ' · '}
+                          <a href={volumeHref(volume)}>{volumeTitle(volume)}</a>
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="edition-actions">
+                <a class="primary-link" href={editionHref(edition.slug)}>
+                  进入 {edition.id} 目录 →
+                </a>
+                <button
+                  type="button"
+                  class="set-edition"
+                  data-set-edition={edition.slug}
+                  aria-pressed="false"
+                >
+                  设为我的教材
+                </button>
+              </div>
+            </article>
+          );
+        })
+      }
+    </section>
+
+    {
+      inactive.length > 0 && (
+        <details class="other-editions">
+          <summary>其他版本（{inactive.length}）· 尚未开始</summary>
+          <p>
+            以下版本已在版本字典中登记，但本站尚未整理章节。使用该版本的老师可以直接从教材目录认领。
+          </p>
+          <ul>
+            {inactive.map((edition) => (
+              <li>
+                <strong>{edition.id}</strong>
+                {edition.publisher ? ` · ${edition.publisher}` : ''}
+                {edition.regions?.length ? ` · ${edition.regions.join('、')}` : ''}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  const STORAGE_KEY = 'lm-textbook-edition';
+  const banner = document.querySelector<HTMLElement>('[data-my-edition]');
+  const bannerLink = document.querySelector<HTMLAnchorElement>('[data-my-edition-link]');
+  const clearButton = document.querySelector<HTMLButtonElement>('[data-clear-edition]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-edition]'));
+  const setButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-set-edition]'));
+
+  const render = () => {
+    let saved = '';
+    try {
+      saved = localStorage.getItem(STORAGE_KEY) ?? '';
+    } catch {
+      saved = '';
+    }
+    const card = cards.find((item) => item.dataset.edition === saved);
+    if (banner) banner.hidden = !card;
+    if (card && bannerLink) {
+      bannerLink.href = `/textbook/edition/${card.dataset.edition}/`;
+      bannerLink.textContent = `${card.dataset.editionName} · 查看目录 →`;
+    }
+    setButtons.forEach((button) => {
+      const active = button.dataset.setEdition === saved;
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '已设为我的教材' : '设为我的教材';
+    });
+  };
+
+  setButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, button.dataset.setEdition ?? '');
+      } catch {
+        return;
+      }
+      render();
+    });
+  });
+
+  clearButton?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      return;
+    }
+    render();
+  });
+
+  render();
+</script>
+
+<style>
+  .textbook-hub {
+    max-width: 860px;
+    margin: 0.5rem auto;
+  }
+  .hub-head {
+    margin-bottom: 1.5rem;
+  }
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    background: var(--color-card-soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+  .hub-head h1 {
+    font-size: 1.8rem;
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+  }
+  .lead {
+    margin: 0;
+    color: #6b7280;
+    line-height: 1.85;
+    font-size: 1rem;
+  }
+  .my-edition {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 0 0 1.2rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--color-brand);
+    border-radius: 9px;
+    background: var(--color-card-soft);
+  }
+  .my-edition-label {
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+  .my-edition a {
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .text-button {
+    font: inherit;
+    font-size: 0.8rem;
+    color: #6b7280;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .my-edition-hint {
+    margin-left: auto;
+    font-size: 0.74rem;
+    color: #9aa1aa;
+  }
+  .edition-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .edition-card {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem 1.1rem;
+    background: var(--lm-surface);
+  }
+  .edition-card:hover {
+    border-color: var(--color-brand);
+  }
+  .edition-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.7rem;
+  }
+  .edition-head h2 {
+    font-size: 1.18rem;
+    margin: 0 0 0.15rem;
+  }
+  .edition-head h2 a {
+    color: var(--lm-text);
+  }
+  .edition-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #6b7280;
+  }
+  .status-badge {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.12rem 0.55rem;
+    white-space: nowrap;
+  }
+  .status-badge.is-live {
+    color: #246b43;
+    background: color-mix(in srgb, #2f9e5f 14%, var(--lm-surface));
+    border-color: color-mix(in srgb, #2f9e5f 35%, var(--lm-surface));
+  }
+  .status-badge.is-partial,
+  .status-badge.is-progress {
+    color: #8a5a00;
+    background: color-mix(in srgb, #d99a1f 15%, var(--lm-surface));
+    border-color: color-mix(in srgb, #d99a1f 38%, var(--lm-surface));
+  }
+  .status-badge.is-catalog {
+    color: #6b7280;
+    background: var(--color-card-soft);
+    border-color: var(--color-neutral-border);
+  }
+  .coverage {
+    margin-bottom: 0.8rem;
+  }
+  .coverage-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--color-card-soft);
+    overflow: hidden;
+  }
+  .coverage-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-brand);
+  }
+  .coverage-text {
+    margin: 0.35rem 0 0;
+    font-size: 0.78rem;
+    color: #9aa1aa;
+  }
+  .revision-list {
+    list-style: none;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+  }
+  .revision-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .revision-label {
+    flex: 0 0 auto;
+    font-size: 0.76rem;
+    color: #6b7280;
+    background: var(--color-card-soft);
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+  }
+  .stage-label {
+    margin-left: 0.3rem;
+    color: #9aa1aa;
+  }
+  .revision-volumes {
+    color: #6b7280;
+  }
+  .revision-volumes a {
+    color: var(--color-brand);
+  }
+  .edition-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .primary-link {
+    display: inline-block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--color-brand);
+    border-radius: 7px;
+    padding: 0.4rem 0.8rem;
+  }
+  .primary-link:hover {
+    text-decoration: none;
+    filter: brightness(1.05);
+  }
+  .set-edition {
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--color-brand);
+    background: transparent;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    cursor: pointer;
+  }
+  .set-edition[aria-pressed='true'] {
+    border-color: var(--color-brand);
+    background: var(--color-card-soft);
+  }
+  .other-editions {
+    margin-top: 1.6rem;
+    font-size: 0.88rem;
+    color: #6b7280;
+  }
+  .other-editions summary {
+    cursor: pointer;
+    color: #4b5563;
+  }
+  .other-editions p {
+    margin: 0.6rem 0;
+    line-height: 1.75;
+  }
+  .other-editions ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    line-height: 1.9;
+  }
+  @media (max-width: 560px) {
+    .hub-head h1 {
+      font-size: 1.5rem;
+    }
+    .my-edition-hint {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+    .edition-head {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+  }
+</style>

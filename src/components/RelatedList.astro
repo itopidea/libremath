@@ -1,0 +1,46 @@
+---
+/**
+ * 相关页面链接（前置知识见 LearningPrereq 模块）。
+ * 链接由路由文件解析后传入（已建页面为链接；未建概念不展示，杜绝死链与「待补充」占位）。
+ */
+export interface RelatedLink {
+  label: string;
+  href?: string;
+}
+interface Props {
+  items: RelatedLink[];
+}
+const { items: rawItems } = Astro.props;
+// 未建页面的词条不渲染，待对应概念页建成后自动出现在列表中
+const items = rawItems.filter((link) => link.href);
+---
+
+{
+  items.length > 0 && (
+    <section class="related-list" aria-labelledby="related-title">
+      <h2 id="related-title">相关页面</h2>
+      <ul>
+        {items.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .related-list {
+    margin: 2rem 0;
+    font-size: 0.95rem;
+  }
+  .related-list h2 {
+    font-size: 1.05rem;
+    margin: 0.8rem 0 0.3rem;
+  }
+  .related-list ul {
+    margin: 0;
+    padding-left: 1.4em;
+  }
+</style>

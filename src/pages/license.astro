@@ -1,0 +1,33 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="许可说明"
+  description="libremath 内容采用 CC BY 4.0 许可，代码采用 MIT 许可。"
+>
+  <article class="prose license-page">
+    <Breadcrumbs
+      items={[{ name: '首页', href: '/' }, { name: '许可说明' }]}
+    />
+    <h1>许可说明</h1>
+
+    <h2>站点内容：CC BY 4.0</h2>
+    <p>
+      libremath 的知识页正文与结构化内容（frontmatter 数据）采用
+      <a
+        href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans"
+        target="_blank"
+        rel="noopener noreferrer">知识共享署名 4.0 国际许可协议（CC BY 4.0）</a
+      >。你可以自由地共享与改编，但必须注明出处并链接回原页面。
+    </p>
+    <p>AI 检索与训练语料使用同样适用 CC BY 4.0 的署名要求；对外授权训练数据集另立商业条款。</p>
+
+    <h2>站点代码：MIT</h2>
+    <p>本站源代码（组件、构建脚本、样式与数据模型）采用 MIT 许可，使用时须保留版权声明。</p>
+
+    <h2>引用规范</h2>
+    <p>教材内容的引用以「出版社版本（审定年份）年级册 章节」注明；史料引用注明版本与出处。教材与教辅原文不得抄袭。</p>
+  </article>
+</BaseLayout>

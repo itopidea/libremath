@@ -1,0 +1,309 @@
+---
+/** 分类索引页：/{type}/ 按年级分组列出该类型全部可见条目，支持学段/年级筛选 */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import {
+  getAllEntries,
+  COLLECTION_LABELS,
+  type CollectionType,
+} from '~/utils/collections';
+import { GRADE_STAGES, gradeMeta, sortForLearning } from '~/utils/grades';
+
+interface Props {
+  type: CollectionType;
+}
+
+interface IndexEntry {
+  id: string;
+  data: {
+    title: string;
+    summary: string;
+    grade?: number;
+    term?: '上' | '下';
+    textbook?: { unit: string }[];
+  };
+}
+
+const { type } = Astro.props;
+const all = await getAllEntries();
+const entries = sortForLearning(all[type] as unknown as IndexEntry[], type === 'textbook');
+const label = COLLECTION_LABELS[type];
+
+const grades = [...new Set(entries.map((entry) => entry.data.grade).filter((g): g is number => Boolean(g)))].sort(
+  (a, b) => a - b,
+);
+const stages = GRADE_STAGES.map((stage) => ({
+  label: stage.label,
+  grades: stage.grades.filter((grade) => grades.includes(grade)),
+})).filter((stage) => stage.grades.length > 0);
+
+const groups = grades.map((grade) => ({
+  grade,
+  label: gradeMeta(grade).label,
+  stage: gradeMeta(grade).stage,
+  items: entries.filter((entry) => entry.data.grade === grade),
+}));
+const ungraded = entries.filter((entry) => !entry.data.grade);
+---
+
+<BaseLayout
+  title={label}
+  description={`libremath「${label}」分类下的全部数学知识页面，可按学段与年级筛选。`}
+>
+  <article class="category-index">
+    <Breadcrumbs items={[{ name: '首页', href: '/' }, { name: label }]} />
+    <h1 data-pagefind-weight="8">{label}</h1>
+
+    {
+      entries.length === 0 ? (
+        <p class="empty">本分类内容正在建设中，敬请期待。</p>
+      ) : (
+        <div class="index-body">
+          {grades.length > 0 && (
+            <div class="filter-bar no-print" data-filter-bar>
+              <div class="filter-row">
+                <span class="filter-label">学段</span>
+                <div class="chips">
+                  <button class="chip is-active" type="button" data-stage="all" aria-pressed="true">全部</button>
+                  {stages.map((stage) => (
+                    <button class="chip" type="button" data-stage={stage.label} aria-pressed="false">
+                      {stage.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div class="filter-row">
+                <span class="filter-label">年级</span>
+                <div class="chips">
+                  <button class="chip is-active" type="button" data-grade="all" aria-pressed="true">全部</button>
+                  {grades.map((grade) => (
+                    <button class="chip" type="button" data-grade={String(grade)} aria-pressed="false">
+                      {gradeMeta(grade).label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p class="filter-result" data-result>共 {entries.length} 篇</p>
+            </div>
+          )}
+
+          {groups.map((group) => (
+            <section class="grade-group" data-group data-stage={group.stage}>
+              <h2 class="group-title">
+                {group.label}
+                <span class="group-count">{group.items.length}</span>
+              </h2>
+              <ul class="entry-list">
+                {group.items.map((entry) => (
+                  <li data-entry data-grade={group.grade} data-stage={group.stage}>
+                    <a href={`/${type}/${entry.id}`}>
+                      <span class="entry-title">{entry.data.title}</span>
+                      <span class="entry-summary">{entry.data.summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          {ungraded.length > 0 && (
+            <section class="grade-group" data-group data-stage="未标年级">
+              <h2 class="group-title">
+                未标年级
+                <span class="group-count">{ungraded.length}</span>
+              </h2>
+              <ul class="entry-list">
+                {ungraded.map((entry) => (
+                  <li data-entry data-grade="" data-stage="未标年级">
+                    <a href={`/${type}/${entry.id}`}>
+                      <span class="entry-title">{entry.data.title}</span>
+                      <span class="entry-summary">{entry.data.summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
+
+  if (bar) {
+    const stageButtons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-stage]'));
+    const gradeButtons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-grade]'));
+    const result = bar.querySelector<HTMLElement>('[data-result]');
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+    let stage = 'all';
+    let grade = 'all';
+
+    const apply = () => {
+      let visible = 0;
+      groups.forEach((group) => {
+        let count = 0;
+        group.querySelectorAll<HTMLElement>('[data-entry]').forEach((item) => {
+          const show =
+            (stage === 'all' || item.dataset.stage === stage) &&
+            (grade === 'all' || item.dataset.grade === grade);
+          item.hidden = !show;
+          if (show) count += 1;
+        });
+        group.hidden = count === 0;
+        visible += count;
+      });
+      if (result) result.textContent = `共 ${visible} 篇`;
+
+      const url = new URL(window.location.href);
+      if (stage === 'all') url.searchParams.delete('stage');
+      else url.searchParams.set('stage', stage);
+      if (grade === 'all') url.searchParams.delete('grade');
+      else url.searchParams.set('grade', grade);
+      history.replaceState(null, '', url);
+    };
+
+    const select = (buttons: HTMLButtonElement[], key: 'stage' | 'grade', value: string) => {
+      buttons.forEach((button) => {
+        const active = button.dataset[key] === value;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    stageButtons.forEach((button) =>
+      button.addEventListener('click', () => {
+        stage = button.dataset.stage ?? 'all';
+        select(stageButtons, 'stage', stage);
+        apply();
+      }),
+    );
+    gradeButtons.forEach((button) =>
+      button.addEventListener('click', () => {
+        grade = button.dataset.grade ?? 'all';
+        select(gradeButtons, 'grade', grade);
+        apply();
+      }),
+    );
+
+    const params = new URLSearchParams(window.location.search);
+    const initialGrade = params.get('grade');
+    const initialStage = params.get('stage');
+    if (initialGrade && gradeButtons.some((button) => button.dataset.grade === initialGrade)) {
+      grade = initialGrade;
+      select(gradeButtons, 'grade', grade);
+    }
+    if (initialStage && stageButtons.some((button) => button.dataset.stage === initialStage)) {
+      stage = initialStage;
+      select(stageButtons, 'stage', stage);
+    }
+    apply();
+  }
+</script>
+
+<style>
+  .category-index {
+    max-width: 760px;
+    margin: 0.5rem auto;
+  }
+  .category-index h1 {
+    font-size: 1.7rem;
+    margin: 0.2rem 0 1.2rem;
+  }
+  .empty {
+    color: #6b7280;
+  }
+  .filter-bar {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 10px;
+    background: var(--color-card-soft);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.8rem;
+  }
+  .filter-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+  .filter-label {
+    flex: 0 0 2.2rem;
+    font-size: 0.82rem;
+    color: #6b7280;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chip {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 999px;
+    background: var(--lm-surface);
+    color: var(--lm-text);
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--color-brand);
+  }
+  .chip.is-active {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .filter-result {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: #9aa1aa;
+  }
+  .grade-group {
+    margin-bottom: 1.8rem;
+  }
+  .group-title {
+    font-size: 1.1rem;
+    margin: 0 0 0.8rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .group-count {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #9aa1aa;
+  }
+  .entry-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .entry-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 0.75rem 1.1rem;
+    color: inherit;
+  }
+  .entry-list a:hover {
+    text-decoration: none;
+    border-color: var(--color-brand);
+  }
+  .entry-title {
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .entry-summary {
+    font-size: 0.92rem;
+    color: #6b7280;
+    line-height: 1.7;
+  }
+</style>

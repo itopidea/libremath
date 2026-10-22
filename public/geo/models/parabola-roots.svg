@@ -1,0 +1,17 @@
+<svg viewBox="0 0 420 240" width="420" height="240" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="抛物线y等于x方减3x加2与x轴交于1和2，判别式大于0时有两个实数根">
+  <title>求根公式与抛物线的两个交点</title>
+  <line x1="40" y1="170" x2="400" y2="170" stroke="#374151" stroke-width="1.8" />
+  <line x1="210" y1="220" x2="210" y2="30" stroke="#374151" stroke-width="1.8" />
+  <path d="M228 99 C240 125 255 155 270 170 C280 180 290 185 300 185 C310 185 320 180 330 170 C345 155 360 125 378 84" fill="none" stroke="#2563eb" stroke-width="2.6" />
+  <g fill="#dc2626">
+    <circle cx="270" cy="170" r="4.5" /><circle cx="330" cy="170" r="4.5" />
+  </g>
+  <g fill="#dc2626" font-size="14" text-anchor="middle">
+    <text x="270" y="192">x₁=1</text><text x="330" y="192">x₂=2</text>
+  </g>
+  <g fill="#6b7280" font-size="13">
+    <text x="60" y="64">Δ &gt; 0，两个交点</text>
+    <text x="252" y="216">顶点 (1.5, -0.25)</text>
+  </g>
+  <text x="60" y="40" fill="#2563eb" font-size="14">y = x² − 3x + 2</text>
+</svg>

@@ -1,0 +1,67 @@
+---
+/** 正例 / 反例对照（frontmatter.examples 唯一来源） */
+import { renderMath } from '~/utils/math-text.mjs';
+interface Props {
+  positive: string[];
+  negative: string[];
+}
+const { positive, negative } = Astro.props;
+---
+
+<section class="example-pair" aria-labelledby="example-title">
+  <h2 id="example-title">正例与反例</h2>
+  <div class="example-grid">
+    <div class="example-col example-positive">
+      <h3>✅ 正例</h3>
+      <ul>
+        {positive.map((item) => <li set:html={renderMath(item)} />)}
+      </ul>
+    </div>
+    <div class="example-col example-negative">
+      <h3>❌ 反例</h3>
+      <ul>
+        {negative.map((item) => <li set:html={renderMath(item)} />)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .example-pair {
+    margin: 2rem 0;
+  }
+  .example-pair > h2 {
+    font-size: 1.25rem;
+  }
+  .example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .example-col {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 0.5rem 1.1rem 0.9rem;
+  }
+  .example-col h3 {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+  }
+  .example-col ul {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+  .example-positive {
+    border-left: 4px solid #16a34a;
+    background: #f4fcf7;
+  }
+  .example-negative {
+    border-left: 4px solid var(--color-warn);
+    background: var(--color-warn-soft);
+  }
+  @media (max-width: 640px) {
+    .example-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

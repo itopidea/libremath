@@ -1,0 +1,236 @@
+---
+/**
+ * 学段核心知识关系图：按年级分列排布核心节点，边来自页面 frontmatter 的
+ * priorConcepts（经页面索引 + concepts.yaml 双索引解析）。
+ * 实线 = 同年级前置；虚线 = 跨年级衔接。纯 SVG 静态渲染，无 JS 依赖。
+ * 节点白名单见 src/data/stage-core.yaml。
+ */
+import { getAllEntries } from '~/utils/collections';
+import { loadConcepts } from '~/utils/resolve-links.mjs';
+import { loadStageCore } from '~/utils/stage-core.mjs';
+
+interface Props {
+  stage: string; // stage-core.yaml 的顶层键，如「小学」
+}
+const { stage } = Astro.props;
+
+// 名称（页面 title/alias 或 concepts.yaml name/alias）→ { href, grade, priorConcepts }
+const all = await getAllEntries();
+interface NodeInfo { href: string; grade?: number; priorConcepts: string[] }
+const nameIndex = new Map<string, NodeInfo>();
+const hrefs = new Set<string>();
+for (const [type, entries] of Object.entries(all)) {
+  for (const e of entries as any[]) {
+    const d = e.data ?? e;
+    const info: NodeInfo = {
+      href: `/${type}/${e.id}`,
+      grade: d.grade,
+      priorConcepts: d.priorConcepts ?? [],
+    };
+    hrefs.add(info.href);
+    nameIndex.set(d.title, info);
+    for (const alias of d.aliases ?? []) if (!nameIndex.has(alias)) nameIndex.set(alias, info);
+  }
+}
+for (const c of loadConcepts() as any[]) {
+  if (!c.slug || !c.type) continue;
+  const href = `/${c.type}/${c.slug}`;
+  if (!hrefs.has(href)) continue; // 概念页未建或不可见时不解析，避免死链
+  if (!nameIndex.has(c.name)) nameIndex.set(c.name, { href, priorConcepts: [] });
+  for (const alias of c.aliases ?? []) if (!nameIndex.has(alias)) nameIndex.set(alias, nameIndex.get(c.name)!);
+}
+// href → 页面信息（查前置用）
+const byHref = new Map<string, NodeInfo>();
+for (const info of nameIndex.values()) if (!byHref.has(info.href)) byHref.set(info.href, info);
+// 合并 concepts.yaml 的 prereq（知识图谱边数据；部分页面 frontmatter 未登记前置）
+for (const c of loadConcepts() as any[]) {
+  if (!c.slug || !c.type || !Array.isArray(c.prereq)) continue;
+  const info = byHref.get(`/${c.type}/${c.slug}`);
+  if (!info) continue;
+  info.priorConcepts = [...new Set([...info.priorConcepts, ...c.prereq])];
+}
+
+const gradeMap = (loadStageCore()[stage] ?? {}) as Record<
+  string,
+  { name: string; label: string }[]
+>;
+const grades = Object.keys(gradeMap).map(Number).sort((a, b) => a - b);
+
+interface Node { name: string; label: string; href: string; grade: number; col: number; row: number }
+const nodes: Node[] = [];
+for (const [col, g] of grades.entries()) {
+  for (const [row, item] of (gradeMap[g] ?? []).entries()) {
+    const info = nameIndex.get(item.name);
+    if (!info) {
+      console.warn(`[GradeNetwork] 核心节点「${item.name}」未解析到页面，已跳过`);
+      continue;
+    }
+    nodes.push({ name: item.name, label: item.label, href: info.href, grade: g, col, row });
+  }
+}
+const nodeByHref = new Map(nodes.map((n) => [n.href, n]));
+
+// 边：核心节点的前置解析到另一核心节点时连边
+interface Edge { from: Node; to: Node; cross: boolean }
+const edges: Edge[] = [];
+const seenEdge = new Set<string>();
+for (const n of nodes) {
+  for (const pre of byHref.get(n.href)?.priorConcepts ?? []) {
+    const target = nameIndex.get(pre);
+    if (!target) continue;
+    const from = nodeByHref.get(target.href);
+    if (!from || from.href === n.href) continue;
+    const key = `${from.href}->${n.href}`;
+    if (seenEdge.has(key)) continue;
+    seenEdge.add(key);
+    edges.push({ from, to: n, cross: from.grade !== n.grade });
+  }
+}
+
+// 同一列对之间的多条跨年级边做扇形偏移，避免完全重叠
+const channelCount = new Map<string, number>();
+const channelIdx = new Map<Edge, number>();
+for (const e of edges.filter((e) => e.cross)) {
+  const key = `${e.from.col}->${e.to.col}`;
+  const i = channelCount.get(key) ?? 0;
+  channelCount.set(key, i + 1);
+  channelIdx.set(e, i);
+}
+const fanOf = (e: Edge) => {
+  const n = channelCount.get(`${e.from.col}->${e.to.col}`) ?? 1;
+  return n === 1 ? 0 : (channelIdx.get(e)! - (n - 1) / 2) * 7;
+};
+
+// 布局参数
+const nodeW = 118;
+const nodeH = 34;
+const pitchX = 152;
+const stepY = 54;
+const headH = 44;
+const x = (col: number) => 10 + col * pitchX;
+const cx = (col: number) => x(col) + nodeW / 2;
+const y = (row: number) => headH + row * stepY;
+const maxRow = Math.max(...grades.map((g) => (gradeMap[g] ?? []).length), 1);
+const svgW = 10 + grades.length * pitchX;
+const svgH = headH + maxRow * stepY + 44;
+const GRADE_LABEL: Record<number, string> = {
+  1: '一年级', 2: '二年级', 3: '三年级', 4: '四年级', 5: '五年级', 6: '六年级',
+  7: '七年级', 8: '八年级', 9: '九年级', 10: '高一', 11: '高二', 12: '高三',
+};
+---
+
+<div class="gnet-wrap no-print">
+  <svg
+    class="gnet"
+    viewBox={`0 0 ${svgW} ${svgH}`}
+    role="img"
+    aria-label={`${stage}核心知识关系图`}
+  >
+    <defs>
+      <marker id="gnet-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L8,4 L0,8 z" class="gnet-arrow-head" />
+      </marker>
+    </defs>
+
+    {/* 年级列标题 */}
+    {grades.map((g, col) => (
+      <text x={cx(col)} y={26} text-anchor="middle" class="gnet-grade-label">
+        {GRADE_LABEL[g] ?? `${g}年级`}
+      </text>
+    ))}
+
+    {/* 边（先画边，节点压在上层） */}
+    {edges.map((e) => {
+      if (e.cross) {
+        const x1 = x(e.from.col) + nodeW;
+        const y1 = y(e.from.row) + nodeH / 2;
+        const x2 = x(e.to.col);
+        const y2 = y(e.to.row) + nodeH / 2;
+        const mx = (x1 + x2) / 2 + fanOf(e);
+        return (
+          <path
+            d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 4},${y2}`}
+            class="gnet-edge gnet-edge-cross"
+            marker-end="url(#gnet-arrow)"
+          />
+        );
+      }
+      // 同年级：沿列左侧绕行的弧线
+      const x1 = x(e.from.col) + 8;
+      const y1 = y(e.from.row) + nodeH;
+      const x2 = x(e.to.col) + 8;
+      const y2 = y(e.to.row);
+      const bend = x1 - 18;
+      return (
+        <path
+          d={`M${x1},${y1} C${bend},${y1 + 10} ${bend},${y2 - 10} ${x2},${y2 - 4}`}
+          class="gnet-edge"
+          marker-end="url(#gnet-arrow)"
+        />
+      );
+    })}
+
+    {/* 节点 */}
+    {nodes.map((n) => (
+      <a href={n.href}>
+        <rect x={x(n.col)} y={y(n.row)} width={nodeW} height={nodeH} rx="8" class="gnet-node" />
+        <text x={cx(n.col)} y={y(n.row) + nodeH / 2 + 4.5} text-anchor="middle" class="gnet-node-text">
+          {n.label}
+        </text>
+      </a>
+    ))}
+
+    {/* 图例 */}
+    <line x1="12" y1={svgH - 22} x2="44" y2={svgH - 22} class="gnet-edge" />
+    <text x="50" y={svgH - 17} class="gnet-legend">同年级前置</text>
+    <line x1="132" y1={svgH - 22} x2="164" y2={svgH - 22} class="gnet-edge gnet-edge-cross" />
+    <text x="170" y={svgH - 17} class="gnet-legend">跨年级衔接</text>
+  </svg>
+</div>
+
+<style>
+  .gnet-wrap {
+    margin: 1rem 0 1.4rem;
+    overflow-x: auto;
+  }
+  .gnet {
+    min-width: 720px;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .gnet-grade-label {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--color-brand);
+  }
+  .gnet-node {
+    fill: #fff;
+    stroke: var(--color-neutral-border, #d1d5db);
+    stroke-width: 1.2;
+  }
+  a:hover .gnet-node {
+    stroke: var(--color-brand);
+  }
+  .gnet-node-text {
+    font-size: 13px;
+    fill: #1f2937;
+  }
+  .gnet-edge {
+    fill: none;
+    stroke: #9ca3af;
+    stroke-width: 1.4;
+  }
+  .gnet-edge-cross {
+    stroke: var(--color-brand);
+    stroke-dasharray: 5 4;
+    opacity: 0.75;
+  }
+  .gnet-arrow-head {
+    fill: #9ca3af;
+  }
+  .gnet-legend {
+    font-size: 12px;
+    fill: #6b7280;
+  }
+</style>

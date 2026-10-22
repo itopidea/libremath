@@ -1,0 +1,90 @@
+---
+title: '费马点模型：三角距离和最小'
+slug: fei-ma-dian-moxing
+aliases: [费马点, 托里拆利点]
+summary: '费马点模型求三角形内到三顶点距离之和最小的点：三内角均小于 120° 时，该点对三边的张角均为 120°，可用旋转 60° 把三段折线拉直求解，是平面几何最值的经典模型。'
+tags: [数学模型, 几何模型, 最值, 旋转]
+grade: 9
+term: 上
+concepts: [旋转的性质, 三角形三边关系, 全等三角形的判定]
+prerequisites:
+  - '三角形三内角均小于 $120°$ 时费马点在内部；有角不小于 $120°$ 时最值点退化到该顶点'
+  - '旋转变换必须绕 $60°$，才能把等边结构引进来拉直折线'
+priorConcepts: [旋转的性质, 三角形三边关系, 全等三角形的判定]
+curriculum: [图形与几何·图形的变化]
+pitfalls:
+  - '忘记验角：某内角不小于 $120°$ 时还找内部费马点，答案其实是该角的顶点'
+  - '张角记错：是 $\angle APB=\angle BPC=\angle CPA=120°$，不是 $60°$'
+  - '最小值算错对象：最小值等于向外等边三角形新顶点与对角顶点的连线长，不是周长的一半'
+examples:
+  positive:
+    - '$\triangle ABC$ 内点 $P$ 满足 $\angle APB=\angle BPC=\angle CPA=120°$，则 $PA+PB+PC$ 取最小值'
+  negative:
+    - '$\angle A=130°$ 的三角形仍在内部找 $120°$ 张角点：此时最小值在 $A$ 点取得，为 $AB+AC$'
+faq:
+  - q: '费马点是怎么被发现的？'
+    a: '费马向托里拆利提出的问题：找一点使它到三角形三顶点距离之和最小。托里拆利用张角 $120°$ 刻画了答案，故该点也叫托里拆利点。'
+  - q: '为什么旋转 $60°$ 有效？'
+    a: '把 $\triangle APC$ 绕 $A$ 旋转 $60°$，$P$ 落到 $P^{\prime}$、$C$ 落到 $C^{\prime}$，$\triangle APP^{\prime}$ 为等边三角形，$PA=PP^{\prime}$，于是 $PA+PB+PC=PB+PP^{\prime}+P^{\prime}C^{\prime}$，折线拉直即最短。'
+  - q: '最小值具体等于什么？'
+    a: '等于 $BC^{\prime}$（$C^{\prime}$ 是 $C$ 旋转后的像）的长度，也等于以任一边向外作等边三角形后新顶点与对角顶点的连线长，三条这样的连线共点于费马点。'
+  - q: '有内角达到 $120°$ 怎么办？'
+    a: '若 $\angle A \geq 120°$，内部不存在三张角均为 $120°$ 的点，最小值在顶点 $A$ 处取得，等于 $AB+AC$。'
+related: [旋转的性质, 三角形三边关系, 将军饮马模型, 阿氏圆模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十八章《旋转》（2026 秋起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '$\triangle ABC$ 内一点 $P$，连 $PA$、$PB$、$PC$，要求三段距离之和最小；当三张角均为 $120°$ 时达到。'
+standard_form: '$\triangle ABC$ 三内角均小于 $120°$，则 $PA+PB+PC$ 最小当且仅当 $\angle APB=\angle BPC=\angle CPA=120°$。'
+solve_strategy:
+  - '验角：确认三内角均小于 $120°$，否则最值点退化为钝角顶点'
+  - '旋转 $60°$：把 $\triangle APC$ 绕 $A$ 旋转 $60°$ 得等边 $\triangle APP^{\prime}$'
+  - '拉直折线：$PA+PB+PC=PB+PP^{\prime}+P^{\prime}C^{\prime} \geq BC^{\prime}$'
+  - '定位置：费马点即向外等边三角形连线（三条共点）的交点'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$\triangle ABC$ 内一点 $P$，连接 $PA$、$PB$、$PC$。图中 $P$ 满足 $\angle APB=\angle BPC=\angle CPA=120°$——这个把周角恰好三等分的点，就是到三顶点距离之和最小的费马点。
+
+<GeoFigure slug="fei-ma-dian-moxing" caption="P 为费马点，∠APB=∠BPC=∠CPA=120°" />
+
+## 核心结论与推导
+
+**结论**：三内角均小于 $120°$ 时，$PA+PB+PC$ 最小的充要条件是 $P$ 对三边张角均为 $120°$。
+
+**证明（旋转拉直）**：把 $\triangle APC$ 绕 $A$ 旋转 $60°$，$P \to P^{\prime}$，$C \to C^{\prime}$。则 $\triangle APP^{\prime}$ 为等边三角形，$PA=PP^{\prime}$，且 $PC=P^{\prime}C^{\prime}$。于是
+
+$$PA+PB+PC=PB+PP^{\prime}+P^{\prime}C^{\prime} \geq BC^{\prime},$$
+
+等号当 $B$、$P$、$P^{\prime}$、$C^{\prime}$ 共线时取得。此时 $\angle APB=180°-\angle APP^{\prime}=120°$，同理各张角均为 $120°$。$\blacksquare$
+
+## 典例精析
+
+**例**：$\triangle ABC$ 中 $AB=3$，$AC=4$，$\angle BAC=90°$，求 $PA+PB+PC$ 的最小值。
+
+**解**：把 $\triangle APC$ 绕 $A$ 旋转 $60°$ 得 $\triangle AP^{\prime}C^{\prime}$，最小值等于 $BC^{\prime}$。由旋转知 $AC^{\prime}=AC=4$，$\angle CAC^{\prime}=60°$，故 $\angle BAC^{\prime}=150°$。在 $\triangle ABC^{\prime}$ 中用余弦定理：
+
+$$BC^{\prime}=\sqrt{AB^{2}+AC^{\prime 2}-2 \cdot AB \cdot AC^{\prime} \cos 150°}=\sqrt{9+16+12\sqrt{3}}=\sqrt{25+12\sqrt{3}}.$$
+
+**点评**：「旋转 $60°$ → 折线拉直 → 余弦定理算弦」是费马点求值的标准三步。
+
+## 常见变式
+
+1. **构造版**：以任一边向外作等边三角形，新顶点与对角顶点连线过费马点，三条连线共点。
+2. **退化版**：$\angle A \geq 120°$ 时费马点退化为顶点 $A$，最小值为 $AB+AC$。
+3. **加权版**：$m \cdot PA+n \cdot PB+p \cdot PC$ 需用广义费马点（力学平衡或向量法），初中阶段只需识别不需求解。
+
+## 对比与联系
+
+| 模型 | 目标式 | 最优点刻画 |
+| --- | --- | --- |
+| 费马点 | $PA+PB+PC$ | 三张角各 $120°$ |
+| 将军饮马 | $PA+PB$ | 对称点连线交直线 |
+| 阿氏圆 | $PA+k \cdot PB$ | 反演点连线交圆 |

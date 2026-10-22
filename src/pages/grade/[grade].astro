@@ -1,0 +1,354 @@
+---
+/**
+ * 年级聚合页：/{grade}/ 按年级汇总教材同步与知识点。
+ * 教材同步按「上册 → 下册 → 章号」排序，其余分类按册次与标题排序。
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { getAllEntries, COLLECTION_LABELS, type CollectionType } from '~/utils/collections';
+import { GRADES, gradeMeta, chapterOfUnit } from '~/utils/grades';
+import {
+  getChapterBySlug,
+  getEditionMeta,
+  getEditionVolumes,
+} from '~/utils/textbook-map.mjs';
+
+export async function getStaticPaths() {
+  const all = await getAllEntries();
+  const grades = new Set<number>();
+  for (const list of Object.values(all)) {
+    for (const entry of list as unknown as GradeEntry[]) {
+      if (entry.data.grade) grades.add(entry.data.grade);
+    }
+  }
+  return [...grades]
+    .sort((a, b) => a - b)
+    .map((grade) => ({ params: { grade: String(grade) }, props: { grade } }));
+}
+
+interface GradeEntry {
+  id: string;
+  data: {
+    title: string;
+    summary: string;
+    grade?: number;
+    term?: '上' | '下';
+    textbook?: { version?: string; unit: string }[];
+  };
+}
+
+interface TermGroup {
+  label: string;
+  items: GradeEntry[];
+}
+
+interface EditionGroup {
+  editionSlug: string;
+  label: string;
+  count: number;
+  href: string | null;
+  groups: TermGroup[];
+}
+
+interface Section {
+  type: CollectionType;
+  label: string;
+  groups: TermGroup[];
+  editionGroups: EditionGroup[];
+}
+
+interface Props {
+  grade: number;
+}
+
+const { grade } = Astro.props;
+const meta = gradeMeta(grade);
+const all = await getAllEntries();
+
+const SECTIONS: CollectionType[] = [
+  'textbook',
+  'def',
+  'theorem',
+  'formula',
+  'model',
+  'idea',
+  'problem',
+  'application',
+  'story',
+];
+
+const termRank = (term?: string) => (term === '上' ? 0 : term === '下' ? 1 : 2);
+const termLabel = (term?: string) => (term === '上' ? '上册' : term === '下' ? '下册' : '未标注册次');
+
+const sections: Section[] = SECTIONS.map((type) => {
+  const items = (all[type] as unknown as GradeEntry[])
+    .filter((entry) => entry.data.grade === grade)
+    .slice()
+    .sort((a, b) => {
+      if (type === 'textbook') {
+        const chapterA = getChapterBySlug(a.id);
+        const chapterB = getChapterBySlug(b.id);
+        if (chapterA && chapterB) {
+          const byVolume = chapterA.volumeOrder - chapterB.volumeOrder;
+          if (byVolume !== 0) return byVolume;
+          const byChapter = chapterA.order - chapterB.order;
+          if (byChapter !== 0) return byChapter;
+        }
+      }
+      const byTerm = termRank(a.data.term) - termRank(b.data.term);
+      if (byTerm !== 0) return byTerm;
+      if (type === 'textbook') {
+        const byChapter =
+          chapterOfUnit(a.data.textbook?.[0]?.unit) - chapterOfUnit(b.data.textbook?.[0]?.unit);
+        if (byChapter !== 0) return byChapter;
+      }
+      return a.data.title.localeCompare(b.data.title, 'zh-Hans');
+    });
+
+  if (type === 'textbook') {
+    // 同一册内不同版本章节编号互不对应，必须先按版本分流再按册次展示
+    const byEdition = new Map<string, { label: string; order: number; items: GradeEntry[] }>();
+    for (const item of items) {
+      const chapter = getChapterBySlug(item.id);
+      const version = item.data.textbook?.[0]?.version?.replace(/[（(].*?[)）]\s*$/, '').trim() ?? '';
+      // 只有登记在版本字典里的版本才生成版本页链接，避免「未标版本」造成死链
+      const edition = getEditionMeta(chapter?.editionSlug ?? version);
+      const slug = edition?.slug || '未标版本';
+      const group = byEdition.get(slug) ?? {
+        label: chapter?.editionLabel ?? edition?.id ?? version ?? '未标版本',
+        order: chapter?.editionOrder ?? edition?.sortOrder ?? 1e9,
+        items: [],
+      };
+      group.items.push(item);
+      byEdition.set(slug, group);
+    }
+    const editionGroups = [...byEdition.entries()]
+      .sort(
+        (a, b) =>
+          a[1].order - b[1].order || a[1].label.localeCompare(b[1].label, 'zh-Hans'),
+      )
+      .map(([editionSlug, group]) => ({
+        editionSlug,
+        label: group.label,
+        count: group.items.length,
+        href:
+          editionSlug !== '未标版本' && getEditionVolumes(editionSlug).length > 0
+            ? `/textbook/edition/${editionSlug}/`
+            : null,
+        groups: (['上', '下', undefined] as const)
+          .map((term) => ({
+            label: termLabel(term),
+            items: group.items.filter((item) => item.data.term === term),
+          }))
+          .filter((termGroup) => termGroup.items.length > 0),
+      }));
+    return { type, label: COLLECTION_LABELS[type], groups: [], editionGroups };
+  }
+
+  return {
+    type,
+    label: COLLECTION_LABELS[type],
+    groups: [{ label: '', items }],
+    editionGroups: [],
+  };
+}).filter(
+  (section) =>
+    section.editionGroups.length > 0 ||
+    section.groups.some((group) => group.items.length > 0),
+);
+
+const total = sections.reduce(
+  (sum, section) =>
+    sum +
+    section.groups.reduce((n, group) => n + group.items.length, 0) +
+    section.editionGroups.reduce((n, edition) => n + edition.count, 0),
+  0,
+);
+
+const gradeCounts = new Map<number, number>();
+for (const type of SECTIONS) {
+  for (const entry of all[type] as unknown as GradeEntry[]) {
+    if (entry.data.grade) {
+      gradeCounts.set(entry.data.grade, (gradeCounts.get(entry.data.grade) ?? 0) + 1);
+    }
+  }
+}
+const available = GRADES.filter((item) => (gradeCounts.get(item.grade) ?? 0) > 0);
+const currentIndex = available.findIndex((item) => item.grade === grade);
+const prev = currentIndex > 0 ? available[currentIndex - 1] : null;
+const next = currentIndex >= 0 && currentIndex < available.length - 1 ? available[currentIndex + 1] : null;
+---
+
+<BaseLayout
+  title={`${meta.label}数学内容`}
+  description={`LibreMath ${meta.label}（${meta.stage}）数学内容汇总：教材同步、概念辨析、定理推导、公式速查与数学模型，共 ${total} 篇。`}
+>
+  <article class="grade-page">
+    <Breadcrumbs items={[{ name: '首页', href: '/' }, { name: meta.label }]} />
+
+    <header class="grade-head">
+      <p class="grade-stage">{meta.stage}</p>
+      <h1 data-pagefind-weight="8">{meta.label}</h1>
+      <p class="grade-summary">
+        共 {total} 篇内容。先看教材同步了解这一册学什么，再用概念、定理与模型逐点深入。
+      </p>
+    </header>
+
+    {
+      sections.map((section) => (
+        <section class="grade-section">
+          <h2>
+            {section.label}
+            <span class="count">
+              {section.editionGroups.length > 0
+                ? section.editionGroups.reduce((n, edition) => n + edition.count, 0)
+                : section.groups.reduce((n, group) => n + group.items.length, 0)}
+            </span>
+          </h2>
+          {section.editionGroups.map((edition) => (
+            <div class="edition-group">
+              <h3 class="edition-label">
+                {edition.href ? <a href={edition.href}>{edition.label}</a> : edition.label}
+                <span class="count">{edition.count}</span>
+              </h3>
+              {edition.groups.map((group) => (
+                <div class="term-group">
+                  <h4 class="term-label">{group.label}</h4>
+                  <ul class="entry-list">
+                    {group.items.map((entry) => (
+                      <li>
+                        <a href={`/${section.type}/${entry.id}`}>
+                          <span class="entry-title">{entry.data.title}</span>
+                          <span class="entry-summary">{entry.data.summary}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+          {section.groups.map((group) => (
+            <div class="term-group">
+              {group.label && <h3 class="term-label">{group.label}</h3>}
+              <ul class="entry-list">
+                {group.items.map((entry) => (
+                  <li>
+                    <a href={`/${section.type}/${entry.id}`}>
+                      <span class="entry-title">{entry.data.title}</span>
+                      <span class="entry-summary">{entry.data.summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    <nav class="grade-pager no-print" aria-label="相邻年级">
+      {prev ? <a href={`/grade/${prev.grade}/`}>← {prev.label}</a> : <span />}
+      {next ? <a href={`/grade/${next.grade}/`}>{next.label} →</a> : <span />}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .grade-page {
+    max-width: 760px;
+    margin: 0.5rem auto;
+  }
+  .grade-head {
+    margin-bottom: 1.8rem;
+  }
+  .grade-stage {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: var(--color-brand);
+    background: var(--color-card-soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    margin: 0 0 0.4rem;
+  }
+  .grade-head h1 {
+    font-size: 1.7rem;
+    margin: 0 0 0.5rem;
+  }
+  .grade-summary {
+    color: #6b7280;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .grade-section {
+    margin-bottom: 2rem;
+  }
+  .grade-section h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.8rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .count {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: #9aa1aa;
+  }
+  .edition-group {
+    margin-bottom: 1.4rem;
+  }
+  .edition-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 1rem;
+    margin: 1rem 0 0.3rem;
+  }
+  .edition-label a {
+    color: var(--color-brand);
+  }
+  .term-label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin: 0.8rem 0 0.6rem;
+  }
+  .entry-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .entry-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 0.75rem 1.1rem;
+    color: inherit;
+  }
+  .entry-list a:hover {
+    text-decoration: none;
+    border-color: var(--color-brand);
+  }
+  .entry-title {
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .entry-summary {
+    font-size: 0.92rem;
+    color: #6b7280;
+    line-height: 1.7;
+  }
+  .grade-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    font-size: 0.95rem;
+  }
+</style>

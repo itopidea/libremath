@@ -1,0 +1,85 @@
+---
+/** 审校信息（E-E-A-T）；published 页面 author/reviewer 不同由校验脚本保证 */
+interface Props {
+  author: string;
+  reviewer: string;
+  updated: string;
+  status?: string;
+}
+const { author, reviewer, updated, status } = Astro.props;
+const statusLabel: Record<string, string> = {
+  draft: '草稿',
+  review: '待复审',
+  published: '已发布',
+};
+---
+
+<aside class="meta-bar no-print" aria-label="页面信息">
+  <dl>
+    <div>
+      <dt>作者</dt>
+      <dd>{author}</dd>
+    </div>
+    <div>
+      <dt>审校</dt>
+      <dd>{reviewer}</dd>
+    </div>
+    <div>
+      <dt>更新</dt>
+      <dd><time datetime={updated}>{updated}</time></dd>
+    </div>
+    {status && status !== 'published' && (
+      <div>
+        <dt>状态</dt>
+        <dd class={`status-${status}`}>{statusLabel[status] ?? status}</dd>
+      </div>
+    )}
+  </dl>
+  <button type="button" class="print-btn" onclick="window.print()">
+    打印本页（含出处署名）
+  </button>
+</aside>
+
+<style>
+  .meta-bar {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-neutral-border);
+    font-size: 0.85rem;
+    color: #6b7280;
+  }
+  .meta-bar dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 0;
+  }
+  .meta-bar dt {
+    display: inline;
+    margin-right: 0.4em;
+  }
+  .meta-bar dd {
+    display: inline;
+    margin: 0;
+  }
+  .status-draft {
+    color: #b45309;
+  }
+  .status-review {
+    color: #1d4ed8;
+  }
+  .print-btn {
+    margin-top: 0.9rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--lm-text-secondary);
+    background: var(--lm-surface);
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .print-btn:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+</style>

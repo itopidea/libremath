@@ -1,0 +1,19 @@
+<svg viewBox="0 0 360 300" width="360" height="300" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="圆心为ab半径为r的圆，圆上一点xy到圆心的距离总等于r">
+  <title>圆的标准方程</title>
+  <line x1="30" y1="230" x2="340" y2="230" stroke="#374151" stroke-width="1.6" />
+  <line x1="70" y1="290" x2="70" y2="30" stroke="#374151" stroke-width="1.6" />
+  <circle cx="200" cy="150" r="80" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <circle cx="200" cy="150" r="3.5" fill="#111827" />
+  <line x1="200" y1="150" x2="256.6" y2="93.4" stroke="#dc2626" stroke-width="2" />
+  <line x1="200" y1="150" x2="256.6" y2="150" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <line x1="256.6" y1="150" x2="256.6" y2="93.4" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <circle cx="256.6" cy="93.4" r="4" fill="#dc2626" />
+  <g fill="#111827" font-size="14">
+    <text x="182" y="168">C(a,b)</text>
+    <text x="264" y="88">P(x,y)</text>
+  </g>
+  <g fill="#dc2626" font-size="14">
+    <text x="222" y="116">r</text>
+  </g>
+  <text x="180" y="278" fill="#6b7280" font-size="13" text-anchor="middle">圆上每一点到圆心 C 的距离都等于 r</text>
+</svg>

@@ -1,0 +1,112 @@
+---
+title: 正多边形与圆
+slug: zheng-duo-bian-xing-yu-yuan
+aliases: [正多边形, 正多边形中心角, 边心距, 正多边形外接圆]
+summary: 正 n 边形有外接圆和内切圆（同心圆）；中心角 = 360°/n，边长 a=2R·sin(180°/n)，边心距 r=R·cos(180°/n)。
+tags: [初中, 九年级, 正多边形, 圆]
+grade: 9
+term: 上
+concepts: [正多边形与圆]
+prerequisites:
+  - 正多边形定义（各边相等、各角相等）
+  - 等腰三角形三线合一、勾股定理
+pitfalls:
+  - 中心角是相邻两条半径的夹角 360°/n，不是内角
+  - 边心距是中心到边的距离（内切圆半径），与外接圆半径 R 区分
+  - 内角公式 (n-2)·180°/n 与中心角 360°/n 混淆
+examples:
+  positive:
+    - '正六边形中心角 60°，边长等于外接圆半径 R'
+    - '正三角形外接圆半径 R=2 时，边心距为 R/2=1'
+  negative:
+    - '正五边形中心角 108°——那是内角，中心角应为 72°'
+    - '各边相等的多边形一定是正多边形——还需各角相等（菱形反例）'
+faq:
+  - q: 正多边形的中心、半径、中心角、边心距分别指什么？
+    a: 中心是外接圆（内切圆）圆心；半径是顶点到中心距离 R；中心角是相邻两半径夹角 360°/n；边心距是中心到边的距离 r。
+  - q: 为什么正多边形一定有外接圆？
+    a: 过相邻三个顶点作圆，可证其余顶点到该圆心距离都相等（先由 SSS 全等得到等角，再用 SAS 全等逐个推），故共圆。
+  - q: 正多边形面积怎么算？
+    a: 分成 n 个以边为底、边心距为高的等腰三角形：S=n·(1/2)·a·r=(1/2)·周长·边心距。
+related: [圆心角、弧、弦的关系, 确定圆的条件, 等腰三角形的性质与判定]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）九年级上册 第三十章《直线与圆的位置关系》（2026 秋起使用）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-11
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+各边相等、各角也相等的多边形叫**正多边形**。正 $n$ 边形有一个共同的**中心** $O$：
+
+- **半径 $R$**：中心到顶点的距离（外接圆半径）；
+- **中心角**：相邻两顶点与中心连线的夹角，$\alpha=\frac{360^\circ}{n}$；
+- **边心距 $r$**：中心到一边的距离（内切圆半径）；
+- 边长记为 $a$。
+
+## 推导
+
+**正多边形有外接圆**：以正五边形为例，过相邻三顶点 $A、B、C$ 作圆（三点定圆），圆心 $O$。由 $AB=BC$、$OA=OB=OC$，$\triangle OAB$ 与 $\triangle OBC$ 满足 SSS 全等，故 $\angle OBA=\angle OBC$；再利用各边相等、各角相等，用 SAS 逐个证明下一个顶点到 $O$ 的距离也等于 $R$，故所有顶点共圆。$\blacksquare$
+
+由于到各边距离也相等（全等三角形对应高），该圆同时是内切圆，两圆同心。
+
+**边长与半径的关系**：取相邻顶点 $A、B$，作 $OM\perp AB$ 于 $M$。$\triangle OAB$ 是等腰三角形，$OM$ 三线合一，平分中心角与底边：
+
+<GeoFigure slug="zheng-duo-bian-xing-yu-yuan" caption="正五边形与外接圆：OM 是边心距 r，∠AOM=180°/n，a=2R·sin(180°/n)，r=R·cos(180°/n)" />
+
+$$\angle AOM=\frac{1}{2}\cdot\frac{360^\circ}{n}=\frac{180^\circ}{n},\qquad AM=\frac{a}{2}$$
+
+在 Rt$\triangle OAM$ 中：
+
+$$\sin\frac{180^\circ}{n}=\frac{a/2}{R}\implies a=2R\sin\frac{180^\circ}{n}$$
+
+$$\cos\frac{180^\circ}{n}=\frac{r}{R}\implies r=R\cos\frac{180^\circ}{n} \qquad \blacksquare$$
+
+且 $R^2=r^2+\left(\frac{a}{2}\right)^2$（勾股定理）。
+
+**面积**：正 $n$ 边形被半径分成 $n$ 个全等等腰三角形，每个面积 $\frac{1}{2}ar$：
+
+$$S=n\cdot\frac{1}{2}ar=\frac{1}{2}\cdot na\cdot r=\frac{1}{2}\times\text{周长}\times\text{边心距}$$
+
+**正六边形特例**：中心角 $\frac{360^\circ}{6}=60^\circ$，$\triangle OAB$ 是等边三角形，故 $a=R$，$r=\frac{\sqrt{3}}{2}R$。
+
+## 典例精析
+
+**例 1**（内接正三角形）求半径为 $R$ 的圆内接正三角形的边长、边心距和面积。
+
+$n=3$：中心角 $120^\circ$，半中心角 $60^\circ$。
+
+$$a=2R\sin60^\circ=\sqrt{3}R,\qquad r=R\cos60^\circ=\frac{R}{2}$$
+
+$$S=\frac{1}{2}\cdot 3a\cdot r=\frac{1}{2}\times 3\sqrt{3}R\times\frac{R}{2}=\frac{3\sqrt{3}}{4}R^2$$
+
+**例 2**（内接正方形）求半径为 $R$ 的圆内接正方形的边长、边心距和面积。
+
+$n=4$：中心角 $90^\circ$，半中心角 $45^\circ$。
+
+$$a=2R\sin45^\circ=\sqrt{2}R,\qquad r=R\cos45^\circ=\frac{\sqrt{2}}{2}R$$
+
+$$S=\frac{1}{2}\times周长\times边心距=\frac{1}{2}\times 4\sqrt{2}R\times\frac{\sqrt{2}}{2}R=2R^2$$
+
+（正方形面积也可直接 $a^2=(\sqrt{2}R)^2=2R^2$，两者一致。）
+
+## 对比
+
+| 量 | 公式 | 正六边形取值 |
+| --- | --- | --- |
+| 中心角 | $360^\circ/n$ | $60^\circ$ |
+| 内角 | $(n-2)\cdot180^\circ/n$ | $120^\circ$ |
+| 边长 | $2R\sin(180^\circ/n)$ | $R$ |
+| 边心距 | $R\cos(180^\circ/n)$ | $\sqrt{3}R/2$ |
+
+## 与其他知识的联系
+
+- **圆心角、弧、弦**：正多边形的中心角正是把圆周 $360^\circ$ 均分 $n$ 份得到的圆心角，正多边形的外接圆是圆与正多边形的纽带。
+- **等腰三角形的性质与判定**：正多边形被半径分成 $n$ 个全等等腰三角形，"三线合一"是推导边心距平分中心角的关键。
+- **勾股定理与锐角三角函数**：边长 $a$、边心距 $r$、半径 $R$ 构成直角三角形，$a=2R\sin\frac{180^\circ}{n}$、$r=R\cos\frac{180^\circ}{n}$ 正是解直角三角形的结果。
+- **确定圆的条件**：正多边形"各顶点共圆"的证明用"过三点确定唯一圆"，说明正多边形必有外接圆（且同时有内切圆）。

@@ -1,0 +1,23 @@
+<svg viewBox="0 0 420 270" width="420" height="270" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="船速4米每秒垂直过江，水流3米每秒，合速度5米每秒斜向下游，三者构成直角三角形">
+  <title>船速与水流的合成</title>
+  <line x1="30" y1="70" x2="400" y2="70" stroke="#60a5fa" stroke-width="2" />
+  <line x1="30" y1="220" x2="400" y2="220" stroke="#60a5fa" stroke-width="2" />
+  <g fill="#6b7280" font-size="13">
+    <text x="40" y="62">上游</text><text x="330" y="240">下游</text>
+  </g>
+  <line x1="140" y1="200" x2="140" y2="110" stroke="#2563eb" stroke-width="3" />
+  <line x1="140" y1="200" x2="230" y2="200" stroke="#f59e0b" stroke-width="3" />
+  <line x1="140" y1="200" x2="230" y2="110" stroke="#dc2626" stroke-width="2.6" />
+  <line x1="230" y1="200" x2="230" y2="110" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <line x1="140" y1="110" x2="230" y2="110" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <g fill="#2563eb" font-size="14">
+    <text x="120" y="156" text-anchor="end">船速 4 m/s</text>
+  </g>
+  <g fill="#b45309" font-size="14">
+    <text x="185" y="222" text-anchor="middle">水速 3 m/s</text>
+  </g>
+  <g fill="#dc2626" font-size="14">
+    <text x="248" y="150">合速度 5 m/s</text>
+  </g>
+  <text x="220" y="258" fill="#6b7280" font-size="13" text-anchor="middle">船头朝对岸，实际航线被水推向下游：4²＋3²＝5²</text>
+</svg>

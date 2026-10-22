@@ -1,0 +1,114 @@
+---
+title: 切线长定理
+slug: qie-xian-chang-ding-li
+aliases: [切线长, 从圆外一点引两条切线]
+summary: 从圆外一点引圆的两条切线，切线长相等，圆心与该点连线平分两切线的夹角；用 HL 全等证明。
+tags: [初中, 九年级, 圆, 切线长定理]
+grade: 9
+term: 上
+concepts: [切线长定理]
+prerequisites:
+  - 切线的判定与性质
+  - 全等三角形判定（HL）
+pitfalls:
+  - 「切线长」是从圆外一点到切点的线段长，不是切线的全长（切线是直线，无长度）
+  - 连心线既平分两条切线的夹角，也平分两条半径的夹角 ∠AOB，别只记住一半
+  - 圆内一点不能引切线，「从圆外一点」是前提
+examples:
+  positive:
+    - 'P 引 PA、PB 切 ⊙O 于 A、B，则 PA=PB 且 PO 平分 ∠APB'
+    - 'PA=6，OP=10，则半径 OA=√(100-36)=8'
+  negative:
+    - '切线长是整条直线的长——直线没有长度，只能说切线段 PA 的长'
+    - 'P 在圆上只能引一条切线，切线长为 0 没有意义'
+faq:
+  - q: 切线长定理与轴对称有什么关系？
+    a: 两切点 A、B 关于直线 OP 对称，整个图形是轴对称图形。
+  - q: 四边形 PAOB 有什么特点？
+    a: 对角互补（∠OAP=∠OBP=90°），且 PA=PB、OA=OB，是轴对称的四边形。
+  - q: 求切线长常用什么公式？
+    a: Rt△OAP 中 OA²+AP²=OP²，切线长 AP=√(OP²-r²)。
+related: [切线的判定与性质, 全等三角形, 圆]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）九年级上册 第三十章《直线与圆的位置关系》（2026 秋起使用）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+import GeoFigure from '~/components/GeoFigure.astro';
+
+
+## 定义
+
+**切线长**：经过圆外一点的圆的切线上，**该点与切点之间的线段长度**。
+<GeoFigure slug="qie-xian-chang-ding-li" caption="圆外一点 P 引圆 O 的两切线，切点 A、B，PA = PB" />
+
+
+「切线」是一条直线，本身没有长度；「切线长」是那条**线段**（从圆外点到切点）的长。所以只能说「切线 $PA$ 的长」或「切线长 $PA$」，不能说「切线的长」——这是本节第一个要分清的词。
+
+**切线长定理**：从圆外一点引圆的两条切线，它们的切线长相等，圆心和这一点的连线平分两条切线的夹角。
+
+$P$ 引 $\odot O$ 的切线 $PA$、$PB$，切点为 $A$、$B$，则
+
+$$PA=PB,\qquad \angle APO=\angle BPO$$
+
+补充一点：连心线 $OP$ 不仅平分两条切线的夹角 $\angle APB$，还平分两条半径的夹角 $\angle AOB$——这两个角都被 $OP$ 平分，别只记住一半。
+
+**前提是「圆外一点」**：圆上的点只能引一条切线，圆内的点一条切线也引不出。用到这一定理时，先确认 $P$ 在圆外。
+
+## 推导
+
+连 $OA$、$OB$、$OP$。
+
+由切线性质定理：
+
+$$OA \perp PA,\qquad OB \perp PB$$
+
+即 $\angle OAP=\angle OBP=90^\circ$。在 Rt$\triangle OAP$ 与 Rt$\triangle OBP$ 中：
+
+$$\begin{cases}OA=OB\\ OP=OP\end{cases}$$
+
+（$OA$、$OB$ 同为半径，$OP$ 是公共边。）
+
+$\therefore$ Rt$\triangle OAP \cong$ Rt$\triangle OBP$（HL）。
+
+故 $PA=PB$，$\angle APO=\angle BPO$，$\angle AOP=\angle BOP$。$\blacksquare$
+
+**对称性**：上述全等也说明 $A$ 与 $B$ 关于直线 $OP$ 对称——$OP$ 是整个图形的对称轴。于是四边形 $PAOB$ 是一个**轴对称四边形**，且 $\angle OAP=\angle OBP=90^\circ$，故它的对角互补（这使它内接于一个以 $OP$ 为直径的圆）。
+
+## 典例精析
+
+$\odot O$ 半径 $r=3$，圆外一点 $P$ 满足 $OP=6$，求切线长 $PA$ 及两切线夹角 $\angle APB$。
+
+在 Rt$\triangle OAP$ 中：
+
+$$PA=\sqrt{OP^2-OA^2}=\sqrt{36-9}=3\sqrt{3}$$
+
+$$\sin\angle APO=\frac{OA}{OP}=\frac{3}{6}=\frac{1}{2} \implies \angle APO=30^\circ$$
+
+由定理 $\angle APB=2\angle APO=60^\circ$。
+
+**例 2**：$PA$、$PB$ 分别切 $\odot O$ 于 $A$、$B$，$\angle APB=60^\circ$，$OP=8$，求 $\odot O$ 的半径。
+
+由定理 $OP$ 平分 $\angle APB$，故 $\angle APO=30^\circ$。在 Rt$\triangle OAP$ 中，$OA$ 对着 $30^\circ$ 角，是斜边 $OP$ 的一半：
+
+$$OA=\frac{1}{2}OP=4$$
+
+这是切线长定理与「$30^\circ$ 角所对直角边等于斜边一半」的联合使用。
+
+## 对比
+
+| 量 | 关系 | 来源 |
+| --- | --- | --- |
+| 切线长 | $PA=PB$ | HL 全等 |
+| 夹角 | $PO$ 平分 $\angle APB$ | 全等对应角 |
+| 半径向 | $PO$ 平分 $\angle AOB$ | 全等对应角 |
+| 计算 | $AP=\sqrt{OP^2-r^2}$ | 勾股定理 |
+
+## 与其他知识的联系
+
+切线长定理是「切线性质 + 直角三角形全等（HL）」的直接推论：先由切线性质得到两个直角，再用 HL 证明两个直角三角形全等，定理随即得出。所以它站在切线的肩膀上，又为切线添了一条可用的结论。
+
+它的下游很丰富：四边形 $PAOB$ 内接于以 $OP$ 为直径的圆，把切线问题接上「直径所对圆周角是直角」；而两条切线相等的结论，也为课外拓展中的**弦切角定理、圆幂定理**打下基础。往后在高中，切线还会以「圆的切线方程」的形式再次出现。

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 380 300" width="380" height="300" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="单位圆上从x轴转到α，再转β得到α加β的终边">
+  <title>单位圆上的和角</title>
+  <line x1="40" y1="170" x2="340" y2="170" stroke="#374151" stroke-width="1.6" />
+  <line x1="150" y1="290" x2="150" y2="30" stroke="#374151" stroke-width="1.6" />
+  <circle cx="150" cy="170" r="100" fill="none" stroke="#374151" stroke-width="1.8" />
+  <line x1="150" y1="170" x2="231.9" y2="112.6" stroke="#2563eb" stroke-width="2" />
+  <line x1="150" y1="170" x2="192.3" y2="79.4" stroke="#dc2626" stroke-width="2" />
+  <path d="M195 170 A55 55 0 0 0 195.1 138.5" fill="none" stroke="#2563eb" stroke-width="1.6" />
+  <path d="M186.9 144.2 A45 45 0 0 0 169 129.2" fill="none" stroke="#dc2626" stroke-width="1.6" />
+  <g fill="#2563eb" font-size="14">
+    <text x="222" y="154">α</text>
+  </g>
+  <g fill="#dc2626" font-size="14">
+    <text x="192" y="134">β</text>
+    <text x="196" y="70">α+β</text>
+  </g>
+  <g fill="#111827" font-size="14">
+    <text x="138" y="188">O</text>
+  </g>
+  <text x="190" y="296" fill="#6b7280" font-size="12" text-anchor="middle">从 α 的终边再转 β，就得到 α+β 的终边</text>
+</svg>

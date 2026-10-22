@@ -1,0 +1,61 @@
+---
+/** 页内目录：只收 h2/h3；桌面展开、移动折叠、打印隐藏 */
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: Heading[];
+}
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  items.length > 0 && (
+    <nav class="toc-anchor no-print" aria-labelledby="toc-title">
+      <details open>
+        <summary>
+          <span id="toc-title">本页目录</span>
+        </summary>
+        <ol>
+          {items.map((h) => (
+            <li class={`toc-level-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+  )
+}
+
+<style>
+  .toc-anchor {
+    margin: 1.2rem 0 1.8rem;
+    font-size: 0.92rem;
+  }
+  .toc-anchor details {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    background: var(--color-card-soft);
+    padding: 0.5rem 1rem;
+  }
+  .toc-anchor summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .toc-anchor ol {
+    margin: 0.5rem 0 0.3rem;
+    padding-left: 1.4em;
+  }
+  .toc-anchor li {
+    margin: 0.25em 0;
+  }
+  .toc-level-3 {
+    padding-left: 1.2em;
+    font-size: 0.9em;
+    color: #4b5563;
+  }
+</style>

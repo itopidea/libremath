@@ -1,0 +1,119 @@
+---
+title: '倍角模型：二倍角拆出等腰三角形'
+slug: bei-jiao-mo-xing
+aliases: [倍角模型, 二倍角模型, 倍角三角形]
+summary: '倍角模型处理一个三角形中「一个角是另一个角两倍」的问题：作倍角的角平分线把二倍角拆成两个等角，其中一个与小角配对得到等腰三角形，再配合相似三角形得到边长乘积关系。'
+tags: [数学模型, 几何模型, 等腰三角形, 角平分线, 倍角]
+grade: 9
+term: 下
+concepts: [等腰三角形的性质与判定, 角平分线的性质, 角平分线定理]
+prerequisites:
+  - '先确认倍角关系：一个内角恰好等于另一个内角的两倍，再考虑作该角的平分线'
+  - '拆出的等角要与小角配对成等腰，对应边不要认错（等角对等边）'
+priorConcepts: [等腰三角形的性质与判定, 角平分线的性质, 三角形内角和定理, 全等三角形的判定]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '不拆倍角直接硬算：错过等腰三角形，长度关系就建立不起来'
+  - '等腰三角形的腰认错：拆出的等角在哪个三角形里，那两条对边才是腰'
+  - '角平分线定理与相似乘积混用：$BD:DC=AB:AC$ 是定理，$AC^2=CD\cdot CB$ 是相似结论，来源不同'
+examples:
+  positive:
+    - '三角形中 $\angle A=2\angle B$，作角平分线 $AD$ 交 $BC$ 于 $D$，则 $\angle DAB=\angle B$，$AD=BD$，且 $\triangle ACD\backsim\triangle BCA$'
+  negative:
+    - '两角只是相邻或互补、并非严格二倍关系时，不能套用倍角模型'
+faq:
+  - q: '图中为什么是一个直角三角形？'
+    a: '图给的是 $30°$-$60°$-$90°$ 特例：$\angle CAB=90°$，且 $\angle ABC=60°=2\angle ACB=30°$，所以倍角是 $\angle B$ 而不是直角 $\angle A$。按本模型应平分 $\angle B$（交 $AC$）才能拆出等腰；图中 $AD$ 平分的是直角，拆出的 $45°$ 不等于 $\angle B=60°$，故它只用于角平分线定理分边，不能据此推出等腰与相似结论。'
+  - q: '作角平分线后一共能得到几个结论？'
+    a: '三个：①拆出的小角等于小底角，得等腰三角形（等角对等边）；②另有一个公共角，得一对相似三角形，推出边长乘积式；③由角平分线定理直接得两边之比等于所分两线段之比。'
+  - q: '一定要作角平分线吗？'
+    a: '不是唯一辅助线。也常延长短边（或长边）构造等腰三角形把倍角转移到外角，与截长补短法配合使用。'
+related: [等腰三角形的性质与判定, 角平分线的性质, 角平分线定理, 角平分线四大模型, 全等三角形的判定, 截长补短模型]
+evidence:
+  - '人教版（2024 审定）八年级上册 第十四章《全等三角形》（角平分线的性质）'
+  - '人教版（2024 审定）八年级上册 第十五章《轴对称》（等腰三角形）'
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用；相似乘积式与角平分线比例定理）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '如图 $\triangle CAB$ 中 $\angle CAB=90°$，$\angle ABC=60°=2\angle ACB=30°$，倍角是 $\angle B$；$BE$ 平分倍角 $\angle B$ 交 $AC$ 于 $E$（$\angle ABE=\angle EBC=30°$），图中另画 $AD$ 平分直角 $\angle CAB$ 交斜边 $CB$ 于 $D$，$\angle DAB=\angle DAC=45°$，仅用于演示角平分线定理分边。'
+standard_form: '三角形中一个角是另一个角的两倍（$\alpha=2\beta$），作倍角的平分线交对边于一点，求边长或证明比例、乘积关系。'
+solve_strategy:
+  - '认倍角：由内角和与已知角找出 $\alpha=2\beta$ 的关系'
+  - '拆倍角：作角平分线，把 $\alpha$ 分成两个 $\beta$'
+  - '出等腰：拆出的 $\beta$ 与原有的 $\beta$ 配对，等角对等边'
+  - '推关系：公共角配等角得相似，写乘积式；边长比例直接用角平分线定理'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，$\triangle CAB$ 是直角三角形，$\angle CAB=90°$，两个锐角分别为
+
+$$\angle ABC=60°,\qquad \angle ACB=30°,$$
+
+二者恰成二倍关系：$\angle ABC=2\angle ACB$，即倍角是 $\angle B$。图中 $AD$ 平分直角 $\angle CAB$，于是
+
+$$\angle DAB=\angle DAC=45°.$$
+
+<GeoFigure slug="bei-jiao-mo-xing" caption="Rt△CAB 中 ∠B=60°=2∠C=30°；BE 平分倍角 ∠B 交 AC 于 E，AD 另示直角平分线" />
+
+要特别注意：图中的 $AD$ 平分的是直角 $\angle A$ 而不是倍角 $\angle B$，所以它不是本模型的特征辅助线，只可用于第 3 条角平分线定理。图中虚线 $BE$ 才是倍角模型的特征辅助线——平分倍角 $\angle B$ 交 $AC$ 于 $E$。一般地，任意三角形中若一个内角等于另一个内角的两倍（$\alpha=2\beta$），作**倍角**的角平分线，才是倍角模型的通用结构。
+
+## 核心结论与推导
+
+**结论（一般形式）**：设三角形中 $\angle A=2\angle B$，角平分线 $AD$ 交 $BC$ 于 $D$，则
+
+1. $AD=BD$（$\triangle ABD$ 等腰）；
+2. $\triangle ACD\backsim\triangle BCA$，且 $AC^{2}=CD\cdot CB$；
+3. $\dfrac{BD}{DC}=\dfrac{AB}{AC}$（角平分线定理）。
+
+**证明**：因 $AD$ 平分 $\angle A$，故 $\angle DAB=\dfrac{1}{2}\angle A=\angle B$，由等角对等边得 $AD=BD$。
+
+又 $\angle CAD=\dfrac{1}{2}\angle A=\angle B$，且 $\angle C$ 为 $\triangle ACD$ 与 $\triangle BCA$ 的公共角，故
+
+$$\triangle ACD\backsim\triangle BCA,$$
+
+对应边成比例：$\dfrac{AC}{BC}=\dfrac{CD}{CA}$，交叉相乘得
+
+$$AC^{2}=CD\cdot CB.\qquad\blacksquare$$
+
+**套入图中字母**：设 $AB=a$，则 $BC=2a$，$AC=\sqrt{3}\,a$。作倍角 $\angle B$ 的平分线交 $AC$ 于 $E$，则 $\angle ABE=\angle EBC=30°=\angle C$，故 $\triangle BEC$ 等腰，$BE=EC$；又 $\angle A$ 公共、$\angle ABE=\angle C$，故 $\triangle ABE\backsim\triangle ACB$，得 $AB^{2}=AE\cdot AC$。由角平分线定理
+
+$$\frac{AE}{EC}=\frac{AB}{BC}=\frac{1}{2},$$
+
+即 $AE=\dfrac{\sqrt{3}}{3}a$，$EC=BE=\dfrac{2\sqrt{3}}{3}a$。
+
+（图中画出的直角平分线 $AD$ 只对应第 3 条：$\angle ADB=180°-60°-45°=75°$，且 $\dfrac{BD}{DC}=\dfrac{AB}{AC}=\dfrac{1}{\sqrt{3}}$，但 $\triangle ABD$ 并非等腰，不能套用第 1、2 条。）
+
+## 典例精析
+
+**例**：如图，$\text{Rt}\triangle CAB$ 中 $\angle A=90°$，$\angle B=60°$，$\angle C=30°$，$AB=2$。作倍角 $\angle B$ 的平分线交 $AC$ 于 $E$，求 $AE$、$EC$ 与 $BE$ 的长。
+
+**解**：由 $30°$ 角所对直角边等于斜边一半，斜边 $BC=2AB=4$，$AC=2\sqrt{3}$。平分线把倍角拆成两个 $30°$：$\angle ABE=\angle EBC=30°=\angle C$，故 $\triangle BEC$ 等腰，$BE=EC$。由角平分线定理，
+
+$$\frac{AE}{EC}=\frac{AB}{BC}=\frac{2}{4}=\frac{1}{2}.$$
+
+按比例分配 $AC=2\sqrt{3}$：
+
+$$AE=\frac{1}{3}AC=\frac{2\sqrt{3}}{3},\qquad EC=BE=\frac{2}{3}AC=\frac{4\sqrt{3}}{3}.$$
+
+**点评**：先认准倍角是 $\angle B=60°$、平分 $\angle B$ 才能拆出 $30°= \angle C$ 的等腰；若像示意图那样去平分直角，拆出的 $45°$ 与 $60°$ 配不上对，模型结论 1、2 就落空了。
+
+## 常见变式
+
+1. **延短边造等腰型**：延长较短边截取线段构造等腰三角形，把二倍角转移为外角，常用于证明平方差关系。
+2. **半特殊角型**：$15°$、$22.5°$、$75°$ 等角常藏着二倍角关系（如 $30°=2\times15°$），配合本模型求边长。
+3. **外角倍角型**：三角形一个外角等于某内角的两倍时，在延长线上同样能拆出等腰三角形。
+
+## 对比与联系
+
+| 模型 | 角关系 | 核心辅助线 | 主要产出 |
+| --- | --- | --- | --- |
+| 倍角模型 | 一个角是另一个角两倍 | 角平分线 | 等腰、相似、乘积式 |
+| 角平分线四大模型 | 有角平分线 | 垂线段、对称、平行 | 距离相等、比例转移 |
+| 截长补短模型 | 线段和差 | 截长或补短 | 全等、线段转移 |
+| 双角平分线模型 | 两条角平分线 | 直接交于心 | 夹角公式 $90°+\frac12\angle A$ |

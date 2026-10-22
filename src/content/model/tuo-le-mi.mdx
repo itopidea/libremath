@@ -1,0 +1,93 @@
+---
+title: '托勒密定理模型：圆内接四边形对角线乘积'
+slug: tuo-le-mi
+aliases: ["托勒密定理", "托勒密"]
+summary: '托勒密定理给出圆内接四边形对角线乘积等于两组对边乘积之和：$AC\cdot BD=AB\cdot CD+AD\cdot BC$，是圆内接四边形边长与对角线关系的核心。'
+tags: [数学模型, 几何模型, 圆, 托勒密定理, 圆内接四边形]
+grade: 9
+term: 上
+concepts: [圆内接四边形的性质, 四点共圆的判定]
+prerequisites:
+  - '四边形必须内接于圆（四个顶点共圆），否则托勒密定理不成立'
+  - '对角线乘积等于「两组对边乘积之和」，不是之差或单组乘积'
+priorConcepts: [圆内接四边形的性质, 相似三角形, 四点共圆的判定]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '对边分组错：$AB\cdot CD$ 与 $AD\cdot BC$ 是两组对边分别相乘后再相加，不是任意两边的乘积'
+  - '非共圆乱用：托勒密定理只对圆内接四边形成立'
+  - '对角线混淆：$AC$、$BD$ 是四边形的对角线，不是边'
+examples:
+  positive:
+    - '圆内接四边形 $ABCD$ 中，$AC\cdot BD=AB\cdot CD+AD\cdot BC$'
+  negative:
+    - '一般四边形不满足托勒密等式，只有不等式 $AC\cdot BD\leq AB\cdot CD+AD\cdot BC$'
+faq:
+  - q: '托勒密定理的核心是什么？'
+    a: '圆内接四边形的对角线乘积等于两组对边乘积之和，把对角线与边长联系起来，用于求对角线或边长。'
+  - q: '托勒密定理怎么证明？'
+    a: '在四边形内作辅助点构造相似三角形，利用圆内接四边形的角关系（对角互补、圆周角相等）证相似，由相似比展开整理即得。'
+  - q: '托勒密定理有什么用？'
+    a: '求圆内接四边形的对角线或边长、证线段关系、配合四点共圆解综合题。'
+related: [圆内接四边形的性质, 四点共圆模型, 相似三角形, 圆幂定理模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十九章《圆》（2026 秋起使用；圆内接四边形综合）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '圆内接四边形 $ABCD$，对角线 $AC$、$BD$ 为虚线。'
+standard_form: '圆内接四边形对角线乘积等于两组对边乘积之和。'
+solve_strategy:
+  - '验共圆：确认四边形内接于圆'
+  - '列定理：$AC\cdot BD=AB\cdot CD+AD\cdot BC$'
+  - '代入：已知三边或对角线，求未知量'
+  - '验证：结果需满足四边形边长关系'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，四边形 $ABCD$ 内接于圆，对角线 $AC$、$BD$ 为虚线。
+
+<GeoFigure slug="tuo-le-mi" caption="圆内接四边形 ABCD，AC·BD = AB·CD + AD·BC" />
+
+## 核心结论与推导
+
+**结论（托勒密定理）**：
+
+$$AC\cdot BD=AB\cdot CD+AD\cdot BC.$$
+
+**推导**：在对角线 $BD$ 上取点 $E$，使 $\angle BAE=\angle CAD$。此时 $\angle ABE=\angle ABD=\angle ACD$（同对弧 $AD$），故 $\triangle ABE\backsim\triangle ACD$，得
+
+$$\frac{AB}{AC}=\frac{BE}{CD}\Rightarrow AB\cdot CD=AC\cdot BE.$$
+
+又 $\angle EAD=\angle EAC+\angle CAD=\angle EAC+\angle BAE=\angle BAC$，且 $\angle ADE=\angle ADB=\angle ACB$（同对弧 $AB$），故 $\triangle AED\backsim\triangle ABC$，得 $AD\cdot BC=AC\cdot ED$。两式相加：
+
+$$AB\cdot CD+AD\cdot BC=AC\cdot(BE+ED)=AC\cdot BD.\quad\blacksquare$$
+
+## 典例精析
+
+**例**：圆内接四边形 $ABCD$ 中，$AB=3$，$BC=4$，$CD=4$，$AD=3$，$AC=5$。求 $BD$。
+
+**解**：两组边长 $3、4、5$ 说明 $\angle ABC$、$\angle ADC$ 都是直角，$AC$ 为外接圆直径，数据满足圆内接四边形前提。由托勒密定理，
+
+$$AC\cdot BD=AB\cdot CD+AD\cdot BC=3\times 4+3\times 4=24,$$
+
+故 $BD=\frac{24}{5}$。
+
+## 常见变式
+
+1. **特殊四边形**：矩形、正方形等圆内接四边形，托勒密定理退化为勾股定理或边长关系。
+2. **托勒密不等式**：一般四边形满足 $AC\cdot BD\leq AB\cdot CD+AD\cdot BC$，等号当且仅当共圆。
+3. **对角线求边**：已知对角线和三边，求第四边。
+
+## 对比与联系
+
+| 模型 | 条件 | 结论 |
+| --- | --- | --- |
+| 托勒密定理 | 圆内接四边形 | 对角线乘积 $=$ 对边乘积和 |
+| 圆幂定理 | 点与圆 | 线段乘积为定值 |
+| 四点共圆 | 对角互补 | 判定共圆 |
+

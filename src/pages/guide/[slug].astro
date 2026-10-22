@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import KnowledgePage from '~/layouts/KnowledgePage.astro';
+import { getAllEntries, COLLECTION_LABELS } from '~/utils/collections';
+import {
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guide', ({ data }) =>
+    import.meta.env.PROD ? data.status === 'published' : true,
+  );
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const selfHref = `/guide/${entry.id}`;
+const relatedLinks = resolveLinks(d.related, pageIndex, conceptIndex, selfHref);
+---
+
+<KnowledgePage
+  type="guide"
+  crumbLabel={COLLECTION_LABELS.guide}
+  crumbHref="/guide/"
+  data={d}
+  headings={headings}
+  relatedLinks={relatedLinks}
+>
+  <p class="audience-badge" slot="aboveToc">适用角色：<strong>{d.audience}</strong></p>
+  <Content />
+</KnowledgePage>
+
+<style>
+  .audience-badge {
+    margin: 0 0 0.5rem;
+    color: #6b7280;
+    font-size: 0.92rem;
+  }
+</style>

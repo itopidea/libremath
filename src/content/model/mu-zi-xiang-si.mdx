@@ -1,0 +1,88 @@
+---
+title: '母子相似模型：直角三角形斜边高'
+slug: mu-zi-xiang-si
+aliases: [射影定理模型, 母子相似]
+summary: '母子相似模型指直角三角形斜边上的高把原三角形分成两个小三角形，三者两两相似如母子相依，由此推出射影定理三组乘积等式，是边长计算的快车道。'
+tags: [数学模型, 几何模型, 相似三角形, 直角三角形]
+grade: 9
+term: 下
+concepts: [相似三角形, 射影定理, 勾股定理]
+prerequisites:
+  - '必须是直角三角形且高必须落在斜边上（$\angle ACB=90°$，$CD \perp AB$ 于 $D$），其他边上的高不产生本模型'
+  - '三组等式都是「平方=乘积」结构，线段对应错一位全盘皆错'
+priorConcepts: [相似三角形, 勾股定理]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '射影定理张冠李戴：$AC^{2}=AD \cdot AB$（直角边方=近端射影乘斜边全程），写成 $AC^{2}=AD \cdot BD$ 就全错'
+  - '高的等式记混：$CD^{2}=AD \cdot BD$ 是「高方等于两段射影之积」，与直角边等式结构不同'
+  - '忽略大中小三个三角形都可互比：题目给哪两段就用哪一组相似，别死盯一对'
+examples:
+  positive:
+    - '$\text{Rt}\triangle ABC$ 中 $\angle C=90°$，$CD \perp AB$，$AD=3.6$、$BD=6.4$，则 $CD^{2}=3.6 \times 6.4=23.04$，$CD=4.8$'
+  negative:
+    - '由 $CD \perp AB$ 写 $CD^{2}=AD \cdot AB$：高的平方乘的是两段射影 $AD$、$BD$，不是乘斜边全程'
+faq:
+  - q: '为什么叫母子相似？'
+    a: '大三角形 $\triangle ABC$ 是「母亲」，斜边高分出的 $\triangle ACD$、$\triangle CBD$ 是两个「孩子」，三个三角形形状相同（两两相似），只是大小与朝向不同。'
+  - q: '三组等式怎么记最牢？'
+    a: '口诀「中平方、近乘远」：$AC^{2}=AD \cdot AB$（$AC$ 是 $AD$ 与 $AB$ 的比例中项）、$BC^{2}=BD \cdot AB$、$CD^{2}=AD \cdot BD$。公共顶点出发的边，平方等于斜边上两段之积的对应组合。'
+  - q: '模型和勾股定理什么关系？'
+    a: '把 $AC^{2}=AD \cdot AB$ 与 $BC^{2}=BD \cdot AB$ 相加即得 $AC^{2}+BC^{2}=(AD+BD) \cdot AB=AB^{2}$，勾股定理是射影定理的直接推论。'
+related: [相似三角形, 射影定理, 勾股定理, A字模型, 梯子模型]
+evidence:
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '图中 $\triangle ABC$ 为直角三角形，$\angle ACB=90°$，$C$ 在左下、$A$ 在左上、$B$ 在右下；$CD \perp AB$ 于 $D$，斜边上的高 $CD$ 把大三角形分成 $\triangle ACD$ 与 $\triangle CBD$ 两个小三角形。'
+standard_form: '$\angle ACB=90°$，$CD \perp AB$ 于 $D \Rightarrow \triangle ACD \sim \triangle ABC \sim \triangle CBD$，且 $AC^{2}=AD \cdot AB$，$BC^{2}=BD \cdot AB$，$CD^{2}=AD \cdot BD$。'
+solve_strategy:
+  - '认结构：直角三角形加斜边高，锁定母子相似'
+  - '配相似：$\triangle ACD \sim \triangle ABC$、$\triangle CBD \sim \triangle ABC$、$\triangle ACD \sim \triangle CBD$ 三对任选'
+  - '写乘积：按「中平方、近乘远」列出对应射影定理等式'
+  - '算未知：乘积式与勾股定理联立，解出目标线段'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$\text{Rt}\triangle ABC$ 中 $\angle ACB=90°$，斜边 $AB$ 上的高 $CD$ 把大三角形劈成 $\triangle ACD$ 与 $\triangle CBD$ 两块。三个三角形共用同一组角，两两相似，如同母亲带着两个孩子。
+
+<GeoFigure slug="mu-zi-xiang-si" caption="Rt△ABC 中∠C=90°，CD⊥AB 于 D，三个三角形两两相似" />
+
+## 核心结论与推导
+
+**结论**：$\triangle ACD \sim \triangle ABC \sim \triangle CBD$，且
+
+$$AC^{2}=AD \cdot AB,\quad BC^{2}=BD \cdot AB,\quad CD^{2}=AD \cdot BD.$$
+
+**证明**：$\angle ADC=\angle ACB=90°$，$\angle A$ 公共，故 $\triangle ACD \sim \triangle ABC$（AA），于是 $\frac{AC}{AB}=\frac{AD}{AC}$，交叉相乘得 $AC^{2}=AD \cdot AB$。同理由 $\angle B$ 公共得 $\triangle CBD \sim \triangle ABC$，$BC^{2}=BD \cdot AB$。再由 $\triangle ACD \sim \triangle CBD$（各与母三角形相似），$\frac{AD}{CD}=\frac{CD}{BD}$，即 $CD^{2}=AD \cdot BD$。$\blacksquare$
+
+## 典例精析
+
+**例**：$\text{Rt}\triangle ABC$ 中 $\angle C=90°$，$AC=6$，$BC=8$，$CD \perp AB$ 于 $D$。求 $CD$、$AD$、$BD$。
+
+**解**：$AB=\sqrt{6^{2}+8^{2}}=10$。由射影定理，
+
+$$AD=\frac{AC^{2}}{AB}=\frac{36}{10}=3.6,\quad BD=\frac{BC^{2}}{AB}=\frac{64}{10}=6.4,$$
+
+$$CD=\sqrt{AD \cdot BD}=\sqrt{3.6 \times 6.4}=\sqrt{23.04}=4.8.$$
+
+**点评**：也可以先用面积桥 $CD=\frac{AC \cdot BC}{AB}=4.8$，再反推两段射影——乘积等式之间互为后门，哪条好算走哪条。
+
+## 常见变式
+
+1. **知二求四**：斜边两段 $AD$、$BD$ 与三条线段 $AC$、$BC$、$CD$ 共五个量中，任给两个相容的量，全组可解。
+2. **圆中版**：直径对直角加半弦结构，相交弦定理与 $CD^{2}=AD \cdot BD$ 本质相通。
+3. **坐标版**：直角顶点在原点、斜边在坐标轴截距式上时，用斜边高公式快速求原点到直线距离。
+
+## 对比与联系
+
+| 模型 | 结构 | 核心等式 | 用途 |
+| --- | --- | --- | --- |
+| 母子相似模型 | 直角三角形加斜边高 | 射影定理三乘积 | 边长速算 |
+| A 字模型 | 平行截割 | $\frac{AD}{AB}=\frac{AE}{AC}$ | 比例求段 |
+| 梯子模型 | 直角三角形斜边中点 | 斜边中线等于斜边一半 | 中点与最值 |

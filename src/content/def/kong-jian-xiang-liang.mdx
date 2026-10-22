@@ -1,0 +1,119 @@
+---
+title: 空间向量与立体几何
+slug: kong-jian-xiang-liang
+aliases: [空间向量, 空间向量运算, 立体几何向量法]
+summary: '空间向量是平面向量的推广，含坐标 $(x,y,z)$；数量积 $\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2+z_1z_2$；用于证明空间线面位置关系、求夹角与距离。'
+tags: [高中, 高二, 空间向量, 立体几何, 易错]
+grade: 11
+term: 上
+concepts: [空间向量与立体几何, 平面向量, 立体几何初步]
+prerequisites:
+  - 已熟练平面向量及其坐标运算
+  - 已掌握立体几何中的线面位置关系
+pitfalls:
+  - 把空间向量数量积 $\vec{a}\cdot\vec{b}$ 当作向量结果（实际为数）
+  - 求异面直线所成角时取错夹角范围（应为 $\left[0,\dfrac{\pi}{2}\right]$）
+  - 用方向向量法求线面角时忘记取绝对值（夹角可能为钝角需修正）
+  - 求二面角时向量法向量的方向判断错（指向内侧还是外侧）
+examples:
+  positive:
+    - '正方体 $ABCD-A_1B_1C_1D_1$ 棱长 $a$，建立 $\vec{AB}=(a,0,0)$、$\vec{AD}=(0,a,0)$、$\vec{AA_1}=(0,0,a)$ 系，求 $A_1C$ 与 $BD_1$ 所成角'
+    - '空间向量 $\vec{a}=(1,2,-2)$、$\vec{b}=(2,-1,1)$，$\vec{a}\cdot\vec{b}=2-2-2=-2$'
+  negative:
+    - '写 $\vec{a}\cdot\vec{b}=\vec{0}$ 是错的，应为 $\vec{a}\cdot\vec{b}=0$（数量积是数）'
+    - '求线面角直接用 $\sin\theta=\cos\varphi$ 而不取绝对值是错的，因 $\cos\varphi$ 可能为负'
+faq:
+  - q: 空间向量与平面向量的区别？
+    a: '空间向量在三维坐标 $(x,y,z)$ 中，平面向量是 $(x,y)$。运算规则一致，只是多一个分量。空间向量还用于证明空间几何。'
+  - q: 空间向量数量积的坐标公式是什么？
+    a: '设 $\vec{a}=(x_1,y_1,z_1)$、$\vec{b}=(x_2,y_2,z_2)$，则 $\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2+z_1z_2$。'
+  - q: 如何用向量法求异面直线所成角？
+    a: '取两直线的方向向量 $\vec{u}$、$\vec{v}$，则 $\cos\theta=\dfrac{|\vec{u}\cdot\vec{v}|}{|\vec{u}||\vec{v}|}$（取绝对值，因异面直线夹角取 $\left[0,\dfrac{\pi}{2}\right]$）。'
+  - q: 如何用向量法求线面角？
+    a: '求平面法向量 $\vec{n}$ 与直线方向向量 $\vec{d}$，则线面角 $\theta$ 满足 $\sin\theta=\dfrac{|\vec{d}\cdot\vec{n}|}{|\vec{d}||\vec{n}|}$。'
+related: [平面向量, 立体几何初步, 直线与方程]
+curriculum: [图形与几何·几何与代数]
+evidence:
+  - 人教 A 版（2019 审定）选择性必修第一册 第一章《空间向量与立体几何》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-18
+---
+
+## 定义
+
+**空间向量**：在三维空间中，既有大小又有方向的量。建立空间直角坐标系 $O-xyz$ 后，向量 $\vec{a}$ 可用坐标表示为 $\vec{a}=(x,y,z)$。
+
+**关键概念**：
+
+- 模：$|\vec{a}|=\sqrt{x^2+y^2+z^2}$；
+- 单位向量：模为 $1$ 的向量；
+- 零向量：$\vec{0}=(0,0,0)$；
+- 共线向量：方向相同或相反的非零向量；
+- 共面向量：平行于同一平面的向量。
+
+## 推导
+
+**空间向量线性运算**（$\vec{a}=(x_1,y_1,z_1)$、$\vec{b}=(x_2,y_2,z_2)$）：
+
+| 运算 | 坐标公式 |
+| --- | --- |
+| 加法 | $\vec{a}+\vec{b}=(x_1+x_2,y_1+y_2,z_1+z_2)$ |
+| 减法 | $\vec{a}-\vec{b}=(x_1-x_2,y_1-y_2,z_1-z_2)$ |
+| 数乘 | $\lambda\vec{a}=(\lambda x_1,\lambda y_1,\lambda z_1)$ |
+| 模 | $\lvert\vec{a}\rvert=\sqrt{x_1^2+y_1^2+z_1^2}$ |
+| 数量积 | $\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2+z_1z_2$ |
+| 夹角余弦 | $\cos\theta=\dfrac{x_1x_2+y_1y_2+z_1z_2}{\sqrt{x_1^2+y_1^2+z_1^2}\cdot\sqrt{x_2^2+y_2^2+z_2^2}}$ |
+| 平行充要 | $\exists\lambda$，$\vec{a}=\lambda\vec{b}$（即 $x_1:x_2=y_1:y_2=z_1:z_2$） |
+| 垂直充要 | $\vec{a}\cdot\vec{b}=0$ |
+
+**空间向量基本定理**：若三个向量 $\vec{e_1},\vec{e_2},\vec{e_3}$ 不共面，则对空间任一向量 $\vec{p}$，存在唯一一组实数 $(x,y,z)$ 使 $\vec{p}=x\vec{e_1}+y\vec{e_2}+z\vec{e_3}$。
+
+**平面法向量求法**：设平面内两不共线向量 $\vec{u}=(a_1,b_1,c_1)$、$\vec{v}=(a_2,b_2,c_2)$，法向量 $\vec{n}=(x,y,z)$ 满足 $\vec{n}\cdot\vec{u}=0$、$\vec{n}\cdot\vec{v}=0$，可取 $\vec{n}=\vec{u}\times\vec{v}$（叉积，高中直接给结果）。
+
+**立体几何应用**：
+
+| 几何量 | 向量公式 |
+| --- | --- |
+| 异面直线夹角 $\theta$ | $\cos\theta=\dfrac{\lvert\vec{u}\cdot\vec{v}\rvert}{\lvert\vec{u}\rvert\lvert\vec{v}\rvert}$ |
+| 线面角 $\theta$ | $\sin\theta=\dfrac{\lvert\vec{d}\cdot\vec{n}\rvert}{\lvert\vec{d}\rvert\lvert\vec{n}\rvert}$ |
+| 二面角 $\theta$ | $\cos\theta=\pm\dfrac{\lvert\vec{n_1}\cdot\vec{n_2}\rvert}{\lvert\vec{n_1}\rvert\lvert\vec{n_2}\rvert}$ |
+| 点 $P$ 到平面距离 $d$ | $d=\dfrac{\lvert\vec{PA}\cdot\vec{n}\rvert}{\lvert\vec{n}\rvert}$（$A$ 在平面内） |
+
+## 典例精析
+
+**例 1**：正方体 $ABCD-A_1B_1C_1D_1$ 棱长 $2$，建立坐标系 $A(0,0,0)$、$B(2,0,0)$、$D(0,2,0)$、$A_1(0,0,2)$，求 $A_1C$ 与 $BD_1$ 所成角的余弦值。
+
+$A_1C=(2,2,-2)$、$BD_1=(-2,2,2)$。
+
+$\vec{A_1C}\cdot\vec{BD_1}=2\times(-2)+2\times 2+(-2)\times 2=-4+4-4=-4$。
+
+$|\vec{A_1C}|=2\sqrt{3}$、$|\vec{BD_1}|=2\sqrt{3}$，$\cos\theta=\dfrac{|-4|}{2\sqrt{3}\cdot 2\sqrt{3}}=\dfrac{4}{12}=\dfrac{1}{3}$。
+
+**例 2**：求平面 $ABC$ 的法向量，其中 $A(1,0,0)$、$B(0,1,0)$、$C(0,0,1)$。
+
+$\vec{AB}=(-1,1,0)$、$\vec{AC}=(-1,0,1)$。设法向量 $\vec{n}=(x,y,z)$，由 $\vec{n}\cdot\vec{AB}=0$、$\vec{n}\cdot\vec{AC}=0$ 得 $-x+y=0$、$-x+z=0$，即 $y=x$、$z=x$，可取 $\vec{n}=(1,1,1)$。
+
+**例 3**：已知平面 $\alpha$ 的法向量 $\vec{n}=(1,2,-2)$，$A(0,0,0)$ 在 $\alpha$ 内，求点 $P(3,4,5)$ 到 $\alpha$ 的距离。
+
+$\vec{AP}=(3,4,5)$，$\vec{AP}\cdot\vec{n}=3+8-10=1$，$|\vec{n}|=\sqrt{1+4+4}=3$，$d=\dfrac{|1|}{3}=\dfrac{1}{3}$。
+
+## 对比
+
+| 项目 | 平面向量 | 空间向量 |
+| --- | --- | --- |
+| 维数 | 2（坐标 $(x,y)$） | 3（坐标 $(x,y,z)$） |
+| 模 | $\sqrt{x^2+y^2}$ | $\sqrt{x^2+y^2+z^2}$ |
+| 数量积 | $x_1x_2+y_1y_2$ | $x_1x_2+y_1y_2+z_1z_2$ |
+| 应用 | 平面几何、解三角形 | 立体几何、空间位置关系 |
+
+## 给家长的讲法
+
+在房间里找一个墙角，把墙角当原点，让孩子用手比划：向右三步、向前两步、向上一步，落在哪里。再换一个起点，比如书桌角，重复同样的三步，问最后位置是否相同。三分钟走两遍，孩子会发现空间里的移动要三个数才说得清，而向量的坐标只记这三步，不管从哪里出发。一句话可复述：空间向量记的是走的方向和步数，与从哪里出发无关。
+
+## 课堂提示
+
+- **本页难点**：从平面坐标迁移到空间坐标，写对点的三个坐标与平面的法向量。
+- **一句提问**：一个平面的法向量有多少个？它们之间有什么关系？
+- **板书/操作**：画一个正方体，建系后让学生上黑板写出三个顶点的坐标，并求一个面的法向量。

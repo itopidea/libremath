@@ -1,0 +1,79 @@
+---
+title: 幂的运算法则
+slug: mi-de-yun-suan-fa-ze
+aliases: [同底数幂相乘, 幂的乘方, 积的乘方, 同底数幂相除]
+summary: '同底数幂相乘 $a^m\cdot a^n=a^{m+n}$、幂的乘方 $(a^m)^n=a^{mn}$、积的乘方与相除四条法则的速查与推导。'
+tags: [初中, 八年级, 幂, 整式乘法]
+grade: 8
+term: 上
+concepts: [幂的运算法则]
+prerequisites:
+  - 同底数幂相除中 $a\ne 0$（除数不能为 0）
+  - 指数 m、n 为正整数（推广到整数指数后条件为 a≠0）
+pitfalls:
+  - 同底数幂相乘是「指数相加」不是相乘：$a^2\cdot a^3=a^5$
+  - 幂的乘方是「指数相乘」：$(a^2)^3=a^6$，不是 $a^5$
+  - 底数不同的幂不能直接用法则（$a^2\cdot b^3$ 无法合并）
+examples:
+  positive:
+    - '$a^3\cdot a^2=a^5$；$(a^3)^2=a^6$；$(2a)^3=8a^3$'
+    - '$(-a)^4\cdot a^2=a^6$（先化 $(-a)^4=a^4$）；$a^6\div a^4=a^2$'
+  negative:
+    - '$a^2\cdot a^3=a^6$——相乘错了，应为 $a^{2+3}=a^5$'
+    - '$(2a)^3=2a^3$——积的乘方系数也要 3 次方，应为 $8a^3$'
+faq:
+  - q: 四条法则怎么区分？
+    a: 看运算形式：幂相乘→指数相加；幂相除→指数相减；幂再乘方→指数相乘；积的乘方→每个因式各自乘方。口诀「乘加、除减、方乘」。
+  - q: $a^0$ 为什么等于 1？
+    a: 由同底数幂相除 $a^m\div a^m=1$，套法则得 $a^{m-m}=a^0$，故规定 $a^0=1$（$a\ne 0$），保证除法法则在 m=n 时也成立。
+  - q: $(-a)^n$ 的符号怎么定？
+    a: 看成因数 $-1$ 的幂：n 为偶数时负号消去，$(-a)^n=a^n$；n 为奇数时保留一个负号，$(-a)^n=-a^n$。先定符号再用法则（最终结果的正负还要看 a 本身的符号）。
+related: [整式的乘法]
+curriculum: [数与代数·数与式]
+evidence:
+  - 人教版（2024 审定）八年级上册 第十六章《整式的乘法》16.1 幂的运算（2025 秋起使用）
+  - 同底数幂的除法与零指数幂见同册第十八章《分式》18.4 整数指数幂
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-12
+---
+
+## 定义
+
+**四条运算法则**（m、n 为正整数，除法中 $a\ne 0$）：
+
+$$a^m\cdot a^n=a^{m+n} \qquad (a^m)^n=a^{mn} \qquad (ab)^n=a^nb^n \qquad a^m\div a^n=a^{m-n}$$
+
+**零指数**（$a\ne 0$）：
+
+$$a^0=1$$
+
+## 推导
+
+**同底数幂相乘**：$a^m\cdot a^n=\underbrace{a\cdot a\cdots a}_{m\text{ 个}}\times\underbrace{a\cdot a\cdots a}_{n\text{ 个}}$，共 $m+n$ 个 a 相乘，故指数相加。$\blacksquare$
+
+**幂的乘方**：$(a^m)^n=\underbrace{a^m\cdot a^m\cdots a^m}_{n\text{ 个}}$，由相乘法则共 $m\times n$ 个 a，故指数相乘。$\blacksquare$
+
+**积的乘方**：$(ab)^n=\underbrace{ab\cdot ab\cdots ab}_{n\text{ 个}}$，交换因数顺序得 n 个 a 连乘乘 n 个 b 连乘，即 $a^nb^n$。$\blacksquare$
+
+**同底数幂相除与零指数**：相除时 m 个 a 中约去 n 个，剩 $m-n$ 个。当 $m=n$ 时左边 $a^m\div a^m=1$、右边 $a^0$，故规定 $a^0=1$。$\blacksquare$
+
+## 典例精析
+
+**例 1**（综合运用）计算 $(x^3)^2\cdot x\div x^4$。
+
+$$=x^6\cdot x\div x^4=x^7\div x^4=x^3$$
+
+**例 2**（含系数）计算 $(2x^2y)^3$。
+
+$$=2^3\cdot(x^2)^3\cdot y^3=8x^6y^3$$
+
+## 对比
+
+| 形式 | 法则 | 例 |
+| --- | --- | --- |
+| $a^m\cdot a^n$ | 指数相加 | $a^2\cdot a^5=a^7$ |
+| $a^m\div a^n$ | 指数相减 | $a^7\div a^5=a^2$ |
+| $(a^m)^n$ | 指数相乘 | $(a^2)^5=a^{10}$ |
+| $(ab)^n$ | 因式各自乘方 | $(3a)^2=9a^2$ |

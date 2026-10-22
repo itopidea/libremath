@@ -1,0 +1,21 @@
+<svg viewBox="0 0 360 220" width="360" height="220" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="两个全等三角形沿对角线拼成一个平行四边形，底为a、高为h，所以一个三角形的面积是ah除以2">
+  <title>两个全等三角形拼成平行四边形</title>
+  <path d="M60 170 L220 170 L110 60 Z" fill="#bfdbfe" stroke="#374151" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M220 170 L270 60 L110 60 Z" fill="#e0f2fe" stroke="#374151" stroke-width="1.8" stroke-linejoin="round" />
+  <line x1="110" y1="60" x2="220" y2="170" stroke="#374151" stroke-width="1.8" stroke-dasharray="6 4" />
+  <line x1="110" y1="60" x2="110" y2="170" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" />
+  <path d="M110 158 L122 158 L122 170" fill="none" stroke="#dc2626" stroke-width="1.4" />
+  <g fill="#dc2626" font-size="17" text-anchor="middle">
+    <text x="98" y="120">h</text>
+    <text x="140" y="192">a</text>
+  </g>
+  <g fill="#111827" font-size="16" text-anchor="middle">
+    <text x="46" y="186">A</text>
+    <text x="232" y="186">B</text>
+    <text x="282" y="50">C</text>
+    <text x="98" y="50">D</text>
+  </g>
+  <g fill="#6b7280" font-size="14" text-anchor="middle">
+    <text x="120" y="212">两个全等三角形拼成平行四边形</text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+---
+/** 适用前提与边界条件（frontmatter.prerequisites 唯一来源） */
+import { renderMath } from '~/utils/math-text.mjs';
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="prereq-card" aria-labelledby="prereq-title">
+      <h2 id="prereq-title">适用前提与边界条件</h2>
+      <ol>
+        {items.map((item) => <li set:html={renderMath(item)} />)}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .prereq-card {
+    border: 1px solid var(--color-neutral-border);
+    border-left: 4px solid #64748b;
+    border-radius: 8px;
+    background: var(--color-card-soft);
+    padding: 0.5rem 1.25rem 1rem;
+    margin: 1.6rem 0;
+  }
+  .prereq-card h2 {
+    font-size: 1.05rem;
+    margin: 0.6rem 0;
+    border: none;
+  }
+  .prereq-card ol {
+    margin: 0;
+    padding-left: 1.4em;
+  }
+  .prereq-card li {
+    margin: 0.3em 0;
+  }
+</style>

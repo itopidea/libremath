@@ -1,0 +1,97 @@
+---
+/** 经典例题总览：列出全部母题 */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { renderMath } from '~/utils/math-text.mjs';
+
+const entries = await getCollection('problem', ({ data }) =>
+  import.meta.env.PROD ? data.status === 'published' : true,
+);
+---
+
+<BaseLayout
+  title="经典例题"
+  description="LibreMath「经典例题」：用一道母题的多种解法，串讲从小学到大学的概念、定理、思想方法与数学模型，构建知识网络。"
+>
+  <article class="category-index">
+    <Breadcrumbs items={[{ name: '首页', href: '/' }, { name: '经典例题' }]} />
+    <h1>经典例题</h1>
+    <p class="lead-in">
+      记忆的本质是把新内容和旧知识建立联系。这里每道题都给出来自不同学段的多种解法，
+      帮你把零散的公式与定理织成一张网。
+    </p>
+
+    {
+      entries.length === 0 ? (
+        <p class="empty">本分类内容正在建设中，敬请期待。</p>
+      ) : (
+        <ul class="entry-list">
+          {entries.map((entry) => (
+            <li>
+              <a href={`/problem/${entry.id}`}>
+                <span class="entry-title">{entry.data.title}</span>
+                <span class="entry-stem" set:html={renderMath(entry.data.problem)} />
+                <span class="entry-meta">
+                  {entry.data.source} · {entry.data.solutions.length} 种解法 ·{' '}
+                  {[...new Set(entry.data.solutions.map((s) => s.stage))].join(' → ')}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .category-index {
+    max-width: 760px;
+    margin: 0.5rem auto;
+  }
+  .category-index h1 {
+    font-size: 1.7rem;
+    margin: 0.2rem 0 0.6rem;
+  }
+  .lead-in {
+    color: #4b5563;
+    margin: 0 0 1.4rem;
+  }
+  .empty {
+    color: #6b7280;
+  }
+  .entry-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .entry-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    color: inherit;
+  }
+  .entry-list a:hover {
+    text-decoration: none;
+    border-color: var(--color-brand);
+  }
+  .entry-title {
+    font-weight: 600;
+    color: var(--color-brand);
+    font-size: 1.05rem;
+  }
+  .entry-stem {
+    color: #1f2328;
+  }
+  .entry-meta {
+    font-size: 0.85rem;
+    color: #9aa1aa;
+  }
+</style>

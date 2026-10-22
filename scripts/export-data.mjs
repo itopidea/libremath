@@ -1,0 +1,391 @@
+/**
+ * 全站结构化数据导出（K12 开源教辅：让第三方能直接取用内容做二次开发）。
+ * 产物：
+ *  - dist/libremath.json      全量结构化数据（entries + concept_index + textbook_map
+ *                             + redirects/tombstones + changelog）
+ *  - dist/concept_index.json  规范概念词典独立分文件（词典类场景免下全量）
+ *  - dist/textbook-map.json   教材章节总账独立分文件
+ *  - dist/libremath.csv       轻量清单（type/grade/title/url/summary）
+ * 只导出 status === 'published' 的页面，与线上可见内容严格一致。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+import fg from 'fast-glob';
+import matter from 'gray-matter';
+import yaml from 'js-yaml';
+import {
+  coverageOf,
+  getChapterBySlug,
+  getVolumes,
+  summarizeCoverage,
+  volumeTitle,
+} from '../src/utils/textbook-map.mjs';
+
+const ROOT = process.cwd();
+const DIST = path.join(ROOT, 'dist');
+const SITE = 'https://libremath.cn';
+
+const TYPES = [
+  'problem',
+  'idea',
+  'model',
+  'application',
+  'def',
+  'theorem',
+  'formula',
+  'textbook',
+  'story',
+  'guide',
+];
+
+const TITLE_FOR = {
+  problem: '经典例题',
+  idea: '思想方法',
+  model: '数学模型',
+  application: '生活应用',
+  def: '概念辨析',
+  theorem: '定理推导',
+  formula: '公式速查',
+  textbook: '教材同步',
+  story: '数学故事',
+  guide: '使用指南',
+};
+
+/** 教材页 slug → 状态（含未发布页，供总账覆盖度使用） */
+const pageStatusBySlug = new Map();
+
+function loadEntries() {
+  const entries = [];
+  for (const type of TYPES) {
+    const files = fg.sync(`src/content/${type}/*.mdx`, { cwd: ROOT, absolute: true });
+    for (const file of files) {
+      const { data: d } = matter.read(file);
+      const slug = path.basename(file, '.mdx');
+      if (type === 'textbook' && d.status) pageStatusBySlug.set(slug, d.status);
+      if (d.status !== 'published') continue;
+      const entry = {
+        type,
+        typeLabel: TITLE_FOR[type],
+        slug,
+        url: `${SITE}/${type}/${slug}`,
+        title: d.title,
+        summary: d.summary,
+        grade: d.grade ?? null,
+        term: d.term ?? null,
+        tags: d.tags ?? [],
+        concepts: d.concepts ?? [],
+        prerequisites: d.prerequisites ?? [],
+        priorConcepts: d.priorConcepts ?? [],
+        curriculum: d.curriculum ?? [],
+        pitfalls: d.pitfalls ?? [],
+        examples: d.examples ?? null,
+        faq: d.faq ?? [],
+        related: d.related ?? [],
+        evidence: d.evidence ?? [],
+        updated: d.updated instanceof Date
+          ? d.updated.toISOString().slice(0, 10)
+          : (d.updated ?? null),
+      };
+      // textbook 条目额外导出结构化教材对齐字段（对接方反馈 #2）
+      if (type === 'textbook' && d.textbook?.[0]) {
+        entry.textbook = parseTextbook(d.textbook[0], d, slug);
+      }
+      entries.push(entry);
+    }
+  }
+  return entries.sort(
+    (a, b) => a.type.localeCompare(b.type) || (a.grade ?? 99) - (b.grade ?? 99),
+  );
+}
+
+function countBy(entries, key) {
+  const map = {};
+  for (const e of entries) {
+    const k = String(e[key] ?? '未标学段');
+    map[k] = (map[k] ?? 0) + 1;
+  }
+  return map;
+}
+
+/** CSV 单元格转义：包引号并把内部引号翻倍 */
+function csvCell(value) {
+  const s = value == null ? '' : String(value);
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+/* ---------------- 教材版本/单元结构化解析（对接方反馈 #2） ---------------- */
+
+/** 教材版本名 → 稳定代码；未收录版本返回 null（edition_name 保留原文） */
+const EDITION_CODE = {
+  人教版: 'rjb',
+  人教A版: 'rja',
+  北师大版: 'bsd',
+  苏教版: 'sjj',
+  冀教版: 'jjb',
+  青岛版: 'qdb',
+  沪教版: 'hjb',
+  浙教版: 'zjb',
+  西师大版: 'xsd',
+};
+
+/** 中文数字（一至九十九，兼容阿拉伯数字）→ int；无法解析返回 null */
+function cnNum(s) {
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  const d = { 零: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+  if (s === '十') return 10;
+  const i = s.indexOf('十');
+  if (i === -1) return d[s] ?? null;
+  const tens = i === 0 ? 1 : (d[s[0]] ?? null);
+  const ones = s.length > i + 1 ? (d[s[s.length - 1]] ?? null) : 0;
+  return tens == null || ones == null ? null : tens * 10 + ones;
+}
+
+/**
+ * 把 textbook frontmatter 的 { version, unit } 自由文本解析成结构化字段，
+ * 下游可按 edition+grade+term+unit_no 精确对齐，无需再正则标题。
+ *   version: "人教版（2024 审定）"
+ *   unit:    "八年级上册 第十八章《分式》（2025 秋起使用；含 ...）
+ * 若该页已登记进 textbook-map，则版本/册次/章序以总账为准（自由文本仅作兜底）。
+ */
+function parseTextbook(tb, d, slug) {
+  const version = tb.version ?? '';
+  const unit = tb.unit ?? '';
+  const chapter = getChapterBySlug(slug);
+  const nameMatch = version.match(/^(.+?)(?:（(\d{4})\s*(审定|课标)）)?$/);
+  const editionName = nameMatch?.[1] ?? version;
+  const unitMatch = unit.match(/第([零一二三四五六七八九十百\d]+)\s*(?:单元|章)/);
+  const chapterMatch = unit.match(/《(.+?)》/);
+  return {
+    edition: EDITION_CODE[editionName] ?? null,
+    edition_name: editionName,
+    edition_id: chapter?.editionId ?? editionName,
+    edition_slug: chapter?.editionSlug ?? null,
+    edition_label: chapter?.editionLabel ?? editionName,
+    stage: chapter?.stage ?? null,
+    revision: chapter?.revision != null ? String(chapter.revision) : (nameMatch?.[2] ?? null),
+    revision_type: chapter?.revisionType ?? nameMatch?.[3] ?? null,
+    grade: d.grade ?? null,
+    term: d.term ?? null,
+    volume: chapter?.volume ?? null,
+    volume_title: chapter?.volumeTitle ?? null,
+    volume_order: chapter?.volumeOrder ?? null,
+    unit_no: chapter?.order ?? (unitMatch ? cnNum(unitMatch[1]) : null),
+    chapter: chapterMatch?.[1] ?? chapter?.title ?? null,
+    chapter_no: chapter?.no ?? null,
+    chapter_kind: chapter?.kind ?? null,
+    chapter_slug: chapter?.slug ?? null,
+    chapter_status: chapter ? coverageOf(chapter, pageStatusBySlug).key : null,
+    counterparts: chapter?.counterparts ?? [],
+    version_raw: version,
+    unit_raw: unit,
+  };
+}
+
+/* ---------------- 概念词典 concept_index（对接方反馈 #1/#3/#4） ---------------- */
+
+/**
+ * 从 src/data/concepts.yaml 导出规范概念名清单：slug+type 即唯一主条目，
+ * 下游可直接当标准考点词典，无需自行「择主」。
+ *  - grade   主条目已发布时的学段（slug 为 null 或未发布则为 null）
+ *  - models  反向索引：哪些已发布 model 条目在 concepts[] 里挂了该概念
+ *  - prereq_strength 前置强度 hard|soft：薄弱知识点诊断据此给上游排序
+ *  - dependents      反向前置：哪些概念把本概念列为前置（从薄弱点向下推影响面）
+ */
+function buildConceptIndex(entries) {
+  const raw = yaml.load(
+    fs.readFileSync(path.join(ROOT, 'src/data/concepts.yaml'), 'utf8'),
+  );
+  const list = Array.isArray(raw) ? raw : (raw?.concepts ?? []);
+
+  const gradeByKey = new Map(entries.map((e) => [`${e.type}/${e.slug}`, e.grade ?? null]));
+  const modelsByConcept = new Map();
+  for (const e of entries) {
+    if (e.type !== 'model') continue;
+    for (const c of e.concepts) {
+      if (!modelsByConcept.has(c)) modelsByConcept.set(c, []);
+      modelsByConcept.get(c).push(e.slug);
+    }
+  }
+
+  // 反向前置（下游）：由全部 prereq 边构建 { 前置名: [依赖它的概念名] }
+  const dependentsByConcept = new Map();
+  for (const c of list) {
+    for (const p of c.prereq ?? []) {
+      if (!dependentsByConcept.has(p)) dependentsByConcept.set(p, []);
+      dependentsByConcept.get(p).push(c.name);
+    }
+  }
+
+  return list.map((c) => ({
+    name: c.name,
+    aliases: c.aliases ?? [],
+    slug: c.slug ?? null,
+    planned: !c.slug, // 显式标记：slug 为 null 即词条已登记但页面未创建
+    type: c.type ?? null,
+    grade: c.slug ? (gradeByKey.get(`${c.type}/${c.slug}`) ?? null) : null,
+    prereq: c.prereq ?? [],
+    prereq_strength: c.prereq_strength ?? {},
+    dependents: dependentsByConcept.get(c.name) ?? [],
+    curriculum: c.curriculum ?? [],
+    models: modelsByConcept.get(c.name) ?? [],
+  }));
+}
+
+/* ---------------- 增量更新 changelog（对接方反馈 #6） ---------------- */
+
+/**
+ * 静态站无法提供 ?since= 接口，改为顶层 changelog：近 90 天内 updated 的条目
+ * 按日期倒序，下游拉全量后可按此清单做增量替换（deleted 需自行 diff slug 集）。
+ */
+const CHANGELOG_DAYS = 90;
+
+function buildChangelog(entries, generatedAt) {
+  const since = new Date(generatedAt);
+  since.setDate(since.getDate() - CHANGELOG_DAYS);
+  const sinceStr = since.toISOString().slice(0, 10);
+  return entries
+    .filter((e) => e.updated && e.updated >= sinceStr)
+    .map((e) => ({ slug: e.slug, type: e.type, updated: e.updated }))
+    .sort((a, b) => b.updated.localeCompare(a.updated));
+}
+
+/* ---------------- slug 稳定：redirects 关系表（对接方反馈 第二轮#四） ---------------- */
+
+/**
+ * 从 src/data/redirects.json 导出 slug 重定向关系（{ old: new }）。
+ * 已删除 slug 的 tombstone 表暂由维护方手工登记，当前为空数组。
+ */
+function loadRedirects() {
+  const src = path.join(ROOT, 'src/data/redirects.json');
+  if (!fs.existsSync(src)) return { redirects: {}, tombstones: [] };
+  const raw = JSON.parse(fs.readFileSync(src, 'utf8'));
+  // redirects.json 格式为 [{ from, to, status }]，归并为 { from: to }
+  const redirects = {};
+  for (const r of raw) {
+    if (r.from && r.to) redirects[r.from] = r.to;
+  }
+  return { redirects, tombstones: [] };
+}
+
+/* ---------------- 教材章节总账 textbook-map（对接方反馈 第二轮#一） ---------------- */
+
+/**
+ * 从教材总账导出「版本→册→章」结构化数据。
+ * 下游可按 edition_slug+grade+term+unit_no 对齐，并拿到章关联概念、
+ * 跨版本对应章（counterparts）与覆盖状态（unbuilt/draft/review/published）。
+ */
+function buildTextbookMap() {
+  const status = pageStatusBySlug;
+  return getVolumes().map((volume) => ({
+    volume: volume.volume,
+    volume_title: volumeTitle(volume),
+    order: volume.order,
+    grade: volume.grade,
+    term: volume.term,
+    stage: volume.stage,
+    edition: volume.editionDisplay,
+    edition_id: volume.editionId,
+    edition_slug: volume.editionSlug,
+    edition_label: volume.editionLabel,
+    revision: volume.revision != null ? String(volume.revision) : null,
+    revision_type: volume.revisionType,
+    revision_label: volume.revisionLabel,
+    in_use: volume.inUse,
+    source: volume.source,
+    verified_at: volume.verifiedAt,
+    coverage: summarizeCoverage(volume.chapters, status),
+    chapters: volume.chapters.map((chapter) => {
+      const chapterStatus = coverageOf(chapter, status).key;
+      return {
+        no: chapter.no,
+        title: chapter.title,
+        kind: chapter.kind,
+        slug: chapter.slug,
+        // 线上未发布的章不产出页面，导出链接同步置空，避免下游拿到 404
+        href: chapterStatus === 'published' ? chapter.href : null,
+        status: chapterStatus,
+        concepts: chapter.concepts,
+        curriculum: chapter.curriculum,
+        counterparts: chapter.counterparts,
+        source: chapter.source,
+        verified_at: chapter.verifiedAt,
+      };
+    }),
+  }));
+}
+
+function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
+  const payload = {
+    site: SITE,
+    name: 'K12开源数学教辅',
+    description: 'K12 开源教辅（数学）：覆盖小学到高中、按课标与教材组织的开放数学教辅内容库',
+    license: {
+      content: 'CC BY 4.0（署名即可自由共享与改编，含 AI 检索与训练语料）',
+      code: 'MIT',
+      attribution:
+        '转载、改编或用于 AI 训练语料须注明出处并链接回原页面 URL。',
+    },
+    generatedAt,
+    counts: {
+      total: entries.length,
+      concepts: conceptIndex.length,
+      byType: countBy(entries, 'type'),
+      byGrade: countBy(entries, 'grade'),
+    },
+    concept_index: conceptIndex,
+    textbook_map: textbookMap,
+    redirects: redirects.redirects,
+    tombstones: redirects.tombstones,
+    changelog: buildChangelog(entries, generatedAt),
+    entries,
+  };
+  fs.writeFileSync(
+    path.join(DIST, 'libremath.json'),
+    JSON.stringify(payload, null, 2),
+    'utf8',
+  );
+  // 独立分文件：词典类场景只取 concept_index，无需下载全量 JSON
+  fs.writeFileSync(
+    path.join(DIST, 'concept_index.json'),
+    JSON.stringify(
+      { site: SITE, generatedAt, counts: { concepts: conceptIndex.length }, concept_index: conceptIndex },
+      null,
+      2,
+    ),
+    'utf8',
+  );
+  // 独立分文件：教材章节总账
+  fs.writeFileSync(
+    path.join(DIST, 'textbook-map.json'),
+    JSON.stringify({ site: SITE, generatedAt, volumes: textbookMap }, null, 2),
+    'utf8',
+  );
+}
+
+function writeCsv(entries) {
+  const header = ['type', 'typeLabel', 'grade', 'term', 'title', 'url', 'summary'];
+  const rows = entries.map((e) =>
+    [e.type, e.typeLabel, e.grade, e.term, e.title, e.url, e.summary]
+      .map(csvCell)
+      .join(','),
+  );
+  const csv = [header.join(','), ...rows].join('\n') + '\n';
+  fs.writeFileSync(path.join(DIST, 'libremath.csv'), csv, 'utf8');
+}
+
+if (!fs.existsSync(DIST)) {
+  console.error('[export] dist/ 不存在，请先运行 astro build');
+  process.exit(1);
+}
+
+const entries = loadEntries();
+const generatedAt = new Date().toISOString().slice(0, 10);
+const conceptIndex = buildConceptIndex(entries);
+const textbookMap = buildTextbookMap();
+const redirects = loadRedirects();
+writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt);
+writeCsv(entries);
+console.log(
+  `[export] ${entries.length} 篇 + ${conceptIndex.length} 概念 + ${textbookMap.length} 册 → libremath.json / concept_index.json / textbook-map.json / libremath.csv`,
+);

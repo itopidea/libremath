@@ -1,0 +1,102 @@
+---
+title: '燕尾模型：共线分点把面积比传到两边'
+slug: yan-wei-moxing
+aliases: [燕尾模型, 燕尾定理, 燕子尾巴模型]
+summary: '燕尾模型给出：在三角形 ABC 中，若 D 在 BC 上、P 在 AD 上，则左右两侧三角形 ABP 与 ACP 的面积比等于底边被分的两段之比 BD 比 DC。因辅助线形似燕尾得名，是面积比互相转化的经典模型。'
+tags: [数学模型, 几何模型, 面积比, 燕尾模型, 三角形]
+grade: 5
+term: 上
+concepts: [三角形面积与等积变换, 多边形的面积公式]
+prerequisites:
+  - '$P$ 必须在从顶点 $A$ 到对边 $BC$ 的线段 $AD$ 上（含与中点、分点的组合）'
+  - '结论 $S_{\triangle ABP}:S_{\triangle ACP}=BD:DC$ 只对左右「燕尾」两瓣成立'
+priorConcepts: [三角形面积与等积变换, 线段的中点]
+curriculum: [图形与几何·图形的认识与测量]
+pitfalls:
+  - '比例写反：左瓣 $ABP$ 对应的是左段 $BD$，右瓣 $ACP$ 对应右段 $DC$'
+  - '把 $P$ 当任意点：$P$ 必须在线段 $AD$ 上，离开了 $AD$ 燕尾不成立'
+  - '混淆燕尾与等高：等高是同高两三角形面积比等于底之比，燕尾多走一步，把底之比「拐」传到 $AD$ 两侧'
+examples:
+  positive:
+    - '三角形 $ABC$ 中，$D$ 在 $BC$ 上，$P$ 在 $AD$ 上，则 $S_{\triangle ABP}:S_{\triangle ACP}=BD:DC$'
+  negative:
+    - '$P$ 不在线段 $AD$ 上时，$ABP$、$ACP$ 面积比与 $BD:DC$ 无关'
+faq:
+  - q: '燕尾模型和等高模型是什么关系？'
+    a: '燕尾是等高的两次叠加：先用两次等高把左右两瓣面积比化到 $AP:PD$，再用一次等高把底部两小块面积比化到 $BD:DC$，两相比值相等，燕尾就出来了。'
+  - q: '$AD$ 是中线时有什么特殊结论？'
+    a: '$D$ 为 $BC$ 中点（$BD=DC$）时，无论 $P$ 在中线 $AD$ 上的什么位置，左右两瓣面积始终相等。'
+  - q: '这个模型为什么叫燕尾？'
+    a: '线段 $PB$、$PC$ 从主枝 $AD$ 两侧分出，形似燕子尾羽分叉；分叉处面积配比由底部两段决定。'
+related: [三角形面积与等积变换, 等高模型, 一半模型, 线段的中点, 三角形中位线定理]
+evidence:
+  - '人教版（2024 审定）五年级上册 第六单元《多边形的面积》（三角形面积的综合应用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-04
+structure: '三角形 $ABC$ 中，$D$ 在底边 $BC$ 上，$P$ 在线段 $AD$ 上，连接 $PB$、$PC$，形成左右两个「燕尾」三角形 $ABP$、$ACP$。'
+standard_form: '在三角形中，顶点到对边的线段上取一点，与底边两端相连，该点与两侧腰组成的两个三角形面积比等于底边被分两段之比。'
+solve_strategy:
+  - '找主枝：认准从顶点 $A$ 到对边 $BC$ 的线段 $AD$'
+  - '辨两瓣：左瓣 $ABP$、右瓣 $ACP$'
+  - '写燕尾：$S_{\triangle ABP}:S_{\triangle ACP}=BD:DC$'
+  - '联动：面积比与底边比互化，配合中点条件得等积'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，三角形 $ABC$ 中，$D$ 是底边 $BC$ 上一点，$P$ 是线段 $AD$ 上一点，连接 $PB$、$PC$。线段 $PB$、$PC$ 像从主枝 $AD$ 分出的两片燕尾，把图形分成四个小三角形。
+
+<GeoFigure slug="yan-wei-moxing" caption="P 在 AD 上，左右两瓣三角形 ABP、ACP 的面积比等于 BD 比 DC" />
+
+## 核心结论与推导
+
+**结论**：
+
+$$S_{\triangle ABP}:S_{\triangle ACP}=BD:DC.$$
+
+**推导**：分两步用等高模型。
+
+第一步，看左半大三角形 $ABD$：三角形 $ABP$ 与 $DBP$ 同以 $B$ 到直线 $AD$ 的距离为高，面积比等于底之比：
+
+$$\frac{S_{\triangle ABP}}{S_{\triangle DBP}}=\frac{AP}{PD}.$$
+
+同理，看右半大三角形 $ACD$：
+
+$$\frac{S_{\triangle ACP}}{S_{\triangle DCP}}=\frac{AP}{PD}.$$
+
+于是 $\dfrac{S_{\triangle ABP}}{S_{\triangle DBP}}=\dfrac{S_{\triangle ACP}}{S_{\triangle DCP}}$，交换内外项得
+
+$$\frac{S_{\triangle ABP}}{S_{\triangle ACP}}=\frac{S_{\triangle DBP}}{S_{\triangle DCP}}.$$
+
+第二步，底部两个小三角形 $DBP$、$DCP$ 同高（以 $P$ 到 $BC$ 的距离为高），面积比等于底之比 $BD:DC$。故
+
+$$S_{\triangle ABP}:S_{\triangle ACP}=BD:DC.\quad\blacksquare$$
+
+## 典例精析
+
+**例**：如图，三角形 $ABC$ 中，$D$ 在 $BC$ 上，$BD:DC=3:2$，$P$ 在 $AD$ 上，三角形 $ABP$ 的面积为 $18\text{ cm}^2$。求三角形 $ACP$ 的面积。
+
+**解**：由燕尾模型，
+
+$$18:S_{\triangle ACP}=3:2,$$
+
+解得 $S_{\triangle ACP}=12\text{ cm}^2$。
+
+## 常见变式
+
+1. **中线燕尾**：$AD$ 为中线（$BD=DC$），$P$ 在 $AD$ 任意位置，恒有 $S_{\triangle ABP}=S_{\triangle ACP}$。
+2. **双燕尾型**：三角形内一点与三个顶点相连，从三组燕尾中得到三组面积比，联立求解三个小三角形面积。
+3. **逆求分点**：已知两瓣面积比，反求 $D$ 在 $BC$ 上的分点位置。
+
+## 对比与联系
+
+| 模型 | 比的两端 | 核心等式 |
+| --- | --- | --- |
+| 等高模型 | 同高两小三角形 | 面积比 $=$ 底之比 |
+| 燕尾模型 | 主枝两侧两瓣 | 面积比 $=$ 底边两段比 |
+| 蝴蝶模型 | 交叉线两侧两组角 | 对顶两组面积乘积相等 |

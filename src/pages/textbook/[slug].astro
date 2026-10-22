@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import KnowledgePage from '~/layouts/KnowledgePage.astro';
+import { getAllEntries, COLLECTION_LABELS } from '~/utils/collections';
+import {
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+import { chapterContext, getChapterBySlug } from '~/utils/textbook-map.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('textbook', ({ data }) =>
+    import.meta.env.PROD ? data.status === 'published' : true,
+  );
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const selfHref = `/textbook/${entry.id}`;
+const relatedLinks = resolveLinks(d.related, pageIndex, conceptIndex, selfHref);
+const context = chapterContext(getChapterBySlug(entry.id));
+---
+
+<KnowledgePage
+  type="textbook"
+  crumbLabel={COLLECTION_LABELS.textbook}
+  crumbHref="/textbook/"
+  data={d}
+  headings={headings}
+  relatedLinks={relatedLinks}
+  textbookContext={context}
+>
+  <Content />
+</KnowledgePage>

@@ -1,0 +1,33 @@
+---
+/** 依据与出处：知识页消费 evidence，故事页消费 sources */
+interface Props {
+  items: string[];
+  title?: string;
+}
+const { items, title = '依据与出处' } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="source-list" aria-labelledby="source-title">
+      <h2 id="source-title">{title}</h2>
+      <ul>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .source-list {
+    margin: 2rem 0;
+    font-size: 0.92rem;
+    color: #4b5563;
+  }
+  .source-list h2 {
+    font-size: 1.15rem;
+  }
+  .source-list ul {
+    padding-left: 1.4em;
+  }
+</style>

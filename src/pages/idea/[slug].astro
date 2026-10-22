@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from 'astro:content';
+import KnowledgePage from '~/layouts/KnowledgePage.astro';
+import { getAllEntries, COLLECTION_LABELS } from '~/utils/collections';
+import {
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+import { renderMath } from '~/utils/math-text.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('idea', ({ data }) =>
+    import.meta.env.PROD ? data.status === 'published' : true,
+  );
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const selfHref = `/idea/${entry.id}`;
+const relatedLinks = resolveLinks(d.related, pageIndex, conceptIndex, selfHref);
+
+// 反链母题：problems 存 problem 页 slug
+const problemMap = new Map(all.problem.map((p) => [p.id, p.data.title]));
+const problemLinks = d.problems.map((slug) => ({
+  label: problemMap.get(slug) ?? slug,
+  ...(problemMap.has(slug) ? { href: `/problem/${slug}` } : {}),
+}));
+---
+
+<KnowledgePage
+  type="idea"
+  crumbLabel={COLLECTION_LABELS.idea}
+  crumbHref="/idea/"
+  data={d}
+  headings={headings}
+  relatedLinks={relatedLinks}
+>
+  <Fragment slot="aboveToc">
+    <p class="essence"><strong>本质：</strong>{d.essence}</p>
+  </Fragment>
+
+  <h2>常见表现形式</h2>
+  <ul>
+    {d.manifestation.map((m) => <li set:html={renderMath(m)} />)}
+  </ul>
+
+  {
+    problemLinks.length > 0 && (
+      <>
+        <h2>在哪些母题中出现</h2>
+        <ul>
+          {problemLinks.map((l) => (
+            <li>
+              {l.href ? <a href={l.href}>{l.label}</a> : <span>{l.label}</span>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <Content />
+</KnowledgePage>
+
+<style>
+  .essence {
+    border-left: 3px solid var(--color-brand);
+    background: var(--color-card-soft);
+    padding: 0.5rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 0 0 1rem;
+  }
+</style>

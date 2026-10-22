@@ -1,0 +1,24 @@
+<svg viewBox="0 0 380 230" width="380" height="230" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="异分母相加：二分之一化成六分之三，三分之一化成六分之二，合起来是六分之五">
+  <title>1/2＋1/3＝5/6</title>
+  <g fill="#bfdbfe" stroke="#374151" stroke-width="1.5">
+    <rect x="100" y="30" width="40" height="40" /><rect x="140" y="30" width="40" height="40" /><rect x="180" y="30" width="40" height="40" />
+  </g>
+  <g fill="#bbf7d0" stroke="#374151" stroke-width="1.5">
+    <rect x="100" y="100" width="40" height="40" /><rect x="140" y="100" width="40" height="40" />
+  </g>
+  <g fill="#bfdbfe" stroke="#374151" stroke-width="1.5">
+    <rect x="100" y="170" width="40" height="40" /><rect x="140" y="170" width="40" height="40" /><rect x="180" y="170" width="40" height="40" /><rect x="220" y="170" width="40" height="40" /><rect x="260" y="170" width="40" height="40" />
+  </g>
+  <g fill="none" stroke="#374151" stroke-width="1.5">
+    <rect x="100" y="30" width="240" height="40" /><rect x="100" y="100" width="240" height="40" /><rect x="100" y="170" width="240" height="40" />
+    <line x1="140" y1="30" x2="140" y2="70" /><line x1="180" y1="30" x2="180" y2="70" /><line x1="220" y1="30" x2="220" y2="70" /><line x1="260" y1="30" x2="260" y2="70" /><line x1="300" y1="30" x2="300" y2="70" />
+    <line x1="140" y1="100" x2="140" y2="140" /><line x1="180" y1="100" x2="180" y2="140" /><line x1="220" y1="100" x2="220" y2="140" /><line x1="260" y1="100" x2="260" y2="140" /><line x1="300" y1="100" x2="300" y2="140" />
+    <line x1="140" y1="170" x2="140" y2="210" /><line x1="180" y1="170" x2="180" y2="210" /><line x1="220" y1="170" x2="220" y2="210" /><line x1="260" y1="170" x2="260" y2="210" /><line x1="300" y1="170" x2="300" y2="210" />
+  </g>
+  <g fill="#111827" font-size="17" text-anchor="end">
+    <text x="88" y="55">1/2＝3/6</text>
+    <text x="88" y="125">1/3＝2/6</text>
+    <text x="88" y="195">5/6</text>
+  </g>
+  <g fill="#111827" font-size="24" text-anchor="middle"><text x="62" y="90">+</text><text x="62" y="160">=</text></g>
+</svg>

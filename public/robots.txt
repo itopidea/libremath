@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# AI 检索爬虫显式放行（与全站 index,follow 一致）
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://libremath.cn/sitemap-index.xml

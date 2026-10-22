@@ -1,0 +1,94 @@
+---
+title: 三角不等式（向量与复数的模）
+slug: san-jiao-bu-deng-shi
+aliases: [向量三角不等式, 复数模的三角不等式, 两边之和大于第三边]
+summary: '向量与复数的三角不等式 $\lvert\vec a+\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$，等号当两向量同向时取得；反向情形给出差模的下界，是复数模长问题的核心工具。'
+tags: [高中, 高一, 向量, 复数, 三角不等式]
+grade: 10
+term: 下
+concepts: [三角不等式, 平面向量, 复数]
+prerequisites:
+  - '$\vec a,\vec b$ 是任意平面向量（复数形态下为任意复数），含零向量结论仍成立'
+  - '「等号当同向时取得」针对和的形态；差的形态等号在反向时取得，不要记反'
+  - '几何原型是「三角形两边之和大于第三边」，共线时为允许取等的退化情形'
+pitfalls:
+  - 把 $|\vec m|$ 与 $|\vec m|^2$ 混用，套不等式时左边写成平方右边忘记平方
+  - 等号方向记反：和的等号在同向，差的等号在反向
+  - 对实数绝对值不等式成立就想当然套到异向向量，不验证共线条件
+  - 复数形态下把实部、虚部直接相加当成模相加
+examples:
+  positive:
+    - '$\lvert(3,4)+(1,2)\rvert=\sqrt{52}<5+\sqrt5$（本例两向量并不同向，故严格小于）；两向量同向时不等式取等'
+    - '构造 $\vec m=(x+\frac{3y}{2},\frac{\sqrt7 y}{2})$、$\vec n=(1,\frac1{\sqrt7})$，由 $\lvert\vec m+\vec n\rvert\le\lvert\vec m\rvert+\lvert\vec n\rvert$ 可推出 $x+2y\le2\sqrt2$'
+  negative:
+    - '写 $\lvert z_1\rvert+\lvert z_2\rvert=7+\sqrt{\frac87}$ 时把 $\lvert z_1\rvert=\sqrt7$ 误写成 $7$，后续等号条件全部错位'
+faq:
+  - q: 它和初中的「两边之和大于第三边」是一回事吗？
+    a: '是同一件事的代数化。向量 $\vec a$、$\vec b$ 首尾相接，$\vec a+\vec b$ 是第三边；向量允许共线，所以几何中的严格「大于」放宽为可以取等的「大于等于」。'
+  - q: 等号什么时候成立？
+    a: '和形态 $\lvert\vec a+\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$ 在两向量同向（夹角 0）时取等；下界 $\lvert\vec a+\vec b\rvert\ge\lvert\lvert\vec a\rvert-\lvert\vec b\rvert\rvert$ 在反向（夹角 180°）时取等。'
+  - q: 解最值题时为什么常要「凑」第二个向量？
+    a: '常数项要参与模长运算，所以把已知常数改写成固定向量 $\vec n$，让 $\vec m\cdot\vec n$ 或 $\vec m+\vec n$ 中恰好出现目标式，凑配是核心动作。'
+related: [平面向量, 复数, 柯西不等式]
+curriculum: [数与代数·几何与代数]
+evidence:
+  - 人教 A 版（2019 审定）必修第二册 第六章《平面向量及其应用》§6.1 向量的加法
+  - 人教 A 版（2019 审定）必修第二册 第七章《复数》§7.2 复数的四则运算
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+## 定义
+
+对任意两个向量 $\vec a,\vec b$，
+
+$$\lvert\vec a+\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$$
+
+$$\lvert\vec a-\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$$
+
+$$\bigl|\,\lvert\vec a\rvert-\lvert\vec b\rvert\,\bigr|\le\lvert\vec a\pm\vec b\rvert$$
+
+第一个式子等号当且仅当 $\vec a,\vec b$ 同向时取得；和形态的下界等号当且仅当两向量反向时取得（差形态的下界则为同向）。复数形态完全相同：$\lvert z_1+z_2\rvert\le\lvert z_1\rvert+\lvert z_2\rvert$。
+
+## 推导
+
+由数量积展开：
+
+$$\lvert\vec a+\vec b\rvert^2=\lvert\vec a\rvert^2+\lvert\vec b\rvert^2+2\vec a\cdot\vec b$$
+
+而 $\vec a\cdot\vec b\le\lvert\vec a\rvert\lvert\vec b\rvert$（柯西不等式），所以
+
+$$\lvert\vec a+\vec b\rvert^2\le\lvert\vec a\rvert^2+\lvert\vec b\rvert^2+2\lvert\vec a\rvert\lvert\vec b\rvert=\bigl(\lvert\vec a\rvert+\lvert\vec b\rvert\bigr)^2$$
+
+两边开方（均非负）得 $\lvert\vec a+\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$，等号当 $\vec a\cdot\vec b=\lvert\vec a\rvert\lvert\vec b\rvert$，即两向量同向。
+
+把 $\vec b$ 换成 $-\vec b$ 得差的形态；两式相减整理得下界 $\bigl|\lvert\vec a\rvert-\lvert\vec b\rvert\bigr|\le\lvert\vec a\pm\vec b\rvert$。$\blacksquare$
+
+## 典例精析
+
+**例**：已知正数 $x,y$ 满足 $\left(x+\frac{3y}{2}\right)^2+\frac{7y^2}{4}=7$，求 $x+2y$ 的最大值。
+
+构造
+
+$$\vec m=\left(x+\frac{3y}{2},\frac{\sqrt7 y}{2}\right),\qquad \vec n=\left(1,\frac1{\sqrt7}\right)$$
+
+则 $\lvert\vec m\rvert=\sqrt7$，$\lvert\vec n\rvert=\sqrt{\frac87}$。展开和向量模平方：
+
+$$\lvert\vec m+\vec n\rvert^2=\left(x+\frac{3y}{2}+1\right)^2+\left(\frac{\sqrt7 y}{2}+\frac1{\sqrt7}\right)^2=\frac{57}{7}+2(x+2y)$$
+
+由三角不等式：
+
+$$\frac{57}{7}+2(x+2y)\le\left(\sqrt7+\sqrt{\frac87}\right)^2=\frac{57}{7}+4\sqrt2$$
+
+故 $x+2y\le 2\sqrt2$，等号当两向量同向，即 $x=2y$。
+
+## 对比
+
+| 形态 | 公式 | 等号方向 |
+| --- | --- | --- |
+| 和的上界 | $\lvert\vec a+\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$ | 同向 |
+| 差的上界 | $\lvert\vec a-\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$ | 反向 |
+| 模差下界 | $\bigl|\lvert\vec a\rvert-\lvert\vec b\rvert\bigr|\le\lvert\vec a\pm\vec b\rvert$ | 反向（和）／同向（差） |
+| 实数原型 | $\lvert a+b\rvert\le\lvert a\rvert+\lvert b\rvert$ | 同号 |

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 420 230" width="420" height="230" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="本金一万元，单利十年是一万五千元，复利十年约一万六千二百八十九元，复利曲线越往后越陡">
+  <title>单利与复利的增长对比</title>
+  <line x1="60" y1="200" x2="390" y2="200" stroke="#374151" stroke-width="1.6" />
+  <line x1="60" y1="200" x2="60" y2="30" stroke="#374151" stroke-width="1.6" />
+  <line x1="60" y1="190" x2="360" y2="76" stroke="#2563eb" stroke-width="2.2" />
+  <path d="M60 190 C120 168 200 130 260 92 C300 70 330 56 360 46" fill="none" stroke="#dc2626" stroke-width="2.4" />
+  <g fill="#6b7280" font-size="13">
+    <text x="390" y="70" fill="#2563eb" text-anchor="end">单利 15000</text>
+    <text x="390" y="32" fill="#dc2626" text-anchor="end">复利 16289</text>
+    <text x="66" y="218">本金 10000</text>
+    <text x="350" y="222">10 年</text>
+  </g>
+  <text x="210" y="16" fill="#6b7280" font-size="12" text-anchor="middle">同样 5% 年利率，复利把利息也变成本金，十年后多出约 1289 元</text>
+</svg>

@@ -1,0 +1,377 @@
+---
+/**
+ * 册次目录：按章节顺序列出本章册，未建章节保留位置并标注状态，避免目录缺章。
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { getAllEntries, getTextbookStatusMap } from '~/utils/collections';
+import {
+  coverageOf,
+  getAdjacentVolumes,
+  getEditionMeta,
+  getVolumeByKey,
+  getVolumes,
+  gradeLabel,
+  volumeHref,
+  volumeStats,
+  volumeTitle,
+} from '~/utils/textbook-map.mjs';
+
+export async function getStaticPaths() {
+  return getVolumes().map((volume) => ({
+    params: { edition: volume.editionSlug, volume: volume.volume },
+    props: { volumeKey: volume.key },
+  }));
+}
+
+const { volumeKey } = Astro.props;
+const volume = getVolumeByKey(volumeKey);
+if (!volume) throw new Error(`未知教材册次：${volumeKey}`);
+const edition = getEditionMeta(volume.editionSlug);
+if (!edition) throw new Error(`未知教材版本：${volume.editionSlug}`);
+const all = await getAllEntries();
+const statusMap = await getTextbookStatusMap();
+const entryById = new Map(all.textbook.map((entry) => [entry.id, entry]));
+const stats = volumeStats(volume, statusMap);
+const chapters = volume.chapters.map((chapter) => {
+  const coverage = coverageOf(chapter, statusMap);
+  return {
+    ...chapter,
+    coverage,
+    summary: chapter.slug ? entryById.get(chapter.slug)?.data.summary : null,
+    // 生产构建不输出 review/draft 页，只有已上线章可点；dev 下可预览全部已落盘章
+    linkable:
+      Boolean(chapter.slug) &&
+      (coverage.key === 'published' || (!import.meta.env.PROD && statusMap.has(chapter.slug ?? ''))),
+  };
+});
+const { prev, next } = getAdjacentVolumes(volume);
+
+function chapterNoLabel(chapter: { no: unknown; kind: string }) {
+  if (/^[☆★*]/.test(String(chapter.no ?? ''))) return '过渡';
+  return `第${chapter.no}${chapter.kind === 'unit' ? '单元' : '章'}`;
+}
+
+function statusTone(coverage: { key: string }) {
+  if (coverage.key === 'published') return 'live';
+  if (coverage.key === 'review') return 'progress';
+  if (coverage.key === 'draft') return 'progress';
+  return 'catalog';
+}
+
+function pendingText(coverage: { key: string }) {
+  if (coverage.key === 'review') return '章节内容审校中，通过审校后开放阅读。';
+  if (coverage.key === 'draft') return '章节内容整理中，上线后开放阅读。';
+  return '目录已录入，章节内容正在整理；可先查看同主题的通用概念页。';
+}
+---
+
+<BaseLayout
+  title={`${edition.id}${volumeTitle(volume)}教材同步`}
+  description={`${edition.id}${volumeTitle(volume)}教材同步目录：按章查看已上线内容、整理进度与关联概念。`}
+>
+  <article class="volume-page">
+    <Breadcrumbs
+      items={[
+        { name: '首页', href: '/' },
+        { name: '教材同步', href: '/textbook/' },
+        { name: edition.id, href: `/textbook/edition/${edition.slug}/` },
+        { name: volumeTitle(volume) },
+      ]}
+    />
+
+    <header class="volume-head">
+      <p class="eyebrow">
+        {edition.id}
+        {volume.revisionLabel ? ` · ${volume.revisionLabel}` : ''}
+      </p>
+      <h1 data-pagefind-weight="8">{volumeTitle(volume)}</h1>
+      <p class="volume-meta">
+        {gradeLabel(volume.grade)} · {volume.term}册
+        {volume.inUse ? ` · ${volume.inUse}` : ''}
+      </p>
+
+      <div class="volume-summary">
+        <div class="coverage-bar" aria-hidden="true">
+          <span
+            style={`width:${stats.total ? Math.round((stats.published / stats.total) * 100) : 0}%`}
+          >
+          </span>
+        </div>
+        <p>
+          共 {stats.total} 章 · 已上线 {stats.published} 章
+          {stats.review > 0 && ` · 审校中 ${stats.review} 章`}
+          {stats.draft > 0 && ` · 整理中 ${stats.draft} 章`}
+          {stats.unbuilt > 0 && ` · 未开始 ${stats.unbuilt} 章`}
+        </p>
+      </div>
+
+      {
+        volume.source && (
+          <p class="volume-source">
+            目录来源：{volume.source}
+            {volume.verifiedAt ? `（核对日期 ${volume.verifiedAt}）` : ''}
+          </p>
+        )
+      }
+    </header>
+
+    <ol class="chapter-list">
+      {chapters.map((chapter) => {
+        const tone = statusTone(chapter.coverage);
+        return (
+          <li
+            class:list={[
+              'chapter-row',
+              !chapter.slug && 'is-unbuilt',
+              chapter.slug && !chapter.linkable && 'is-pending',
+            ]}
+          >
+            {chapter.linkable ? (
+              <a class="chapter-link" href={chapter.href}>
+                <span class="chapter-no">{chapterNoLabel(chapter)}</span>
+                <span class="chapter-main">
+                  <span class="chapter-title">{chapter.title}</span>
+                  {chapter.summary && <span class="chapter-summary">{chapter.summary}</span>}
+                  {chapter.concepts.length > 0 && (
+                    <span class="chapter-concepts">
+                      {chapter.concepts.slice(0, 4).join(' · ')}
+                      {chapter.concepts.length > 4 ? ' …' : ''}
+                    </span>
+                  )}
+                </span>
+                <span class:list={['chapter-status', `is-${tone}`]}>
+                  {chapter.coverage.label}
+                </span>
+              </a>
+            ) : (
+              <div class="chapter-link">
+                <span class="chapter-no">{chapterNoLabel(chapter)}</span>
+                <span class="chapter-main">
+                  <span class="chapter-title">{chapter.title}</span>
+                  <span class="chapter-summary">
+                    {chapter.summary ?? pendingText(chapter.coverage)}
+                  </span>
+                  {chapter.concepts.length > 0 && (
+                    <span class="chapter-concepts">
+                      {chapter.concepts.slice(0, 4).join(' · ')}
+                      {chapter.concepts.length > 4 ? ' …' : ''}
+                    </span>
+                  )}
+                </span>
+                <span class:list={['chapter-status', `is-${tone}`]}>
+                  {chapter.coverage.label}
+                </span>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+
+    {
+      stats.unbuilt === stats.total && stats.total > 0 && (
+        <p class="empty-note">
+          本册目录已按 2024 审定教材录入，章节页会按顺序补齐。你仍然可以从上方版本页切换到其他册次。
+        </p>
+      )
+    }
+
+    <nav class="volume-pager no-print" aria-label="同版本相邻册次">
+      {prev ? (
+        <a href={volumeHref(prev)}>← {volumeTitle(prev)}</a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a class="pager-next" href={volumeHref(next)}>{volumeTitle(next)} →</a>
+      ) : (
+        <span />
+      )}
+    </nav>
+
+    <p class="back-link no-print">
+      <a href={`/textbook/edition/${edition.slug}/`}>← 返回 {edition.id} 版本页</a>
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .volume-page {
+    max-width: 820px;
+    margin: 0.5rem auto;
+  }
+  .volume-head {
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    background: var(--color-card-soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+  .volume-head h1 {
+    font-size: 1.75rem;
+    margin: 0 0 0.3rem;
+  }
+  .volume-meta {
+    margin: 0 0 0.7rem;
+    font-size: 0.86rem;
+    color: #6b7280;
+  }
+  .volume-summary {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 9px;
+    background: var(--color-card-soft);
+  }
+  .coverage-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--lm-surface);
+    overflow: hidden;
+  }
+  .coverage-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-brand);
+  }
+  .volume-summary p {
+    margin: 0.45rem 0 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+  .volume-source {
+    margin: 0.55rem 0 0;
+    font-size: 0.76rem;
+    line-height: 1.7;
+    color: #9aa1aa;
+  }
+  .chapter-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .chapter-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 9px;
+    padding: 0.75rem 0.9rem;
+    color: inherit;
+    background: var(--lm-surface);
+  }
+  a.chapter-link:hover {
+    text-decoration: none;
+    border-color: var(--color-brand);
+  }
+  .chapter-row.is-unbuilt .chapter-link,
+  .chapter-row.is-pending .chapter-link {
+    background: var(--color-card-soft);
+    border-style: dashed;
+  }
+  .chapter-no {
+    flex: 0 0 3.2rem;
+    font-size: 0.78rem;
+    color: #6b7280;
+    padding-top: 0.1rem;
+  }
+  .chapter-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .chapter-title {
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .is-unbuilt .chapter-title,
+  .is-pending .chapter-title {
+    color: #4b5563;
+  }
+  .chapter-summary {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: #6b7280;
+  }
+  .chapter-concepts {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: #9aa1aa;
+  }
+  .chapter-status {
+    flex: 0 0 auto;
+    font-size: 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    white-space: nowrap;
+    margin-top: 0.1rem;
+  }
+  .chapter-status.is-live {
+    color: #246b43;
+    background: color-mix(in srgb, #2f9e5f 14%, var(--lm-surface));
+    border-color: color-mix(in srgb, #2f9e5f 35%, var(--lm-surface));
+  }
+  .chapter-status.is-progress {
+    color: #8a5a00;
+    background: color-mix(in srgb, #d99a1f 15%, var(--lm-surface));
+    border-color: color-mix(in srgb, #d99a1f 38%, var(--lm-surface));
+  }
+  .chapter-status.is-catalog {
+    color: #6b7280;
+    background: var(--color-card-soft);
+    border-color: var(--color-neutral-border);
+  }
+  .empty-note {
+    margin: 1rem 0;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: #6b7280;
+    border-left: 3px solid var(--color-brand);
+    background: var(--color-card-soft);
+  }
+  .volume-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.8rem 0 0.9rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-neutral-border);
+    font-size: 0.9rem;
+  }
+  .pager-next {
+    margin-left: auto;
+    text-align: right;
+  }
+  .back-link {
+    font-size: 0.88rem;
+  }
+  .back-link a {
+    color: var(--color-brand);
+  }
+  @media (max-width: 560px) {
+    .chapter-link {
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .chapter-no {
+      flex-basis: 100%;
+    }
+    .chapter-status {
+      margin-left: 0;
+    }
+  }
+</style>

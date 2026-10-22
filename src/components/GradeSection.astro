@@ -1,0 +1,59 @@
+---
+/**
+ * 年级内容清单：按 grade 从指定集合实时聚合条目，构建期生成，站点加内容自动同步。
+ * 用于 guide 学段总览页的「核心知识点 / 思想方法 / 数学模型」区块；
+ * 该年级没有任何匹配条目时整块不渲染，避免空标题。
+ */
+import { getAllEntries, type CollectionType } from '~/utils/collections';
+
+interface Props {
+  grade: number;
+  label: string;
+  types?: CollectionType[];
+}
+const { grade, label, types = ['def', 'theorem', 'formula'] } = Astro.props;
+
+const all = await getAllEntries();
+const entries = types
+  .flatMap((type) =>
+    (all[type] as any[])
+      .filter((e) => (e.data ?? e).grade === grade)
+      .map((e) => ({ type, entry: e })),
+  )
+  .sort((a, b) => {
+    const ta = String((a.entry.data ?? a.entry).title);
+    const tb = String((b.entry.data ?? b.entry).title);
+    return ta.localeCompare(tb, 'zh');
+  });
+---
+
+{
+  entries.length > 0 && (
+    <p class="gs-group">
+      <strong class="gs-label">{label}：</strong>
+      {entries.map(({ type, entry }, i) => {
+        const d = entry.data ?? entry;
+        return (
+          <>
+            <a href={`/${type}/${entry.id}`}>{d.title}</a>
+            {i < entries.length - 1 && <span class="gs-sep">、</span>}
+          </>
+        );
+      })}
+    </p>
+  )
+}
+
+<style>
+  .gs-group {
+    margin: 0.25rem 0 0.7rem;
+    line-height: 1.9;
+    font-size: 0.95rem;
+  }
+  .gs-label {
+    color: var(--color-brand);
+  }
+  .gs-sep {
+    color: #9ca3af;
+  }
+</style>

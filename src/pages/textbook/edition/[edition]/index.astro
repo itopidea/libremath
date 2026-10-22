@@ -1,0 +1,308 @@
+---
+/**
+ * 版本页：列出该版本全部册次（按修订/学段分组），每册显示覆盖度。
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { getTextbookStatusMap } from '~/utils/collections';
+import {
+  editionStats,
+  getEditionMeta,
+  getEditionRevisions,
+  getEditions,
+  getEditionVolumes,
+  gradeLabel,
+  volumeHref,
+  volumeStats,
+  volumeTitle,
+} from '~/utils/textbook-map.mjs';
+
+export async function getStaticPaths() {
+  return getEditions()
+    .filter((edition) => edition.slug && getEditionVolumes(edition.slug).length > 0)
+    .map((edition) => ({
+      params: { edition: edition.slug },
+      props: { editionSlug: edition.slug },
+    }));
+}
+
+const { editionSlug } = Astro.props;
+const edition = getEditionMeta(editionSlug);
+if (!edition) throw new Error(`未知教材版本：${editionSlug}`);
+const statusMap = await getTextbookStatusMap();
+const stats = editionStats(editionSlug, statusMap);
+const revisions = getEditionRevisions(editionSlug).map((group) => ({
+  ...group,
+  volumes: group.volumes.map((volume) => ({
+    ...volume,
+    stats: volumeStats(volume, statusMap),
+  })),
+}));
+
+function volumeStatus(stats: { total: number; published: number; review: number; draft: number }) {
+  if (stats.total > 0 && stats.published === stats.total) {
+    return { label: '已上线', tone: 'live' };
+  }
+  if (stats.published > 0) return { label: '部分上线', tone: 'partial' };
+  if (stats.review > 0) return { label: '审校中', tone: 'progress' };
+  if (stats.draft > 0) return { label: '整理中', tone: 'progress' };
+  return { label: '目录已录入', tone: 'catalog' };
+}
+
+function percentOf(stats: { total: number; published: number }) {
+  return stats.total ? Math.round((stats.published / stats.total) * 100) : 0;
+}
+---
+
+<BaseLayout
+  title={`${edition.id}教材同步`}
+  description={`${edition.id}数学教材同步目录：按册次查看章节、覆盖进度与已上线内容。`}
+>
+  <article class="edition-page">
+    <Breadcrumbs
+      items={[
+        { name: '首页', href: '/' },
+        { name: '教材同步', href: '/textbook/' },
+        { name: edition.id },
+      ]}
+    />
+
+    <header class="edition-head">
+      <p class="eyebrow">教材版本</p>
+      <h1 data-pagefind-weight="8">{edition.id}</h1>
+      <p class="edition-meta">
+        {edition.publisher}
+        {edition.regions?.length ? ` · ${edition.regions.join('、')}` : ''}
+      </p>
+      {edition.note && <p class="edition-note">{edition.note}</p>}
+
+      <div class="edition-summary">
+        <div class="coverage-bar" aria-hidden="true">
+          <span style={`width:${percentOf(stats)}%`}></span>
+        </div>
+        <p>
+          {stats.volumes} 册 · {stats.total} 章 · 已上线 {stats.published} 章
+          {stats.review > 0 && ` · 审校中 ${stats.review} 章`}
+          {stats.draft > 0 && ` · 整理中 ${stats.draft} 章`}
+          {stats.unbuilt > 0 && ` · 未开始 ${stats.unbuilt} 章`}
+        </p>
+      </div>
+    </header>
+
+    {
+      revisions.map((group) => (
+        <section class="revision-group">
+          <h2>
+            {group.label || group.stage}
+            {group.revisionLabel && <span class="stage-label">{group.stage}</span>}
+          </h2>
+          <div class="volume-grid">
+            {group.volumes.map((volume) => {
+              const status = volumeStatus(volume.stats);
+              return (
+                <a class="volume-card" href={volumeHref(volume)}>
+                  <span class="volume-head">
+                    <span class="volume-grade">
+                      {gradeLabel(volume.grade)} · {volume.term}册
+                    </span>
+                    <span class:list={['status-badge', `is-${status.tone}`]}>
+                      {status.label}
+                    </span>
+                  </span>
+                  <strong class="volume-title">{volumeTitle(volume)}</strong>
+                  <span class="volume-meta">
+                    {volume.totalChapters} 章 · 已上线 {volume.stats.published} 章
+                  </span>
+                  <span class="volume-bar" aria-hidden="true">
+                    <span style={`width:${percentOf(volume.stats)}%`}></span>
+                  </span>
+                  {volume.inUse && <span class="volume-inuse">{volume.inUse}</span>}
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+
+    {
+      revisions.length === 0 && (
+        <p class="empty">本版本目录正在整理中，敬请期待。</p>
+      )
+    }
+
+    <p class="source-note">
+      {revisions.some((group) => group.volumes.some((volume) => volume.source))
+        ? '目录已做双源核对；不同地区使用的版本可能存在差异，请以学校课本版权页为准。'
+        : '章节目录以纸质教材为准；如发现差异，欢迎在仓库提交勘误。'}
+    </p>
+
+    <a class="back-link no-print" href="/textbook/">← 返回教材同步</a>
+  </article>
+</BaseLayout>
+
+<style>
+  .edition-page {
+    max-width: 860px;
+    margin: 0.5rem auto;
+  }
+  .edition-head {
+    margin-bottom: 1.6rem;
+  }
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    background: var(--color-card-soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+  .edition-head h1 {
+    font-size: 1.8rem;
+    margin: 0 0 0.35rem;
+  }
+  .edition-meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.86rem;
+    color: #6b7280;
+  }
+  .edition-note {
+    margin: 0 0 0.8rem;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #6b7280;
+  }
+  .edition-summary {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 9px;
+    background: var(--color-card-soft);
+  }
+  .coverage-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--lm-surface);
+    overflow: hidden;
+  }
+  .coverage-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-brand);
+  }
+  .edition-summary p {
+    margin: 0.45rem 0 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+  .revision-group {
+    margin-bottom: 1.8rem;
+  }
+  .revision-group h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-size: 1.05rem;
+    margin: 0 0 0.75rem;
+  }
+  .stage-label {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #6b7280;
+    background: var(--color-card-soft);
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+  }
+  .volume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.8rem;
+  }
+  .volume-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 10px;
+    padding: 0.8rem 0.95rem;
+    color: inherit;
+    background: var(--lm-surface);
+  }
+  .volume-card:hover {
+    text-decoration: none;
+    border-color: var(--color-brand);
+  }
+  .volume-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .volume-grade {
+    font-size: 0.76rem;
+    color: #9aa1aa;
+  }
+  .status-badge {
+    font-size: 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.1rem 0.45rem;
+    white-space: nowrap;
+  }
+  .status-badge.is-live {
+    color: #246b43;
+    background: color-mix(in srgb, #2f9e5f 14%, var(--lm-surface));
+    border-color: color-mix(in srgb, #2f9e5f 35%, var(--lm-surface));
+  }
+  .status-badge.is-partial,
+  .status-badge.is-progress {
+    color: #8a5a00;
+    background: color-mix(in srgb, #d99a1f 15%, var(--lm-surface));
+    border-color: color-mix(in srgb, #d99a1f 38%, var(--lm-surface));
+  }
+  .status-badge.is-catalog {
+    color: #6b7280;
+    background: var(--color-card-soft);
+    border-color: var(--color-neutral-border);
+  }
+  .volume-title {
+    font-size: 1rem;
+    color: var(--color-brand);
+  }
+  .volume-meta {
+    font-size: 0.78rem;
+    color: #6b7280;
+  }
+  .volume-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-card-soft);
+    overflow: hidden;
+    margin-top: 0.15rem;
+  }
+  .volume-bar span {
+    display: block;
+    height: 100%;
+    background: var(--color-brand);
+  }
+  .volume-inuse {
+    font-size: 0.72rem;
+    color: #9aa1aa;
+  }
+  .empty {
+    color: #6b7280;
+  }
+  .source-note {
+    margin: 1.4rem 0 0.8rem;
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: #9aa1aa;
+  }
+  .back-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    color: var(--color-brand);
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+/** 高频误解与考试易错（frontmatter.pitfalls 唯一来源） */
+import { renderMath } from '~/utils/math-text.mjs';
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="pitfall-list" aria-labelledby="pitfall-title">
+      <h2 id="pitfall-title">高频误解与考试易错</h2>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <span class="mark" aria-hidden="true">!</span>
+            <span set:html={renderMath(item)} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .pitfall-list {
+    margin: 2rem 0;
+    border: 1px solid #f3c2c4;
+    border-left: 4px solid var(--color-warn);
+    border-radius: 8px;
+    background: var(--color-warn-soft);
+    padding: 0.5rem 1.25rem 1rem;
+  }
+  .pitfall-list h2 {
+    font-size: 1.2rem;
+    margin: 0.6rem 0;
+    border: none;
+  }
+  .pitfall-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pitfall-list li {
+    display: flex;
+    gap: 0.6em;
+    align-items: baseline;
+    margin: 0.45em 0;
+  }
+  .mark {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25em;
+    height: 1.25em;
+    border-radius: 50%;
+    background: var(--color-warn);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+</style>

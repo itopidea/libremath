@@ -1,0 +1,23 @@
+<svg viewBox="0 0 350 270" width="350" height="270" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="长4米宽3米的房间铺边长0.5米的方砖，每排8块共6排，正好48块">
+  <title>4 米乘 3 米的房间铺 0.5 米方砖</title>
+  <g fill="#dbeafe" stroke="#60a5fa" stroke-width="0.8">
+    <rect x="50" y="40" width="30" height="30" fill="#3b82f6" />
+    <rect x="80" y="40" width="30" height="30" /><rect x="110" y="40" width="30" height="30" /><rect x="140" y="40" width="30" height="30" /><rect x="170" y="40" width="30" height="30" /><rect x="200" y="40" width="30" height="30" /><rect x="230" y="40" width="30" height="30" /><rect x="260" y="40" width="30" height="30" />
+    <rect x="50" y="70" width="30" height="30" /><rect x="80" y="70" width="30" height="30" /><rect x="110" y="70" width="30" height="30" /><rect x="140" y="70" width="30" height="30" /><rect x="170" y="70" width="30" height="30" /><rect x="200" y="70" width="30" height="30" /><rect x="230" y="70" width="30" height="30" /><rect x="260" y="70" width="30" height="30" />
+    <rect x="50" y="100" width="30" height="30" /><rect x="80" y="100" width="30" height="30" /><rect x="110" y="100" width="30" height="30" /><rect x="140" y="100" width="30" height="30" /><rect x="170" y="100" width="30" height="30" /><rect x="200" y="100" width="30" height="30" /><rect x="230" y="100" width="30" height="30" /><rect x="260" y="100" width="30" height="30" />
+    <rect x="50" y="130" width="30" height="30" /><rect x="80" y="130" width="30" height="30" /><rect x="110" y="130" width="30" height="30" /><rect x="140" y="130" width="30" height="30" /><rect x="170" y="130" width="30" height="30" /><rect x="200" y="130" width="30" height="30" /><rect x="230" y="130" width="30" height="30" /><rect x="260" y="130" width="30" height="30" />
+    <rect x="50" y="160" width="30" height="30" /><rect x="80" y="160" width="30" height="30" /><rect x="110" y="160" width="30" height="30" /><rect x="140" y="160" width="30" height="30" /><rect x="170" y="160" width="30" height="30" /><rect x="200" y="160" width="30" height="30" /><rect x="230" y="160" width="30" height="30" /><rect x="260" y="160" width="30" height="30" />
+    <rect x="50" y="190" width="30" height="30" /><rect x="80" y="190" width="30" height="30" /><rect x="110" y="190" width="30" height="30" /><rect x="140" y="190" width="30" height="30" /><rect x="170" y="190" width="30" height="30" /><rect x="200" y="190" width="30" height="30" /><rect x="230" y="190" width="30" height="30" /><rect x="260" y="190" width="30" height="30" />
+  </g>
+  <rect x="50" y="40" width="240" height="180" fill="none" stroke="#1f2937" stroke-width="2" />
+  <g fill="#dc2626" font-size="15" text-anchor="middle">
+    <text x="170" y="240">4 m，一排 8 块</text>
+    <text x="170" y="260">每块 0.5 m × 0.5 m，共 48 块</text>
+  </g>
+  <g fill="#dc2626" font-size="15" text-anchor="end">
+    <text x="40" y="134">3 m</text>
+  </g>
+  <g fill="#111827" font-size="13">
+    <text x="96" y="34">0.5 m</text>
+  </g>
+</svg>

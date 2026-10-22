@@ -1,0 +1,18 @@
+<svg viewBox="0 0 390 235" width="390" height="235" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="23乘14的竖式：第一层92，第二层230的末位对十位，相加得322">
+  <title>23×14 的竖式</title>
+  <g fill="#111827" font-size="28" text-anchor="middle">
+    <text x="140" y="42">2</text><text x="175" y="42">3</text>
+    <text x="88" y="80">×</text><text x="140" y="80">1</text><text x="175" y="80">4</text>
+    <text x="140" y="132">9</text><text x="175" y="132">2</text>
+    <text x="105" y="170">2</text><text x="140" y="170">3</text>
+    <text x="105" y="218">3</text><text x="140" y="218">2</text><text x="175" y="218">2</text>
+  </g>
+  <g stroke="#374151" stroke-width="2" stroke-linecap="round">
+    <line x1="76" y1="94" x2="196" y2="94" />
+    <line x1="76" y1="182" x2="196" y2="182" />
+  </g>
+  <g fill="#6b7280" font-size="15" text-anchor="start">
+    <text x="200" y="126">← 23×4</text>
+    <text x="166" y="164">← 23×10（末位对十位）</text>
+  </g>
+</svg>

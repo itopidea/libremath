@@ -1,0 +1,247 @@
+---
+import { getCollection, render } from 'astro:content';
+import KnowledgePage from '~/layouts/KnowledgePage.astro';
+import ProblemMap from '~/components/ProblemMap.astro';
+import { getAllEntries, COLLECTION_LABELS } from '~/utils/collections';
+import {
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+import { renderMath, renderMathRich } from '~/utils/math-text.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('problem', ({ data }) =>
+    import.meta.env.PROD ? data.status === 'published' : true,
+  );
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const selfHref = `/problem/${entry.id}`;
+const relatedLinks = resolveLinks(d.related, pageIndex, conceptIndex, selfHref);
+const appLinks = resolveLinks(d.applications, pageIndex, conceptIndex, selfHref);
+
+const STAGE_ORDER = ['小学', '初中', '高中', '大学'];
+const sorted = d.solutions
+  .map((s, i) => ({ s, i }))
+  .sort((a, b) => STAGE_ORDER.indexOf(a.s.stage) - STAGE_ORDER.indexOf(b.s.stage));
+const stageCount = new Set(d.solutions.map((s) => s.stage)).size;
+const presentStages = STAGE_ORDER.filter((st) =>
+  d.solutions.some((s) => s.stage === st),
+);
+const stageRange =
+  presentStages.length <= 1
+    ? presentStages[0] ?? ''
+    : `${presentStages[0]}到${presentStages[presentStages.length - 1]}`;
+
+const heads = [
+  { depth: 2, slug: 'map', text: '知识地图' },
+  ...sorted.map(({ i }, k) => ({
+    depth: 2,
+    slug: `sol-${i}`,
+    text: `解法${'①②③④⑤⑥⑦⑧⑨'[k] ?? k + 1} ${d.solutions[i].name}`,
+  })),
+  { depth: 2, slug: 'ideas-summary', text: '思想方法总结' },
+  { depth: 2, slug: 'applications', text: '生活应用' },
+  { depth: 2, slug: 'variants', text: '变式训练' },
+  ...headings,
+];
+---
+
+<KnowledgePage
+  type="problem"
+  crumbLabel={COLLECTION_LABELS.problem}
+  crumbHref="/problem/"
+  data={d}
+  headings={heads}
+  relatedLinks={relatedLinks}
+>
+  <Fragment slot="aboveToc">
+    <p class="problem-meta">
+      <span class="badge">{d.source}</span>
+      <span class="badge-soft">共 {d.solutions.length} 种解法 · 覆盖 {stageCount} 个学段</span>
+    </p>
+    <div class="problem-stem">
+      <span set:html={renderMath(d.problem)} />
+    </div>
+    <p class="problem-answer">
+      <strong>答案：</strong><span set:html={renderMath(d.answer)} />
+    </p>
+  </Fragment>
+
+  <h2 id="map">知识地图</h2>
+  <p>
+    一道题，{d.solutions.length}
+    条路。{stageRange}的工具轮番上场，每一步都只是旧知识的新组合。
+  </p>
+  <ProblemMap problemLatex={d.problem} mapLabel={d.mapLabel} solutions={d.solutions} />
+
+  <div class="solutions">
+    {sorted.map(({ s, i }, k) => (
+      <section class="solution-card" id={`sol-${i}`}>
+        <h2>
+          <span class="sol-num">{`解法${'①②③④⑤⑥⑦⑧⑨'[k] ?? k + 1}`}</span>
+          {s.name}
+          <span class={`stage-badge stage-${s.stage}`}>{s.stage}</span>
+        </h2>
+        <p class="sol-tools">
+          核心工具：{s.tools.join('、')}
+        </p>
+        <div class="sol-body" set:html={renderMathRich(s.body)} />
+        <p class="sol-insight">
+          点睛：<span set:html={renderMath(s.insight)} />
+        </p>
+        <p class="sol-ideas">
+          体现思想：{s.idea.join('、')}
+        </p>
+      </section>
+    ))}
+  </div>
+
+  <h2 id="ideas-summary">思想方法总结</h2>
+  <p>七种解法看似不同，背后是同一套思想在反复起作用：</p>
+  <table>
+    <thead>
+      <tr>
+        <th>思想</th>
+        <th>出现在哪些解法</th>
+        <th>起什么作用</th>
+      </tr>
+    </thead>
+    <tbody>
+      {[...new Set(d.solutions.flatMap((s) => s.idea))].map((idea) => (
+        <tr>
+          <td>{idea}</td>
+          <td>
+            {d.solutions
+              .filter((s) => s.idea.includes(idea))
+              .map((s) => s.name)
+              .join('、')}
+          </td>
+          <td>—</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="applications">生活应用</h2>
+  <p>这类「条件最值」不是考试专属，生活中到处可见：</p>
+  {appLinks.length > 0 ? (
+    <ul>
+      {appLinks.map((l) => (
+        <li>
+          {l.href ? <a href={l.href}>{l.label}</a> : <span>{l.label}</span>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>（待补充）</p>
+  )}
+
+  <h2 id="variants">变式训练</h2>
+  {d.variants.length > 0 ? (
+    <ol>
+      {d.variants.map((v) => (
+        <li>
+          <span set:html={renderMath(v.stem)} />
+          {v.hint && <span class="variant-hint" set:html={`（提示：${renderMath(v.hint)}）`} />}
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p>（待补充）</p>
+  )}
+
+  <Content />
+</KnowledgePage>
+
+<style>
+  .problem-meta {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin: 0 0 0.9rem;
+  }
+  .badge {
+    background: var(--color-brand);
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.85rem;
+  }
+  .badge-soft {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 6px;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.85rem;
+    color: #475569;
+  }
+  .problem-stem {
+    border: 1px solid var(--color-neutral-border);
+    border-left: 4px solid var(--color-brand);
+    border-radius: 8px;
+    background: var(--color-card-soft);
+    padding: 0.9rem 1.2rem;
+    margin: 0 0 0.8rem;
+  }
+  .problem-answer {
+    margin: 0 0 1.2rem;
+    color: #1f2328;
+  }
+  .solution-card {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 10px;
+    padding: 0.4rem 1.3rem 0.9rem;
+    margin: 1.4rem 0;
+    scroll-margin-top: 5rem;
+  }
+  .solution-card h2 {
+    border-bottom: none;
+    margin: 0.8rem 0 0.4rem;
+    font-size: 1.3rem;
+  }
+  .sol-num {
+    color: var(--color-brand);
+    margin-right: 0.4rem;
+  }
+  .stage-badge {
+    font-size: 0.75rem;
+    border-radius: 10px;
+    padding: 0.05rem 0.55rem;
+    margin-left: 0.6rem;
+    vertical-align: 0.15em;
+    font-weight: 400;
+  }
+  .stage-小学 { background: #ecfdf5; color: #047857; }
+  .stage-初中 { background: #eff6ff; color: #1d4ed8; }
+  .stage-高中 { background: #fff7ed; color: #c2410c; }
+  .stage-大学 { background: #fdf2f8; color: #be185d; }
+  .sol-tools {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0.2rem 0 0.6rem;
+  }
+  .sol-insight {
+    border-left: 3px solid var(--color-brand);
+    background: var(--color-card-soft);
+    padding: 0.4rem 0.9rem;
+    border-radius: 0 6px 6px 0;
+    margin: 0.9rem 0 0.4rem;
+  }
+  .sol-ideas {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0.2rem 0 0.3rem;
+  }
+  .variant-hint {
+    color: #64748b;
+    font-size: 0.9rem;
+  }
+</style>

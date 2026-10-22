@@ -1,0 +1,73 @@
+---
+/**
+ * 公式块（MDX 正文中手写）：构建期用 KaTeX 渲染 + 复制 LaTeX / 纯文本按钮。
+ * 复制按钮的脚本是本站少数运行时 JS 之一，graceful degradation（无 JS 时按钮隐藏）。
+ */
+import katex from 'katex';
+
+interface Props {
+  latex: string;
+  plain: string;
+}
+const { latex, plain } = Astro.props;
+const html = katex.renderToString(latex, {
+  displayMode: true,
+  throwOnError: false,
+  output: 'html',
+});
+---
+
+<figure class="formula-block">
+  <div class="formula-render" set:html={html} />
+  <div class="formula-actions no-print">
+    <button type="button" data-copy={latex}>复制 LaTeX</button>
+    <button type="button" data-copy={plain}>复制纯文本</button>
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.formula-actions button[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(() => (btn.textContent = old), 1500);
+      } catch {
+        btn.textContent = '复制失败';
+      }
+    });
+  });
+</script>
+
+<style>
+  .formula-block {
+    margin: 1.6rem 0;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem 0.6rem;
+    background: var(--lm-surface);
+  }
+  .formula-render {
+    overflow-x: auto;
+  }
+  .formula-actions {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: flex-end;
+  }
+  .formula-actions button {
+    font-size: 0.8rem;
+    border: 1px solid var(--color-neutral-border);
+    background: var(--lm-surface);
+    border-radius: 6px;
+    padding: 0.15rem 0.7rem;
+    cursor: pointer;
+    color: #4b5563;
+  }
+  .formula-actions button:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+</style>

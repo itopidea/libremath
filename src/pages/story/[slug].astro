@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import KnowledgePage from '~/layouts/KnowledgePage.astro';
+import ClaimTag from '~/components/ClaimTag.astro';
+import { getAllEntries, COLLECTION_LABELS } from '~/utils/collections';
+import {
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('story', ({ data }) =>
+    import.meta.env.PROD ? data.status === 'published' : true,
+  );
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const selfHref = `/story/${entry.id}`;
+const relatedLinks = resolveLinks(d.related, pageIndex, conceptIndex, selfHref);
+---
+
+<KnowledgePage
+  type="story"
+  crumbLabel={COLLECTION_LABELS.story}
+  crumbHref="/story/"
+  data={d}
+  headings={headings}
+  relatedLinks={relatedLinks}
+  sourceTitle="史料出处"
+>
+  <div class="story-meta" slot="aboveToc">
+    <p class="story-facts">
+      <ClaimTag type={d.claim_type} />
+      <span><strong>人物：</strong>{d.persons.join('、')}</span>
+      <span><strong>年代：</strong>{d.era}</span>
+    </p>
+    {
+      d.timeline.length > 0 && (
+        <ol class="timeline">
+          {d.timeline.map((t) => (
+            <li>
+              <span class="t-year">{t.year}</span>
+              <span class="t-event">{t.event}</span>
+              {t.claim && <ClaimTag type={t.claim} />}
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+  <Content />
+</KnowledgePage>
+
+<style>
+  .story-meta {
+    margin: -0.4rem 0 1.6rem;
+    font-size: 0.95rem;
+  }
+  .story-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin: 0 0 0.8rem;
+    color: #374151;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--color-neutral-border);
+  }
+  .timeline li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    padding: 0.35rem 0 0.35rem 1rem;
+  }
+  .t-year {
+    flex: none;
+    width: 3.6em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .t-event {
+    color: #374151;
+  }
+</style>

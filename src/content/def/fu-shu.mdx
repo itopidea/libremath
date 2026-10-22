@@ -1,0 +1,106 @@
+---
+title: 复数的概念与运算
+slug: fu-shu
+aliases: [虚数, 复平面, 复数运算]
+summary: '形如 $z=a+bi$（$a,b\in\mathbb{R}$）的数叫复数，$i^2=-1$；加减 $(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)i$；乘法按多项式展开后用 $i^2=-1$；几何意义是复平面上的点。'
+tags: [高中, 高一, 复数, 易错]
+grade: 10
+term: 下
+concepts: [复数, 平面向量]
+prerequisites:
+  - 已掌握实数运算及代数式运算
+  - 已理解平面向量及其坐标表示
+pitfalls:
+  - 把 $i^2$ 写成 $+1$（实际 $i^2=-1$）
+  - 忽略复数相等的充要条件 $a=c$ 且 $b=d$（必须实部虚部分别相等）
+  - 求复数的模 $|z|=\sqrt{a^2+b^2}$ 时忘记开方
+  - 混淆复数 $a+bi$ 与向量 $(a,b)$（前者可作乘除，后者只有数量积）
+examples:
+  positive:
+    - '$z=3+4i$ 的模 $|z|=\sqrt{3^2+4^2}=5$，对应复平面点 $(3,4)$'
+    - '若 $(a-1)+(b+2)i=0$，则 $a=1$ 且 $b=-2$（实部虚部分别为 $0$）'
+  negative:
+    - '写 $i^2=1$ 是错的，$i^2=-1$'
+    - '由 $a+bi=c+di$ 直接得 $a=c$、$b=d$ 不验证两边都化为标准式是错的'
+faq:
+  - q: 复数集 $\mathbb{C}$ 与实数集 $\mathbb{R}$ 的关系？
+    a: '$\mathbb{R}\subset\mathbb{C}$。当 $b=0$ 时 $a+bi=a$ 是实数；$b\ne 0$ 时称为虚数；$a=0,b\ne 0$ 时称为纯虚数。'
+  - q: 两个复数相等的充要条件是什么？
+    a: '$a+bi=c+di\Leftrightarrow a=c$ 且 $b=d$（$a,b,c,d\in\mathbb{R}$）。必须实部、虚部分别相等。'
+  - q: 复数的模如何计算？
+    a: '$|a+bi|=\sqrt{a^2+b^2}$。模是非负实数，对应复平面上点 $(a,b)$ 到原点的距离。'
+  - q: 复数有大小关系吗？
+    a: '复数集不定义"大于""小于"（除相等外无法比较）。只能比较模（大小）。'
+related: [平面向量, 立体几何初步]
+curriculum: [数与代数·几何与代数]
+evidence:
+  - 人教 A 版（2019 审定）必修第二册 第七章《复数》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-09-21
+---
+
+## 定义
+
+**复数**：形如 $z=a+bi$（$a,b\in\mathbb{R}$）的数叫复数。其中 $i$ 叫虚数单位，满足 $i^2=-1$。
+
+- $a$ 叫复数 $z$ 的**实部**，记 $\text{Re}(z)=a$；
+- $b$ 叫复数 $z$ 的**虚部**，记 $\text{Im}(z)=b$。
+
+**复数分类**：
+
+| 条件 | 名称 |
+| --- | --- |
+| $b=0$ | 实数（$z=a$） |
+| $b\ne 0$ | 虚数 |
+| $a=0,b\ne 0$ | 纯虚数 |
+
+**复数相等**：$a+bi=c+di\Leftrightarrow a=c$ 且 $b=d$（$a,b,c,d\in\mathbb{R}$）。
+
+**共轭复数**：$z=a+bi$ 的共轭复数为 $\bar{z}=a-bi$。
+
+**复平面**：建立直角坐标系，$x$ 轴叫实轴、$y$ 轴叫虚轴，复数 $z=a+bi$ 与点 $Z(a,b)$ 一一对应。
+
+## 推导
+
+**复数运算**（$a,b,c,d\in\mathbb{R}$）：
+
+1. 加法：$(a+bi)+(c+di)=(a+c)+(b+d)i$；
+2. 减法：$(a+bi)-(c+di)=(a-c)+(b-d)i$；
+3. 乘法：$(a+bi)(c+di)=ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i$（用 $i^2=-1$）；
+4. 除法：$\dfrac{a+bi}{c+di}=\dfrac{(a+bi)(c-di)}{c^2+d^2}=\dfrac{(ac+bd)+(bc-ad)i}{c^2+d^2}$（分母有理化）。
+
+**复数的模**：$|z|=|a+bi|=\sqrt{a^2+b^2}$，几何意义为复平面上点 $Z(a,b)$ 到原点距离。
+
+**模的性质**：
+
+- $|z|\ge 0$，$|z|=0\Leftrightarrow z=0$；
+- $|z|^2=z\bar{z}$；
+- $|z_1 z_2|=|z_1||z_2|$；
+- $|z_1+z_2|\le|z_1|+|z_2|$（三角形不等式）。
+
+## 典例精析
+
+**例 1**：化简 $(2+3i)(1-2i)$。
+
+$(2+3i)(1-2i)=2\times 1-2\times 2i+3i\times 1-3i\times 2i=2-4i+3i-6i^2=2-i+6=8-i$。
+
+**例 2**：已知复数 $z=(m^2-3m+2)+(m^2-1)i$，问 $m$ 为何值时 $z$ 为实数、纯虚数。
+
+- $z$ 为实数 $\Leftrightarrow m^2-1=0$，$m=\pm 1$；
+- $z$ 为纯虚数 $\Leftrightarrow m^2-3m+2=0$ 且 $m^2-1\ne 0$，即 $m=1$ 或 $m=2$ 且 $m\ne\pm 1$，故 $m=2$。
+
+**例 3**：计算 $\dfrac{3+4i}{1-2i}$。
+
+$$\frac{3+4i}{1-2i}=\frac{(3+4i)(1+2i)}{1^2+2^2}=\frac{3+6i+4i+8i^2}{5}=\frac{3+10i-8}{5}=\frac{-5+10i}{5}=-1+2i$$
+
+## 对比
+
+| 项目 | 实数 $a$ | 复数 $a+bi$ |
+| --- | --- | --- |
+| 范围 | $\mathbb{R}\subset\mathbb{C}$ | $\mathbb{C}$ |
+| 几何表示 | 数轴上的点 | 复平面上的点 |
+| 模 | $\lvert a\rvert$（绝对值） | $\sqrt{a^2+b^2}$（到原点距离） |
+| 大小比较 | 可比较 | 不可比较（仅模可比较） |
+| 乘积模 | $\lvert ab\rvert=\lvert a\rvert\lvert b\rvert$ | $\lvert z_1 z_2\rvert=\lvert z_1\rvert\lvert z_2\rvert$ |

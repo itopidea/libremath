@@ -1,0 +1,19 @@
+<svg viewBox="0 0 440 270" width="440" height="270" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="杨辉三角前七行，每个数等于它肩上的两个数之和，例如第四行的6等于上一行的3加3">
+  <title>杨辉三角前七行</title>
+  <g fill="#111827" font-size="19" text-anchor="middle">
+    <text x="220" y="30">1</text>
+    <text x="203" y="62">1</text><text x="237" y="62">1</text>
+    <text x="186" y="94">1</text><text x="220" y="94">2</text><text x="254" y="94">1</text>
+    <text x="169" y="126" fill="#dc2626">1</text><text x="203" y="126" fill="#dc2626">3</text><text x="237" y="126" fill="#dc2626">3</text><text x="271" y="126">1</text>
+    <text x="152" y="158">1</text><text x="186" y="158">4</text><text x="220" y="158" fill="#dc2626">6</text><text x="254" y="158">4</text><text x="288" y="158">1</text>
+    <text x="135" y="190">1</text><text x="169" y="190">5</text><text x="203" y="190">10</text><text x="237" y="190">10</text><text x="271" y="190">5</text><text x="305" y="190">1</text>
+    <text x="118" y="222">1</text><text x="152" y="222">6</text><text x="186" y="222">15</text><text x="220" y="222">20</text><text x="254" y="222">15</text><text x="288" y="222">6</text><text x="322" y="222">1</text>
+  </g>
+  <path d="M203 132 C210 140 214 146 218 150" fill="none" stroke="#dc2626" stroke-width="1.2" />
+  <path d="M237 132 C230 140 226 146 222 150" fill="none" stroke="#dc2626" stroke-width="1.2" />
+  <g fill="#6b7280" font-size="13">
+    <text x="340" y="126">肩上的 3＋3</text>
+    <text x="340" y="146">得到下面的 6</text>
+    <text x="220" y="254" text-anchor="middle">每行两端都是 1，中间每个数等于肩上两数之和</text>
+  </g>
+</svg>

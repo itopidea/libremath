@@ -1,0 +1,90 @@
+---
+title: 平行四边形的性质与判定
+slug: ping-xing-si-bian-xing-xing-zhi-yu-pan-ding
+aliases: [平行四边形性质, 平行四边形的判定, 平行四边形对角线]
+summary: 平行四边形对边平行且相等、对角相等、对角线互相平分；判定有五法，核心是用对角线构造全等。
+tags: [初中, 八年级, 平行四边形, 全等]
+grade: 8
+term: 下
+concepts: [平行四边形的性质与判定, 平行四边形的性质, 平行四边形的判定]
+prerequisites:
+  - 全等三角形的判定与性质
+  - 平行线的判定与性质
+pitfalls:
+  - 「一组对边平行且相等」才能判定，两组中只验证一组对边平行不够（等腰梯形反例）
+  - 「一组对边相等 + 一组对角相等」不能判定平行四边形
+  - 对角线「互相平分」漏写「互相」，只平分一条不够
+examples:
+  positive:
+    - 'AB∥CD 且 AB=CD，则 ABCD 是平行四边形'
+    - '对角线 AC、BD 交于 O，AO=OC 且 BO=OD，则是平行四边形'
+  negative:
+    - '一组对边平行、另一组对边相等——可能是等腰梯形，不是平行四边形'
+    - 'AB=CD 且 AD∥BC——可能等腰梯形，不能判定'
+faq:
+  - q: 平行四边形是中心对称图形吗？
+    a: 是，对称中心是对角线交点。
+  - q: 判定平行四边形最快的思路？
+    a: 已知对角线条件选「互相平分」；已知边条件选「平行且相等」或「两组对边相等」。
+  - q: 矩形、菱形与平行四边形什么关系？
+    a: 矩形是有一个直角的平行四边形，菱形是有一组邻边相等的平行四边形；平行四边形是一般情形，矩形、菱形是它的特殊情形（一般包含特殊）。
+related: [平行四边形, 全等三角形, 三角形中位线定理]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）八年级下册第二十一章《四边形》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+**性质**：平行四边形 $ABCD$ 中——对边平行（定义）且相等；对角相等，邻角互补；对角线互相平分。
+
+<GeoFigure slug="ping-xing-si-bian-xing-xing-zhi-yu-pan-ding" caption="平行四边形 ABCD 中：对边平行且相等，对角相等，对角线互相平分" />
+
+
+**判定**（任一成立即是）：
+
+1. 两组对边分别平行（定义）
+2. 两组对边分别相等
+3. 一组对边平行且相等
+4. 两组对角分别相等
+5. 对角线互相平分
+
+## 推导
+
+**性质：对边相等、对角相等**。连对角线 $AC$。
+
+$$\begin{cases}AB\parallel CD \implies \angle BAC=\angle ACD\\ AD\parallel BC \implies \angle DAC=\angle BCA\\ AC=AC\end{cases}$$
+
+$\therefore \triangle ABC \cong \triangle CDA$（ASA）。故 $AB=CD$、$AD=BC$、$\angle B=\angle D$；由邻角互补得 $\angle BAD=\angle BCD$。$\blacksquare$
+
+**性质：对角线互相平分**。设对角线 $AC、BD$ 交于 $O$。由 $AB\parallel CD$ 得 $\angle OAB=\angle OCD$、$\angle OBA=\angle ODC$（内错角），又 $AB=CD$，故 $\triangle AOB \cong \triangle COD$（ASA），得 $OA=OC$、$OB=OD$。$\blacksquare$
+
+**判定 2（两组对边分别相等）**：$AB=CD$、$AD=BC$，连 $AC$，由 SSS 得 $\triangle ABC \cong \triangle CDA$，故 $\angle BAC=\angle ACD$，即 $AB \parallel CD$；同理 $AD \parallel BC$。$\blacksquare$
+
+**判定 3（一组对边平行且相等）**：$AB \parallel CD$ 且 $AB=CD$，连 $AC$，由 SAS 得 $\triangle ABC \cong \triangle CDA$，故 $AD=BC$ 且 $AD \parallel BC$，回到判定 1。$\blacksquare$
+
+**判定 5（对角线互相平分）**：$OA=OC$、$OB=OD$，由对顶角相等 + SAS 得 $\triangle AOB \cong \triangle COD$，推出 $AB=CD$、$AB \parallel CD$，回到判定 3。$\blacksquare$
+
+## 典例精析
+
+平行四边形 $ABCD$ 的对角线交于 $O$，周长为 $40$，$\triangle AOB$ 与 $\triangle BOC$ 的周长差为 $6$，求两邻边。
+
+由 $OA=OC$，两三角形周长差即 $AB-BC=6$。又 $AB+BC=20$。
+
+解得 $AB=13$，$BC=7$（或互换）。
+
+## 对比
+
+| 判定法 | 条件 | 证明核心 |
+| --- | --- | --- |
+| 定义 | 两组对边平行 | — |
+| 边 | 两组对边分别相等 | SSS 全等 |
+| 边 | 一组对边平行且相等 | SAS 全等 |
+| 角 | 两组对角分别相等 | 内角和转化 |
+| 对角线 | 互相平分 | 对顶角 + SAS |

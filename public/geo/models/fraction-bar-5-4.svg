@@ -1,0 +1,18 @@
+<svg viewBox="0 0 330 170" width="330" height="170" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="假分数五分之四：上面一条4份全涂是4/4，下面再涂1份，合起来是5/4">
+  <title>5/4 的分数条</title>
+  <g fill="#bfdbfe" stroke="#374151" stroke-width="1.5">
+    <rect x="60" y="25" width="50" height="40" /><rect x="110" y="25" width="50" height="40" /><rect x="160" y="25" width="50" height="40" /><rect x="210" y="25" width="50" height="40" />
+    <rect x="60" y="100" width="50" height="40" />
+  </g>
+  <g fill="none" stroke="#374151" stroke-width="1.5">
+    <rect x="60" y="25" width="200" height="40" />
+    <rect x="60" y="100" width="200" height="40" />
+    <line x1="110" y1="25" x2="110" y2="65" /><line x1="160" y1="25" x2="160" y2="65" /><line x1="210" y1="25" x2="210" y2="65" />
+    <line x1="110" y1="100" x2="110" y2="140" /><line x1="160" y1="100" x2="160" y2="140" /><line x1="210" y1="100" x2="210" y2="140" />
+  </g>
+  <g fill="#111827" font-size="19" text-anchor="end">
+    <text x="48" y="52">4/4</text><text x="48" y="127">1/4</text>
+  </g>
+  <g fill="#111827" font-size="22" text-anchor="middle"><text x="40" y="90">+</text></g>
+  <g fill="#dc2626" font-size="19" text-anchor="start"><text x="270" y="90">＝5/4</text></g>
+</svg>

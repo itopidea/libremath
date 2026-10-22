@@ -1,0 +1,100 @@
+---
+title: 椭圆的参数方程
+slug: tuo-yuan-can-shu-fang-cheng
+aliases: [椭圆参数方程, 椭圆参数换元, 离心角]
+summary: '椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 的参数方程为 $x=a\cos\theta$，$y=b\sin\theta$；把椭圆上的动点化为单参数，线性目标最值可由辅助角公式直接求出。'
+tags: [高中, 高二, 椭圆, 参数方程, 圆锥曲线]
+grade: 11
+term: 上
+concepts: [椭圆参数方程, 圆锥曲线, 辅助角公式]
+prerequisites:
+  - '椭圆为标准位置：中心在原点、长轴在 $x$ 轴上，$a>b>0$'
+  - '参数 $\theta$ 是离心角（外接圆对应半径的转角），不是点与原点连线的倾角'
+  - '平移或旋转后的椭圆要先化标准形再使用本公式'
+pitfalls:
+  - 把 $\theta$ 当成椭圆上点的极角，用 $\tan\theta=\frac yx$ 反算导致坐标错误
+  - 长轴在 $y$ 轴时仍写 $x=a\cos\theta$，不交换 $a,b$
+  - 中心不在原点时忘记加平移量
+  - 参数范围不加限制，求第一象限弧时应限定 $0<\theta<\frac\pi2$
+examples:
+  positive:
+    - '椭圆 $\frac{x^2}{9}+\frac{y^2}{4}=1$ 上一点可写成 $(3\cos\theta,2\sin\theta)$，如 $\theta=\frac\pi3$ 时为 $(\frac32,\sqrt3)$'
+    - '椭圆 $\frac{n^2}{7}+\frac{m^2}{4}=1$ 上求 $n+\frac m2$ 最大值，参数化后得 $\sqrt7\cos\theta+\sin\theta\le2\sqrt2$'
+  negative:
+    - '点 $(3\cos\theta,2\sin\theta)$ 的极角不是 $\theta$：如 $\theta=\frac\pi3$ 时连线倾角满足 $\tan\alpha=\frac{2\sqrt3}{3}\ne\sqrt3$'
+faq:
+  - q: 参数 $\theta$ 为什么叫离心角而不是椭圆上的角？
+    a: '它是辅助圆（以长轴为直径的外接圆）上对应半径转过的角：点 $(a\cos\theta,b\sin\theta)$ 是外接圆上的点 $(a\cos\theta,a\sin\theta)$ 纵向按 $\frac ba$ 压缩得到的，所以不是该点自身的极角。'
+  - q: 参数方程在解题中有什么优势？
+    a: '一个参数同时表达横纵坐标，自动满足椭圆方程，把二元约束最值化为单变量三角函数，配合辅助角公式直接读出振幅。'
+  - q: 长轴在 $y$ 轴上怎么办？
+    a: '交换 $a,b$：椭圆 $\frac{x^2}{b^2}+\frac{y^2}{a^2}=1$ 参数化为 $(b\cos\theta,a\sin\theta)$。'
+related: [圆锥曲线, 辅助角公式, 三角换元]
+curriculum: [图形与几何·几何与代数]
+evidence:
+  - 人教 A 版（2019 审定）选择性必修第一册 第三章《圆锥曲线的方程》§3.1 椭圆
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-18
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+中心在原点、长轴在 $x$ 轴上的椭圆
+
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\quad(a>b>0)$$
+
+其参数方程为
+
+$$\begin{cases}x=a\cos\theta\\ y=b\sin\theta\end{cases}\quad(\theta\text{ 为参数，}0\le\theta<2\pi)$$
+
+<GeoFigure slug="tuo-yuan-biao-zhun" caption="椭圆上点可写成 (a cosθ, b sinθ)，同一个 θ 同时决定横纵坐标，θ 不是点的极角" maxWidth={320} />
+
+$\theta$ 称为离心角。长轴在 $y$ 轴上时交换为 $(b\cos\theta,a\sin\theta)$；中心在 $(h,k)$ 时加平移：$(h+a\cos\theta,k+b\sin\theta)$。
+
+## 推导
+
+代入即验：
+
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac{a^2\cos^2\theta}{a^2}+\frac{b^2\sin^2\theta}{b^2}=\cos^2\theta+\sin^2\theta=1$$
+
+故参数坐标上的每一点都在椭圆上。反过来，对椭圆上任意一点 $P(x,y)$，在以长轴为直径的外接圆上取点 $Q(x,\frac ab y)$，由 $x^2+\left(\frac ab y\right)^2=a^2$ 知 $Q$ 在圆上，设其半径转角为 $\theta$，则 $x=a\cos\theta$，$\frac ab y=a\sin\theta$，即 $y=b\sin\theta$。故椭圆上每一点都能这样参数化。$\blacksquare$
+
+## 典例精析
+
+**例 1**：在椭圆弧 $\dfrac{n^2}{7}+\dfrac{m^2}{4}=1$（第一象限部分）上求 $z=n+\dfrac m2$ 的最大值。
+
+参数化 $n=\sqrt7\cos\theta$，$m=2\sin\theta$，$0<\theta<\frac\pi2$，则
+
+$$z=\sqrt7\cos\theta+\sin\theta=2\sqrt2\sin(\theta+\varphi)\le2\sqrt2$$
+
+其中 $\tan\varphi=\sqrt7$。等号当 $\sin\theta=\frac1{\sqrt8}$ 时取得，对应点在第一象限弧上，最大值 $2\sqrt2$。
+
+**例 2**：求椭圆 $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$ 上的点到直线 $x+y-8=0$ 的最小距离。
+
+取点 $(3\cos\theta,2\sin\theta)$，距离
+
+$$d=\frac{\lvert 3\cos\theta+2\sin\theta-8\rvert}{\sqrt2}=\frac{8-\sqrt{13}\sin(\theta+\varphi)}{\sqrt2}$$
+
+分子恒正，最小值在 $\sin(\theta+\varphi)=1$ 时取得：$d_{\min}=\dfrac{8-\sqrt{13}}{\sqrt2}$。
+
+## 对比
+
+| 曲线 | 标准方程 | 参数方程 |
+| --- | --- | --- |
+| 圆 | $x^2+y^2=r^2$ | $(r\cos\theta,r\sin\theta)$ |
+| 椭圆（长轴横向） | $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ | $(a\cos\theta,b\sin\theta)$ |
+| 椭圆（长轴纵向） | $\frac{x^2}{b^2}+\frac{y^2}{a^2}=1$ | $(b\cos\theta,a\sin\theta)$ |
+
+## 给家长的讲法
+
+用一根绳子和两枚图钉画椭圆：绳子套住两钉，笔尖绷紧慢慢转一圈。三分钟。再让孩子在椭圆上取一点，量它到两钉的距离，看看和是否不变。一句话可复述：椭圆上点到两焦点距离之和为定值，参数方程用同一个角同时写出横纵坐标。
+
+## 课堂提示
+
+- **本页难点**：把参数 θ 当成椭圆上点的极角，或长轴在 y 轴时不交换 a、b。
+- **一句提问**：参数 θ 相同，为什么椭圆上的点与辅助圆上的点横坐标相同、纵坐标不同？
+- **板书/操作**：画椭圆与外接圆，标 (a cosθ, b sinθ)，说明纵向压缩。

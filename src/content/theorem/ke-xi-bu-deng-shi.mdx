@@ -1,0 +1,108 @@
+---
+title: 柯西不等式
+slug: ke-xi-bu-deng-shi
+aliases: [柯西, Cauchy 不等式, 柯西不等式公式]
+summary: '柯西不等式 $(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2$，等号当两组成比例时取得；向量形态 $|\vec a\cdot\vec b|\le|\vec a||\vec b|$，是条件最值利器。'
+tags: [高中, 高一, 柯西不等式, 向量, 条件最值]
+grade: 10
+term: 下
+concepts: [柯西不等式, 平面向量, 基本不等式]
+prerequisites:
+  - '涉及的量均为实数；二维形态 $(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2$ 是本页主体'
+  - '向量形态中两向量为零向量时结论仍成立，等号条件按「成比例（含零向量）」理解'
+  - '用它求最值时必须回代验证等号能取到，否则只得到上界'
+pitfalls:
+  - 把柯西写成 $(a^2+b^2)(c^2+d^2)\ge(ad+bc)^2$ 交叉配对，等号条件随之写错
+  - 求最值时只套不等式不验证等号，上界取不到时不能称为最大值
+  - 分母为零时直接用权方和（Engel）形态，不先排除取等矛盾
+  - 向量形态忘记绝对值，对内积为负的情形方向判断出错
+examples:
+  positive:
+    - '$(1^2+2^2)(3^2+4^2)=125\ge(1\times3+2\times4)^2=121$，等号不成立因为 $1:3\ne2:4$'
+    - '已知正数 $x,y$ 满足 $x^2+3xy+4y^2=7$，配方后用柯西得 $x+2y\le2\sqrt2$，等号当 $x=2y$ 时取得'
+  negative:
+    - '由 $(x+\frac{1}{x})(y+\frac{1}{y})\ge4$ 误推出 $x^2+\frac{1}{x^2}\ge4$（$x>0$）——真值是 $\ge2$（$x=1$ 时取等），且它用的是基本不等式而非柯西'
+faq:
+  - q: 柯西不等式的等号条件是什么？
+    a: '两组成比例：$ad=bc$（即 $\frac ac=\frac bd$，分母为零时理解为对应分量同时为零）。向量形态是两向量共线。'
+  - q: 柯西和基本不等式是什么关系？
+    a: '基本不等式是二变量和积关系，柯西是两个向量的内积关系。基本不等式可视为柯西取 $(c,d)=(1,1)$ 的特例，柯西适用面更广。'
+  - q: 解题时第二个括号里的系数怎么配？
+    a: '从目标式反推：把约束配成 $a^2+b^2=$ 常数后，让 $ac+bd$ 恰好等于目标式，系数 $c,d$ 就被唯一确定。'
+  - q: 柯西不等式在高考里常用吗？
+    a: '常用。向量数量积、条件最值、距离公式、三角不等式都以它为底层依据；强基与竞赛中它是核心工具之一。'
+related: [基本不等式, 平面向量, 条件最值, 权方和不等式, 三角不等式]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第二册 第六章《平面向量及其应用》§6.2 数量积
+  - 人教 A 版（2019 审定）必修第一册 第二章《一元二次函数、方程和不等式》（基本不等式）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+## 定义
+
+**柯西不等式（二维形态）**：对任意实数 $a,b,c,d$，有
+
+$$(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2$$
+
+等号当且仅当 $ad=bc$（两组成比例）时成立。
+
+**向量形态**：对任意两个平面向量 $\vec a,\vec b$，
+
+$$\lvert\vec a\cdot\vec b\rvert\le\lvert\vec a\rvert\,\lvert\vec b\rvert$$
+
+等号当且仅当 $\vec a,\vec b$ 共线时成立。去掉绝对值即 $\vec a\cdot\vec b\le\lvert\vec a\rvert\,\lvert\vec b\rvert$。
+
+## 推导
+
+**代数证法**：展开两边之差，
+
+$$(a^2+b^2)(c^2+d^2)-(ac+bd)^2=a^2d^2+b^2c^2-2abcd=(ad-bc)^2\ge 0$$
+
+平方恒非负，故不等式成立；等号当且仅当 $ad-bc=0$，即 $ad=bc$。$\blacksquare$
+
+**向量证法**：由数量积定义 $\vec a\cdot\vec b=\lvert\vec a\rvert\lvert\vec b\rvert\cos\theta$，而 $\lvert\cos\theta\rvert\le 1$，故
+
+$$\lvert\vec a\cdot\vec b\rvert=\lvert\vec a\rvert\lvert\vec b\rvert\lvert\cos\theta\rvert\le\lvert\vec a\rvert\lvert\vec b\rvert$$
+
+等号当 $\lvert\cos\theta\rvert=1$，即两向量共线时取得。$\blacksquare$
+
+**Engel 形态（权方和）**：当 $m,n>0$ 时，
+
+$$\frac{x^2}{m}+\frac{y^2}{n}\ge\frac{(x+y)^2}{m+n}$$
+
+它由柯西两边同除以正数 $mn$ 移项得到，等号当 $\frac{x}{m}=\frac{y}{n}$ 时取得。
+
+## 典例精析
+
+**例 1**：已知正数 $x,y$ 满足 $x^2+3xy+4y^2=7$，求 $x+2y$ 的最大值。
+
+先配方：
+
+$$7=\left(x+\frac{3y}{2}\right)^2+\left(\frac{\sqrt7 y}{2}\right)^2$$
+
+用柯西，取 $(c,d)=\left(1,\frac1{\sqrt7}\right)$：
+
+$$(x+2y)^2=\left[\left(x+\frac{3y}{2}\right)+\frac{\sqrt7 y}{2}\cdot\frac1{\sqrt7}\right]^2\le 7\left(1+\frac17\right)=8$$
+
+故 $x+2y\le 2\sqrt2$，等号当 $\frac{x+\frac{3y}{2}}1=\frac{\frac{\sqrt7 y}{2}}{\frac1{\sqrt7}}$，即 $x=2y$ 时取得。
+
+**例 2**：求函数 $f(x)=3\sqrt{x-1}+4\sqrt{5-x}$ 的最大值。
+
+定义域 $1\le x\le 5$。把两个根式看成一组：
+
+$$f(x)^2\le(3^2+4^2)\bigl((\sqrt{x-1})^2+(\sqrt{5-x})^2\bigr)=25\times4=100$$
+
+故 $f(x)\le 10$，等号当 $\frac{\sqrt{x-1}}3=\frac{\sqrt{5-x}}4$，解得 $x=\frac{61}{25}$，在定义域内，最大值 $10$。
+
+## 对比
+
+| 形态 | 公式 | 等号条件 | 典型用途 |
+| --- | --- | --- | --- |
+| 二维代数 | $(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2$ | $ad=bc$ | 条件最值 |
+| 向量形态 | $\lvert\vec a\cdot\vec b\rvert\le\lvert\vec a\rvert\lvert\vec b\rvert$ | 两向量共线 | 夹角、距离 |
+| Engel 形态 | $\frac{x^2}{m}+\frac{y^2}{n}\ge\frac{(x+y)^2}{m+n}$ | $\frac{x}{m}=\frac{y}{n}$ | 分式求和最值 |
+| 基本不等式 | $a+b\ge 2\sqrt{ab}$ | $a=b$ | 和积互化（特例） |

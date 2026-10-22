@@ -1,0 +1,90 @@
+---
+title: '反8字模型：平行线夹出的蝴蝶相似'
+slug: fan-ba-moxing
+aliases: [反8字型, 蝴蝶相似模型]
+summary: '反8字模型指两条平行线段被两条交叉连线连接，交点处对顶角配合内错角立刻给出一对相似三角形，四段交叉线段成比例，是梯形对角线问题的骨架。'
+tags: [数学模型, 几何模型, 相似三角形, 平行线]
+grade: 9
+term: 下
+concepts: [相似三角形, 对顶角相等, 平行线的判定与性质]
+prerequisites:
+  - '必须有一组对边互相平行（如 $AB \parallel CD$），否则只剩对顶角，无法出相似'
+  - '交叉连线的交点必须落在两条平行线之间或同侧延长线上，比例方向随之不同'
+priorConcepts: [相似三角形, 对顶角相等, 平行线的判定与性质]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '对应关系错位：交点为 $O$ 时是 $\triangle AOB \sim \triangle COD$，$A$ 对 $C$、$B$ 对 $D$ 由平行线内错角决定，不能随意配对'
+  - '把比值挂错线段：$\frac{OA}{OC}=\frac{OB}{OD}=\frac{AB}{CD}$，是「同一交点出发的两段」之比，不是邻边之比'
+  - '忽略伴随的 A 字：直线 $DA$、$CB$ 延长交于 $P$ 时还藏着 $\triangle PAB \sim \triangle PDC$，两个相似常联手解题'
+examples:
+  positive:
+    - '梯形 $ABDC$ 中 $AB \parallel CD$，对角线 $AC$、$BD$ 交于 $O$，$AB=2$、$CD=6$，则 $OA:OC=1:3$'
+  negative:
+    - '仅由 $AC$、$BD$ 相交于 $O$ 就写 $\frac{OA}{OC}=\frac{OB}{OD}$：缺 $AB \parallel CD$ 时对顶角只能给等角，给不了比例'
+faq:
+  - q: '为什么叫反 8 字？'
+    a: '两条平行线与两条交叉线围成的图形像一只横放的「8」或蝴蝶的翅膀，交点处对顶角把上下两个三角形扣在一起，方向相反而相似。'
+  - q: '反 8 字和 8 字模型是一回事吗？'
+    a: '8 字模型侧重由对顶角加一组等角导角关系（角度计算），反 8 字侧重在平行条件下导线段比例（相似计算），图形相同、用法不同。'
+  - q: '梯形对角线分比怎么用？'
+    a: '梯形对角线交点把每条对角线分成与两底成比例的两段：$\frac{OA}{OC}=\frac{OB}{OD}=\frac{AB}{CD}$，这是反 8 字最直接的推论。'
+related: [相似三角形, 对顶角相等, 平行线分线段成比例定理, 8字模型, A字模型, 反A字模型]
+evidence:
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-06
+structure: '图中 $AB \parallel CD$（$AB$ 在上、$CD$ 在下），对角线 $AC$ 与 $BD$ 交于点 $O$（两线交叉处），直线 $DA$、$CB$ 向上延长交于点 $P$，形成上下嵌套的蝴蝶形。'
+standard_form: '$AB \parallel CD$，$AC \cap BD=O \Rightarrow \triangle AOB \sim \triangle COD$，$\frac{OA}{OC}=\frac{OB}{OD}=\frac{AB}{CD}$；伴随 $\triangle PAB \sim \triangle PDC$。'
+solve_strategy:
+  - '认平行：先确认 $AB \parallel CD$，锁定反 8 字位形'
+  - '证相似：对顶角 $\angle AOB=\angle COD$ 加内错角 $\angle OAB=\angle OCD$'
+  - '写比例：同一交点出发分段成比例，$\frac{OA}{OC}=\frac{OB}{OD}=\frac{AB}{CD}$'
+  - '找帮手：延长两腰出 A 字相似 $\triangle PAB \sim \triangle PDC$，比值与反 8 字一致'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$AB$、$CD$ 是两条平行线段（$AB$ 短在上，$CD$ 长在下），交叉连接 $AC$、$BD$ 交于 $O$，再把两腰 $DA$、$CB$ 向上延长交于 $P$。整幅图像一只蝴蝶：$O$ 处扣出一对反向相似，$P$ 处扣出一对同向相似。
+
+<GeoFigure slug="fan-ba-moxing" caption="AB∥CD，AC 与 BD 交于 O，DA、CB 延长交于 P，反 8 字与 A 字同框" />
+
+## 核心结论与推导
+
+**结论**：$\triangle AOB \sim \triangle COD$，且 $\frac{OA}{OC}=\frac{OB}{OD}=\frac{AB}{CD}$。
+
+**证明**：$AC$、$BD$ 交于 $O$，故 $\angle AOB=\angle COD$（对顶角相等）。由 $AB \parallel CD$，$AC$ 截平行线得内错角 $\angle OAB=\angle OCD$。故
+
+$$\triangle AOB \sim \triangle COD \ (\text{AA}) \Rightarrow \frac{OA}{OC}=\frac{OB}{OD}=\frac{AB}{CD}.$$
+
+$\blacksquare$
+
+同理由 $AB \parallel CD$ 得 $\triangle PAB \sim \triangle PDC$，且 $\frac{PA}{PD}=\frac{PB}{PC}=\frac{AB}{CD}$——反 8 字与 A 字共享同一个比值，这就是梯形对角线问题的全部秘密。
+
+## 典例精析
+
+**例**：梯形中 $AB \parallel CD$，$AB=4$，$CD=10$，对角线交于 $O$。求 $\frac{AO}{AC}$。
+
+**解**：由反 8 字相似，$\frac{AO}{OC}=\frac{AB}{CD}=\frac{4}{10}=\frac{2}{5}$。于是
+
+$$\frac{AO}{AC}=\frac{AO}{AO+OC}=\frac{2}{2+5}=\frac{2}{7}.$$
+
+**点评**：题目问的是「部分占全程」，先把模型给出的「段与段」之比化为份数（$AO=2k$、$OC=5k$），再算占比，是这类题的标准收尾。
+
+## 常见变式
+
+1. **面积比**：由相似比 $k$ 得 $\frac{S_{\triangle AOB}}{S_{\triangle COD}}=k^{2}$，且 $\triangle AOD$ 与 $\triangle BOC$ 面积相等（同底等高拆分）。
+2. **过交点作平行线**：过 $O$ 作 $AB$ 的平行线，可同时套用 A 字与反 8 字，是梯形辅助线的经典一招。
+3. **反推平行**：已知 $\frac{OA}{OC}=\frac{OB}{OD}$ 且对顶角成立，可反证 $AB \parallel CD$。
+
+## 对比与联系
+
+| 模型 | 平行条件 | 交点角色 | 产出 |
+| --- | --- | --- | --- |
+| 8 字模型 | 不需要 | 对顶角顶点 | 角度关系 |
+| 反 8 字模型 | 需要 $AB \parallel CD$ | 相似中心 | 线段比例 |
+| A 字模型 | 需要 | 公共顶点 | 平行截割比例 |

@@ -1,0 +1,44 @@
+name: 内容纠错
+description: 报告某一页的数学错误、表述错误或渲染问题
+title: '[纠错] '
+labels: ['content-error', 'priority-high']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。数学内容一旦出错会误导学生，这类 Issue 会被优先处理，
+        确认后出错页面会立即下线，修正后再重新发布。
+  - type: input
+    id: url
+    attributes:
+      label: 出错页面链接
+      description: 请填写完整 URL
+      placeholder: https://libremath.cn/def/er-ci-gen-shi
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 错在哪里
+      description: 原文怎么写的，正确应该是什么。如有依据请一并附上（教材版本 + 审定年份 + 页码）
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 错误类型
+      options:
+        - 数学结论错误
+        - 前提或适用范围写错
+        - 正例/反例不成立
+        - 易错点描述不准确
+        - 公式渲染或 LaTeX 错误
+        - 文字/标点/排版问题
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议怎么改（可选）
+      description: 如果你知道正确表述，直接写出来可以大幅加快修复

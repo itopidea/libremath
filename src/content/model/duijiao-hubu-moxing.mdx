@@ -1,0 +1,86 @@
+---
+title: '对角互补模型：互补即共圆'
+slug: duijiao-hubu-moxing
+aliases: [对角互补, 圆内接四边形模型]
+summary: '对角互补模型利用四边形对角和为180°等价于四点共圆：一旦共圆，同弧圆周角相等、外角等于内对角等工具全部解锁，是把四边形问题搬进圆里的钥匙。'
+tags: [数学模型, 几何模型, 圆, 四点共圆]
+grade: 9
+term: 上
+concepts: [圆内接四边形的性质, 四点共圆的判定, 圆周角]
+prerequisites:
+  - '四边形必须存在一组对角互补（或一个外角等于内对角），才能启用共圆'
+  - '用圆周角定理转化角时，务必确认四点确实共圆，不可只看图形像圆'
+priorConcepts: [圆内接四边形的性质, 四点共圆的判定, 圆周角]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '方向用反：对角互补 $\Rightarrow$ 共圆是判定方向，共圆 $\Rightarrow$ 对角互补是性质方向，审题先分清已知哪个'
+  - '互补对角认错：是 $\angle A+\angle C=180°$ 与 $\angle B+\angle D=180°$（对角），邻角互补是梯形特征不是共圆条件'
+  - '添加辅助圆后漏标圆心：作外接圆辅助时圆心位置不定，导角只用圆周角性质即可，别假设圆心在某条边上'
+examples:
+  positive:
+    - '四边形 $ABCD$ 中 $\angle BAD+\angle BCD=180°$，则 $A$、$B$、$C$、$D$ 共圆，$\angle BAC=\angle BDC$'
+  negative:
+    - '由 $\angle A+\angle B=180°$ 断言四点共圆：邻角互补只说明 $AD \parallel BC$，与共圆无关'
+faq:
+  - q: '对角互补为什么等价于共圆？'
+    a: '圆内接四边形对角互补是定理；反过来，若对角互补，过三点的圆必过第四点（否则在该点处产生矛盾角），课本将其作为四点共圆最常用的判定。'
+  - q: '共圆之后能用什么？'
+    a: '同弧所对圆周角相等（如 $\angle BAC=\angle BDC$）、外角等于内对角、直径对直角等，相当于把四边形角关系整体翻译成圆周角语言。'
+  - q: '经典结论「$AB=AD$ 则 $CA$ 平分 $\angle BCD$」怎么来的？'
+    a: '$AB=AD$ 给出等弧（或旋转 $\triangle ABC$ 使 $AB$ 落到 $AD$），配合 $\angle B+\angle D=180°$ 可证落点共线，从而 $CA$ 平分 $\angle BCD$，这是本模型最著名的衍生结论。'
+related: [圆内接四边形的性质, 四点共圆的判定, 圆周角, 旋转的性质, 截长补短模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十九章《圆》（2026 秋起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '图中四边形 $ABCD$ 内接于圆，$A$、$B$ 在上、$C$、$D$ 在下，对角线 $AC$ 已连接；$\angle BAD+\angle BCD=180°$，$\angle ABC+\angle ADC=180°$。'
+standard_form: '四边形 $ABCD$ 中 $\angle A+\angle C=180° \Leftrightarrow A$、$B$、$C$、$D$ 四点共圆 $\Rightarrow$ 同弧圆周角相等，如 $\angle BAC=\angle BDC$。'
+solve_strategy:
+  - '验条件：找一组对角互补（或外角等于内对角）'
+  - '判共圆：用四点共圆判定把四边形放进圆里'
+  - '导角：同弧圆周角互化，把难算的角搬到好算的位置'
+  - '组合：遇 $AB=AD$ 类邻边相等条件，接旋转或截长补短拿平分线结论'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+四边形 $ABCD$ 的四个顶点落在同一个圆上，对角线 $AC$ 把四边形分成两个三角形。圆内接四边形的身份证就是：两组对角各自互补。
+
+<GeoFigure slug="duijiao-hubu-moxing" caption="四边形 ABCD 内接于圆，∠A+∠C=180°，∠B+∠D=180°" />
+
+## 核心结论与推导
+
+**结论**：$\angle A+\angle C=180° \Leftrightarrow$ 四点共圆；共圆后 $\angle BAC=\angle BDC$、$\angle DAC=\angle DBC$ 等同弧角全部相等。
+
+**证明**（性质方向）：$A$、$B$、$C$、$D$ 共圆时，$\angle A$ 对弧 $BCD$、$\angle C$ 对弧 $BAD$，两弧合成整个圆周 $360°$，圆周角为弧度数的一半，故
+
+$$\angle A+\angle C=\frac{1}{2} \times 360°=180°.$$
+
+判定方向反之：若 $\angle A+\angle C=180°$，过 $A$、$B$、$D$ 作圆，若 $C$ 不在圆上，则 $BC$（或延长线）与圆另交于 $C^{\prime}$，由已证性质 $\angle A+\angle BC^{\prime}D=180°$，与条件比较得矛盾，故 $C$ 在圆上。$\blacksquare$
+
+## 典例精析
+
+**例**：四边形 $ABCD$ 中 $\angle ABC+\angle ADC=180°$，$AB=AD$。求证：$CA$ 平分 $\angle BCD$。
+
+**证**：将 $\triangle ABC$ 绕 $A$ 旋转，使 $AB$ 落到 $AD$（$AB=AD$ 保证重合），$C$ 落到 $C^{\prime}$。则 $\angle ADC^{\prime}=\angle ABC$，而 $\angle ABC+\angle ADC=180°$，故 $\angle ADC^{\prime}+\angle ADC=180°$，$C$、$D$、$C^{\prime}$ 共线。又 $AC=AC^{\prime}$（旋转保距），$\triangle ACC^{\prime}$ 等腰，$\angle ACD=\angle AC^{\prime}C=\angle ACB$，即 $CA$ 平分 $\angle BCD$。$\blacksquare$
+
+**点评**：旋转加互补出共线，是对角互补模型的招牌手法；共圆视角下该结论即「等弦对等角」。
+
+## 常见变式
+
+1. **外角形式**：外角等于内对角同样判定共圆，图形中常藏在外角平分线题里。
+2. **直角共圆**：$\angle B=\angle D=90°$ 时 $AC$ 为直径（直角所对的弦是直径），转化为直径对直角使用。
+3. **和差结论**：$AB=AD$ 且 $\angle B+\angle D=180°$ 时，$BC+CD$ 与 $AC$ 有固定倍数关系（随顶角 $\angle BAD$ 变化），用旋转一次性求出。
+
+## 对比与联系
+
+| 模型 | 核心条件 | 核心手法 | 典型结论 |
+| --- | --- | --- | --- |
+| 对角互补模型 | 对角互补 | 共圆转化 | 等角、平分线 |
+| 截长补短模型 | 线段和差结论 | 截等段证全等 | $a=b+c$ |
+| 旋转相似模型 | 共顶点等比 | 旋转加放缩 | 比例线段 |

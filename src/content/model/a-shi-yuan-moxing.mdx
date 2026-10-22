@@ -1,0 +1,94 @@
+---
+title: '阿氏圆模型：定比点圆与最值转化'
+slug: a-shi-yuan-moxing
+aliases: [阿波罗尼斯圆, 阿氏圆最值]
+summary: '阿氏圆模型利用圆外定点关于圆的反演点，把圆上动点到定点的距离换成定比关系，从而将 PA 加 k 倍 PB 的最值问题转化为两点之间线段最短，是圆中最值的利器。'
+tags: [数学模型, 几何模型, 最值, 圆]
+grade: 9
+term: 上
+concepts: [相似三角形, 点与圆的位置关系, 圆]
+prerequisites:
+  - '动点必须在定圆上滑动；动点在直线上时用胡不归模型而非本模型'
+  - '反演点关系 $OC \cdot OB=r^{2}$ 是全部结论的根基，构造时位置不能错'
+priorConcepts: [相似三角形, 点与圆的位置关系, 圆]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '反演点放错侧：$C$ 必须在线段 $OB$ 上（圆内），放到 $OB$ 延长线上比例全错'
+  - '定比记反：$\frac{PB}{PC}=\frac{OB}{r}$，分子是到圆外点的距离，别写成 $\frac{r}{OB}$'
+  - '最优点漏验证：$PA+PC$ 的最小值 $AC$ 要求线段 $AC$ 与圆有交点，否则最值在边界取得'
+examples:
+  positive:
+    - '$\odot O$ 半径 $r$，$OB=2r$，$C$ 在 $OB$ 上且 $OC=\frac{r}{2}$，则圆上任一点 $P$ 满足 $PB=2PC$'
+  negative:
+    - '把 $C$ 取成 $OB$ 中点：中点不满足 $OC \cdot OB=r^{2}$（除非 $OB=\sqrt{2}r$），定比不成立'
+faq:
+  - q: '为什么 $PB:PC$ 是定值？'
+    a: '由 $OC \cdot OB=OP^{2}$（注意 $OP=r$）得 $\frac{OC}{OP}=\frac{OP}{OB}$，加上公共角 $\angle POC=\angle BOP$，故 $\triangle OPC \sim \triangle OBP$，于是 $\frac{PB}{PC}=\frac{OB}{OP}=\frac{OB}{r}$ 为定值。'
+  - q: '阿氏圆本来指什么？'
+    a: '阿波罗尼斯圆：平面上到两定点距离之比为定值（不为 $1$）的点的轨迹是圆。本模型用的是它的逆用——已知圆和圆外点，找圆内反演点造出定比。'
+  - q: '怎么用它求最值？'
+    a: '把 $PA+k \cdot PB$ 中的 $k \cdot PB$ 换成 $PC$（$C$ 为反演点），问题变成圆上动点 $P$ 使 $PA+PC$ 最小，当 $P$ 落在线段 $AC$ 上时取等，最小值即 $AC$。'
+  - q: '系数 $k$ 与图形怎么对应？'
+    a: '$k=\frac{r}{OB}$。$B$ 越远 $k$ 越小；给定 $k$ 也可反推应取的反演点 $C$ 使 $\frac{OB}{r}=\frac{1}{k}$。'
+related: [相似三角形, 点与圆的位置关系, 圆, 将军饮马模型, 胡不归模型, 费马点模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十九章《圆》（2026 秋起使用；拓展延伸）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-06
+structure: '定圆 $O$ 半径 $r$，$B$ 为圆外定点，$C$ 是 $OB$ 上满足 $OC \cdot OB=r^{2}$ 的反演点，$P$ 为圆上动点，另有定点 $A$ 构成最值目标。'
+standard_form: '$\odot O$ 半径 $r$，$B$ 圆外定点，$C \in OB$ 且 $OC \cdot OB=r^{2}$，则圆上任意 $P$ 满足 $\frac{PB}{PC}=\frac{OB}{r}$（定值）。'
+solve_strategy:
+  - '定反演点：在 $OB$ 上取 $C$ 使 $OC \cdot OB=r^{2}$'
+  - '证母子相似：$\frac{OC}{OP}=\frac{OP}{OB}$ 加公共角，得 $\triangle OPC \sim \triangle OBP$'
+  - '换系数：$k \cdot PB$ 换成 $PC$（$k=\frac{r}{OB}$），目标化为 $PA+PC$'
+  - '线段最短：$P$ 取线段 $AC$ 与圆的交点，最小值即 $AC$'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$\odot O$ 半径为 $r$，$B$ 是圆外定点（图中 $OB=2r$），$C$ 在线段 $OB$ 上且 $OC \cdot OB=r^{2}$（图中 $OC=\frac{r}{2}$），称 $C$ 为 $B$ 关于圆的反演点。$P$ 在圆上滑动，$A$ 是另一个定点。
+
+<GeoFigure slug="a-shi-yuan-moxing" caption="C 是 B 关于 ⊙O 的反演点，圆上任一点 P 满足 PB=2PC" />
+
+## 核心结论与推导
+
+**结论**：对圆上任意点 $P$，$\frac{PB}{PC}=\frac{OB}{r}$ 为定值（图中恒有 $PB=2PC$）。
+
+**证明**：由 $OC \cdot OB=r^{2}=OP^{2}$，得 $\frac{OC}{OP}=\frac{OP}{OB}$。又 $\angle POC=\angle BOP$（公共角），故
+
+$$\triangle OPC \sim \triangle OBP \quad \Rightarrow \quad \frac{PB}{PC}=\frac{OB}{OP}=\frac{OB}{r}.$$
+
+$\blacksquare$
+
+这是「母子相似」在圆中的经典应用，反演点关系是全部魔法的开关。
+
+## 典例精析
+
+**例**：如图，$\odot O$ 半径 $r$，$OB=2r$，$A$ 为圆外定点。$P$ 在圆上滑动，求 $PA+\frac{1}{2}PB$ 的最小值。
+
+**解**：取 $OB$ 上点 $C$ 使 $OC=\frac{r}{2}$（满足 $OC \cdot OB=r^{2}$），则圆上任意 $P$ 都有 $\frac{1}{2}PB=PC$。于是
+
+$$PA+\frac{1}{2}PB=PA+PC \geq AC,$$
+
+当 $P$ 为线段 $AC$ 与圆的交点时取等，最小值即 $AC$ 的长度。
+
+**点评**：系数 $\frac{1}{2}$ 恰好等于 $\frac{r}{OB}$ 时，反演点一次构造到位，加权最值瞬间退化为普通折线最值。
+
+## 常见变式
+
+1. **轨迹版**：到两定点距离之比为定值 $k$（$k \neq 1$）的点轨迹是圆，圆心在两定点连线上。
+2. **双定点版**：给定 $A$、$B$ 与圆上动点 $P$，求 $PA+k \cdot PB$，$k$ 与 $B$ 的位置匹配时直接反演。
+3. **与胡不归互判**：动点在直线上用胡不归（构造角），在圆上用阿氏圆（反演点），先看动点轨迹再选工具。
+
+## 对比与联系
+
+| 模型 | 动点轨迹 | 化系数手法 |
+| --- | --- | --- |
+| 将军饮马 | 直线 | 轴对称（系数 1） |
+| 胡不归 | 直线 | 构造角（系数 $k$） |
+| 阿氏圆 | 圆 | 反演点（系数 $k$） |

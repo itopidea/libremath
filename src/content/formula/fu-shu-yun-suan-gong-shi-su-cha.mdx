@@ -1,0 +1,94 @@
+---
+title: 复数运算公式速查
+slug: fu-shu-yun-suan-gong-shi-su-cha
+aliases: [复数运算速查, i 的幂]
+summary: '复数加减乘除法则、$i$ 的幂的周期性、模与共轭的性质：$\lvert z\rvert=\sqrt{a^2+b^2}$，$z\bar{z}=\lvert z\rvert^2$。'
+tags: [高中, 高一, 复数, 虚数单位, 共轭复数]
+grade: 10
+term: 下
+concepts: [复数运算公式速查]
+prerequisites:
+  - 复数 $z=a+bi$（$a、b\in R$），$i$ 满足 $i^2=-1$，实部 a、虚部 b
+  - 除法运算要求除数 $c+di\ne 0$，即 c、d 不同时为 0
+pitfalls:
+  - 两个虚数不能比较大小，$3+4i>3+2i$ 这类写法无意义，只有模可以比较
+  - 实数运算的交换律、结合律、分配律对复数成立，但「平方非负」不成立，别拿 $a^2\ge 0$ 解题
+  - $i$ 的幂按 4 为周期循环，先除以 4 看余数，再对照 $i、-1、-i、1$
+examples:
+  positive:
+    - '$(3+2i)(1-i)=3-3i+2i-2i^2=5-i$'
+    - '$\frac{1+i}{1-i}=\frac{(1+i)^2}{(1-i)(1+i)}=\frac{2i}{2}=i$'
+  negative:
+    - '把 $\lvert 3+4i\rvert$ 算成 $3+4=7$——模是 $\sqrt{3^2+4^2}=5$'
+    - '求 $i^{2025}$ 时写成 $-i$——$2025=4\times506+1$，余 1 对应 $i$，不是余 3'
+faq:
+  - q: 复数除法为什么要乘共轭？
+    a: 分母乘以自己的共轭后变成实数 $c^2+d^2$，即「分母实数化」，这与根式除法「分母有理化」是同一思想。
+  - q: $z\bar{z}=\lvert z\rvert^2$ 怎么用？
+    a: 把求模转化为乘法，例如 $\lvert 3+4i\rvert^2=(3+4i)(3-4i)=25$，避免直接开方；也能用于复数除法的分母化简。
+  - q: 复数减法的几何意义是什么？
+    a: $z_1-z_2$ 对应向量 $\overrightarrow{Z_2Z_1}$，其模 $\lvert z_1-z_2\rvert$ 就是复平面上两点 $Z_1$、$Z_2$ 间的距离，常用于轨迹问题。
+related: [复数的四则运算, 复数]
+curriculum: [数与代数·几何与代数]
+evidence:
+  - 人教 A 版（2019 审定）必修第二册 第七章《复数》§7.2
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-12
+---
+
+## 定义
+
+设 $z_1=a+bi$、$z_2=c+di$（$a、b、c、d\in R$）。
+
+| 运算 | 公式 | 备注 |
+| --- | --- | --- |
+| 加减 | $z_1\pm z_2=(a\pm c)+(b\pm d)i$ | 实部与实部、虚部与虚部分别运算 |
+| 乘法 | $z_1z_2=(ac-bd)+(ad+bc)i$ | 按 $i^2=-1$ 展开 |
+| 除法 | $\frac{z_1}{z_2}=\frac{(ac+bd)+(bc-ad)i}{c^2+d^2}$ | 分子分母同乘 $\bar{z_2}$ |
+| 模 | $\lvert z\rvert=\sqrt{a^2+b^2}$ | 复平面上对应点到原点距离 |
+| 共轭 | $\bar{z}=a-bi$ | $z\bar{z}=\lvert z\rvert^2$ |
+
+**$i$ 的幂的周期性**：$i^{4n}=1$，$i^{4n+1}=i$，$i^{4n+2}=-1$，$i^{4n+3}=-i$。
+
+**模与共轭的常用性质**：$\lvert z_1z_2\rvert=\lvert z_1\rvert\lvert z_2\rvert$，$\lvert\frac{z_1}{z_2}\rvert=\frac{\lvert z_1\rvert}{\lvert z_2\rvert}$（$z_2\ne 0$），$\overline{z_1\pm z_2}=\bar{z_1}\pm\bar{z_2}$，$\overline{z_1z_2}=\bar{z_1}\bar{z_2}$。
+
+## 推导
+
+**乘法法则**：按多项式展开并用 $i^2=-1$：
+
+$$(a+bi)(c+di)=ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i$$
+
+**除法法则**：分子分母同乘分母的共轭 $c-di$：
+
+$$\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{(c+di)(c-di)}=\frac{(ac+bd)+(bc-ad)i}{c^2+d^2}$$
+
+**$i$ 的幂**：由 $i^1=i$、$i^2=-1$、$i^3=-i$、$i^4=i^2\cdot i^2=1$，之后每四个一循环。故 $i^n$ 只由 $n$ 除以 4 的余数决定。$\blacksquare$
+
+## 典例精析
+
+**例 1** 计算 $(3+2i)(1-i)$。
+
+$$3-3i+2i-2i^2=3-i+2=5-i$$
+
+**例 2** 计算 $\frac{1+i}{1-i}$。
+
+分子分母同乘 $1+i$：$\frac{(1+i)^2}{(1-i)(1+i)}=\frac{1+2i+i^2}{2}=\frac{2i}{2}=i$。
+
+**例 3** 求 $\lvert 3+4i\rvert$ 与 $i^{2025}$。
+
+$\lvert 3+4i\rvert=\sqrt{3^2+4^2}=5$；$2025=4\times506+1$，余 1，故 $i^{2025}=i$。
+
+**例 4** 已知 $z=2-3i$，求 $z\bar{z}$。
+
+$$z\bar{z}=(2-3i)(2+3i)=4+9=13=\lvert z\rvert^2$$
+
+## 对比
+
+| 项 | 实数 | 复数 |
+| --- | --- | --- |
+| 四则运算律 | 成立 | 交换、结合、分配律仍成立 |
+| 大小比较 | 可比 | 虚数不能比大小 |
+| 平方非负 | $a^2\ge 0$ | $i^2=-1$，平方可为负 |
+| 除法技巧 | 约分 | 分母实数化（乘共轭） |

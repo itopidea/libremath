@@ -1,0 +1,108 @@
+---
+title: 直角三角形相似的判定
+slug: zhi-jiao-san-jiao-xing-xiang-si-pan-ding
+aliases: [直角三角形相似, 斜边与直角边成比例, 母子相似]
+summary: 直角三角形除 AA/SAS/SSS 相似外，斜边和一条直角边对应成比例即可判定相似（对应全等中的 HL），是射影定理的基础。
+tags: [初中, 九年级, 直角三角形, 相似判定]
+grade: 9
+term: 下
+concepts: [直角三角形相似的判定]
+prerequisites:
+  - 一般三角形相似的判定（AA、SAS、SSS）
+  - 勾股定理
+pitfalls:
+  - 斜边与直角边对应成比例时，比例的两组边必须「对应」，斜边比斜边、直角边比直角边
+  - 仅有一个锐角相等在直角三角形中即构成 AA（直角自动相等），别漏用这个最快判据
+  - 判定后写比例式时注意斜边对应斜边
+examples:
+  positive:
+    - '两直角三角形斜边比 2:1、一组直角边比也为 2:1，则两三角形相似'
+    - '两直角三角形各有一个 30° 锐角，则它们相似（AA）'
+  negative:
+    - '一直角三角形的直角边与另一个的斜边成比例——对应关系错，不能判定'
+    - '两个直角三角形周长比相等——不能直接判定相似'
+faq:
+  - q: 判定直角三角形相似有哪些方法？
+    a: 一个锐角相等（AA）、两直角边成比例（SAS）、斜边与一直角边成比例（特有）、三边成比例（SSS）。
+  - q: 为什么斜边+一直角边成比例就能判定？
+    a: 由勾股定理，第三边之比由已知两边之比唯一确定，化归为三边成比例（SSS）。
+  - q: 斜边上的高把直角三角形分成什么？
+    a: 分成两个小直角三角形，它们都与原三角形相似（母子相似），射影定理由此推出。
+related: [相似三角形, 勾股定理, 射影定理]
+curriculum: [图形与几何·图形的变化]
+evidence:
+  - 人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+两个直角三角形相似，除满足一般三角形相似的判定（AA、SAS、SSS）外，还有特有判定：
+
+**斜边和一条直角边对应成比例的两个直角三角形相似**。
+
+即在 Rt$\triangle ABC$ 与 Rt$\triangle A'B'C'$ 中（$\angle C=\angle C'=90^\circ$），若
+
+$$\frac{AB}{A'B'}=\frac{AC}{A'C'}=k$$
+
+则两三角形相似。
+
+<GeoFigure slug="zhi-jiao-san-jiao-xing-xiang-si-pan-ding" caption="DE∥BC 截出 △ADE，两组对应角分别相等，故 △ADE∽△ABC（AA）" />
+
+## 推导
+
+**化归为 SSS**：设斜边比与一直角边比同为 $k$：$AB=k\cdot A'B'$，$AC=k\cdot A'C'$。
+
+由勾股定理，另一条直角边：
+
+$$BC=\sqrt{AB^2-AC^2}=\sqrt{k^2 A'B'^2-k^2 A'C'^2}=k\sqrt{A'B'^2-A'C'^2}=k\cdot B'C'$$
+
+于是三边之比都为 $k$，由 SSS 相似判定，两三角形相似。$\blacksquare$
+
+这与全等中的 **HL** 完全对应：相似比 $k=1$ 时就是斜边、直角边对应相等的全等判定。
+
+**母子相似（重要基本图形）**：Rt$\triangle ABC$ 中 $CD$ 是斜边 $AB$ 上的高（$\angle ACB=90^\circ$）。则
+
+- $\triangle ACD$ 中 $\angle ADC=90^\circ$，且 $\angle A$ 与原三角形公共，故 $\triangle ACD \backsim \triangle ABC$（AA）；
+- 同理 $\triangle CBD$ 中 $\angle CDB=90^\circ$，$\angle B$ 公共，故 $\triangle CBD \backsim \triangle ABC$。
+
+因此 $\triangle ACD \backsim \triangle CBD \backsim \triangle ABC$，三个直角三角形两两相似。这是射影定理的直接来源。$\blacksquare$
+
+## 典例精析
+
+**例 1**（母子相似）Rt$\triangle ABC$ 中 $\angle C=90^\circ$，$CD\perp AB$ 于 $D$，$AC=6$、$BC=8$，求 $AD$。
+
+斜边 $AB=\sqrt{36+64}=10$。由母子相似 $\triangle ACD \backsim \triangle ABC$：
+
+$$\frac{AD}{AC}=\frac{AC}{AB} \implies AD=\frac{AC^2}{AB}=\frac{36}{10}=\frac{18}{5}$$
+
+**例 2**（斜边 + 直角边成比例）在 Rt$\triangle ABC$ 与 Rt$\triangle DEF$ 中，$\angle C=\angle F=90^\circ$，斜边 $AB=15$、$DE=5$，直角边 $AC=12$、$DF=4$，判断两三角形是否相似，并写出相似比。
+
+先检验斜边与直角边是否对应成比例：
+
+$$\frac{AB}{DE}=\frac{15}{5}=3,\qquad \frac{AC}{DF}=\frac{12}{4}=3$$
+
+斜边与一条直角边对应成比例（比值同为 $3$），由直角三角形特有判定，$\triangle ABC\sim\triangle DEF$，相似比 $k=3$。
+
+（由勾股定理还可算出 $BC=9$、$EF=3$，$\frac{BC}{EF}=3$，也满足三边成比例，两种方法结果一致。）
+
+## 对比
+
+| 判据 | 一般三角形 | 直角三角形特有 |
+| --- | --- | --- |
+| 两角 | AA | 一个锐角相等即可（直角自动等） |
+| 两边夹角 | SAS | 两直角边成比例 |
+| 三边 | SSS | — |
+| 斜边 + 一边 | 无 | 斜边与一直角边成比例 |
+
+## 与其他知识的联系
+
+- **射影定理**：本页的「母子相似」（斜边上的高把直角三角形分成两个与原三角形相似的小三角形）是射影定理的直接来源，射影定理的三条比例式都由此推出。
+- **勾股定理**：「斜边 + 一直角边成比例」之所以能判定相似，正是靠勾股定理算出第三边，化归为 SSS，二者互为表里。
+- **相似三角形判定**：直角三角形是特殊的三角形，AA、SAS、SSS 全部适用，本页特有判定只是在这些基础上的简化与补充。
+- **解直角三角形**：斜边上的高带来的母子相似，是解直角三角形与三角函数中处理斜边高分线段问题的基础图形。

@@ -1,0 +1,85 @@
+---
+title: '圆周角定理模型：同弧圆周角相等'
+slug: yuan-zhou-jiao-ding-li-moxing
+aliases: ["圆周角定理模型", "同弧等角"]
+summary: '圆周角定理模型给出：同弧或等弧上的圆周角相等，且等于同弧所对圆心角的一半；是圆中角关系转化的核心工具。'
+tags: [数学模型, 几何模型, 圆, 圆周角定理, 圆心角、弧、弦的关系]
+grade: 9
+term: 上
+concepts: [圆周角, 圆心角、弧、弦的关系]
+prerequisites:
+  - '圆周角必须在同弧或等弧上，不同弧的圆周角不相等'
+  - '只有同弧所对的圆心角，才是圆周角的两倍，张冠李戴到别的弧上结论不成立'
+priorConcepts: [圆周角, 圆心角、弧、弦的关系, 圆]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '弧认错：圆周角等于「所对弧」上的圆心角的一半，不是任意一个圆心角的一半'
+  - '同侧异侧混：同弧同侧圆周角相等，异侧圆周角互补'
+  - '直径所对角：直径所对圆周角为 $90°$，逆用可证直角'
+examples:
+  positive:
+    - '$A$、$B$、$C$、$D$ 在圆上，$\angle BAC$ 与 $\angle BDC$ 同对弧 $BC$，则 $\angle BAC=\angle BDC$'
+  negative:
+    - '$\angle BAC$ 与 $\angle BEC$ 对不同弧时，不能判定相等'
+faq:
+  - q: '圆周角定理的核心是什么？'
+    a: '同弧或等弧上的圆周角相等，且等于该弧所对圆心角的一半。即「同弧等角」、「同弧所对圆心角是圆周角的两倍」。'
+  - q: '圆周角定理怎么证明？'
+    a: '分三种情形：圆心在角的一边上、圆心在角内、圆心在角外，分别用等腰三角形和角度和差证明。'
+  - q: '圆周角定理有什么用？'
+    a: '求角度、证角相等、判定四点共圆、配合弦切角转化角关系。'
+related: [圆周角, 圆心角、弧、弦的关系, 四点共圆模型, 弦切角模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十九章《圆》（2026 秋起使用；圆周角定理）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '圆上 $A$、$B$、$C$、$D$，$\angle BAC$ 与 $\angle BDC$ 同对弧 $BC$。'
+standard_form: '同弧或等弧上的圆周角相等，且等于该弧所对圆心角的一半。'
+solve_strategy:
+  - '找弧：确定圆周角所对的弧'
+  - '验同弧：确认两个角对同一条弧'
+  - '用定理：同弧圆周角相等，同弧所对圆心角是圆周角的两倍'
+  - '转化角：把目标角转移到同弧位置'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，$A$、$B$、$C$、$D$ 在圆上，$\angle BAC$ 与 $\angle BDC$ 同对弧 $BC$。
+
+<GeoFigure slug="yuan-zhou-jiao-ding-li" caption="同弧 BC 上的圆周角 BAC 与 BDC 相等" />
+
+## 核心结论与推导
+
+**结论（圆周角定理）**：同弧上的圆周角相等，且等于同弧所对圆心角的一半：
+
+$$\angle BAC=\angle BDC=\frac{1}{2}\angle BOC.$$
+
+**推导**（圆心在圆周角内的情形）：延长 $AO$ 交圆于 $E$，连接 $BO$、$CO$。$OA=OB$（半径），$\triangle OAB$ 为等腰三角形，$\angle OAB=\angle OBA$。由外角定理，$\angle BOE=\angle OAB+\angle OBA=2\angle OAB$。同理 $\angle COE=2\angle OAC$。故
+
+$$\angle BOC=\angle BOE+\angle COE=2(\angle OAB+\angle OAC)=2\angle BAC.\quad\blacksquare$$
+
+## 典例精析
+
+**例**：圆上 $A$、$B$、$C$，圆心角 $\angle BOC=80°$。求圆周角 $\angle BAC$。
+
+**解**：由圆周角定理，$\angle BAC=\frac{1}{2}\angle BOC=40°$。
+
+## 常见变式
+
+1. **直径所对角**：直径所对圆周角为 $90°$，逆用可证直角或直径。
+2. **等弧对等角**：等弧上的圆周角相等。
+3. **四点共圆判定**：同侧等角可判定四点共圆。
+
+## 对比与联系
+
+| 模型 | 角类型 | 关系 |
+| --- | --- | --- |
+| 圆周角定理 | 圆周角 | 同弧相等，等于所对圆心角的一半 |
+| 圆心角 | 顶点在圆心 | 同弧圆周角的两倍 |
+| 弦切角 | 切线与弦 | 等于所夹弧上的圆周角 |
+

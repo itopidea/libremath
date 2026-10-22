@@ -1,0 +1,368 @@
+[
+ {
+  "slug": "jiangjun-yinma",
+  "name": "将军饮马模型",
+  "stage": "junior",
+  "category": "轴对称·最短路径"
+ },
+ {
+  "slug": "shou-la-shou",
+  "name": "手拉手模型",
+  "stage": "junior",
+  "category": "旋转全等"
+ },
+ {
+  "slug": "qian-bi-moxing",
+  "name": "铅笔模型（平行线拐点）",
+  "stage": "junior",
+  "category": "平行线"
+ },
+ {
+  "slug": "ba-zi-moxing",
+  "name": "8 字模型",
+  "stage": "junior",
+  "category": "三角形·对顶"
+ },
+ {
+  "slug": "a-zi-moxing",
+  "name": "A 字模型",
+  "stage": "junior",
+  "category": "相似三角形"
+ },
+ {
+  "slug": "yi-xian-san-deng-jiao",
+  "name": "一线三等角（K 型）模型",
+  "stage": "junior",
+  "category": "全等与相似"
+ },
+ {
+  "slug": "deng-ji-bian-xing",
+  "name": "等积变形模型",
+  "stage": "primary",
+  "category": "多边形面积"
+ },
+ {
+  "slug": "ge-bu-fa",
+  "name": "割补法求面积",
+  "stage": "primary",
+  "category": "多边形面积"
+ },
+ {
+  "slug": "yi-ban-moxing",
+  "name": "一半模型",
+  "stage": "primary",
+  "category": "面积·等积变形"
+ },
+ {
+  "slug": "niao-tou-moxing",
+  "name": "鸟头模型（共角）",
+  "stage": "primary",
+  "category": "面积·共角比例"
+ },
+ {
+  "slug": "hudie-moxing",
+  "name": "蝴蝶模型（风筝）",
+  "stage": "primary",
+  "category": "面积·蝴蝶定理"
+ },
+ {
+  "slug": "yan-wei-moxing",
+  "name": "燕尾模型",
+  "stage": "primary",
+  "category": "面积·燕尾定理"
+ },
+ {
+  "slug": "deng-gao-moxing",
+  "name": "等高模型（分田模型）",
+  "stage": "primary",
+  "category": "面积·等积变形"
+ },
+ {
+  "slug": "ge-dian-moxing",
+  "name": "格点面积模型（皮克定理）",
+  "stage": "primary",
+  "category": "面积·格点"
+ },
+ {
+  "slug": "lou-ti-moxing",
+  "name": "楼梯模型（巧求周长）",
+  "stage": "primary",
+  "category": "周长·平移"
+ },
+ {
+  "slug": "ju-chi-moxing",
+  "name": "锯齿模型（平行线多拐点）",
+  "stage": "primary",
+  "category": "角度·平行线"
+ },
+ {
+  "slug": "sha-lou-moxing",
+  "name": "沙漏模型（小学版 8 字）",
+  "stage": "primary",
+  "category": "比例·8字模型"
+ },
+ {
+  "slug": "wai-fang-nei-yuan",
+  "name": "外方内圆模型（正方形内最大圆）",
+  "stage": "primary",
+  "category": "圆与正方形·面积"
+ },
+ {
+  "slug": "hua-ban-si-yuan",
+  "name": "花瓣四圆模型（四圆过中心）",
+  "stage": "primary",
+  "category": "圆与正方形·面积"
+ },
+ {
+  "slug": "fan-a-moxing",
+  "name": "反 A 字型（斜 A）模型",
+  "stage": "junior",
+  "category": "相似三角形"
+ },
+ {
+  "slug": "fan-ba-moxing",
+  "name": "反 8 字型模型（蝴蝶相似）",
+  "stage": "junior",
+  "category": "相似三角形"
+ },
+ {
+  "slug": "feibiao-moxing",
+  "name": "飞镖模型（凹四边形）",
+  "stage": "junior",
+  "category": "角度模型"
+ },
+ {
+  "slug": "ban-jiao-moxing",
+  "name": "半角模型（正方形 45°）",
+  "stage": "junior",
+  "category": "旋转全等"
+ },
+ {
+  "slug": "boluomojiduo-moxing",
+  "name": "婆罗摩笈多模型",
+  "stage": "junior",
+  "category": "旋转全等"
+ },
+ {
+  "slug": "jiaolajiao-moxing",
+  "name": "脚拉脚模型",
+  "stage": "junior",
+  "category": "旋转全等"
+ },
+ {
+  "slug": "duijiao-hubu-moxing",
+  "name": "对角互补模型",
+  "stage": "junior",
+  "category": "旋转全等"
+ },
+ {
+  "slug": "jie-chang-duan-duan-moxing",
+  "name": "截长补短模型",
+  "stage": "junior",
+  "category": "辅助线·线段和差"
+ },
+ {
+  "slug": "zhong-dian-si-da-moxing",
+  "name": "中点四大模型",
+  "stage": "junior",
+  "category": "辅助线·中点"
+ },
+ {
+  "slug": "san-chui-zhi-moxing",
+  "name": "三垂直模型（一线三垂直）",
+  "stage": "junior",
+  "category": "全等·一线三垂直"
+ },
+ {
+  "slug": "shizi-jia-moxing",
+  "name": "十字架模型",
+  "stage": "junior",
+  "category": "相似·垂直线段"
+ },
+ {
+  "slug": "hu-bu-gui-moxing",
+  "name": "胡不归模型",
+  "stage": "junior",
+  "category": "最值·线段和差"
+ },
+ {
+  "slug": "a-shi-yuan-moxing",
+  "name": "阿氏圆模型",
+  "stage": "junior",
+  "category": "最值·圆"
+ },
+ {
+  "slug": "gua-dou-moxing",
+  "name": "瓜豆原理（主从联动）",
+  "stage": "junior",
+  "category": "最值·轨迹"
+ },
+ {
+  "slug": "fei-ma-dian-moxing",
+  "name": "费马点模型",
+  "stage": "junior",
+  "category": "最值·距离和"
+ },
+ {
+  "slug": "yin-yuan-moxing",
+  "name": "隐圆模型",
+  "stage": "junior",
+  "category": "最值·隐圆"
+ },
+ {
+  "slug": "zui-da-zhang-jiao-moxing",
+  "name": "最大张角模型（米勒问题）",
+  "stage": "junior",
+  "category": "最值·张角"
+ },
+ {
+  "slug": "zhu-ti-moxing",
+  "name": "猪蹄模型（M 型）",
+  "stage": "junior",
+  "category": "平行线·拐点"
+ },
+ {
+  "slug": "jiao-pingfenxian-si-da",
+  "name": "角平分线四大模型",
+  "stage": "junior",
+  "category": "辅助线·角平分线"
+ },
+ {
+  "slug": "shuang-zhong-dian",
+  "name": "双中点模型（中位线）",
+  "stage": "junior",
+  "category": "辅助线·中点"
+ },
+ {
+  "slug": "mu-zi-xiang-si",
+  "name": "母子相似模型（射影定理）",
+  "stage": "junior",
+  "category": "相似三角形"
+ },
+ {
+  "slug": "si-dian-gong-yuan",
+  "name": "四点共圆模型",
+  "stage": "junior",
+  "category": "圆·四点共圆"
+ },
+ {
+  "slug": "fan-zhe-mo-xing",
+  "name": "折叠翻折模型",
+  "stage": "junior",
+  "category": "几何变换·折叠"
+ },
+ {
+  "slug": "shuang-jiao-pingfen",
+  "name": "双角平分线模型",
+  "stage": "junior",
+  "category": "倒角·角度计算"
+ },
+ {
+  "slug": "bei-jiao-mo-xing",
+  "name": "倍角模型（三等腰）",
+  "stage": "junior",
+  "category": "三角形·倒角"
+ },
+ {
+  "slug": "xian-qie-jiao",
+  "name": "弦切角模型",
+  "stage": "junior",
+  "category": "圆·角度"
+ },
+ {
+  "slug": "yuan-mi-ding-li",
+  "name": "圆幂定理（相交弦·切割线）",
+  "stage": "junior",
+  "category": "圆·线段计算"
+ },
+ {
+  "slug": "nei-xin-mo-xing",
+  "name": "内心模型（内切圆）",
+  "stage": "junior",
+  "category": "圆·三角形"
+ },
+ {
+  "slug": "wai-xin-mo-xing",
+  "name": "外心模型（外接圆）",
+  "stage": "junior",
+  "category": "圆·三角形"
+ },
+ {
+  "slug": "zhe-xian-ding-li",
+  "name": "阿基米德折弦定理",
+  "stage": "junior",
+  "category": "圆·线段和差"
+ },
+ {
+  "slug": "tuo-le-mi",
+  "name": "托勒密定理",
+  "stage": "junior",
+  "category": "圆·四边形"
+ },
+ {
+  "slug": "mei-nie-lao-si",
+  "name": "梅涅劳斯定理",
+  "stage": "junior",
+  "category": "三角形·线段比例"
+ },
+ {
+  "slug": "sai-wa-ding-li",
+  "name": "塞瓦定理",
+  "stage": "junior",
+  "category": "三角形·共点线段"
+ },
+ {
+  "slug": "chui-jing-ding-li",
+  "name": "垂径定理模型",
+  "stage": "junior",
+  "category": "圆·弦长计算"
+ },
+ {
+  "slug": "qie-xian-chang-ding-li",
+  "name": "切线长定理模型",
+  "stage": "junior",
+  "category": "圆·切线"
+ },
+ {
+  "slug": "xuan-zhuan-xiang-si",
+  "name": "旋转相似模型（手拉手相似）",
+  "stage": "junior",
+  "category": "旋转相似"
+ },
+ {
+  "slug": "xian-tu-moxing",
+  "name": "弦图模型（赵爽弦图）",
+  "stage": "junior",
+  "category": "勾股·面积"
+ },
+ {
+  "slug": "tizi-moxing",
+  "name": "梯子模型（斜边中线）",
+  "stage": "junior",
+  "category": "直角三角形·斜边中线"
+ },
+ {
+  "slug": "yuan-zhou-jiao-ding-li",
+  "name": "圆周角定理模型",
+  "stage": "junior",
+  "category": "圆·角度"
+ },
+ {
+  "slug": "qie-xian-pan-ding",
+  "name": "切线判定定理模型",
+  "stage": "junior",
+  "category": "圆·切线"
+ },
+ {
+  "slug": "ping-xing-si-bian-xing",
+  "name": "平行四边形性质与判定",
+  "stage": "junior",
+  "category": "四边形·性质"
+ },
+ {
+  "slug": "zhong-dian-si-bian-xing",
+  "name": "中点四边形模型",
+  "stage": "junior",
+  "category": "四边形·中点"
+ }
+]

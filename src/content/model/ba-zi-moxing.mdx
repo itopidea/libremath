@@ -1,0 +1,92 @@
+---
+title: '8字模型：对顶三角形的角度与相似'
+slug: ba-zi-moxing
+aliases: [八字模型, 对顶三角形模型]
+summary: '8字模型由共顶点的对顶角连接两对端点构成，形如数字 8。一般情形给出两组角之和相等，上下两边平行时升级为相似三角形，对应边成比例。'
+tags: [数学模型, 几何模型, 相似, 角度计算]
+grade: 8
+term: 上
+concepts: [对顶角相等, 三角形内角和定理, 相似三角形]
+prerequisites:
+  - '两条交叉线段必须真正相交，交点是模型的枢纽'
+  - '用相似结论时必须先确认上下两边平行，仅有 8 字外形不够'
+priorConcepts: [对顶角相等, 三角形内角和定理, 相似三角形]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '见 8 字就套相似：没有 $AB \parallel CD$ 的条件，只能推出角和相等，推不出边成比例'
+  - '对应边找错：$AO$ 对 $CO$、$BO$ 对 $DO$、$AB$ 对 $CD$，交叉位置易写反'
+  - '忽略对顶角是隐含已知：$\angle AOB=\angle COD$ 不写出来，证明链条不完整'
+examples:
+  positive:
+    - '$AC$ 与 $BD$ 交于 $O$，$AB \parallel CD$，则 $\triangle AOB \sim \triangle COD$，$\frac{AO}{CO}=\frac{BO}{DO}=\frac{AB}{CD}$'
+  negative:
+    - '$AB$ 与 $CD$ 明显不平行时也写 $\frac{AO}{CO}=\frac{AB}{CD}$：缺平行条件，比例不成立'
+faq:
+  - q: '8 字模型的角度结论怎么用？'
+    a: '由对顶角 $\angle AOB=\angle COD$ 与三角形内角和，立得 $\angle OAB+\angle OBA=\angle OCD+\angle ODC$，常用来转移角、证两角相等。'
+  - q: '什么时候升级成相似？'
+    a: '当 $AB \parallel CD$ 时，内错角给出 $\angle OAB=\angle OCD$、$\angle OBA=\angle ODC$，AA 即得 $\triangle AOB \sim \triangle COD$。'
+  - q: '和 A 字模型什么关系？'
+    a: 'A 字模型是平行线在三角形同侧截出相似，8 字模型是平行线分居交点两侧夹出相似，二者互为对偶，常出现在同一道题的两种辅助线作法里。'
+  - q: '圆里有 8 字吗？'
+    a: '有。两弦相交于圆内一点时，由圆周角定理可得两对对角相等，同样构成相似，且引出相交弦定理 $AO \cdot OC=BO \cdot OD$。'
+related: [对顶角相等, 三角形内角和定理, 相似三角形, A字模型]
+evidence:
+  - '人教版（2024 审定）八年级上册 第十三章《三角形》'
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '线段 $AB$ 在上、$CD$ 在下，$AC$ 与 $BD$ 交于点 $O$，$\triangle AOB$ 与 $\triangle COD$ 以 $O$ 为对顶中心，形如数字「8」。'
+standard_form: '$AC$ 与 $BD$ 交于 $O$，则 $\angle OAB+\angle OBA=\angle OCD+\angle ODC$；若 $AB \parallel CD$，则 $\triangle AOB \sim \triangle COD$，$\frac{AO}{CO}=\frac{BO}{DO}=\frac{AB}{CD}$。'
+solve_strategy:
+  - '认出对顶：找到交点 $O$，标出隐含的对顶角相等'
+  - '角和转移：用内角和把一侧两角之和搬到另一侧'
+  - '查平行：若有 $AB \parallel CD$，立即 AA 出相似'
+  - '比例计算：对应边成比例求线段长，注意对应顺序'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$AB$ 在上方、$CD$ 在下方，连线 $AC$ 与 $BD$ 交于点 $O$，$\triangle AOB$ 与 $\triangle COD$ 隔点对顶，整个图形像一个横放的「8」。图中 $AB \parallel CD$，是带相似结论的常用配置。
+
+<GeoFigure slug="ba-zi-moxing" caption="AB∥CD，AC 与 BD 交于 O，△AOB 与 △COD 构成 8 字" />
+
+## 核心结论与推导
+
+**结论一（角度）**：无论是否平行，$\angle OAB+\angle OBA=\angle OCD+\angle ODC$。
+
+**证明**：$\angle AOB=\angle COD$（对顶角相等）。由三角形内角和，
+
+$$\angle OAB+\angle OBA=180°-\angle AOB=180°-\angle COD=\angle OCD+\angle ODC.$$
+
+$\blacksquare$
+
+**结论二（相似）**：若 $AB \parallel CD$，则 $\triangle AOB \sim \triangle COD$，且 $\frac{AO}{CO}=\frac{BO}{DO}=\frac{AB}{CD}$。
+
+**证明**：平行给出内错角 $\angle OAB=\angle OCD$，$\angle OBA=\angle ODC$，AA 相似成立，对应边成比例。$\blacksquare$
+
+## 典例精析
+
+**例**：如图，$AB \parallel CD$，$AB=2$，$CD=3$，$AC=10$，求 $AO$。
+
+**解**：由 8 字相似，$\frac{AO}{CO}=\frac{AB}{CD}=\frac{2}{3}$。又 $AO+CO=AC=10$，故 $AO=10 \times \frac{2}{5}=4$。
+
+**点评**：图中相似比恰为 $2:3$，与作图比例一致。8 字模型求线段长的固定套路就是「相似比 + 和差关系」联立。
+
+## 常见变式
+
+1. **纯角度版**：无平行条件，只用角和转移求未知角，学过八上《三角形》内角和后即可处理。
+2. **圆内相交弦版**：$AC$、$BD$ 是圆的两条弦，相似升级为相交弦定理。
+3. **构造 8 字**：求两条线段比时，过端点作平行线人为造出 8 字，是常见的辅助线思路。
+
+## 对比与联系
+
+| 模型 | 平行线位置 | 相似形态 |
+| --- | --- | --- |
+| A 字模型 | 平行线在顶点同侧 | 大小三角形套叠 |
+| 8 字模型 | 平行线分居交点两侧 | 对顶三角形翻转 |

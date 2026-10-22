@@ -1,0 +1,18 @@
+<svg viewBox="0 0 340 300" width="340" height="300" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="平面直角坐标系中，点P的横坐标是3、纵坐标是2，两条虚线分别落到x轴和y轴">
+  <line x1="30" y1="230" x2="320" y2="230" stroke="#374151" stroke-width="1.6" />
+  <line x1="70" y1="280" x2="70" y2="30" stroke="#374151" stroke-width="1.6" />
+  <path d="M314 224 L320 230 L314 236" fill="none" stroke="#374151" stroke-width="1.6" />
+  <path d="M64 36 L70 30 L76 36" fill="none" stroke="#374151" stroke-width="1.6" />
+  <line x1="220" y1="150" x2="220" y2="230" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <line x1="70" y1="150" x2="220" y2="150" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <circle cx="220" cy="150" r="6" fill="#dc2626" />
+  <g fill="#111827" font-size="14">
+    <text x="228" y="144">P(3, 2)</text>
+    <text x="220" y="250" text-anchor="middle">3</text>
+    <text x="58" y="155" text-anchor="end">2</text>
+    <text x="300" y="252">x</text>
+    <text x="56" y="44">y</text>
+    <text x="58" y="250">O</text>
+  </g>
+  <text x="170" y="288" fill="#6b7280" font-size="13" text-anchor="middle">横坐标看左右，纵坐标看上下，一对数就锁定一个点</text>
+</svg>

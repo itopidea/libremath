@@ -1,0 +1,49 @@
+---
+/**
+ * 其他知识页内嵌的「背后的故事」：按 story slug 拉取摘要，折叠展示。
+ * 页面 frontmatter.story 填写 slug，在路由中以具名 slot 传入本组件。
+ */
+import { getCollection } from 'astro:content';
+import ClaimTag from './ClaimTag.astro';
+
+interface Props {
+  story: string;
+}
+const { story } = Astro.props;
+const stories = await getCollection('story', ({ data }) =>
+  import.meta.env.PROD ? data.status === 'published' : true,
+);
+const item = stories.find((s) => s.id === story);
+---
+
+{
+  item && (
+    <section class="story-block" aria-labelledby="story-block-title">
+      <h2 id="story-block-title">
+        背后的故事
+        <ClaimTag type={item.data.claim_type} />
+      </h2>
+      <details>
+        <summary>{item.data.title}</summary>
+        <p>{item.data.summary}</p>
+        <a href={`/story/${item.id}`}>阅读完整故事 →</a>
+      </details>
+    </section>
+  )
+}
+
+<style>
+  .story-block {
+    margin: 2rem 0;
+  }
+  .story-block details {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    background: #fdfcfa;
+  }
+  .story-block summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>

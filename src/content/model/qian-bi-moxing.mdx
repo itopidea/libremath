@@ -1,0 +1,91 @@
+---
+title: '铅笔模型：平行线间拐点的角度关系'
+slug: qian-bi-moxing
+aliases: [铅笔头模型, 平行线拐点模型]
+summary: '铅笔模型是两条平行线之间夹一个拐点的折线结构，过拐点作平行线即可把三个角集中起来：笔尖角等于笔尖同侧两个尾角之和，是平行线求角的基本功模型。'
+tags: [数学模型, 几何模型, 平行线, 角度计算]
+grade: 7
+term: 下
+concepts: [平行线的判定与性质, 三角形内角和定理]
+prerequisites:
+  - '两条主线必须平行，否则结论失效'
+  - '拐点必须在两平行线之间；拐点落到线外时结论换成差的形式'
+priorConcepts: [平行线的判定与性质, 三线八角]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '角的开口方向取错：必须取与笔尖同侧的方向角，取反就和差颠倒'
+  - '漏作辅助线：不经过拐点作平行线，三个角分散两处无从建立等式'
+  - '与锯齿模型混淆：铅笔模型只有一个拐点；多个拐点交替凸出的是锯齿模型'
+examples:
+  positive:
+    - '$MN \parallel PQ$，$A \in MN$，$B \in PQ$，拐点 $C$ 向右凸出，则 $\angle ACB=\angle NAC+\angle QBC$'
+  negative:
+    - '写成 $\angle ACB=\angle MAC+\angle PBC$：取的是笔尖反侧的方向角，此时三者关系是 $\angle MAC+\angle ACB+\angle PBC=360°$'
+faq:
+  - q: '为什么叫铅笔模型？'
+    a: '折线 $A-C-B$ 中拐点 $C$ 向一侧凸出，整个图形像一支削好的铅笔：$C$ 是笔尖，$A$、$B$ 所在的平行线是笔杆两端。'
+  - q: '结论怎么快速记忆？'
+    a: '「笔尖朝哪边，哪边的两个角加起来就等于笔尖角」。反向取角时三者之和为 $360°$。'
+  - q: '辅助线怎么作？'
+    a: '过拐点 $C$ 作已知平行线的平行线，把 $\angle ACB$ 拆成两部分，每部分用内错角转移到 $A$、$B$ 处。'
+  - q: '拐点在两平行线之外会怎样？'
+    a: '结论变为差的形式：笔尖角等于两尾角之差（大减小），同样过拐点作平行线即证。'
+related: [平行线的判定与性质, 三角形内角和定理, 8字模型]
+evidence:
+  - '人教版（2024 审定）七年级下册 第七章《相交线与平行线》'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-03
+structure: '两条平行线 $MN \parallel PQ$，$A$ 在 $MN$ 上，$B$ 在 $PQ$ 上，折线 $A-C-B$ 的拐点 $C$ 夹在两线之间并向一侧凸出，形如铅笔尖。'
+standard_form: '$MN \parallel PQ$，$A \in MN$，$B \in PQ$，$C$ 为两线之间的拐点，则 $\angle ACB=\angle NAC+\angle QBC$（笔尖角等于笔尖同侧两尾角之和）。'
+solve_strategy:
+  - '定方向：看笔尖 $C$ 凸向哪一侧，取 $A$、$B$ 处与该侧同向的射线'
+  - '作辅助线：过 $C$ 作平行线，把 $\angle ACB$ 拆成两段'
+  - '内错转移：每段分别等于 $A$、$B$ 处的同侧角（内错角相等）'
+  - '多拐点推广：逐拐点作平行线，左凸角之和等于右凸角之和（锯齿模型）'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$MN \parallel PQ$，点 $A$ 在上方的 $MN$ 上，点 $B$ 在下方的 $PQ$ 上，折线 $A-C-B$ 的拐点 $C$ 夹在两线之间向右凸出，形似铅笔：$C$ 是笔尖，两平行线是笔杆。
+
+<GeoFigure slug="qian-bi-moxing" caption="MN∥PQ，折线 A-C-B 的拐点 C 在两线之间凸出如铅笔尖" />
+
+## 核心结论与推导
+
+**结论**：$\angle ACB=\angle NAC+\angle QBC$（取与笔尖同侧的方向角）；等价地，取反侧方向角时 $\angle MAC+\angle ACB+\angle PBC=360°$。
+
+**证明**：过 $C$ 作直线 $l \parallel MN$（从而 $l \parallel PQ$）。$l$ 把 $\angle ACB$ 分成上、下两部分。
+
+- 上部分与 $\angle NAC$ 是内错角（$MN \parallel l$，截线 $AC$），故相等；
+- 下部分与 $\angle QBC$ 是内错角（$l \parallel PQ$，截线 $BC$），故相等。
+
+两式相加即 $\angle ACB=\angle NAC+\angle QBC$。$\blacksquare$
+
+反侧形式由 $\angle MAC=180°-\angle NAC$、$\angle PBC=180°-\angle QBC$ 代入即得。
+
+## 典例精析
+
+**例**：如图，$MN \parallel PQ$，$\angle NAC=32°$，$\angle QBC=120°$，求 $\angle ACB$。
+
+**解**：笔尖 $C$ 朝右，取同侧方向角，$\angle ACB=\angle NAC+\angle QBC=32°+120°=152°$。
+
+**变式追问**：若改为已知 $\angle MAC=148°$、$\angle PBC=60°$，则 $\angle ACB=360°-148°-60°=152°$，同一结论两种入口。
+
+## 常见变式
+
+1. **笔尖反向**：拐点向左凸出，结论形式不变，方向随之调转。
+2. **拐点在线外**：$C$ 落到平行线之外，和变差：$\angle ACB$ 等于两尾角之差。
+3. **锯齿模型**：两平行线间多个拐点左右交替凸出，所有左凸角之和等于所有右凸角之和，逐拐点作平行线即证。
+
+## 对比与联系
+
+| 模型 | 拐点特征 | 核心结论 |
+| --- | --- | --- |
+| 铅笔模型 | 单个拐点，两线之间 | 笔尖角 = 同侧两尾角之和 |
+| 锯齿模型 | 多拐点交替凸出 | 左凸角和 = 右凸角和 |
+| 8 字模型 | 两线相交于一点 | 对顶两三角形角之和相等 |

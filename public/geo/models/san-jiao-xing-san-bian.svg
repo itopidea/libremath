@@ -1,0 +1,13 @@
+<svg viewBox="0 0 260 200" width="260" height="200" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="三边为3、4、5的三角形：3加4大于5，三条边能围成三角形">
+  <title>三边 3、4、5 的三角形</title>
+  <polygon points="60,160 220,160 60,40" fill="#eff6ff" stroke="#374151" stroke-width="2" />
+  <path d="M60 148 h12 v12" fill="none" stroke="#374151" stroke-width="1.5" />
+  <g fill="#dc2626" font-size="18" text-anchor="middle">
+    <text x="46" y="105">3</text>
+    <text x="140" y="181">4</text>
+    <text x="152" y="86">5</text>
+  </g>
+  <g fill="#6b7280" font-size="14" text-anchor="middle">
+    <text x="50" y="178">A</text><text x="228" y="178">B</text><text x="52" y="33">C</text>
+  </g>
+</svg>

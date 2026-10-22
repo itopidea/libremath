@@ -1,0 +1,26 @@
+<svg viewBox="0 0 420 260" width="420" height="260" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="哥尼斯堡七桥抽象成四个点和七条线，四个点的连线数分别是3、3、3、5，都是奇数，所以不可能一笔画完">
+  <g stroke="#374151" stroke-width="1.8" fill="none">
+    <path d="M210 62 C180 90 180 110 210 132" />
+    <path d="M210 62 C240 90 240 110 210 132" />
+    <path d="M210 158 C180 180 180 200 210 222" />
+    <path d="M210 158 C240 180 240 200 210 222" />
+    <path d="M210 132 L330 132" />
+    <path d="M210 62 C260 40 300 60 330 132" />
+    <path d="M210 222 C260 244 300 224 330 132" />
+  </g>
+  <g fill="#dc2626" stroke="#374151" stroke-width="1.4">
+    <circle cx="210" cy="62" r="9" /><circle cx="210" cy="222" r="9" />
+    <circle cx="210" cy="132" r="9" /><circle cx="330" cy="132" r="9" />
+  </g>
+  <g fill="#111827" font-size="13">
+    <text x="210" y="40" text-anchor="middle">北岸</text>
+    <text x="210" y="248" text-anchor="middle">南岸</text>
+    <text x="330" y="110" text-anchor="middle">东岸</text>
+    <text x="252" y="150">岛</text>
+  </g>
+  <g fill="#dc2626" font-size="14">
+    <text x="226" y="54">3</text><text x="226" y="216">3</text>
+    <text x="346" y="126">3</text><text x="226" y="138">5</text>
+  </g>
+  <text x="210" y="24" fill="#6b7280" font-size="13" text-anchor="middle">点旁数字是引出的桥数：3、3、3、5，四个都是奇数</text>
+</svg>

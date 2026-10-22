@@ -1,0 +1,91 @@
+---
+title: '一线三等角模型（K型）：同线等角出相似'
+slug: yi-xian-san-deng-jiao
+aliases: [K型模型, 一线三垂直]
+summary: '一线三等角模型指三个相等的角的顶点落在同一直线上，两侧各连出一个三角形，必然相似；直角特例称一线三垂直或 K 型，是全等与相似证明的高频工具。'
+tags: [数学模型, 几何模型, 全等, 相似]
+grade: 9
+term: 下
+concepts: [全等三角形的判定, 相似三角形, 三角形内角和定理]
+prerequisites:
+  - '三个等角的顶点必须共线，且等角的一条边落在该直线上'
+  - '证全等还需一组对应边相等，模型本身只直接给出角的关系'
+priorConcepts: [全等三角形的判定, 相似三角形, 三角形内角和定理]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '等角找错位置：必须是 $\angle B=\angle ACE=\angle D$ 这种「顶点压线」的角，边上的其他角不算'
+  - '直角特例与一般情形混用：一线三垂直是 $\alpha=90°$ 的特例，一般 $\alpha$ 时结论仍为相似但证明细节相同'
+  - '全等条件凑不齐就写全等：只有角相等时只能写相似，需补 $AC=CE$ 之类边条件'
+examples:
+  positive:
+    - '$B$、$C$、$D$ 共线，$\angle ABC=\angle ACE=\angle EDC=90°$，则 $\triangle ABC \sim \triangle CDE$'
+  negative:
+    - '三个等角顶点不共线时也套结论：角的转移依赖「平角 $180°$」，不共线全链断裂'
+faq:
+  - q: '为什么等角共线就能出相似？'
+    a: '设三角均为 $\alpha$。由平角 $\angle ACB+\angle ACE+\angle ECD=180°$ 与 $\triangle ABC$ 内角和 $\angle ACB+\angle B+\angle BAC=180°$，两式相减立得 $\angle BAC=\angle ECD$，再加上 $\angle B=\angle D$，AA 相似。'
+  - q: '为什么叫 K 型？'
+    a: '直角版本中，$AB$、$CE$、$ED$ 三条线像字母 K 的三笔：一竖加两斜，形象好记。'
+  - q: '什么时候出全等？'
+    a: '在相似基础上补一组对应边相等即可，最常用 $AC=CE$，此时 $\triangle ABC \cong \triangle CDE$（AAS）。'
+  - q: '常见出没场景？'
+    a: '正方形或等腰直角三角形题目中作垂线、坐标几何中构造「三垂直」求点坐标、以及证明线段和差关系。'
+related: [全等三角形的判定, 相似三角形, A字模型, 截长补短模型]
+evidence:
+  - '人教版（2024 审定）八年级上册 第十四章《全等三角形》'
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '$B$、$C$、$D$ 三点共线，$\angle ABC=\angle ACE=\angle EDC=\alpha$（图中 $\alpha=90°$），左右各立一个三角形，整体构成 K 形。'
+standard_form: '$B$、$C$、$D$ 共线，$\angle B=\angle ACE=\angle D=\alpha$，则 $\triangle ABC \sim \triangle CDE$；当 $AC=CE$ 时，$\triangle ABC \cong \triangle CDE$。'
+solve_strategy:
+  - '认等角：找到顶点共线的三个等角（直角最常见）'
+  - '导角：用平角与内角和推出 $\angle BAC=\angle ECD$'
+  - '出相似：AA 得 $\triangle ABC \sim \triangle CDE$，列比例求线段'
+  - '补边出全等：给一组对应边（如 $AC=CE$）即升级为全等'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$B$、$C$、$D$ 在同一直线上，$AB \perp BD$ 于 $B$，$ED \perp BD$ 于 $D$，且 $\angle ACE=90°$。三个直角的顶点都压在同一条线上，称「一线三垂直」，是一般「一线三等角」的直角特例，又名 K 型。
+
+<GeoFigure slug="yi-xian-san-deng-jiao" caption="B、C、D 共线，∠ABC=∠ACE=∠EDC=90°（一线三垂直）" />
+
+## 核心结论与推导
+
+**结论**：$\triangle ABC \sim \triangle CDE$；若再有 $AC=CE$，则两三角形全等。
+
+**证明**：由 $B$、$C$、$D$ 共线与 $\angle ACE=90°$，得
+
+$$\angle ACB+\angle ECD=180°-\angle ACE=90°.$$
+
+又在直角 $\triangle ABC$ 中 $\angle ACB+\angle BAC=90°$，两式相减得 $\angle BAC=\angle ECD$。结合 $\angle ABC=\angle CDE=90°$，AA 得 $\triangle ABC \sim \triangle CDE$。$\blacksquare$
+
+对一般的等角 $\alpha$，把「$90°$」换成「$180°-\alpha$ 的平角拆分」，推导一字不改。
+
+## 典例精析
+
+**例**：如图，$\angle ABC=\angle ACE=\angle EDC=90°$，$AB=3$，$BC=4$，$CD=8$，求 $DE$。
+
+**解**：由模型 $\triangle ABC \sim \triangle CDE$，$\frac{AB}{CD}=\frac{BC}{DE}$，即 $\frac{3}{8}=\frac{4}{DE}$，解得 $DE=\frac{32}{3}$。
+
+**点评**：K 型相似的对应关系是「$A \leftrightarrow C$，$B \leftrightarrow D$，$C \leftrightarrow E$」，写比例前先对齐顶点，避免上下颠倒。
+
+## 常见变式
+
+1. **一般等角版**：$\alpha$ 取 $60°$ 或任意角，结论不变，常见于等边三角形背景题。
+2. **坐标版**：在平面直角坐标系中构造三垂直，把斜率关系翻译成线段比例求点坐标。
+3. **正方形版**：正方形一边上取点作垂线，常隐含多组 K 型，常与半角模型同题出现。
+
+## 对比与联系
+
+| 模型 | 触发条件 | 直接产物 |
+| --- | --- | --- |
+| 一线三等角 | 三等角顶点共线 | 相似（补边得全等） |
+| A 字模型 | 一边的平行线 | 相似（比例直给） |
+| 截长补短模型 | 线段和差结论 | 全等（边相等直给） |

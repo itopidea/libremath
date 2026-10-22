@@ -1,0 +1,14 @@
+<svg viewBox="0 0 360 190" width="360" height="190" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="12乘4的竖式：先算2乘4得8，再算1乘4得4个十，结果是48">
+  <title>12×4 的竖式</title>
+  <g fill="#111827" font-size="28" text-anchor="middle">
+    <text x="120" y="45">1</text><text x="155" y="45">2</text>
+    <text x="70" y="85">×</text><text x="155" y="85">4</text>
+    <text x="120" y="145">4</text><text x="155" y="145">8</text>
+  </g>
+  <g stroke="#374151" stroke-width="2" stroke-linecap="round">
+    <line x1="58" y1="100" x2="178" y2="100" />
+  </g>
+  <g fill="#6b7280" font-size="15" text-anchor="start">
+    <text x="185" y="140">← 10×4＋2×4</text>
+  </g>
+</svg>

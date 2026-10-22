@@ -1,0 +1,133 @@
+---
+title: 两角和与差的三角函数公式
+slug: liang-jiao-he-yu-cha-de-san-jiao-han-shu-gong-shi
+aliases: [和角公式, 差角公式, 和差角公式]
+summary: 'sin(α±β)=sinαcosβ±cosαsinβ，cos(α±β)=cosαcosβ∓sinαsinβ，tan(α±β)=(tanα±tanβ)/(1∓tanαtanβ)。'
+tags: [高中, 高一上, 三角函数, 恒等变换]
+grade: 10
+term: 上
+concepts: [三角函数]
+prerequisites:
+  - 掌握任意角三角函数的定义
+  - 熟悉单位圆与三角函数线
+pitfalls:
+  - 正弦和差公式中间符号「同号」（和对应加，差对应减），余弦是「异号」
+  - 余弦和角公式中间是减号，容易写成加号
+  - 正切公式分母是 1∓tanαtanβ，符号与分子相反
+examples:
+  positive:
+    - 'sin75°=sin(45°+30°)=sin45°cos30°+cos45°sin30°=(√6+√2)/4'
+    - 'cos(α+β)=cosαcosβ-sinαsinβ'
+  negative:
+    - '把 sin(α+β) 写成 sinα+sinβ——三角函数不能这样分配，必须用和角公式'
+faq:
+  - q: 正弦和角公式怎么证明？
+    a: 可以用单位圆上两点距离公式，或用向量数量积推导。
+  - q: 余弦和角公式为什么中间是减号？
+    a: 由单位圆中两点距离公式推导，交叉项自然带负号；也可记口诀「余余正正，符号相反」。
+  - q: 正切公式什么时候不能用？
+    a: 当 α、β 或 α±β 使 tan 无意义（即角度为 π/2+kπ）时不能用。
+related: [二倍角公式, 辅助角公式]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第一册 第五章 5.5《三角恒等变换》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-18
+---
+
+import FormulaBlock from '~/components/FormulaBlock.astro';
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+<GeoFigure slug="unit-circle-angle-sum" caption="从 α 的终边再转 β 得到 α+β 的终边；和角公式就是在这张单位圆上比较两条终边的坐标得到的" maxWidth={340} />
+
+**正弦**：
+
+<FormulaBlock latex="\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta" plain="sin(α±β) = sinα·cosβ ± cosα·sinβ" />
+
+**余弦**：
+
+<FormulaBlock latex="\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta" plain="cos(α±β) = cosα·cosβ ∓ sinα·sinβ" />
+
+**正切**：
+
+<FormulaBlock latex="\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}" plain="tan(α±β) = (tanα±tanβ)/(1∓tanα·tanβ)" />
+
+## 符号规律
+
+| 函数 | 和角 | 差角 | 口诀 |
+| --- | --- | --- | --- |
+| $\sin$ | $+$ | $-$ | 符号**同**角 |
+| $\cos$ | $-$ | $+$ | 符号**反**角 |
+| $\tan$ | 分子 $+$，分母 $-$ | 分子 $-$，分母 $+$ | 分子同、分母反 |
+
+正弦的符号与角的和差**相同**（同号），余弦的符号与角的和差**相反**（异号）。
+
+## 推导（余弦差角公式）
+
+在单位圆上取点 $A(\cos\alpha,\sin\alpha)$ 和 $B(\cos\beta,\sin\beta)$，$\angle AOB=\alpha-\beta$。
+
+由两点距离公式：
+
+$$AB^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2$$
+
+展开并利用 $\sin^2\theta+\cos^2\theta=1$：
+
+$$AB^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$$
+
+另一方面，由余弦定理：
+
+$$AB^2=1^2+1^2-2\cos(\alpha-\beta)=2-2\cos(\alpha-\beta)$$
+
+比较两式得：
+
+$$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$$
+
+其余公式可由诱导公式从余弦差角公式推出。
+
+## 典例精析
+
+**例 1** 求 $\sin75^\circ$ 的值。
+
+$$\sin75^\circ=\sin(45^\circ+30^\circ)$$
+
+$$=\sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ$$
+
+$$=\frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}+\frac{\sqrt{2}}{2}\cdot\frac{1}{2}=\frac{\sqrt{6}+\sqrt{2}}{4}$$
+
+**例 2** 化简 $\cos(\alpha+\beta)\cos\beta+\sin(\alpha+\beta)\sin\beta$。
+
+观察结构，这正是余弦差角公式的右边，其中角是 $(\alpha+\beta)-\beta=\alpha$：
+
+$$=\cos[(\alpha+\beta)-\beta]=\cos\alpha$$
+
+**例 3** 已知 $\tan\alpha=2$，$\tan\beta=\frac{1}{3}$，求 $\tan(\alpha+\beta)$。
+
+$$\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}=\frac{2+\frac{1}{3}}{1-2\times\frac{1}{3}}=\frac{\frac{7}{3}}{\frac{1}{3}}=7$$
+
+## 与其他知识的联系
+
+和差角公式是三角恒等变换的核心。二倍角公式、半角公式、和差化积、积化和差都可以由它推导出来。辅助角公式
+
+$$a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi)$$
+
+也是正弦和角公式的逆用。
+
+## 注意事项
+
+**不能分配**：$\sin(\alpha+\beta)\neq\sin\alpha+\sin\beta$。三角函数不是线性函数，不能像乘法分配律那样展开。
+
+**符号记忆**：正弦「同号」、余弦「异号」。可以用特殊值检验：取 $\alpha=\beta=30^\circ$，$\cos(30^\circ+30^\circ)=\cos60^\circ=\frac12$；按减号算 $\cos30^\circ\cos30^\circ-\sin30^\circ\sin30^\circ=\frac34-\frac14=\frac12$ ✓；若错写成加号，则得 $\frac34+\frac14=1\ne\frac12$，立刻能发现错误。
+
+## 给家长的讲法
+
+在纸上画一个单位圆，从横轴转一个角 α，再接着转一个角 β，看看终边落在哪里。让孩子用两块三角尺拼出 75°，再查表对照。三分钟。一句话可复述：和角的终边是两次旋转叠出来的，正弦是正余余正相加，余弦是余余正正相减。
+
+## 课堂提示
+
+- **本页难点**：余弦和角中间是减号，正切分母符号与分子相反。
+- **一句提问**：sin(α+β) 能不能直接写成 sinα+sinβ？
+- **板书/操作**：单位圆上画 α、β、α+β 三条终边，写出两组公式并圈出符号。

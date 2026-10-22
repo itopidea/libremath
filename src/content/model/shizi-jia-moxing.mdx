@@ -1,0 +1,94 @@
+---
+title: '十字架模型：正方形内垂直即相等'
+slug: shizi-jia-moxing
+aliases: [正方形十字架, 十字架全等模型]
+summary: '十字架模型刻画正方形内两组对边上各取一点连成的两条线段：只要互相垂直，就必然相等，反之亦然，本质是△ABE≌△BCF的旋转全等。'
+tags: [数学模型, 几何模型, 正方形, 全等]
+grade: 8
+term: 下
+concepts: [正方形的性质与判定, 全等三角形的判定, 旋转的性质]
+prerequisites:
+  - '背景必须是正方形（四边相等且四角为直角），矩形只有相似没有相等'
+  - '两条线段的端点必须分别落在两组「相邻边」上（如 $E$ 在 $BC$、$F$ 在 $CD$），错位结论不成立'
+priorConcepts: [正方形的性质与判定, 全等三角形的判定]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '误用于矩形：矩形中垂直只能推出相似（$\frac{AE}{BF}=\frac{AB}{BC}$），相等是正方形专属'
+  - '对应关系写错：是 $\triangle ABE \cong \triangle BCF$（顶点循环移位），$BE$ 对应 $CF$ 而非 $DF$'
+  - '忽略互逆：垂直推相等、相等推垂直双向都成立，审题看清给的是哪个方向'
+examples:
+  positive:
+    - '正方形 $ABCD$ 中 $E$ 在 $BC$、$F$ 在 $CD$，$AE \perp BF$，则 $\triangle ABE \cong \triangle BCF$，$AE=BF$、$BE=CF$'
+  negative:
+    - '矩形 $ABCD$（$AB \neq BC$）中由 $AE \perp BF$ 写 $AE=BF$：缺四边相等，全等降级为相似'
+faq:
+  - q: '为什么垂直就能推出相等？'
+    a: '垂直给出 $\angle BAE=\angle CBF$（同角余角互推），加上正方形 $AB=BC$ 与直角 $\angle ABE=\angle BCF=90°$，ASA 全等，于是 $AE=BF$。垂直与相等通过全等互相锁定。'
+  - q: '旋转视角怎么理解？'
+    a: '把 $\triangle ABE$ 绕正方形中心旋转 $90°$，$AB$ 落到 $BC$、$E$ 落到 $F$，整图重合；旋转 $90°$ 保距且使对应线段垂直，所以 $AE$ 与 $BF$ 天生又等又垂直。'
+  - q: '模型能解决什么计算？'
+    a: '给出 $BE$ 即知 $CF$，给出 $AE$ 即知 $BF$；配合勾股定理可在正方形边长与线段长之间互推，是正方形综合题的标配第一步。'
+related: [正方形的性质与判定, 全等三角形的判定, 旋转的性质, 三垂直模型, 半角模型]
+evidence:
+  - '人教版（2024 审定）八年级下册 第二十一章《四边形》（正方形）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-06
+structure: '图中 $ABCD$ 为正方形（$A$ 左上、$B$ 左下、$C$ 右下、$D$ 右上），$E$ 在 $BC$ 上、$F$ 在 $CD$ 上，连接 $AE$、$BF$ 交成十字，$AE \perp BF$。'
+standard_form: '正方形 $ABCD$ 中，$E \in BC$、$F \in CD$，$AE \perp BF \Leftrightarrow \triangle ABE \cong \triangle BCF \Leftrightarrow AE=BF$（且 $BE=CF$）。'
+solve_strategy:
+  - '认背景：确认正方形与两条「邻边到邻边」的线段'
+  - '互推角：由垂直得 $\angle BAE=\angle CBF$（余角互推）'
+  - '证全等：ASA（$\angle BAE=\angle CBF$、$AB=BC$、$\angle ABE=\angle BCF=90°$）'
+  - '取结论：$AE=BF$、$BE=CF$，需要时用勾股定理算长度'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+正方形 $ABCD$ 中，$E$ 落在底边 $BC$ 上，$F$ 落在右边 $CD$ 上，连接 $AE$ 与 $BF$，两条线段在正方形内部交叉成十字。只要这个十字是直的（$AE \perp BF$），两臂就必然等长。
+
+<GeoFigure slug="shizi-jia-moxing" caption="正方形 ABCD 中 E 在 BC、F 在 CD，AE⊥BF，则△ABE≌△BCF" />
+
+## 核心结论与推导
+
+**结论**：$AE \perp BF \Rightarrow \triangle ABE \cong \triangle BCF \Rightarrow AE=BF$、$BE=CF$；反之 $AE=BF$ 也能推出垂直。
+
+**证明**：设 $AE$ 与 $BF$ 交于 $G$。由 $AE \perp BF$，$\angle AGB=90°$，故在 $\triangle ABG$ 中
+
+$$\angle BAE+\angle ABF=90°;$$
+
+又 $\angle ABF+\angle CBF=\angle ABC=90°$，两式相减得 $\angle BAE=\angle CBF$。在 $\triangle ABE$ 与 $\triangle BCF$ 中：$\angle BAE=\angle CBF$，$AB=BC$（正方形），$\angle ABE=\angle BCF=90°$，故
+
+$$\triangle ABE \cong \triangle BCF \ (\text{ASA}) \Rightarrow AE=BF,\ BE=CF.$$
+
+反向同理（HL 证全等再导角得垂直）。$\blacksquare$
+
+## 典例精析
+
+**例**：正方形边长为 $4$，$E$ 在 $BC$ 上且 $BE=1$，$F$ 在 $CD$ 上，$AE \perp BF$。求 $BF$ 的长。
+
+**解**：由十字架模型，$CF=BE=1$，故在 $\text{Rt}\triangle BCF$ 中，
+
+$$BF=\sqrt{BC^{2}+CF^{2}}=\sqrt{4^{2}+1^{2}}=\sqrt{17}.$$
+
+（同时 $AE=BF=\sqrt{17}$，一举两得。）
+
+**点评**：垂直条件只用来换「$CF=BE$」这条信息，之后的计算退回普通勾股定理——模型的价值就是把垂直翻译成线段相等。
+
+## 常见变式
+
+1. **矩形降级版**：矩形中 $AE \perp BF$ 只给 $\frac{AE}{BF}=\frac{AB}{BC}$，垂直换相似不换相等。
+2. **多十字版**：两组十字叠加（$E$、$F$、$G$、$H$ 四点），逐对套用全等。
+3. **动态版**：$E$ 在边上滑动，$F$ 随之联动保持垂直，$AE+BF$ 或面积最值问题。
+
+## 对比与联系
+
+| 模型 | 背景 | 核心条件 | 结论 |
+| --- | --- | --- | --- |
+| 十字架模型 | 正方形 | $AE \perp BF$ | 垂直 $\Leftrightarrow$ 相等 |
+| 三垂直模型 | 直线三直角 | 中间直角加斜边等 | 全等，横纵互换 |
+| 半角模型 | 正方形 | $45°$ 角 | 线段和差关系 |

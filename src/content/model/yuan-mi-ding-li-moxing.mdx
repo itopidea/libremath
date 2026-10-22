@@ -1,0 +1,88 @@
+---
+title: '圆幂定理模型：相交弦、切割线与割线'
+slug: yuan-mi-ding-li-moxing
+aliases: ["圆幂定理", "相交弦定理", "切割线定理", "割线定理"]
+summary: '圆幂定理模型统一给出点与圆的位置关系中的线段乘积：相交弦、切割线、割线三种情形，线段乘积为定值（幂），是圆中线段计算的核心。'
+tags: [数学模型, 几何模型, 圆, 圆幂定理, 线段乘积]
+grade: 9
+term: 上
+concepts: [圆幂定理]
+prerequisites:
+  - '点必须在圆内（相交弦）、圆上（切线长）或圆外（切割线、割线），三种情形公式不同'
+  - '线段乘积为定值（幂），与直线方向无关，只与点到圆心距离有关'
+priorConcepts: [圆幂定理, 相似三角形, 切线长定理]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '三种情形公式混淆：相交弦是 $PA\cdot PB=PC\cdot PD$，切割线是 $PA^2=PB\cdot PC$，割线是 $PA\cdot PB=PC\cdot PD$'
+  - '线段方向看错：切割线中切线段平方等于「整条割线段」乘「圆外部分」'
+  - '幂的正负不辨：点在圆内幂为负，圆上为零，圆外为正'
+examples:
+  positive:
+    - '圆内一点 $P$，两弦 $AB$、$CD$ 交于 $P$，则 $PA\cdot PB=PC\cdot PD$'
+  negative:
+    - '点在圆上时幂为零，不能用相交弦公式'
+faq:
+  - q: '圆幂定理三种情形怎么记？'
+    a: '相交弦（点在圆内）：$PA\cdot PB=PC\cdot PD$；切割线（点在圆外）：$PA^2=PB\cdot PC$（$PA$ 为切线）；割线（点在圆外）：$PA\cdot PB=PC\cdot PD$。统一记忆：「线段乘积为定值」。'
+  - q: '圆幂定理的证明思路是什么？'
+    a: '三种情形都归结为相似三角形：相交弦由对顶角加圆周角证相似；切割线由弦切角加公共角证相似；割线由圆内接四边形外角证相似。相似比即得线段乘积相等。'
+  - q: '圆幂定理有什么用？'
+    a: '求圆中线段长、证线段乘积相等、判定四点共圆（逆定理）、计算点到圆的幂。'
+related: [圆幂定理, 弦切角模型, 切线长定理, 相似三角形]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十九章《圆》、九年级下册第三十一章《相似》（2026 秋起使用；圆幂定理为教材拓展模型，以圆周角与相似证明）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '圆内一点 $P$，弦 $AB$、$CD$ 交于 $P$，$A,B,C,D$ 在圆上。'
+standard_form: '点与圆的位置关系中，过点的直线与圆交于两点，线段乘积为定值。'
+solve_strategy:
+  - '定位：判断点在圆内、圆上还是圆外'
+  - '选公式：相交弦、切割线或割线'
+  - '列乘积：写出线段乘积等式'
+  - '求解：代入已知线段求未知线段'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，圆内一点 $P$，两条弦 $AB$、$CD$ 交于 $P$，形成相交弦模型。
+
+<GeoFigure slug="yuan-mi-ding-li" caption="弦 AB、CD 交于圆内一点 P，PA·PB = PC·PD" />
+
+## 核心结论与推导
+
+**结论（圆幂定理）**：
+
+- **相交弦**：$P$ 在圆内，$PA\cdot PB=PC\cdot PD$
+- **切割线**：$P$ 在圆外，$PA$ 为切线，$PBC$ 为割线，则 $PA^2=PB\cdot PC$
+- **割线**：$P$ 在圆外，两割线 $PAB$、$PCD$，则 $PA\cdot PB=PC\cdot PD$
+
+**推导（相交弦）**：连接 $AC$、$BD$。$\angle APC=\angle DPB$（对顶角），$\angle CAP=\angle BDP$（同弧 $BC$ 上的圆周角），故 $\triangle APC\backsim\triangle DPB$，得
+
+$$\frac{PA}{PD}=\frac{PC}{PB}\Rightarrow PA\cdot PB=PC\cdot PD.\quad\blacksquare$$
+
+## 典例精析
+
+**例**：圆内两弦 $AB$、$CD$ 交于 $P$，$PA=3$，$PB=4$，$PC=2$。求 $PD$。
+
+**解**：由相交弦定理，$PA\cdot PB=PC\cdot PD$，即 $3\times 4=2\times PD$，解得 $PD=6$。
+
+## 常见变式
+
+1. **切线长求线段**：切线长平方等于割线乘积，用于求切线或割线段。
+2. **逆定理判共圆**：若 $PA\cdot PB=PC\cdot PD$，可反推四点共圆。
+3. **幂的坐标计算**：点 $P(x_0,y_0)$ 对圆 $(x-a)^2+(y-b)^2=r^2$ 的幂为 $(x_0-a)^2+(y_0-b)^2-r^2$。
+
+## 对比与联系
+
+| 情形 | 点的位置 | 公式 |
+| --- | --- | --- |
+| 相交弦 | 圆内 | $PA\cdot PB=PC\cdot PD$ |
+| 切割线 | 圆外 | $PA^2=PB\cdot PC$ |
+| 割线 | 圆外 | $PA\cdot PB=PC\cdot PD$ |
+| 切线长 | 圆外 | 两切线相等 |
+

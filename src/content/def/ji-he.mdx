@@ -1,0 +1,119 @@
+---
+title: 集合的概念与运算
+slug: ji-he
+aliases: [集合定义, 子集与补集, 交集并集, 区间]
+summary: '集合是具有某种特定性质的对象的全体；子集 $A\subseteq B$、真子集 $A\subsetneqq B$；并 $A\cup B$、交 $A\cap B$、补 $\complement_UA$；区间是实数集合的子集表示法。'
+tags: [高中, 高一, 集合, 易错]
+grade: 10
+term: 上
+concepts: [集合]
+prerequisites:
+  - 已掌握整数、实数等基本数集概念
+  - 已理解"属于"与"不属于"关系
+pitfalls:
+  - 把空集 $\varnothing$ 当作含一个元素 0 的集合（实际空集不含任何元素）
+  - 混淆 $\in$（元素与集合）与 $\subseteq$（集合与集合）两种属于关系
+  - 求并集时把相同元素重复计入（集合元素互异）
+  - 求补集时未明确说明全集 $U$，导致补集结果不确定
+examples:
+  positive:
+    - '设 $A=\{1,2,3\}$、$B=\{2,3,4\}$，则 $A\cup B=\{1,2,3,4\}$、$A\cap B=\{2,3\}$、$A\cap\complement_UB=\{1\}$'
+    - 区间 $[0,1]$ 表示所有满足 $0\le x\le 1$ 的实数 $x$，是连续集合
+  negative:
+    - '写 $\{1,1,2\}$ 是错的（元素互异），应为 $\{1,2\}$'
+    - '写 $0\in\varnothing$ 是错的，空集不含任何元素'
+faq:
+  - q: 空集是任何集合的子集吗？
+    a: 是。空集 $\varnothing\subseteq A$ 对任意集合 $A$ 都成立（含空集本身，$\varnothing\subseteq\varnothing$）。
+  - q: $\in$ 和 $\subseteq$ 有何区别？
+    a: $\in$ 是元素与集合之间的关系（如 $1\in\{1,2\}$），$\subseteq$ 是集合与集合之间的关系（如 $\{1\}\subseteq\{1,2\}$）。两者不可混用。
+  - q: 全集 U 是什么？
+    a: 在讨论补集时，把所研究的所有元素构成的集合称为全集，通常记为 $U$。补集 $\complement_UA=\{x\mid x\in U\ \text{且}\ x\notin A\}$，必须明确 $U$ 才有确定结果。
+  - q: 区间和集合有什么关系？
+    a: 区间是实数集合的特殊表示法。$[a,b]$ 表示满足 $a\le x\le b$ 的所有实数 $x$，等同于集合 $\{x\in\mathbb{R}\mid a\le x\le b\}$。
+related: [充要条件, 函数的概念与性质]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第一册 第一章《集合与常用逻辑用语》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+## 定义
+
+**集合**：把一些能够确定的、不同的对象看成一个整体，就说这个整体是由这些对象构成的集合。集合中的每个对象叫作这个集合的**元素**。
+
+集合元素的三大特征：
+
+1. **确定性**：任一对象 $x$ 是否属于集合 $A$ 必须能明确判定；
+2. **互异性**：集合中的元素互不相同（重复元素只算一个）；
+3. **无序性**：集合中的元素无先后顺序。
+
+常用数集记号：$\mathbb{N}$（自然数集）、$\mathbb{N}^*$ 或 $\mathbb{N}^+$（正整数集）、$\mathbb{Z}$（整数集）、$\mathbb{Q}$（有理数集）、$\mathbb{R}$（实数集）。
+
+## 推导
+
+**元素与集合的关系**：$x\in A$ 或 $x\notin A$。
+
+**集合间的基本关系**：
+
+| 关系 | 记号 | 定义 |
+| --- | --- | --- |
+| 子集 | $A\subseteq B$ | 任意 $x\in A\Rightarrow x\in B$ |
+| 真子集 | $A\subsetneqq B$ | $A\subseteq B$ 且 $A\ne B$ |
+| 相等 | $A=B$ | $A\subseteq B$ 且 $B\subseteq A$ |
+| 空集 | $\varnothing$ | 不含任何元素，是任意集合的子集 |
+
+**集合的三种运算**：
+
+$$A\cup B=\{x\mid x\in A\ \text{或}\ x\in B\}$$
+
+$$A\cap B=\{x\mid x\in A\ \text{且}\ x\in B\}$$
+
+$$\complement_UA=\{x\mid x\in U\ \text{且}\ x\notin A\}$$
+
+**运算律**：
+
+- 交换律：$A\cup B=B\cup A$，$A\cap B=B\cap A$；
+- 结合律：$(A\cup B)\cup C=A\cup(B\cup C)$，$(A\cap B)\cap C=A\cap(B\cap C)$；
+- 分配律：$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$，$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$；
+- 德摩根律：$\complement_U(A\cup B)=\complement_UA\cap\complement_UB$，$\complement_U(A\cap B)=\complement_UA\cup\complement_UB$。
+
+**区间表示**：设 $a,b\in\mathbb{R}$ 且 $a<b$。
+
+| 记号 | 名称 | 定义 |
+| --- | --- | --- |
+| $[a,b]$ | 闭区间 | $\{x\mid a\le x\le b\}$ |
+| $(a,b)$ | 开区间 | $\{x\mid a<x<b\}$ |
+| $[a,b)$ | 半开半闭 | $\{x\mid a\le x<b\}$ |
+| $(a,b]$ | 半开半闭 | $\{x\mid a<x\le b\}$ |
+| $[a,+\infty)$ | 无穷区间 | $\{x\mid x\ge a\}$ |
+| $(-\infty,b)$ | 无穷区间 | $\{x\mid x<b\}$ |
+
+## 典例精析
+
+**例 1**：设 $A=\{x\mid -1<x<3\}$、$B=\{x\mid 0\le x\le 4\}$，求 $A\cap B$、$A\cup B$、$\complement_{\mathbb{R}}A$。
+
+- $A\cap B=\{x\mid 0\le x<3\}=[0,3)$；
+- $A\cup B=\{x\mid -1<x\le 4\}=(-1,4]$；
+- $\complement_{\mathbb{R}}A=\{x\mid x\le -1\ \text{或}\ x\ge 3\}=(-\infty,-1]\cup[3,+\infty)$。
+
+**例 2**：已知 $A=\{1,2,m\}$、$B=\{1,m^2\}$，若 $B\subseteq A$，求 $m$ 的值。
+
+由 $B\subseteq A$ 知 $m^2\in A=\{1,2,m\}$，即 $m^2=1$、$m^2=2$ 或 $m^2=m$；再用互异性筛选（列举法中 $A$、$B$ 的元素必须互不相同，故 $m\ne 1,2$ 且 $m^2\ne 1$）：
+
+- $m^2=1\Rightarrow m=\pm 1$：$m=1$ 时 $A$ 中 $1$ 重复，$m=-1$ 时 $B=\{1,1\}$ 列举重复，均舍去；
+- $m^2=m\Rightarrow m=0$ 或 $m=1$，$m=1$ 舍去；$m=0$ 时 $A=\{1,2,0\}$、$B=\{1,0\}$，符合 $B\subseteq A$；
+- $m^2=2\Rightarrow m=\pm\sqrt{2}$，检验 $A=\{1,2,\pm\sqrt{2}\}$、$B=\{1,2\}$，符合 $B\subseteq A$。
+
+故 $m=0$ 或 $m=\pm\sqrt{2}$。
+
+## 对比
+
+| 运算 | 符号 | 关键词 | 示例 |
+| --- | --- | --- | --- |
+| 并集 | $\cup$ | 或 | $A\cup B$ 包含属于 $A$ 或 $B$ 的元素 |
+| 交集 | $\cap$ | 且 | $A\cap B$ 包含同时属于 $A$ 与 $B$ 的元素 |
+| 补集 | $\complement_U$ | 非（相对全集） | $\complement_UA$ 包含 $U$ 中不属于 $A$ 的元素 |

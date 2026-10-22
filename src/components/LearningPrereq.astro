@@ -1,0 +1,126 @@
+---
+/**
+ * 前置知识模块：把 concepts.yaml 的 prereq 按强度分「必备前置 / 相关前置」两档展示，
+ * 并合并页面 frontmatter 的 priorConcepts（未登记强度时按「必备」处理）。
+ * 链接经页面索引 + concepts.yaml 双索引解析；未建页面（slug 为 null）不展示，杜绝死链。
+ * 可打印：刻意不套 no-print。
+ */
+import { getAllEntries } from '~/utils/collections';
+import {
+  loadConcepts,
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+
+interface Props {
+  type: string; // 当前页所属集合：def/theorem/...
+  selfId: string; // 当前页 slug
+  priorConcepts?: string[]; // frontmatter 前置概念名（兜底为「必备」）
+}
+const { type, selfId, priorConcepts = [] } = Astro.props;
+
+const selfHref = `/${type}/${selfId}`;
+
+// 本页对应的 concepts.yaml 词条：按 type + slug 定位；页面未登记则为 undefined
+const concept = (loadConcepts() as any[]).find(
+  (c) => c.type === type && c.slug === selfId,
+);
+
+const hardNames: string[] = [];
+const softNames: string[] = [];
+const strength = concept?.prereq_strength ?? {};
+for (const name of concept?.prereq ?? []) {
+  (strength[name] === 'soft' ? softNames : hardNames).push(name);
+}
+// frontmatter 前置概念补入「必备」，与 concepts.yaml 去重
+const seen = new Set([...hardNames, ...softNames]);
+for (const name of priorConcepts) {
+  if (seen.has(name)) continue;
+  seen.add(name);
+  hardNames.push(name);
+}
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const hard = resolveLinks(hardNames, pageIndex, conceptIndex, selfHref).filter((l) => l.href);
+const soft = resolveLinks(softNames, pageIndex, conceptIndex, selfHref).filter((l) => l.href);
+---
+
+{
+  (hard.length > 0 || soft.length > 0) && (
+    <section class="learning-prereq" aria-labelledby="learning-prereq-title">
+      <h2 id="learning-prereq-title">前置知识</h2>
+      <p class="lp-intro">学这一页之前，建议先掌握以下内容；点开可查看对应的知识页。</p>
+      {hard.length > 0 && (
+        <div class="lp-group">
+          <h3>
+            必备前置 <span class="lp-hint">学本页前须先掌握</span>
+          </h3>
+          <ul>
+            {hard.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {soft.length > 0 && (
+        <div class="lp-group">
+          <h3>
+            相关前置 <span class="lp-hint">了解即可，有助于理解</span>
+          </h3>
+          <ul>
+            {soft.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .learning-prereq {
+    border: 1px solid var(--color-neutral-border);
+    border-left: 4px solid var(--color-brand);
+    border-radius: 8px;
+    background: var(--color-card-soft);
+    padding: 0.5rem 1.25rem 1rem;
+    margin: 1.6rem 0;
+  }
+  .learning-prereq h2 {
+    font-size: 1.05rem;
+    margin: 0.6rem 0;
+    border: none;
+  }
+  .lp-intro {
+    font-size: 0.86rem;
+    color: #6b7280;
+    margin: 0.2rem 0 0.6rem;
+  }
+  .lp-group h3 {
+    font-size: 0.95rem;
+    margin: 0.7rem 0 0.25rem;
+  }
+  .lp-hint {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #9aa1aa;
+  }
+  .learning-prereq ul {
+    margin: 0;
+    padding-left: 1.4em;
+  }
+  .learning-prereq li {
+    margin: 0.3em 0;
+  }
+  .learning-prereq a {
+    color: var(--color-brand);
+  }
+</style>

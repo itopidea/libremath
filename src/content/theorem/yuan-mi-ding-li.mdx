@@ -1,0 +1,111 @@
+---
+title: 圆幂定理
+slug: yuan-mi-ding-li
+aliases: [相交弦定理, 切割线定理, 割线定理]
+summary: 相交弦 PA·PB=PC·PD；切割线 PT²=PA·PB；割线 PA·PB=PC·PD。三者统一为点对圆的幂 d²-r²。
+tags: [初中, 九年级, 圆, 圆幂定理, 拓展]
+grade: 9
+term: 上
+concepts: [圆幂定理]
+prerequisites:
+  - 相似三角形的判定（两角对应相等）
+  - 圆周角定理及其推论
+pitfalls:
+  - 相交弦定理中两段是「从交点到两个端点」，不是整条弦长相乘
+  - 切割线定理是切线长的平方，别漏平方写成 PT=PA·PB
+  - 割线定理中 PA、PC 都从圆外同一点 P 量起（外段×整条），方向不能乱
+examples:
+  positive:
+    - '弦 AB、CD 交于 P，PA=3、PB=8、PC=4，则 PD=3×8/4=6'
+    - '切线 PT=6，割线 PAB 中 PA=4，则 AB=PT²/PA-PA=9-4=5'
+  negative:
+    - '把相交弦写成 PA×AB=PC×CD——应该是交点分弦的两段相乘'
+    - '两条割线一条从圆内点引、一条从圆外点引——定理要求两条线从同一点出发'
+faq:
+  - q: 三个定理为什么能统一？
+    a: 点 P 到圆心距离 d、半径 r，两条过 P 的直线与圆相交（或相切），乘积恒等于 |d²-r²|，称为点 P 对圆的幂。
+  - q: 点在圆外时幂的几何意义？
+    a: 幂为正，等于切线长的平方 PT²=d²-r²。
+  - q: 中考常怎么考？
+    a: 给一条弦的分段求另一段，或切线长配合割线求线段，核心都是列乘积等式。
+related: [相似三角形, 圆周角, 切线长定理]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）九年级上册 第二十九章《圆》（2026 秋起使用；拓展延伸）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+import GeoFigure from '~/components/GeoFigure.astro';
+
+
+## 定义
+
+圆幂定理是三个关联定理的统称：
+<GeoFigure slug="yuan-mi-ding-li" caption="相交弦：弦 AB 与 CD 交于圆内一点 P，PA·PB = PC·PD" />
+
+
+**相交弦定理**：圆内两条弦 $AB$、$CD$ 交于点 $P$，则
+
+$$PA\cdot PB=PC\cdot PD$$
+
+**割线定理**：圆外一点 $P$ 引两条割线，一条依次交圆于 $A$、$B$（$A$ 靠近 $P$），另一条交圆于 $C$、$D$，则
+
+$$PA\cdot PB=PC\cdot PD$$
+
+**切割线定理**：圆外一点 $P$ 引切线 $PT$（切点 $T$）和割线 $PAB$，则
+
+$$PT^2=PA\cdot PB$$
+
+## 推导
+
+**相交弦定理**：连 $AC$、$BD$。在 $\triangle PAC$ 与 $\triangle PDB$ 中：
+
+- $\angle APC=\angle DPB$（对顶角相等）；
+- $\angle PAC=\angle PDB$（同对弧 $\widehat{BC}$ 的圆周角相等）。
+
+$\therefore \triangle PAC \backsim \triangle PDB$（两角对应相等），故
+
+$$\frac{PA}{PD}=\frac{PC}{PB} \implies PA\cdot PB=PC\cdot PD \qquad \blacksquare$$
+
+**割线定理**：连 $AD$、$BC$。$\angle P$ 公共，$\angle PDA=\angle PBC$（同对弧 $\widehat{AC}$ 的圆周角相等），$\therefore \triangle PAD \backsim \triangle PCB$：
+
+$$\frac{PA}{PC}=\frac{PD}{PB} \implies PA\cdot PB=PC\cdot PD \qquad \blacksquare$$
+
+**切割线定理**：连 $TA$、$TB$。由**弦切角定理**（弦切角等于所夹弧所对的圆周角）：$\angle PTA=\angle PBT$；又 $\angle P$ 公共，$\therefore \triangle PTA \backsim \triangle PBT$：
+
+$$\frac{PT}{PB}=\frac{PA}{PT} \implies PT^2=PA\cdot PB \qquad \blacksquare$$
+
+**统一观点**：设 $PO=d$、半径 $r$。可以证明上述乘积都等于 $\lvert d^2-r^2 \rvert$——点在圆外为 $d^2-r^2=PT^2>0$，点在圆内为 $r^2-d^2>0$。这个定值称为点 $P$ 对圆的**幂**。
+
+## 典例精析
+
+**例 1**（切割线）$P$ 是 $\odot O$ 外一点，割线 $PAB$ 中 $PA=2$、$AB=6$，切线 $PT$ 切圆于 $T$，求切线长。
+
+整条割线 $PB=PA+AB=8$。由切割线定理：
+
+$$PT^2=PA\cdot PB=2\times 8=16 \implies PT=4$$
+
+**例 2**（相交弦）圆内两弦 $AB$、$CD$ 交于 $P$，$PA=3$、$PB=8$、$PC=4$，求 $PD$。
+
+由相交弦定理：
+
+$$PA\cdot PB=PC\cdot PD \implies 3\times 8=4\times PD \implies PD=6$$
+
+> **列式关键**：相交弦是"交点到两端点"的两段相乘（$PA\cdot PB$），不是整条弦长相乘；割线是"外段 × 整条"（$PA\cdot PB$ 中 $P$ 在外），二者结构相同但线段取法不同。
+
+## 对比
+
+| 点的位置 | 图形 | 等式 | 幂 |
+| --- | --- | --- | --- |
+| 圆内 | 两弦相交 | $PA\cdot PB=PC\cdot PD$ | $r^2-d^2$ |
+| 圆外 | 两割线 | $PA\cdot PB=PC\cdot PD$ | $d^2-r^2$ |
+| 圆外 | 一切线一割线 | $PT^2=PA\cdot PB$ | $d^2-r^2=PT^2$ |
+
+## 与其他知识的联系
+
+- **相似三角形**：三个定理的证明全部通过"连辅助线构造相似三角形"完成，圆幂定理本质是相似三角形对应边成比例在圆上的系统化。
+- **圆周角定理**：证明相似需要"同弧所对圆周角相等"，圆周角是圆幂定理的角相等依据。
+- **弦切角定理**：切割线定理证明中 $\angle PTA=\angle PBT$ 正是弦切角定理，是圆幂定理的又一"引理"。
+- **切线长定理**：切线长定理是圆幂定理的特例（从圆外一点引两条切线，$PT_1=PT_2$），二者都描述圆外点的线段乘积结构。

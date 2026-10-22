@@ -1,0 +1,26 @@
+<svg viewBox="0 0 320 230" width="320" height="230" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="1/4加2/4的分数条：第一条涂1份，第二条涂2份，合起来是3份，结果3/4">
+  <title>1/4＋2/4＝3/4</title>
+  <g fill="#bfdbfe" stroke="#374151" stroke-width="1.5">
+    <rect x="80" y="48" width="50" height="34" />
+    <rect x="80" y="110" width="50" height="34" /><rect x="130" y="110" width="50" height="34" />
+    <rect x="80" y="172" width="50" height="34" /><rect x="130" y="172" width="50" height="34" />
+    <rect x="180" y="172" width="50" height="34" fill="#bbf7d0" />
+  </g>
+  <g fill="none" stroke="#374151" stroke-width="1.5">
+    <rect x="80" y="48" width="200" height="34" />
+    <rect x="80" y="110" width="200" height="34" />
+    <rect x="80" y="172" width="200" height="34" />
+    <line x1="130" y1="48" x2="130" y2="82" /><line x1="180" y1="48" x2="180" y2="82" /><line x1="230" y1="48" x2="230" y2="82" />
+    <line x1="130" y1="110" x2="130" y2="144" /><line x1="180" y1="110" x2="180" y2="144" /><line x1="230" y1="110" x2="230" y2="144" />
+    <line x1="130" y1="172" x2="130" y2="206" /><line x1="180" y1="172" x2="180" y2="206" /><line x1="230" y1="172" x2="230" y2="206" />
+  </g>
+  <g fill="#111827" font-size="20" text-anchor="end">
+    <text x="68" y="71">1/4</text>
+    <text x="68" y="133">2/4</text>
+    <text x="68" y="195">3/4</text>
+  </g>
+  <g fill="#111827" font-size="24" text-anchor="middle">
+    <text x="58" y="105">+</text>
+    <text x="58" y="167">=</text>
+  </g>
+</svg>

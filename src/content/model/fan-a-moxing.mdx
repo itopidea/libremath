@@ -1,0 +1,94 @@
+---
+title: '反A字模型：对顶角下的平行相似'
+slug: fan-a-moxing
+aliases: [反A字型, 斜A模型]
+summary: '反A字模型指小三角形的两边分别落在大三角形两边的反向延长线上且底边平行，借对顶角与内错角证得两三角形相似，比值沿共线边传递。'
+tags: [数学模型, 几何模型, 相似三角形, 平行线]
+grade: 9
+term: 下
+concepts: [相似三角形, 对顶角相等, 平行线分线段成比例定理]
+prerequisites:
+  - '两三角形必须有公共顶点且小三角形在大三角形对顶角一侧，底边互相平行'
+  - '对应关系是反序的：$D \leftrightarrow B$、$E \leftrightarrow C$，写比例式时不能照搬 A 字模型顺序'
+priorConcepts: [相似三角形, 对顶角相等, 平行线的判定与性质]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '对应顶点写错：反 A 字中 $D$ 对应 $B$、$E$ 对应 $C$，若按字母顺序对应会把比例式整体写反'
+  - '忽略对顶角：$\angle DAE=\angle BAC$ 来自对顶角相等，不是同位角，证明中应写明依据'
+  - '把比值算错方向：相似比是 $AD:AB$，其中 $AD$ 与 $AB$ 方向相反但长度取正值'
+examples:
+  positive:
+    - '已知 $DE \parallel BC$，$D$ 在 $BA$ 延长线上，$E$ 在 $CA$ 延长线上，$AD=2$、$AB=6$，则 $DE:BC=1:3$'
+  negative:
+    - '由 $AD:AB=AE:AC$ 直接断言 $DE \parallel BC$ 时不检查 $D$、$E$ 是否在延长线上：点在边上同侧取等比是 A 字，反侧取等比才是反 A 字'
+faq:
+  - q: '反 A 字和 A 字模型本质区别是什么？'
+    a: 'A 字模型中小三角形嵌在大三角形内部、同向；反 A 字中小三角形位于顶点的对顶角一侧、反向。相似判定上 A 字用同位角，反 A 字用对顶角加内错角。'
+  - q: '反 A 字的比例式怎么记？'
+    a: '沿同一条直线找对应：$A$、$D$、$B$ 共线，所以 $AD$ 对 $AB$；$A$、$E$、$C$ 共线，所以 $AE$ 对 $AC$；底边 $DE$ 对 $BC$。'
+  - q: '反 A 字中 $DE$ 与 $BC$ 一定平行吗？'
+    a: '模型条件是 $DE \parallel BC$ 用以证相似；反过来若已知两侧比值相等且 $D$、$E$ 在反向延长线上，也可反推平行，两种考法都常见。'
+related: [相似三角形, 对顶角相等, 平行线分线段成比例定理, A字模型, 反8字模型, 一线三等角模型]
+evidence:
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-06
+structure: '图中 $\triangle ABC$ 顶点 $A$ 居中，$D$ 在 $BA$ 的反向延长线上、$E$ 在 $CA$ 的反向延长线上，$DE \parallel BC$，$\triangle ADE$ 位于 $\angle BAC$ 的对顶角内。'
+standard_form: '$D \in$ 直线 $BA$（$A$ 外侧），$E \in$ 直线 $CA$（$A$ 外侧），$DE \parallel BC \Rightarrow \triangle ADE \sim \triangle ABC$，且 $\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$。'
+solve_strategy:
+  - '找共线：确认 $A$、$D$、$B$ 共线与 $A$、$E$、$C$ 共线，识别反 A 字位形'
+  - '证相似：对顶角 $\angle DAE=\angle BAC$，平行线出内错角 $\angle ADE=\angle ABC$'
+  - '列比例：$\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$，交叉相乘求未知量'
+  - '辨方向：同侧嵌套想 A 字模型，对顶反侧想反 A 字模型'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$\triangle ABC$ 中，把两边 $BA$、$CA$ 分别过顶点 $A$ 反向延长，在延长线上取 $D$、$E$ 使 $DE \parallel BC$，则小三角形 $\triangle ADE$ 倒立在 $\angle BAC$ 的对顶角里，与原三角形隔顶点相望——这就是「反 A 字」。
+
+<GeoFigure slug="fan-a-moxing" caption="D、E 分别在 BA、CA 的延长线上，DE∥BC，△ADE 与 △ABC 呈反 A 字位形" />
+
+## 核心结论与推导
+
+**结论**：$\triangle ADE \sim \triangle ABC$，且 $\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$。
+
+**证明**：$\angle DAE$ 与 $\angle BAC$ 是对顶角，故 $\angle DAE=\angle BAC$。由 $DE \parallel BC$，直线 $DB$ 截两平行线得内错角 $\angle ADE=\angle ABC$。两角对应相等，故
+
+$$\triangle ADE \sim \triangle ABC \ (\text{AA}) \Rightarrow \frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.$$
+
+$\blacksquare$
+
+注意对应顺序是「反」的：$D$ 与 $B$ 共线对应、$E$ 与 $C$ 共线对应，这正是反 A 字最易写错的地方。
+
+## 典例精析
+
+**例**：如图位形，$D$、$E$ 分别在 $BA$、$CA$ 的延长线上，$DE \parallel BC$，$AD=2$，$AB=6$，$AE=3$。求 $EC$。
+
+**解**：由反 A 字相似，
+
+$$\frac{AD}{AB}=\frac{AE}{AC} \Rightarrow \frac{2}{6}=\frac{3}{AC} \Rightarrow AC=9.$$
+
+$E$ 在 $CA$ 的延长线上（$A$ 在 $E$、$C$ 之间），故
+
+$$EC=EA+AC=3+9=12.$$
+
+**点评**：反 A 字题目的陷阱不在相似本身，而在「点在线段上还是延长线上」决定和差关系：本例 $E$、$C$ 分居 $A$ 两侧，$EC$ 取和；若点在内部嵌套（A 字）则取差。动笔前先对着图标清点的顺序。
+
+## 常见变式
+
+1. **反推平行**：已知 $\frac{AD}{AB}=\frac{AE}{AC}$ 且 $D$、$E$ 在反向延长线上，证 $DE \parallel BC$（相似判定逆用）。
+2. **斜 A 字**：去掉平行条件，改为 $\angle ADE=\angle ABC$（或 $\angle AED=\angle ACB$），同样得相似，常藏在圆与四边形综合题里。
+3. **与 8 字组合**：两条反 A 字共顶点可拼出反 8 字模型，比值在四条共线线段间传递。
+
+## 对比与联系
+
+| 模型 | 小三角形位置 | 关键角 | 典型用途 |
+| --- | --- | --- | --- |
+| A 字模型 | 大三角形内部同向 | 同位角 | 平行截割求比 |
+| 反 A 字模型 | 对顶角一侧反向 | 对顶角+内错角 | 延长线上的比例 |
+| 反 8 字模型 | 两平行线夹一交点 | 对顶角 | 交叉线段比例 |

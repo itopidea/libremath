@@ -1,0 +1,116 @@
+---
+title: '平面向量的数量积：夹角、投影与运算律'
+slug: xiang-liang-de-shu-liang-ji
+aliases: [向量的内积, 向量的点积, 数量积]
+summary: '向量 $\boldsymbol{a}\cdot\boldsymbol{b}=|\boldsymbol{a}||\boldsymbol{b}|\cos\theta$，结果为数量；几何意义是模乘投影，是推导垂直判定与余弦定理的工具。'
+tags: [概念辨析, 平面向量, 数量积, 高中]
+grade: 10
+term: 下
+concepts: [平面向量的数量积]
+prerequisites:
+  - 已知两向量的模与夹角，且夹角 $\theta\in[0,\pi]$
+  - 向量均为非零向量时才讨论夹角；零向量与任意向量的数量积规定为 0
+priorConcepts: [平面向量的运算]
+curriculum: [数与代数·几何与代数]
+pitfalls:
+  - 数量积结果是**数量**不是向量，不能在结果上加箭头
+  - $\boldsymbol{a}\cdot\boldsymbol{b}=0$ 推出垂直只在两向量均非零时成立；有零向量时不垂直
+  - 数量积不满足结合律：$(\boldsymbol{a}\cdot\boldsymbol{b})\boldsymbol{c}\neq\boldsymbol{a}(\boldsymbol{b}\cdot\boldsymbol{c})$
+examples:
+  positive:
+    - '$|\boldsymbol{a}|=3$，$|\boldsymbol{b}|=4$，夹角 $60^\circ$，则 $\boldsymbol{a}\cdot\boldsymbol{b}=3\times4\times\cos60^\circ=6$'
+    - '$|\boldsymbol{a}|=2$，$\boldsymbol{b}$ 在 $\boldsymbol{a}$ 方向投影为 5，则 $\boldsymbol{a}\cdot\boldsymbol{b}=2\times5=10$'
+  negative:
+    - '$|\boldsymbol{a}|=2$，$|\boldsymbol{b}|=3$，夹角 $90^\circ$，$\boldsymbol{a}\cdot\boldsymbol{b}=2\times3\times\cos90^\circ=0$，写成 $\boldsymbol{a}\cdot\boldsymbol{b}=\boldsymbol{0}$：结果是数量 0 不是零向量'
+faq:
+  - q: '数量积为什么是数量而不是向量？'
+    a: '数量积刻画的是「一个向量在另一个向量方向上贡献了多少」，用模与夹角余弦相乘得到一个实数，没有方向。这与向量的叉积（三维空间中结果是向量）不同。'
+  - q: '$\boldsymbol{a}\cdot\boldsymbol{b}=0$ 一定说明垂直吗？'
+    a: '只有当 $\boldsymbol{a}$、$\boldsymbol{b}$ 都是非零向量时，数量积为 0 才等价于夹角 $90^\circ$，即垂直。若其中有零向量，零向量与任意向量数量积都是 0，但零向量方向任意，不讨论垂直。'
+  - q: '数量积与向量坐标有什么关系？'
+    a: '若 $\boldsymbol{a}=(x_1,y_1)$，$\boldsymbol{b}=(x_2,y_2)$，则 $\boldsymbol{a}\cdot\boldsymbol{b}=x_1x_2+y_1y_2$。由此可推夹角公式 $\cos\theta=\frac{x_1x_2+y_1y_2}{\sqrt{x_1^2+y_1^2}\sqrt{x_2^2+y_2^2}}$。'
+related: [平面向量, 余弦定理, 向量的投影]
+evidence:
+  - '人教 A 版高中数学必修第二册（2019 审定）第六章《平面向量及其应用》：平面向量的数量积'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-18
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+已知两个非零向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$，它们的夹角为 $\theta$，则把数量
+
+$$
+\boldsymbol{a}\cdot\boldsymbol{b}=|\boldsymbol{a}|\,|\boldsymbol{b}|\cos\theta
+$$
+
+叫做 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的**数量积**（或内积、点积）。规定零向量与任意向量的数量积为 0。
+
+## 几何意义
+
+数量积 $\boldsymbol{a}\cdot\boldsymbol{b}$ 等于 $\boldsymbol{a}$ 的模 $|\boldsymbol{a}|$ 与 $\boldsymbol{b}$ 在 $\boldsymbol{a}$ 方向上的**投影** $|\boldsymbol{b}|\cos\theta$ 的乘积：
+
+$$
+\boldsymbol{a}\cdot\boldsymbol{b}=|\boldsymbol{a}|\bigl(|\boldsymbol{b}|\cos\theta\bigr)
+$$
+
+当 $\theta$ 为锐角时投影为正，钝角时为负，直角时为 0。
+
+<GeoFigure slug="xiang-liang-jia-jiao" caption="a＝(3,2) 与 b＝(1,3) 的夹角 θ≈37.9°：余弦为 9/(√13·√10)≈0.79，数量积随之算出" maxWidth={360} />
+
+<GeoFigure slug="xiang-liang-tou-ying" caption="a＝(3,2) 在 b＝(4,0) 上的投影长为 3：投影乘 |b|＝4 得 a·b＝12" maxWidth={360} />
+
+## 运算性质
+
+| 性质 | 表达式 | 说明 |
+| --- | --- | --- |
+| 交换律 | $\boldsymbol{a}\cdot\boldsymbol{b}=\boldsymbol{b}\cdot\boldsymbol{a}$ | 数量积可交换 |
+| 数乘结合 | $(\lambda\boldsymbol{a})\cdot\boldsymbol{b}=\lambda(\boldsymbol{a}\cdot\boldsymbol{b})$ | 实数可提出 |
+| 分配律 | $(\boldsymbol{a}+\boldsymbol{b})\cdot\boldsymbol{c}=\boldsymbol{a}\cdot\boldsymbol{c}+\boldsymbol{b}\cdot\boldsymbol{c}$ | 对加法分配 |
+| 自乘 | $\boldsymbol{a}\cdot\boldsymbol{a}=\lvert\boldsymbol{a}\rvert^2$ | 常记为 $\boldsymbol{a}^2$ |
+
+注意：数量积**不满足结合律**，因为 $(\boldsymbol{a}\cdot\boldsymbol{b})\boldsymbol{c}$ 是与 $\boldsymbol{c}$ 共线的向量，$\boldsymbol{a}(\boldsymbol{b}\cdot\boldsymbol{c})$ 是与 $\boldsymbol{a}$ 共线的向量，两者一般不相等。
+
+## 典例精析
+
+**例 1（直接用定义）** 已知 $|\boldsymbol{a}|=3$，$|\boldsymbol{b}|=4$，夹角 $\theta=60^\circ$，则
+
+$$
+\boldsymbol{a}\cdot\boldsymbol{b}=3\times4\times\cos60^\circ=12\times\frac12=6.
+$$
+
+**例 2（坐标形式）** 设 $\boldsymbol{a}=(1,2)$，$\boldsymbol{b}=(-3,1)$，则
+
+$$
+\boldsymbol{a}\cdot\boldsymbol{b}=1\times(-3)+2\times1=-3+2=-1.
+$$
+
+夹角余弦为
+
+$$
+\cos\theta=\frac{-1}{\sqrt{1+4}\sqrt{9+1}}=\frac{-1}{\sqrt{50}}=-\frac{\sqrt2}{10},
+$$
+
+故两向量夹角为钝角。
+
+## 对比
+
+| 运算 | 结果类型 | 是否满足结合律 | 几何含义 |
+| --- | --- | --- | --- |
+| 向量加法 $\boldsymbol{a}+\boldsymbol{b}$ | 向量 | 是 | 平行四边形法则 |
+| 数乘 $\lambda\boldsymbol{a}$ | 向量 | 是 | 伸缩 |
+| 数量积 $\boldsymbol{a}\cdot\boldsymbol{b}$ | 数量 | **否** | 投影的乘积 |
+
+## 给家长的讲法
+
+用两支笔摆成一个角，让孩子把手电筒沿一支笔照过去，看另一支笔在桌上留下的影子。影子最长时两支笔同向，最短时垂直；把影子长度乘上被照那支笔的长度，就是数量积。三分钟换几个角度照一照，孩子会发现垂直时影子消失，数量积正好为零。一句话可复述：数量积等于一个向量在另一个方向上的影子长度，乘上另一个向量的长度。
+
+## 课堂提示
+
+- **本页难点**：理解数量积是一个数而不是向量，并能判断投影的正负。
+- **一句提问**：夹角为钝角时，数量积是正还是负？投影呢？
+- **板书/操作**：画一组锐角、直角、钝角的向量对，让学生分别标出投影方向与数量积的符号。

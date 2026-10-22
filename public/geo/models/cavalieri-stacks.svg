@@ -1,0 +1,23 @@
+<svg viewBox="0 0 420 230" width="420" height="230" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="两摞同样高的书，每一层的横截面积都相等，所以两摞体积相等，只是整体被推斜了">
+  <g fill="#bfdbfe" stroke="#374151" stroke-width="1.3">
+    <rect x="60" y="170" width="100" height="20" /><rect x="60" y="150" width="100" height="20" />
+    <rect x="60" y="130" width="100" height="20" /><rect x="60" y="110" width="100" height="20" />
+    <rect x="60" y="90" width="100" height="20" /><rect x="60" y="70" width="100" height="20" />
+  </g>
+  <g fill="#e0f2fe" stroke="#374151" stroke-width="1.3">
+    <path d="M250 170 L350 170 L370 190 L270 190 Z" />
+    <path d="M250 150 L350 150 L370 170 L270 170 Z" />
+    <path d="M250 130 L350 130 L370 150 L270 150 Z" />
+    <path d="M250 110 L350 110 L370 130 L270 130 Z" />
+    <path d="M250 90 L350 90 L370 110 L270 110 Z" />
+    <path d="M250 70 L350 70 L370 90 L270 90 Z" />
+  </g>
+  <line x1="160" y1="70" x2="160" y2="190" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3" />
+  <line x1="350" y1="70" x2="350" y2="190" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3" />
+  <g fill="#6b7280" font-size="13">
+    <text x="110" y="212" text-anchor="middle">直着叠</text>
+    <text x="310" y="212" text-anchor="middle">斜着推</text>
+  </g>
+  <text x="210" y="40" fill="#6b7280" font-size="13" text-anchor="middle">同一高度切下去，两摞的截面一样大</text>
+  <text x="210" y="60" fill="#6b7280" font-size="13" text-anchor="middle">所以体积相等，形状不同不影响结论</text>
+</svg>

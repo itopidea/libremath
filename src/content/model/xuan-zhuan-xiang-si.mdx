@@ -1,0 +1,114 @@
+---
+title: '旋转相似模型：共点三角形的拉手线'
+slug: xuan-zhuan-xiang-si
+aliases: [旋转相似, 共点旋转相似, 拉手相似模型]
+summary: '旋转相似模型研究共顶点的两个相似三角形：大三角形由小三角形绕公共顶点旋转并放大得到，对应顶点连线（拉手线）本身也构成一对相似三角形，且拉手线之比等于相似比、夹角等于共点顶角。'
+tags: [数学模型, 几何模型, 相似, 旋转, 拉手线]
+grade: 9
+term: 下
+concepts: [相似三角形, 旋转的性质, 位似图形的性质]
+prerequisites:
+  - '两个三角形必须共顶点 $O$，且共点处顶角相等（$\angle AOB=\angle COD$）、夹边成比例'
+  - '拉手线是「对应顶点」的连线：$A$ 连 $C$、$B$ 连 $D$，连错对应关系结论不成立'
+priorConcepts: [相似三角形, 旋转的性质, 全等三角形的判定]
+curriculum: [图形与几何·图形的变化]
+pitfalls:
+  - '对应顶点认错：先由「等角的两边按同一旋转方向配对」确定 $A\leftrightarrow C$、$B\leftrightarrow D$，再连拉手线'
+  - '只证一对相似就停手：模型的价值在第二对相似 $\triangle OAC\backsim\triangle OBD$，拉手线的数量与夹角关系都来自它'
+  - '把拉手线夹角当成 $OA$ 转到 $OC$ 的角：拉手线夹角等于共点顶角 $\angle AOB$，不是两三角形的摆放旋转角'
+examples:
+  positive:
+    - '共点 $O$ 处 $\angle AOB=\angle COD$ 且 $OA:OC=OB:OD$，则 $\triangle OAB\backsim\triangle OCD$，进而 $\triangle OAC\backsim\triangle OBD$'
+  negative:
+    - '两个等腰三角形共顶点但顶角不相等时，拉手线之间没有固定夹角关系'
+faq:
+  - q: '旋转相似和手拉手是一回事吗？'
+    a: '手拉手是旋转相似在相似比 $k=1$ 时的全等特例：拉手线相等、夹角等于共点顶角。一般 $k\neq 1$ 时拉手线不再相等，而是成定比，但夹角仍是这个定角。'
+  - q: '拉手线的夹角为什么等于共点顶角？'
+    a: '由 $\triangle OAC\backsim\triangle OBD$ 得 $\angle OAC=\angle OBD$。设拉手线 $AC$、$BD$ 交于 $Q$，这两个等角说明 $O$、$A$、$B$、$Q$ 四点共圆，于是同弦 $AB$ 所对的 $\angle AQB=\angle AOB$，即拉手线夹角等于共点顶角。'
+  - q: '图中两个三角形为什么画成等腰的？'
+    a: '图中 $OA=OB$、$OC=OD$，是「共顶点双等腰」的常见示意；一般情形两腰不必相等，只要顶角相等、夹边成比例即可。'
+related: [手拉手模型, 瓜豆模型, 相似三角形, 旋转的性质, 婆罗摩笈多模型, 脚拉脚模型]
+evidence:
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）'
+  - '人教版（2024 审定）九年级上册 第二十八章《旋转》（2026 秋起使用）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '两个三角形共顶点 $O$：小三角形 $OAB$ 与大三角形 $OCD$ 满足 $\angle AOB=\angle COD$（共点顶角相等）、$OA:OC=OB:OD$（夹边成比例）；虚线 $AC$、$BD$ 为对应顶点的拉手线。'
+standard_form: '已知共点 $O$ 的两个三角形满足顶角相等、夹边成比例，求拉手线 $AC$、$BD$ 的数量关系与夹角。'
+solve_strategy:
+  - '认共点：找公共顶点 $O$，确认两组顶角相等（差一个公共角即得）'
+  - '配对应：按同一旋转方向把两边配对，写出 $OA:OC=OB:OD$'
+  - '证相似一：由两边成比例且夹角相等证 $\triangle OAB\backsim\triangle OCD$'
+  - '证相似二：比例式换位、夹角加公共角，证 $\triangle OAC\backsim\triangle OBD$，得拉手线定比、夹角等于共点顶角'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，$\triangle OAB$ 与 $\triangle OCD$ 共顶点 $O$，可看作小三角形 $OAB$ 绕 $O$ 旋转一个角度、再按定比放大得到大三角形 $OCD$。两三角形在共点处的顶角相等：
+
+$$\angle AOB=\angle COD,$$
+
+夹边成比例：
+
+$$\frac{OA}{OC}=\frac{OB}{OD}.$$
+
+虚线 $AC$、$BD$ 是对应顶点之间的连线，称为**拉手线**。
+
+<GeoFigure slug="xuan-zhuan-xiang-si" caption="共点 O 的 △OAB 与 △OCD 顶角相等、夹边成比例，虚线 AC、BD 为两条拉手线" />
+
+## 核心结论与推导
+
+**结论**：
+
+1. $\triangle OAB\backsim\triangle OCD$（本体相似）；
+2. $\triangle OAC\backsim\triangle OBD$（拉手线相似）；
+3. 拉手线之比等于相似比：$\dfrac{AC}{BD}=\dfrac{OC}{OD}$，且两拉手线所在直线的夹角等于共点顶角 $\angle AOB$。
+
+**证明**：由 $\angle AOB=\angle COD$、$\dfrac{OA}{OC}=\dfrac{OB}{OD}$，依两边成比例且夹角相等，得
+
+$$\triangle OAB\backsim\triangle OCD.$$
+
+把比例式交叉换位得 $\dfrac{OA}{OB}=\dfrac{OC}{OD}$；两个等顶角同时加上（射线交错排布时则同时减去）公共角 $\angle BOC$，都有
+
+$$\angle AOC=\angle BOD.$$
+
+再由两边成比例且夹角相等，
+
+$$\triangle OAC\backsim\triangle OBD.$$
+
+于是 $AC:BD=OC:OD$（定比）。设拉手线 $AC$、$BD$ 所在直线交于 $Q$，由对应角 $\angle OAC=\angle OBD$（即 $\angle OAQ=\angle OBQ$）知 $O$、$A$、$B$、$Q$ 四点共圆，故
+
+$$\angle AQB=\angle AOB,$$
+
+即两拉手线的夹角恒等于共点顶角。$\blacksquare$
+
+## 典例精析
+
+**例**：如图，共点 $O$ 的两个等腰直角三角形满足 $\angle AOB=\angle COD=90°$，且 $OC=2OA$、$OD=2OB$，拉手线 $AC=5$，求 $BD$ 的长及 $AC$ 与 $BD$ 的夹角。
+
+**解**：由 $\angle AOB=\angle COD=90°$、$OA:OC=OB:OD=1:2$，得 $\triangle OAC\backsim\triangle OBD$。又两个三角形都等腰，$OA=OB$、$OC=OD$，故相似比
+
+$$\frac{AC}{BD}=\frac{OC}{OD}=1,$$
+
+所以 $BD=AC=5$；两拉手线夹角等于共点顶角 $\angle AOB=90°$，即 $AC\perp BD$。
+
+## 常见变式
+
+1. **双等边三角形型**：共点的两个等边三角形（顶角均为 $60°$），拉手线等长且夹角为 $60°$（$k=1$ 即手拉手）。
+2. **双等腰直角型**：顶角均为 $90°$，拉手线等长且互相垂直。
+3. **正方形旋转型**：共顶点的两个正方形，取相邻顶点连线即成本模型，拉手线夹角为 $90°$。
+
+## 对比与联系
+
+| 模型 | 关系 | 相似比 | 拉手线 |
+| --- | --- | --- | --- |
+| 旋转相似 | 共点旋转＋缩放 | $k\neq 1$ 一般 | 成定比、夹角为共点顶角 |
+| 手拉手 | 共点纯旋转 | $k=1$ | 相等、夹角为共点顶角 |
+| 瓜豆 | 一动一静的动态过程 | 轨迹长度成 $k$ 倍 | 轨迹形状相同 |
+| 婆罗摩笈多 | 共点双直角＋中线 | 全等为主 | 中线与对边垂直、倍半 |

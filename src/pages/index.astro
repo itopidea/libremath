@@ -1,0 +1,234 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getAllEntries, CATEGORY_GROUPS, COLLECTION_LABELS } from '~/utils/collections';
+import { GRADE_STAGES, gradeMeta } from '~/utils/grades';
+
+const all = await getAllEntries();
+// 每组只保留当前有内容的分类；整组为空则不渲染该组
+const groups = CATEGORY_GROUPS.map((g) => ({
+  ...g,
+  types: g.types.filter((t) => (all[t]?.length ?? 0) > 0),
+})).filter((g) => g.types.length > 0);
+
+// 年级入口：只统计带 grade 的内容，空年级不渲染
+const gradeCounts = new Map<number, number>();
+for (const list of Object.values(all)) {
+  for (const entry of list as unknown as { data: { grade?: number } }[]) {
+    if (entry.data.grade) {
+      gradeCounts.set(entry.data.grade, (gradeCounts.get(entry.data.grade) ?? 0) + 1);
+    }
+  }
+}
+const gradeStages = GRADE_STAGES.map((stage) => ({
+  label: stage.label,
+  items: stage.grades
+    .map((grade) => ({ ...gradeMeta(grade), count: gradeCounts.get(grade) ?? 0 }))
+    .filter((item) => item.count > 0),
+})).filter((stage) => stage.items.length > 0);
+---
+
+<BaseLayout
+  title="LibreMath · K12 开源教辅（数学）"
+  description="LibreMath 是覆盖小学到高中的开源数学教辅：概念辨析、定理推导、公式速查、思想方法与教材同步。内容采用 CC BY 4.0 开放授权，每页标明适用前提、正反例与高频易错，可自由阅读、打印与二次开发。"
+>
+  <section class="home-hero">
+    <h1 data-pagefind-weight="8">LibreMath</h1>
+    <p class="tagline">
+      K12 开源教辅——覆盖小学到高中的数学内容，按课标与教材组织。概念辨析、定理推导、
+      公式速查、思想方法，每页标明前提、正反例与易错点。内容 CC BY 4.0 开放授权，
+      可自由阅读、打印与二次开发。
+    </p>
+  </section>
+
+  <section class="home-grades" aria-labelledby="grades-title">
+    <div class="grades-head">
+      <h2 id="grades-title">按年级进入</h2>
+      <p class="grades-hint">从教材进度出发：先看这一册学什么，再看概念、定理与模型</p>
+    </div>
+    {
+      gradeStages.map((stage) => (
+        <div class="grade-row">
+          <span class="grade-stage">{stage.label}</span>
+          <div class="grade-chips">
+            {stage.items.map((item) => (
+              <a class="grade-chip" href={`/grade/${item.grade}/`}>
+                <span class="chip-label">{item.label}</span>
+                <span class="chip-count">{item.count} 篇</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="home-cats">
+    <h2>内容分类</h2>
+    {
+      groups.map((group) => (
+        <div class="cat-group">
+          <h3 class="group-label">
+            {group.label}
+            <span class="group-hint">{group.hint}</span>
+          </h3>
+          <div class="cat-grid">
+            {group.types.map((type) => (
+              <a class="cat-card" href={`/${type}/`}>
+                <span class="cat-name">{COLLECTION_LABELS[type]}</span>
+                <span class="cat-count">{all[type].length} 篇</span>
+              </a>
+            ))}
+            {group.label === '站点帮助' && (
+              <a
+                class="cat-card cat-card-external"
+                href="https://www.worksheets.cn/forums.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="cat-name">建议反馈</span>
+                <span class="cat-count">前往论坛 ↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .home-hero {
+    max-width: 720px;
+    margin: 1.5rem auto 2.5rem;
+    text-align: center;
+  }
+  .home-hero h1 {
+    font-size: 2.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .tagline {
+    font-size: 1.05rem;
+    color: #4b5563;
+  }
+  .home-cats h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .home-grades {
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+  }
+  .grades-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .grades-head h2 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .grades-hint {
+    font-size: 0.85rem;
+    color: #9aa1aa;
+    margin: 0;
+  }
+  .grade-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.9rem;
+  }
+  .grade-stage {
+    flex: 0 0 2.4rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+    padding-top: 0.75rem;
+  }
+  .grade-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .grade-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    padding: 0.55rem 0.9rem;
+    background: var(--lm-surface);
+    color: var(--lm-text) !important;
+    text-decoration: none !important;
+    transition: border-color .15s ease;
+  }
+  .grade-chip:hover {
+    border-color: var(--color-brand);
+  }
+  .chip-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .chip-count {
+    font-size: 0.78rem;
+    color: #9aa1aa;
+  }
+  .cat-group {
+    margin-bottom: 1.8rem;
+  }
+  .group-label {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+  .group-hint {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: #9aa1aa;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .cat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    background: var(--lm-surface);
+    color: var(--lm-text) !important;
+    text-decoration: none !important;
+    transition: border-color .15s ease;
+  }
+  .cat-card:hover {
+    border-color: var(--color-brand);
+  }
+  .cat-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .cat-count {
+    font-size: 0.85rem;
+    color: #9aa1aa;
+  }
+  .cat-card-external {
+    border-style: dashed;
+    background: var(--color-card-soft);
+  }
+  .cat-card-external .cat-name {
+    color: var(--color-brand);
+  }
+  @media (max-width: 640px) {
+    .cat-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

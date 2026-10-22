@@ -1,0 +1,96 @@
+---
+title: 等腰梯形的性质与判定
+slug: deng-yao-ti-xing
+aliases: [等腰梯形, 等腰梯形判定, 梯形中位线定理]
+summary: 等腰梯形同一底上的两个角相等、对角线相等；判定用「同一底上两角相等」或「对角线相等」，中位线等于两底和的一半。
+tags: [初中, 八年级, 梯形, 等腰梯形]
+grade: 8
+term: 下
+concepts: [等腰梯形的性质与判定]
+prerequisites:
+  - 梯形定义（只有一组对边平行）
+  - 全等三角形判定（SAS、SSS）
+  - 平行四边形的性质
+pitfalls:
+  - 「同一底上」的两个角相等，不是同一腰上的邻角
+  - 梯形只有一组对边平行，证明时别误当平行四边形（两组对边平行）
+  - 梯形中位线等于「两底之和」的一半，不是一底的一半
+examples:
+  positive:
+    - '等腰梯形 ABCD 中 AD∥BC、AB=CD，则 ∠B=∠C、AC=BD'
+    - '梯形两底为 4 和 10，则中位线长为 (4+10)/2=7'
+  negative:
+    - '一组对边平行、另一组对边相等的四边形一定是等腰梯形——也可能是平行四边形'
+    - '把「对角线相等的梯形是等腰梯形」直接套到一般四边形上——对角线相等的四边形未必是等腰梯形（矩形对角线也相等）'
+faq:
+  - q: 等腰梯形是轴对称图形吗？
+    a: 是，对称轴是两底中点的连线。
+  - q: 研究梯形常用的辅助线有哪些？
+    a: 平移一腰、作两条高、延长两腰交于一点、平移对角线。
+  - q: 等腰梯形与等腰三角形有什么联系？
+    a: 延长两腰交于一点得到一个等腰三角形，常用此构造相似。
+related: [平行四边形的性质与判定, 三角形中位线定理, 全等三角形的判定]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）初中数学教材（等腰梯形不再单列章节，本页作为拓展专题保留）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-11
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+**等腰梯形**：两腰相等的梯形。
+
+**性质**：同一底上的两个内角相等；两条对角线相等。
+
+**判定**：
+
+1. 两腰相等的梯形（定义）
+2. 同一底上两个角相等的梯形
+3. 对角线相等的梯形
+
+**梯形中位线定理**：梯形的中位线（两腰中点的连线）平行于两底，且等于两底和的一半：
+
+$$m=\frac{a+b}{2}$$
+
+## 推导
+
+**性质：同一底上的两角相等**。等腰梯形 $ABCD$ 中 $AD\parallel BC$、$AB=CD$。分别过 $A、D$ 作 $AE\perp BC$、$DF\perp BC$，垂足 $E、F$。
+
+<GeoFigure slug="deng-yao-ti-xing" caption="等腰梯形：作 AE⊥BC、DF⊥BC，AE=DF，由 HL 得 Rt△ABE≌Rt△DCF，同一底上两角相等" />
+
+由 $AD\parallel BC$，两条高相等 $AE=DF$（平行线间距离处处相等）。在 Rt$\triangle ABE$ 与 Rt$\triangle DCF$ 中：
+
+$$\begin{cases}AB=DC\\ AE=DF\end{cases}$$
+
+由 HL 得两直角三角形全等，故 $\angle B=\angle C$。$\blacksquare$
+
+**性质：对角线相等**。在 $\triangle ABC$ 与 $\triangle DCB$ 中：$AB=DC$、$\angle ABC=\angle DCB$、$BC=CB$，由 SAS 全等得 $AC=DB$。$\blacksquare$
+
+**判定 3（对角线相等的梯形）**：梯形 $ABCD$ 中 $AD\parallel BC$、$AC=BD$。作 $AE\perp BC$、$DF\perp BC$，$AE=DF$。由 HL 得 Rt$\triangle AEC\cong$ Rt$\triangle DFB$，故 $EC=FB$；两边同减（或加）公共段 $EF$ 得 $BE=CF$。此时两直角三角形的两条直角边对应相等（$AE=DF$、$BE=CF$，夹角均为 $90^\circ$），再用 SAS 得 Rt$\triangle ABE\cong$ Rt$\triangle DCF$，故 $AB=DC$，是等腰梯形。$\blacksquare$
+
+**中位线定理**：设 $E、F$ 为两腰中点。连结 $AF$ 并延长交 $BC$ 延长线于 $G$。由 $AD\parallel CG$ 得 $\angle DAF=\angle CGF$、$\angle ADF=\angle GCF$，又 $DF=CF$，由 AAS 得 $\triangle ADF\cong\triangle GCF$，故 $AD=CG$、$AF=GF$（$F$ 为 $AG$ 中点）。在 $\triangle ABG$ 中 $EF$ 是中位线：
+
+$$EF=\frac{1}{2}BG=\frac{1}{2}(BC+CG)=\frac{1}{2}(BC+AD) \qquad \blacksquare$$
+
+## 典例精析
+
+等腰梯形 $ABCD$ 中 $AD\parallel BC$，$AD=3$、$BC=7$，腰 $AB=CD=\sqrt{13}$，求高与面积。
+
+作两条高，底边两侧各伸出 $\frac{7-3}{2}=2$。高：
+
+$$h=\sqrt{AB^2-2^2}=\sqrt{13-4}=3$$
+
+面积：$S=\frac{(3+7)\times 3}{2}=15$（或中位线 $5\times$ 高 $3$）。
+
+## 对比
+
+| 图形 | 对边平行 | 角 | 对角线 |
+| --- | --- | --- | --- |
+| 平行四边形 | 两组 | 对角相等 | 互相平分 |
+| 矩形 | 两组 | 四角直角 | 相等且平分 |
+| 等腰梯形 | 一组 | 同底角相等 | 相等（不平分） |

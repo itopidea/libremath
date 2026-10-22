@@ -1,0 +1,316 @@
+@import "tailwindcss";
+/* 仅扫描 src 下的源码文件，避免根目录 dokuwiki-2026-07-14b 等 5000+ 文件拖垮 dev 首屏 */
+@source "../**/*.{astro,md,mdx,ts,tsx,js,jsx,html}";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-warn: #e5484d;
+  --color-warn-soft: #fff1f1;
+  --color-neutral-border: #d9d9d9;
+  --color-brand: #1d4ed8;
+  --color-card-soft: #f8fafc;
+}
+
+/* ---------- 阅读主题语义变量（默认=亮色） ---------- */
+:root {
+  --lm-bg: #ffffff;
+  --lm-text: #1f2328;
+  --lm-text-secondary: #374151;
+  --lm-link: #1d4ed8;
+  --lm-surface: #ffffff;
+  --lm-surface-soft: #f8fafc;
+  --lm-border: #d9d9d9;
+  --lm-header-bg: #ffffff;
+}
+
+/* Kindle 墨水屏：米灰底 + 深灰字，低对比、长时间阅读不伤眼。
+   同时覆盖 @theme 的 --color-*，让所有引用主题变量的组件自动适配。 */
+[data-theme="kindle"] {
+  --lm-bg: #eae8e1;
+  --lm-text: #3d3d3d;
+  --lm-text-secondary: #6e6e6e;
+  --lm-link: #5a6480;
+  --lm-surface: #e2dfd8;
+  --lm-surface-soft: #ddd9d2;
+  --lm-border: #c5c1b8;
+  --lm-header-bg: #e2dfd8;
+  --color-brand: #5a6480;
+  --color-neutral-border: #c5c1b8;
+  --color-card-soft: #ddd9d2;
+}
+
+/* 夜间阅读：深底浅字；同时覆盖 @theme 变量，组件自动适配 */
+[data-theme="dark"] {
+  --lm-bg: #12161c;
+  --lm-text: #e6e8eb;
+  --lm-text-secondary: #a8b0ba;
+  --lm-link: #8ab4f8;
+  --lm-surface: #1a1f27;
+  --lm-surface-soft: #20262f;
+  --lm-border: #333b46;
+  --lm-header-bg: #161b22;
+  --color-brand: #5b86e5;
+  --color-neutral-border: #333b46;
+  --color-card-soft: #20262f;
+  --color-warn: #f07178;
+  --color-warn-soft: #3a2224;
+}
+[data-theme="dark"] .prose {
+  --tw-prose-body: var(--lm-text);
+  --tw-prose-headings: var(--lm-text);
+  --tw-prose-lead: var(--lm-text-secondary);
+  --tw-prose-links: var(--lm-link);
+  --tw-prose-bold: var(--lm-text);
+  --tw-prose-counters: var(--lm-text-secondary);
+  --tw-prose-bullets: var(--lm-text-secondary);
+  --tw-prose-hr: var(--lm-border);
+  --tw-prose-quotes: var(--lm-text);
+  --tw-prose-quote-borders: var(--lm-border);
+  --tw-prose-captions: var(--lm-text-secondary);
+  --tw-prose-code: var(--lm-text);
+  --tw-prose-pre-code: var(--lm-text);
+  --tw-prose-pre-bg: var(--lm-surface-soft);
+  --tw-prose-th-borders: var(--lm-border);
+  --tw-prose-td-borders: var(--lm-border);
+}
+[data-theme="dark"] .kc-def-card,
+[data-theme="dark"] .kc-def-card :where(h2, h3, p, li, td, th, strong) {
+  color: var(--lm-text);
+}
+/* 浅色卡片在夜间改为深色底 */
+[data-theme="dark"] .example-positive {
+  background: #14251b !important;
+}
+[data-theme="dark"] .story-block {
+  background: #1b1916 !important;
+}
+[data-theme="dark"] .claim-史实 {
+  background: #14301f;
+  color: #7ee2a8;
+  border-color: #235c37;
+}
+[data-theme="dark"] .claim-传说 {
+  background: #33260f;
+  color: #f2c078;
+  border-color: #6b4a17;
+}
+[data-theme="dark"] .claim-有争议 {
+  background: #241b3a;
+  color: #c4b0f7;
+  border-color: #4b3a78;
+}
+[data-theme="dark"] .prose :where(h2) {
+  border-bottom-color: var(--lm-border) !important;
+}
+[data-theme="dark"] .prose :where(th, td) {
+  border-color: var(--lm-border);
+}
+[data-theme="dark"] figcaption {
+  color: var(--lm-text-secondary) !important;
+}
+/* GeoFigure 输出用 currentColor 描边、color=#374151，夜间需跟随主题 */
+[data-theme="dark"] svg.gf-figure {
+  color: #d7dbe0 !important;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family:
+      system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Noto Sans SC", sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--lm-text);
+    background: var(--lm-bg);
+    margin: 0;
+  }
+
+  a {
+    color: var(--lm-link);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ---------- 知识页正文排版（Tailwind Typography 中文覆盖） ---------- */
+.prose {
+  max-width: 72ch;
+}
+.prose :where(h2) {
+  font-size: 1.45rem;
+  line-height: 1.4;
+  margin-top: 2.2em;
+  margin-bottom: 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #eceff3;
+}
+.prose :where(h3) {
+  font-size: 1.2rem;
+  margin-top: 1.8em;
+}
+.prose :where(p) {
+  margin: 0.9em 0;
+}
+.prose :where(table) {
+  font-size: 0.95rem;
+  display: table;
+  width: 100%;
+}
+.prose :where(th, td) {
+  padding: 0.5em 0.8em;
+}
+
+/* ---------- KaTeX：与 Tailwind preflight 共存 ---------- */
+.katex {
+  font-size: 1.08em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* ---------- 「## 定义」段自动卡片（section-cards.mjs 注入） ---------- */
+.kc-def-card {
+  border: 1px solid var(--lm-border);
+  border-left: 4px solid var(--lm-link);
+  border-radius: 8px;
+  background: var(--lm-surface-soft);
+  padding: 0.25rem 1.25rem 1rem;
+  margin: 1.6rem 0;
+}
+.kc-def-card h2 {
+  border-bottom: none;
+  margin-top: 0.9rem;
+}
+
+/* ---------- 移动端（手机/平板）阅读体验优化 ---------- */
+/* 表格：窄屏可横向滑动，避免挤压变形或溢出 */
+.prose :where(.table-scroll) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 720px) {
+  /* 正文略缩小字号、收紧行距，提升窄屏信息密度 */
+  body {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .prose {
+    max-width: 100%;
+  }
+  .prose :where(h2) {
+    font-size: 1.3rem;
+    margin-top: 1.9em;
+  }
+  .prose :where(h3) {
+    font-size: 1.12rem;
+  }
+  /* 表格字号略缩、单元格内边距收紧，并允许横向滚动 */
+  .prose :where(table) {
+    font-size: 0.88rem;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  .prose :where(th, td) {
+    padding: 0.4em 0.6em;
+  }
+  /* KaTeX 公式块防溢出，字号略缩 */
+  .katex {
+    font-size: 1.02em;
+  }
+  .katex-display {
+    padding: 0.2rem 0;
+  }
+  /* 定义卡片内边距收紧 */
+  .kc-def-card {
+    padding: 0.2rem 0.95rem 0.85rem;
+    margin: 1.3rem 0;
+  }
+  /* 列表项间距收紧，触控更舒适 */
+  .prose :where(li) {
+    margin: 0.25em 0;
+  }
+}
+
+/* 触屏设备：可点元素给足触控热区（≥44px） */
+@media (hover: none) and (pointer: coarse) {
+  .site-header a,
+  .cat-card,
+  .related-link {
+    -webkit-tap-highlight-color: rgba(29, 78, 216, 0.12);
+  }
+}
+
+/* ---------- 打印：输出为可离线使用的教辅单页 ---------- */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+  .prose {
+    max-width: none;
+  }
+  a {
+    color: #000;
+  }
+
+  /* 标题不与正文分离；定义卡、公式、表格不跨页断开 */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  li,
+  p,
+  tr {
+    orphans: 3;
+    widows: 3;
+  }
+  .kc-def-card,
+  .formula-block,
+  table,
+  figure {
+    break-inside: avoid;
+  }
+  .kc-def-card,
+  .formula-block {
+    background: #fff;
+  }
+
+  /* 纸质件没有超链接，正文中的外部引用必须带出 URL 才能溯源 */
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: #444;
+    word-break: break-all;
+  }
+
+  /* CC BY 4.0 的署名要求在打印件上同样成立 */
+  main::after {
+    content: '本页来自 LibreMath（libremath.cn）· 内容采用 CC BY 4.0 许可，打印、转载或用于 AI 语料须注明出处。';
+    display: block;
+    margin-top: 1.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid #999;
+    font-size: 9pt;
+    color: #555;
+  }
+}

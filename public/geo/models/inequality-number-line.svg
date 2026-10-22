@@ -1,0 +1,23 @@
+<svg viewBox="0 0 430 150" width="430" height="150" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="数轴表示解集：x小于等于负3用实心点向左，x大于6用空心圈向右">
+  <title>不等式解集的数轴表示</title>
+  <line x1="40" y1="85" x2="410" y2="85" stroke="#374151" stroke-width="1.8" />
+  <path d="M404 79 L410 85 L404 91" fill="none" stroke="#374151" stroke-width="1.8" />
+  <g stroke="#9ca3af" stroke-width="1">
+    <line x1="70" y1="80" x2="70" y2="90" /><line x1="120" y1="80" x2="120" y2="90" />
+    <line x1="170" y1="80" x2="170" y2="90" /><line x1="220" y1="80" x2="220" y2="90" />
+    <line x1="270" y1="80" x2="270" y2="90" /><line x1="320" y1="80" x2="320" y2="90" />
+    <line x1="370" y1="80" x2="370" y2="90" />
+  </g>
+  <g fill="#111827" font-size="13" text-anchor="middle">
+    <text x="70" y="108">-3</text><text x="170" y="108">0</text><text x="320" y="108">6</text>
+  </g>
+  <line x1="95" y1="55" x2="45" y2="55" stroke="#dc2626" stroke-width="2.4" />
+  <path d="M52 49 L45 55 L52 61" fill="none" stroke="#dc2626" stroke-width="2.4" />
+  <circle cx="95" cy="85" r="4.5" fill="#dc2626" />
+  <text x="105" y="48" fill="#dc2626" font-size="14" text-anchor="middle">x ≤ -3（实心）</text>
+  <line x1="320" y1="55" x2="400" y2="55" stroke="#2563eb" stroke-width="2.4" />
+  <path d="M393 49 L400 55 L393 61" fill="none" stroke="#2563eb" stroke-width="2.4" />
+  <circle cx="320" cy="85" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2" />
+  <text x="340" y="48" fill="#2563eb" font-size="14" text-anchor="middle">x &gt; 6（空心）</text>
+  <text x="220" y="136" fill="#6b7280" font-size="13" text-anchor="middle">含等号画实心点，不含等号画空心圈；大于向右、小于向左</text>
+</svg>

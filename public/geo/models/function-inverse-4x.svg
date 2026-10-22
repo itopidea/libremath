@@ -1,0 +1,18 @@
+<svg viewBox="0 0 300 300" width="300" height="300" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="反比例函数y等于4除以x的图象：两支曲线分别在第一、第三象限，靠近坐标轴但不相交">
+  <title>y＝4/x 的图象</title>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="30" y1="30" x2="270" y2="30" /><line x1="30" y1="70" x2="270" y2="70" /><line x1="30" y1="110" x2="270" y2="110" /><line x1="30" y1="190" x2="270" y2="190" /><line x1="30" y1="230" x2="270" y2="230" /><line x1="30" y1="270" x2="270" y2="270" />
+    <line x1="30" y1="30" x2="30" y2="270" /><line x1="70" y1="30" x2="70" y2="270" /><line x1="110" y1="30" x2="110" y2="270" /><line x1="190" y1="30" x2="190" y2="270" /><line x1="230" y1="30" x2="230" y2="270" /><line x1="270" y1="30" x2="270" y2="270" />
+  </g>
+  <g stroke="#374151" stroke-width="1.5" fill="none">
+    <line x1="20" y1="150" x2="285" y2="150" /><path d="M285 150 l-8 -4 v8 z" fill="#374151" />
+    <line x1="150" y1="288" x2="150" y2="15" /><path d="M150 15 l-4 8 h8 z" fill="#374151" />
+  </g>
+  <g fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round">
+    <polyline points="166,50 170,70 180,96.7 190,110 210,123.3 230,130 270,136.7" />
+    <polyline points="134,250 130,230 120,203.3 110,190 90,176.7 70,170 30,163.3" />
+  </g>
+  <g fill="#111827" font-size="14">
+    <text x="270" y="142">x</text><text x="158" y="24">y</text><text x="158" y="164">O</text>
+  </g>
+</svg>

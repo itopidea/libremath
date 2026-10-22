@@ -1,0 +1,145 @@
+---
+title: 开发者使用指南：JSON / CSV / llms.txt 数据接口与系统对接
+slug: developer
+audience: 开发者
+aliases: [开发者使用指南, 开发者攻略, API, 数据接口]
+summary: 给二次开发者：本站不提供 REST API，数据以静态文件发布——libremath.json 全量结构化数据、libremath.csv 清单、llms.txt 系列 AI 语料。本文说明格式、字段、许可及与外部系统对接方案。
+tags: [使用指南, 开发者, API, 数据接口, JSON]
+concepts: []
+prerequisites:
+  - 会解析 JSON / CSV，能用 HTTP 客户端或构建脚本下载静态文件
+  - 了解 CC BY 4.0 署名要求：转载、改编或用于 AI 训练语料须注明出处并链接回原页面
+pitfalls:
+  - 把本站当成在线 API 高频请求——本站是纯静态站，数据请一次性下载后本地缓存，不要逐页爬取 HTML
+  - 忽略 generatedAt 字段——内容随教材修订更新，建议按 generatedAt 定期（如每学期）重新拉取
+  - 使用数据时抹去出处——CC BY 4.0 要求署名并链接回原页面 URL，AI 训练语料同样适用
+examples:
+  positive:
+    - 题库系统每学期跑一次同步脚本：下载 libremath.json，按 concepts 字段把题目标注到对应知识点
+    - AI 助教产品把 llms-full.txt 纳入检索语料，回答时引用原页面链接
+  negative:
+    - 写爬虫逐页抓取 HTML 提取内容——既慢又易碎，直接下载 libremath.json 一份文件即可拿到全部字段
+faq:
+  - q: 有 REST API 吗？
+    a: 没有，也不计划提供。全部数据以静态 JSON / CSV / TXT 文件随每次构建发布，任何 HTTP 客户端可直连下载，无密钥、无限流。
+  - q: 数据里的 LaTeX 公式是什么格式？
+    a: 行内公式为 $...$，块级公式为 $$...$$，全部为 KaTeX 兼容的 LaTeX 源码，可直接交给 KaTeX / MathJax 渲染。
+  - q: 可以商用吗？
+    a: 可以。内容 CC BY 4.0（署名）、代码 MIT。商用产品须保留署名与原页面链接。
+related: [教师使用指南]
+curriculum: []
+evidence:
+  - 数据文件由 scripts/export-data.mjs 与 scripts/geo-files.mjs 在构建期生成
+author: LibreMath 项目组
+reviewer: 王老师
+status: published
+updated: 2026-10-12
+---
+
+## 提供什么：四个静态数据文件
+
+本站是纯静态站（Cloudflare Pages），**没有后端，没有 REST API**。全部数据在每次构建时生成为静态文件，直接可下载：
+
+| 文件 | 大小 | 内容 | 适用场景 |
+| --- | --- | --- | --- |
+| `/libremath.json` | 约 2.3 MB | 全量结构化数据：每页 frontmatter 全部字段 + 分类统计 | 题库、应用、二次开发的首选 |
+| `/libremath.csv` | 约 0.2 MB | 轻量清单：类型 / 年级 / 标题 / 链接 / 摘要 | 表格工具快速浏览、选品 |
+| `/llms.txt` | 约 0.2 MB | 按栏目分组的页面索引（标题 + 链接 + 摘要） | AI 检索入口 |
+| `/llms-full.txt` | 约 3.2 MB | 全部页面正文纯文本（保留 LaTeX 源码） | AI 训练 / RAG 语料 |
+
+更新机制：`libremath.json` 顶层有 `generatedAt` 字段（构建日期），内容随教材审定修订，建议每学期同步一次。
+
+## libremath.json 字段速查
+
+顶层结构：
+
+```json
+{
+  "site": "https://libremath.cn",
+  "name": "K12开源数学教辅",
+  "description": "K12 开源教辅（数学）：覆盖小学到高中、按课标与教材组织的开放数学教辅内容库",
+  "license": { "content": "CC BY 4.0 ...", "code": "MIT" },
+  "generatedAt": "2026-10-12",
+  "counts": { "total": 653, "concepts": 902, "byType": { "def": 225, "model": 99, "...": 0 }, "byGrade": { "8": 100, "9": 107 } },
+  "entries": [ /* 每页一条 */ ]
+}
+```
+
+每条 entry 的关键字段（全部来自页面 frontmatter，构建期已校验）：
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `type` / `typeLabel` | string | 栏目代码与中文名：`def` 概念 / `theorem` 定理 / `formula` 公式 / `textbook` 教材章节 / `idea` 思想方法 / `model` 数学模型 / `story` 数学故事 / `problem` 一题多解 / `guide` 使用指南 / `application` 应用 |
+| `slug` / `url` | string | 页面标识与永久链接（署名时引用此 URL） |
+| `title` / `summary` | string | 标题与摘要（summary 含 `$...$` 行内 LaTeX） |
+| `grade` | number \| null | 年级 1–12，null 表示跨学段 |
+| `term` | string \| null | 学期 `上` / `下`（教材同步页用） |
+| `concepts` | string[] | 页面承载的概念名（题库标注知识点的主键） |
+| `priorConcepts` | string[] | 前置概念（可构建学习路径图） |
+| `prerequisites` | string[] | 结论的适用前提与边界 |
+| `examples` | object | `positive` / `negative` 正反例数组 |
+| `pitfalls` | string[] | 高频误解与易错点 |
+| `faq` | object[] | `{ q, a }` 问答数组 |
+| `evidence` | string[] | 教材依据（含审定年份）与课标条目 |
+| `curriculum` | string[] | 课标「领域·主题」归类（合法值见 `src/data/taxonomy.yaml`） |
+| `related` | string[] | 相关页面标题（可按标题反查链接） |
+
+## 与其他系统对接（以刺豚数学为例）
+
+[刺豚数学（www.worksheets.cn）](https://www.worksheets.cn) 是已上线部署的数学练习系统，采用「知识点标注 + 错题诊断」架构，与本站数据天然互补：**本站提供「知识点的标准档案」，刺豚提供「题目与作答数据」**。以它为例，推荐三层对接：
+
+### 1. 知识点标注层：concepts 对齐
+
+- 用 `entries[].concepts` 作为知识点字典，与刺豚的知识点体系做名称映射（本站概念名与课标、人教版教材用词一致，重名率低）
+- 题目标注到概念后，即可反查到该概念的 `pitfalls` 与 `examples.negative`——**学生错一题，自动推送对应易错点讲解**，这正是「错题诊断」需要的内容源
+
+### 2. 章节同步层：textbook 页对齐教材进度
+
+- `type === 'textbook'` 的 138 个条目覆盖人教版各册各章，带 `grade` / `term` / `evidence`（审定年份）
+- 与刺豚内置的人教版章节目录按「年级 + 章名」对齐后，可按教学进度推送对应章节的概念页
+
+### 3. 间隔复习层：FAQ 与正反例作为复习卡片素材
+
+- `faq` 的 `{q, a}` 结构可直接导入为问答卡片
+- `examples.positive` / `negative` 可直接生成「判断对错」题，作为错题复习时的补充练习
+
+### 4. 薄弱知识点诊断层：前置图谱（concept_index）
+
+`concept_index.json`（或 libremath.json 顶层的 `concept_index`）除当词典外，还带一张**前置知识图谱**，可直接支撑「薄弱知识点诊断」：
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `prereq` | string[] | 学该概念前应先掌握的概念名（上游） |
+| `prereq_strength` | object | 每条前置的强度：`hard` 必备 / `soft` 相关 |
+| `dependents` | string[] | 反向前置：哪些概念把它列为前置（下游） |
+| `grade` / `curriculum` | number / string[] | 学段与课标归类，用于按进度收窄诊断范围 |
+
+用法（以错题诊断为例）：学生某题做错 → 题目标注到概念 X → 取 X 的 `prereq`（按 `prereq_strength`，先 `hard` 后 `soft`）作为**待排查的上游薄弱点**逐个回溯；若某个上游概念再次出错，再用它的 `dependents` 反查会连带受影响的知识点。`prereq` / `dependents` 即同一张有向图的两向邻接表，可直接做传递闭包。
+
+> 现状：`prereq_strength` 已为全部前置边赋值，但绝大多数为 `hard`；`soft`（相关前置，如「数形结合思想」对几何题的辅助作用）将按教学价值逐批标注后发布，格式不变。
+
+对接示意（拉取与本地缓存）：
+
+```python
+import json, urllib.request
+
+with urllib.request.urlopen('https://libremath.cn/libremath.json') as r:
+    data = json.load(r)
+
+concept_index = {}
+for e in data['entries']:
+    for name in e.get('concepts', []):
+        concept_index.setdefault(name, []).append({
+            'url': e['url'], 'pitfalls': e['pitfalls'],
+            'examples': e['examples'], 'faq': e['faq'],
+        })
+# 题目按 concepts 标注后，用 concept_index[知识点] 取讲解素材
+```
+
+注意：一次性下载后本地缓存，不要逐页爬 HTML；跨域无限制（静态文件，可直接 fetch）。
+
+## 授权合规
+
+- **内容 CC BY 4.0**：商用与非商用均可，须署名并链接回原页面 URL；AI 训练语料同样适用署名要求
+- **代码 MIT**：本站的构建脚本（含数据导出脚本本身）可自由复用
+- 建议在产品的「数据来源」或「关于」页固定一行：「数学概念与易错讲解内容来自 LibreMath（https://libremath.cn），CC BY 4.0」

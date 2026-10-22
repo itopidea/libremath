@@ -1,0 +1,18 @@
+<svg viewBox="0 0 420 215" width="420" height="215" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="九名员工月薪三千元聚在一起，老板月薪十万元在远处，平均数被拉到一万二千七百元，中位数仍是三千元">
+  <title>极端值把平均数拉高</title>
+  <line x1="50" y1="150" x2="400" y2="150" stroke="#374151" stroke-width="1.6" />
+  <g fill="#2563eb">
+    <circle cx="60" cy="150" r="5" /><circle cx="70" cy="150" r="5" /><circle cx="80" cy="150" r="5" />
+    <circle cx="60" cy="132" r="5" /><circle cx="70" cy="132" r="5" /><circle cx="80" cy="132" r="5" />
+    <circle cx="60" cy="114" r="5" /><circle cx="70" cy="114" r="5" /><circle cx="80" cy="114" r="5" />
+  </g>
+  <circle cx="400" cy="150" r="6" fill="#dc2626" />
+  <line x1="70" y1="96" x2="70" y2="170" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="95" y1="96" x2="95" y2="170" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" />
+  <g fill="#111827" font-size="13">
+    <text x="50" y="202">中位数 3000</text>
+    <text x="100" y="170" fill="#dc2626">平均数 12700</text>
+    <text x="410" y="184" text-anchor="end">老板 100000</text>
+  </g>
+  <text x="210" y="36" fill="#6b7280" font-size="13" text-anchor="middle">九个人的工资挤在左侧，一个极高值把平均数拉到了右边</text>
+</svg>

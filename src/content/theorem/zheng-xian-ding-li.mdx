@@ -1,0 +1,87 @@
+---
+title: 正弦定理
+slug: zheng-xian-ding-li
+aliases: [正弦定理公式, 三角形边角关系]
+summary: '正弦定理：$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R$，建立三角形三边与对角正弦、外接圆半径的关系；用于知两角一边、两边一对角解三角形。'
+tags: [高中, 高一, 解三角形, 正弦定理, 外接圆]
+grade: 10
+term: 下
+concepts: [正弦定理, 锐角三角函数, 三角形面积与等积变换]
+prerequisites:
+  - '在任意三角形（含钝角三角形）中成立；钝角的正弦取其补角的正弦，仍为正'
+  - '$R$ 表示三角形外接圆半径，$2R$ 是比值不是直径以外的量'
+  - '「两边及其中一边对角」可能有两解、一解或无解，需用大边对大角检验'
+pitfalls:
+  - 求出 $\sin B$ 后只写锐角解，漏掉钝角解；要用 $b$ 与 $a$ 的大小关系决定取舍
+  - 把比值写成等于 $R$（正确为 $2R$）
+  - 已知两边及夹角时误用正弦定理硬算，应先用余弦定理求第三边
+  - 钝角三角形中把钝角的正弦按负值计算
+examples:
+  positive:
+    - '在 $\triangle ABC$ 中，$A=30°$，$B=45°$，$a=2$，则 $b=\frac{2\sin45°}{\sin30°}=2\sqrt2$'
+    - '外接圆半径 $R=3$，$A=60°$，则对边 $a=2R\sin A=3\sqrt3$'
+  negative:
+    - '已知 $a=3$，$b=5$，$A=30°$，由 $\sin B=\frac56$ 只得 $B\approx56.4°$ 漏掉 $B\approx123.6°$，要按大边对大角保留钝角解'
+faq:
+  - q: 正弦定理适合解决哪两类问题？
+    a: '一是已知两角与任一边，三角形被唯一确定；二是已知两边与其中一边的对角，此时可能零解、一解或两解。'
+  - q: 为什么比值恰好是 $2R$？
+    a: '作外接圆直径构造直角三角形：直径所对圆周角为直角，$a=2R\sin A$ 是该直角三角形的边角关系，三边同理。'
+  - q: SSA 什么时候有两解？
+    a: '已知 $a,b,A$（$A$ 为锐角）且 $b\sin A<a<b$ 时有两解；$a=b\sin A$ 时一解（直角）；$a>b$ 时一解；$a<b\sin A$ 时无解。'
+related: [余弦定理, 锐角三角函数, 三角形面积与等积变换, 勾股定理]
+curriculum: [图形与几何·几何与代数]
+evidence:
+  - 人教 A 版（2019 审定）必修第二册 第六章《平面向量及其应用》§6.4 平面向量的应用（解三角形）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-11
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+在任意 $\triangle ABC$ 中，设角 $A,B,C$ 的对边分别为 $a,b,c$，外接圆半径为 $R$，则
+
+$$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R$$
+
+由此得到常用推论：
+
+$$a=2R\sin A,\qquad b=2R\sin B,\qquad c=2R\sin C$$
+
+以及面积公式 $S=\dfrac{abc}{4R}=\dfrac12 ab\sin C$。
+
+## 推导
+
+设 $O$ 为外接圆圆心。作直径 $BD$，连接 $CD$，则 $\angle BCD=90°$（直径所对圆周角为直角），且 $\angle BDC$ 与 $\angle BAC=A$ 同对弧 $BC$，故 $\angle BDC=A$（$A$ 为钝角时用其补角，正弦值相同）。
+
+<GeoFigure slug="zheng-xian-ding-li" caption="作直径 BD、连 CD：∠BCD=90°，∠BDC=A（同对弧 BC），在 Rt△BCD 中 sinA=a/2R，即 a=2R·sinA" />
+
+在直角三角形 $BCD$ 中，斜边 $BD=2R$，对边 $BC=a$，由锐角三角函数：
+
+$$\sin\angle BDC=\frac{BC}{BD}\;\Longrightarrow\;\sin A=\frac{a}{2R}\;\Longrightarrow\;a=2R\sin A$$
+
+同理 $b=2R\sin B$，$c=2R\sin C$，写成连比即正弦定理。$\blacksquare$
+
+## 典例精析
+
+**例 1**：在 $\triangle ABC$ 中，$A=60°$，$B=45°$，$a=6$，求 $b$。
+
+由正弦定理：
+
+$$b=\frac{a\sin B}{\sin A}=\frac{6\times\frac{\sqrt2}{2}}{\frac{\sqrt3}{2}}=2\sqrt6$$
+
+**例 2**：在 $\triangle ABC$ 中，$a=\sqrt3$，$b=\sqrt2$，$B=45°$，求 $A$。
+
+由 $\sin A=\dfrac{a\sin B}{b}=\dfrac{\sqrt3\cdot\frac{\sqrt2}{2}}{\sqrt2}=\dfrac{\sqrt3}{2}$，得 $A=60°$ 或 $120°$。检验：$a>b$ 应有 $A>B=45°$，两解都满足；再由三角形内角和分别得 $C=75°$ 或 $15°$，本题有两解。
+
+## 对比
+
+| 已知条件 | 首选工具 | 解的个数 |
+| --- | --- | --- |
+| 两角＋一边（ASA/AAS） | 正弦定理 | 唯一解 |
+| 两边＋夹角（SAS） | 余弦定理 | 唯一解 |
+| 三边（SSS） | 余弦定理 | 唯一解 |
+| 两边＋一边对角（SSA） | 正弦定理＋检验 | 零解、一解或两解 |

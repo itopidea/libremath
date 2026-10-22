@@ -1,0 +1,85 @@
+---
+title: '垂径定理模型：直径垂直弦则平分弦'
+slug: chui-jing-ding-li-moxing
+aliases: ["垂径定理模型", "直径垂直弦"]
+summary: '垂径定理模型给出：直径垂直于弦，则直径平分这条弦；逆定理也成立。是圆中求弦长、圆心距、半径的核心工具。'
+tags: [数学模型, 几何模型, 圆, 垂径定理, 弦]
+grade: 9
+term: 上
+concepts: [垂径定理]
+prerequisites:
+  - '直径必须垂直于弦，「垂直」是核心条件'
+  - '逆定理：平分弦（非直径）的直径垂直于弦'
+priorConcepts: [垂径定理, 圆, 勾股定理]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '平分弦当直径：逆定理中平分的弦不能是直径，否则任意直径都平分'
+  - '垂直条件漏用：只有垂直才有平分，斜交的直径不平分弦'
+  - '圆心距与弦长公式混：弦长 $=2\sqrt{r^2-d^2}$，$d$ 为圆心到弦的距离'
+examples:
+  positive:
+    - '直径 $CD\perp$ 弦 $AB$ 于 $E$，则 $AE=EB$，且 $\overset{\frown}{AC}=\overset{\frown}{BC}$、$\overset{\frown}{AD}=\overset{\frown}{BD}$（平分弦所对的两条弧）'
+  negative:
+    - '直径与弦斜交时，直径不平分弦'
+faq:
+  - q: '垂径定理的核心是什么？'
+    a: '直径垂直于弦，则直径平分这条弦（以及弦所对的两条弧）。即「垂直 → 平分」，逆定理「平分 → 垂直」也成立。'
+  - q: '垂径定理怎么证明？'
+    a: '连接圆心 $O$ 与弦两端 $A$、$B$，$OA=OB$（半径），$OE\perp AB$，由等腰三角形三线合一得 $AE=EB$。'
+  - q: '垂径定理有什么用？'
+    a: '求弦长、圆心距、半径，构造直角三角形用勾股定理，证线段相等或弧相等。'
+related: [垂径定理, 圆, 勾股定理, 弦切角模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十九章《圆》（2026 秋起使用；垂径定理）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '圆 $O$，直径 $CD\perp$ 弦 $AB$ 于 $E$，$OA$、$OB$ 为半径（虚线）。'
+standard_form: '直径垂直于弦，则直径平分这条弦。'
+solve_strategy:
+  - '认垂直：确认直径与弦垂直'
+  - '用定理：直径平分弦，$AE=EB$'
+  - '连半径：构造直角三角形 $OEA$'
+  - '用勾股：$OA^2=OE^2+AE^2$，求弦长或圆心距'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，圆 $O$ 中，直径 $CD\perp$ 弦 $AB$ 于 $E$，$OA$、$OB$ 为半径（虚线）。
+
+<GeoFigure slug="chui-jing-ding-li" caption="直径 CD 垂直弦 AB 于 E，则 AE = EB" />
+
+## 核心结论与推导
+
+**结论（垂径定理）**：$AE=EB$，且 $\overset{\frown}{AC}=\overset{\frown}{BC}$，$\overset{\frown}{AD}=\overset{\frown}{BD}$。
+
+**推导**：连接 $OA$、$OB$，则 $OA=OB$（半径）。$OE\perp AB$，由等腰三角形三线合一，$OE$ 是底边 $AB$ 上的高，也是中线，故 $AE=EB$。$\blacksquare$
+
+**逆定理**：平分弦（非直径）的直径垂直于这条弦。
+
+## 典例精析
+
+**例**：圆 $O$ 半径为 $5$，弦 $AB=8$，求圆心 $O$ 到弦 $AB$ 的距离。
+
+**解**：作 $OE\perp AB$ 于 $E$，由垂径定理 $AE=\frac{AB}{2}=4$。在 $\text{Rt}\triangle OEA$ 中，
+
+$$OE=\sqrt{OA^2-AE^2}=\sqrt{25-16}=3.$$
+
+## 常见变式
+
+1. **求弦长**：已知半径和圆心距，$AB=2\sqrt{r^2-d^2}$。
+2. **求半径**：已知弦长和圆心距，$r=\sqrt{d^2+(\frac{AB}{2})^2}$。
+3. **弧平分**：直径垂直弦，也平分弦所对的两条弧。
+
+## 对比与联系
+
+| 模型 | 条件 | 结论 |
+| --- | --- | --- |
+| 垂径定理 | 直径 $\perp$ 弦 | 平分弦与弧 |
+| 折弦定理 | 弧中点 + 垂线 | 垂足平分折弦 |
+| 圆周角定理 | 同弧 | 圆周角相等 |
+

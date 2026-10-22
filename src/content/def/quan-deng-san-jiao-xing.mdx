@@ -1,0 +1,112 @@
+---
+title: 全等三角形
+slug: quan-deng-san-jiao-xing
+aliases: [全等, 全等判定]
+summary: '能够完全重合的两个三角形叫全等三角形；常用 SSS、SAS、ASA、AAS、HL 五种方法判定。'
+tags: [初中, 八年级, 全等三角形, 几何判定]
+grade: 8
+term: 上
+concepts: [全等三角形]
+prerequisites:
+  - 三角形对应边、对应角的概念
+  - 能识别图形中的对应顶点、对应边、对应角
+pitfalls:
+  - 用 SSA（两边和其中一边的对角）判定，这种情况不能保证全等
+  - 对应顶点顺序写错，如把 $\triangle ABC \cong \triangle DEF$ 写成 $\triangle ABC \cong \triangle EFD$
+  - 直角三角形忘记用 HL 而强套 SSA 导致错误
+examples:
+  positive:
+    - '已知 $AB=DE, BC=EF, \angle B=\angle E$，可由 SAS 判定 $\triangle ABC \cong \triangle DEF$'
+    - '两直角三角形斜边和一直角边对应相等，可由 HL 判定全等'
+  negative:
+    - '两边和其中一边对角对应相等（SSA）不一定全等，可能一个锐角一个钝角'
+    - '三个角对应相等（AAA）不一定全等，仅保证相似'
+faq:
+  - q: 为什么 SSA 不能判定三角形全等？
+    a: 因为给定两边及一边对角时，可能构造出两个不同的三角形（一锐一钝），故不能保证唯一对应。
+  - q: HL 判定的前提是什么？
+    a: 必须是直角三角形，且斜边和一条直角边对应相等。
+  - q: 全等三角形对应边、对应角有什么关系？
+    a: 对应边相等、对应角相等，这是全等三角形的本质性质。
+related: [相似三角形, 勾股定理]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）八年级上册 第十四章《全等三角形》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-09-21
+---
+
+## 定义
+
+**全等三角形**：能够完全重合的两个三角形。记作 $\triangle ABC \cong \triangle DEF$，其中 $A \leftrightarrow D$、$B \leftrightarrow E$、$C \leftrightarrow F$ 是对应顶点。
+
+全等三角形的对应边相等、对应角相等。
+
+**对应元素怎么找**：书写时对应顶点的字母必须写在对应位置（$\triangle ABC \cong \triangle DEF$ 表示 $A\leftrightarrow D$、$B\leftrightarrow E$、$C\leftrightarrow F$）。所以 $\triangle ABC \cong \triangle EFD$ 与前式不是一回事——它表示 $A\leftrightarrow E$，是一组完全不同的对应关系。顺序写错，后面的对应边、对应角会全部错位。
+
+看图时有三条线索可帮助定位：对应角所对的边是对应边；两个对应角的夹边是对应边；最长边对最长边、最大角对最大角。
+
+## 三种常见的全等图形
+
+题目里的全等三角形常由一次变换得到，认出变换类型能快速定位对应关系：
+
+- **平移型**：两个三角形方向相同，对应边互相平行
+- **翻折型**（轴对称型）：两个三角形关于某直线对称，常有一条公共边，多见于角平分线、垂直平分线问题
+- **旋转型**：两个三角形绕某点旋转后重合，多见于有公共顶点的等边、等腰三角形
+
+认出模型之后，剩下的事就是按 SSS / SAS / ASA / AAS / HL 找齐三个条件。
+
+## 推导
+
+判定两个三角形全等的常用方法：
+
+| 判定方法 | 条件 | 字母简记 |
+| --- | --- | --- |
+| 三边对应相等 | $AB=DE, BC=EF, AC=DF$ | SSS |
+| 两边和夹角对应相等 | $AB=DE, \angle B=\angle E, BC=EF$ | SAS |
+| 两角和夹边对应相等 | $\angle B=\angle E, BC=EF, \angle C=\angle F$ | ASA |
+| 两角和其中一角对边对应相等 | $\angle B=\angle E, \angle C=\angle F, AC=DF$ | AAS |
+| 直角三角形斜边和一直角边对应相等 | Rt$\triangle$ 中斜边、直角边对应相等 | HL |
+
+## 典例精析
+
+已知 $\triangle ABC$ 和 $\triangle DEF$ 中，$AB=DE$，$\angle B=\angle E$，$BC=EF$。求证：$\triangle ABC \cong \triangle DEF$。
+
+证明：在 $\triangle ABC$ 和 $\triangle DEF$ 中，
+
+$$\begin{cases}AB=DE\\ \angle B=\angle E\\ BC=EF\end{cases}$$
+
+$\therefore \triangle ABC \cong \triangle DEF$（SAS）。
+
+## 对比
+
+| 方法 | 适用范围 | 注意 |
+| --- | --- | --- |
+| SSS、SAS、ASA、AAS | 任意三角形 | 不能用 SSA |
+| HL | 仅直角三角形 | 须先证为直角三角形 |
+| AAA | 仅相似 | 不能保证全等 |
+
+## 找条件的四条线索
+
+证明全等最常见的困难是「条件不够」。可以按这个顺序把条件凑齐：
+
+1. **已知条件**：题目直接给出的边相等、角相等，先标在图上
+2. **公共边 / 公共角**：两个三角形共用的边或角，是最容易被忽略的隐含条件
+3. **对顶角**：两直线相交得到的对顶角相等
+4. **平行线**：由平行得同位角相等、内错角相等
+
+多数证明题用上其中两三条，再加一个已知条件就够了。
+
+## 为什么 SSA 不行
+
+已知两边和其中一边的对角（SSA）时，三角形不唯一：以已知角的顶点为端点、以已知边长为半径画弧，与角的另一边可能交于两点，得到两个形状不同的三角形（一个锐角、一个钝角）。因此 SSA 不能作为判定依据。
+
+唯一的例外是直角三角形的 HL——此时已知角是直角，弧与射线只有一个交点，三角形唯一。这也解释了为什么 HL 只在直角三角形中成立。
+
+## 与其他知识的联系
+
+全等三角形是初中几何推理的第一块基石：平行四边形的性质、等腰三角形的性质、三角形中位线定理，证明过程几乎都要先证一对三角形全等。
+
+往上走，全等是相似的特例（相似比为 $1$）。到了相似三角形与三角函数，许多结论不再要求「完全重合」，但只要涉及线段相等、角相等的证明，第一反应仍然是找全等。

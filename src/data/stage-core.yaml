@@ -1,0 +1,114 @@
+# src/data/stage-core.yaml
+# 学段×年级核心节点白名单：GradeNetwork 关系图数据源
+# 每年级只圈主干（数与代数、图形与几何两条主线的枢纽页），避免全量清单淹没重点
+# 字段：
+#   name   页面标题或同义词（构建期经 resolve-links 解析为链接；解析失败的节点跳过）
+#   label  图上短标签（建议 ≤7 字）
+小学:
+  1:
+    - { name: 整数加法, label: 整数加法 }
+    - { name: 长方形的概念与特征, label: 认识长方形 }
+  2:
+    - { name: 除法的初步认识, label: 除法初步 }
+    - { name: 周期问题模型：余数决定位置, label: 周期问题 }
+  3:
+    - { name: 整数乘法, label: 整数乘法 }
+    - { name: 两位数乘两位数, label: 两位数乘法 }
+    - { name: 分数的初步认识, label: 分数初步 }
+    - { name: 长方形与正方形的周长公式, label: 周长公式 }
+    - { name: 长方形与正方形的面积公式, label: 面积公式 }
+    - { name: 归一归总模型：先求一份再求几份, label: 归一归总 }
+  4:
+    - { name: 四则运算, label: 四则运算 }
+    - { name: 加法运算定律：交换律与结合律, label: 加法运算律 }
+    - { name: 乘法运算定律：交换律、结合律与分配律, label: 乘法运算律 }
+    - { name: 三位数乘两位数：拆成两次乘再相加, label: 三位数乘法 }
+    - { name: 小数的意义和性质, label: 小数的意义 }
+    - { name: 三角形的三边关系与内角和, label: 三角形基础 }
+    - { name: 假设法模型：鸡兔同笼的假设代换, label: 假设法 }
+  5:
+    - { name: 小数乘小数的算理与计算方法, label: 小数乘法 }
+    - { name: 一个数除以小数的算理与计算方法, label: 小数除法 }
+    - { name: 分数的意义和性质, label: 分数的意义 }
+    - { name: 用字母表示数的意义与书写规则, label: 字母表示数 }
+    - { name: 方程的解和解方程, label: 解方程 }
+    - { name: 平行四边形的面积公式与推导, label: 平行四边形面积 }
+    - { name: 三角形的面积公式与推导, label: 三角形面积 }
+    - { name: 因数和倍数以及 2、3、5 的倍数特征, label: 因数与倍数 }
+    - { name: 植树问题模型：间隔数与棵数的关系, label: 植树问题 }
+  6:
+    - { name: 分数乘整数和分数乘分数, label: 分数乘法 }
+    - { name: 分数除法为什么要乘倒数, label: 分数除法 }
+    - { name: 比和比例, label: 比和比例 }
+    - { name: 正比例和反比例的判断, label: 正反比例 }
+    - { name: 百分数的意义和它与分数的区别, label: 百分数 }
+    - { name: 负数的认识和大小比较, label: 负数 }
+    - { name: 圆的周长与面积公式, label: 圆 }
+    - { name: 圆柱与圆锥的体积与表面积公式, label: 圆柱与圆锥 }
+    - { name: 工程问题模型：把工作总量看作单位 1, label: 工程问题 }
+初中:
+  7:
+    - { name: 有理数的概念与分类, label: 有理数 }
+    - { name: 相反数与绝对值, label: 相反数与绝对值 }
+    - { name: 整式的加减（合并同类项与去括号）, label: 整式加减 }
+    - { name: 一元一次方程, label: 一元一次方程 }
+    - { name: 相交线与垂线, label: 相交线 }
+    - { name: 平行线的判定与性质, label: 平行线 }
+    - { name: 实数与无理数, label: 实数 }
+    - { name: 平面直角坐标系, label: 直角坐标系 }
+    - { name: 二元一次方程组, label: 二元一次方程组 }
+    - { name: 一元一次不等式, label: 一元一次不等式 }
+    - { name: 相遇模型：相向而行的行程问题, label: 相遇模型 }
+  8:
+    - { name: 全等三角形的判定, label: 全等三角形判定 }
+    - { name: 等腰三角形的性质与判定, label: 等腰三角形 }
+    - { name: 整式的乘法, label: 整式乘法 }
+    - { name: 因式分解, label: 因式分解 }
+    - { name: 分式的运算, label: 分式运算 }
+    - { name: 勾股定理, label: 勾股定理 }
+    - { name: 平行四边形的性质与判定, label: 平行四边形 }
+    - { name: 一次函数, label: 一次函数 }
+    - { name: 方差（数据的波动程度）, label: 方差 }
+    - { name: 将军饮马模型：轴对称求最短路径, label: 将军饮马 }
+  9:
+    - { name: 一元二次方程, label: 一元二次方程 }
+    - { name: 二次函数, label: 二次函数 }
+    - { name: 旋转的性质, label: 旋转性质 }
+    - { name: 圆的概念与性质, label: 圆 }
+    - { name: 圆周角定理, label: 圆周角定理 }
+    - { name: 概率的概念与计算, label: 概率 }
+    - { name: 反比例函数, label: 反比例函数 }
+    - { name: 相似三角形的判定, label: 相似三角形判定 }
+    - { name: 锐角三角函数, label: 锐角三角函数 }
+    - { name: 解直角三角形, label: 解直角三角形 }
+    - { name: 二次函数最值模型：利润与面积的最大值, label: 函数最值模型 }
+高中:
+  10:
+    - { name: 集合的概念与运算, label: 集合 }
+    - { name: 充分条件、必要条件与充要条件, label: 充要条件 }
+    - { name: 一元二次不等式, label: 二次不等式 }
+    - { name: 函数的概念与性质, label: 函数概念性质 }
+    - { name: 指数函数, label: 指数函数 }
+    - { name: 对数函数, label: 对数函数 }
+    - { name: 三角函数, label: 三角函数 }
+    - { name: 平面向量, label: 平面向量 }
+    - { name: 余弦定理, label: 余弦定理 }
+    - { name: 立体几何初步, label: 立体几何 }
+  11:
+    - { name: 数列的概念与表示, label: 数列 }
+    - { name: 等差数列, label: 等差数列 }
+    - { name: 等比数列, label: 等比数列 }
+    - { name: 数列求和：等差、等比与裂项等常用方法, label: 数列求和 }
+    - { name: 导数（高中）, label: 导数 }
+    - { name: 直线与方程, label: 直线与方程 }
+    - { name: 圆的方程, label: 圆的方程 }
+    - { name: 圆锥曲线, label: 圆锥曲线 }
+    - { name: 空间向量与立体几何, label: 空间向量 }
+    - { name: 等差数列应用模型：均匀累加的求和, label: 等差应用模型 }
+  12:
+    - { name: 计数原理, label: 计数原理 }
+    - { name: 条件概率与二项分布, label: 条件概率 }
+    - { name: 离散型随机变量及其分布列, label: 分布列 }
+    - { name: 离散型随机变量的数学期望, label: 数学期望 }
+    - { name: 正态分布, label: 正态分布 }
+    - { name: 回归分析与独立性检验, label: 回归与检验 }

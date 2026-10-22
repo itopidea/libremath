@@ -1,0 +1,92 @@
+---
+title: '双中点模型：中位线的判定与用法'
+slug: shuang-zhong-dian
+aliases: [中位线模型, 双中点连线]
+summary: '双中点模型指三角形两边中点的连线即中位线：它平行于第三边且等于第三边的一半，既能正用求长度，也能逆用造平行，是中点条件转化的第一选择。'
+tags: [数学模型, 几何模型, 中点, 中位线]
+grade: 8
+term: 下
+concepts: [三角形中位线定理, 线段的中点, 平行线的判定与性质]
+prerequisites:
+  - '两个点必须分别是两边的中点（$AD=DB$ 且 $AE=EC$），只有一个中点时连线不是中位线'
+  - '第三边是「没踩中点的那条边」$BC$，认错位次结论全错'
+priorConcepts: [线段的中点, 平行线的判定与性质]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '半边写错：是 $DE=\frac{1}{2}BC$（中位线对第三边取半），不是 $DE=\frac{1}{2}AB$ 或 $\frac{1}{2}AC$'
+  - '逆定理条件缺一：逆用（过一边中点作平行线交另一边于中点）必须同时有「中点」与「平行」两个条件'
+  - '中点条件闲置：题目给单中点时，主动取另一中点补中位线是核心意识，别让中点条件躺着不用'
+examples:
+  positive:
+    - '$\triangle ABC$ 中 $D$、$E$ 分别为 $AB$、$AC$ 中点，$BC=10$，则 $DE \parallel BC$ 且 $DE=5$'
+  negative:
+    - '由 $D$ 是 $AB$ 中点、$DE \parallel BC$ 就写 $DE=\frac{1}{2}BC$：还需 $E$ 是 $AC$ 中点（可由逆定理推出），跳步会被扣分'
+faq:
+  - q: '为什么两个中点一连就有平行加减半？'
+    a: '倍长 $DE$ 至 $F$ 使 $DE=EF$，证 $\triangle ADE \cong \triangle CFE$ 得 $AD \parallel CF$ 且相等，于是 $DB \parallel CF$ 且相等，四边形 $DBCF$ 是平行四边形，故 $DE \parallel BC$ 且 $BC=DF=2DE$。'
+  - q: '什么时候要主动造中位线？'
+    a: '见到孤立的单中点条件（尤其配中点连线、中线最值、平行证明）时，取另一边中点连中位线，把中点条件放大成平行加减半的结构条件。'
+  - q: '和中点四大模型什么关系？'
+    a: '双中点即中位线是「中点四大模型」之一（其余为倍长中线、中点加平行出全等、直角斜边中线），处理中点条件时四把工具按图形特征选用。'
+related: [三角形中位线定理, 线段的中点, 平行线的判定与性质, 中点四大模型, 平行四边形的性质与判定]
+evidence:
+  - '人教版（2024 审定）八年级下册 第二十一章《四边形》（三角形中位线定理）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '图中 $\triangle ABC$ 的 $D$、$E$ 分别是 $AB$、$AC$ 的中点，连线 $DE$ 横贯三角形中部，与底边 $BC$ 平行，$DE=\frac{1}{2}BC$。'
+standard_form: '$AD=DB$，$AE=EC \Rightarrow DE \parallel BC$ 且 $DE=\frac{1}{2}BC$；逆之，过 $AB$ 中点 $D$ 作 $DE \parallel BC$ 交 $AC$ 于 $E$，则 $E$ 为 $AC$ 中点。'
+solve_strategy:
+  - '认双中点：确认两点各为两边中点，锁定中位线'
+  - '正用取结论：$DE \parallel BC$（导角用）且 $DE=\frac{1}{2}BC$（算长用）'
+  - '逆用造中点：一边中点加平行线，推出另一边中点'
+  - '单中点升级：只有一个中点时主动再取一中点，补中位线结构'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+$\triangle ABC$ 中，$D$ 是 $AB$ 的中点，$E$ 是 $AC$ 的中点，连接 $DE$。这条「双中点连线」就是三角形的中位线，它与第三边 $BC$ 平行且恰好是其一半。
+
+<GeoFigure slug="shuang-zhong-dian" caption="D、E 分别为 AB、AC 中点，DE∥BC 且 DE=½BC" />
+
+## 核心结论与推导
+
+**结论**（中位线定理）：$DE \parallel BC$ 且 $DE=\frac{1}{2}BC$。
+
+**证明**：延长 $DE$ 至 $F$ 使 $EF=DE$，连 $CF$。由 $AE=EC$、$\angle AED=\angle CEF$（对顶角）、$DE=EF$，得
+
+$$\triangle ADE \cong \triangle CFE \ (\text{SAS}) \Rightarrow AD=CF,\ \angle A=\angle ECF \Rightarrow AB \parallel CF.$$
+
+又 $AD=DB$，故 $DB=CF$ 且 $DB \parallel CF$，四边形 $DBCF$ 是平行四边形，于是 $DF \parallel BC$ 且 $DF=BC$，即
+
+$$DE \parallel BC,\quad DE=\frac{1}{2}DF=\frac{1}{2}BC.$$
+
+$\blacksquare$
+
+## 典例精析
+
+**例**：$\triangle ABC$ 的周长为 $26$，$D$、$E$ 分别为 $AB$、$AC$ 中点，$BC=10$。求 $\triangle ADE$ 的周长。
+
+**解**：由中位线，$DE=\frac{1}{2}BC=5$；又 $AD=\frac{1}{2}AB$、$AE=\frac{1}{2}AC$，故
+
+$$C_{\triangle ADE}=\frac{1}{2}(AB+AC)+DE=\frac{1}{2}(26-10)+5=8+5=13.$$
+
+**点评**：小三角形周长恰好是大三角形的一半（相似比 $\frac{1}{2}$ 的直接体现），这正是中位线的「相似减半」视角。
+
+## 常见变式
+
+1. **四边形双中点**：四边形两对角线中点与一边中点连线，配合三角形中位线分段使用。
+2. **逆定理判中点**：中点加平行推出另一中点，是证明中点的标准武器。
+3. **中点四边形**：四边形四边中点连线成平行四边形，是双中点的连续两次应用。
+
+## 对比与联系
+
+| 模型 | 中点数量 | 核心动作 | 产出 |
+| --- | --- | --- | --- |
+| 双中点模型 | 两个 | 连中位线 | 平行加减半 |
+| 倍长中线（中点四大模型之一） | 一个 | 中线延长一倍 | 全等三角形 |
+| 斜边中线（梯子模型） | 斜边中点 | 连直角顶点 | 等于斜边一半 |

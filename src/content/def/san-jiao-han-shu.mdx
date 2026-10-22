@@ -1,0 +1,127 @@
+---
+title: 三角函数
+slug: san-jiao-han-shu
+aliases: [正弦函数, 余弦函数, 正切函数, 弧度制, 诱导公式]
+summary: '弧度制 $1\,\text{rad}=\dfrac{180^\circ}{\pi}$；任意角三角函数：$\sin\theta=y/r$、$\cos\theta=x/r$、$\tan\theta=y/x$；诱导公式"奇变偶不变，符号看象限"。'
+tags: [高中, 高一, 三角函数, 易错]
+grade: 10
+term: 上
+concepts: [三角函数, 函数的概念与性质]
+prerequisites:
+  - 已掌握直角三角形的锐角三角函数定义
+  - 已掌握弧长、扇形面积公式
+pitfalls:
+  - 弧度与角度混用（如 $\sin 30^\circ\ne\sin 30$，前者 $0.5$、后者 $\sin(30\,\text{rad})$）
+  - 任意角三角函数定义时忘记 $r=\sqrt{x^2+y^2}>0$ 始终成立
+  - 诱导公式符号判断错（必须看原角终边所在象限的函数符号）
+  - $\tan\theta$ 在 $x=0$（$\theta=\dfrac{\pi}{2}+k\pi$）处无定义，易忽略
+examples:
+  positive:
+    - '$\sin\dfrac{\pi}{6}=\dfrac{1}{2}$、$\cos\dfrac{\pi}{3}=\dfrac{1}{2}$、$\tan\dfrac{\pi}{4}=1$'
+    - '$\sin(180^\circ-\theta)=\sin\theta$（二象限角符号正）；$\cos(180^\circ-\theta)=-\cos\theta$'
+  negative:
+    - '写 $\tan\dfrac{\pi}{2}=0$ 是错的，$\tan\dfrac{\pi}{2}$ 无意义（终边在 $y$ 轴上）'
+    - '写 $\sin(180^\circ+\theta)=\sin\theta$ 是错的，应为 $-\sin\theta$（三象限）'
+faq:
+  - q: 弧度制与角度制如何换算？
+    a: '$1\,\text{rad}=\dfrac{180^\circ}{\pi}\approx 57.3^\circ$；$1^\circ=\dfrac{\pi}{180}\,\text{rad}$。特殊角：$30^\circ=\dfrac{\pi}{6}$、$45^\circ=\dfrac{\pi}{4}$、$60^\circ=\dfrac{\pi}{3}$、$90^\circ=\dfrac{\pi}{2}$。'
+  - q: 任意角的三角函数如何定义？
+    a: '在角 $\theta$ 终边上任取一点 $P(x,y)$（非原点），令 $r=\sqrt{x^2+y^2}$，则 $\sin\theta=\dfrac{y}{r}$、$\cos\theta=\dfrac{x}{r}$、$\tan\theta=\dfrac{y}{x}$（$x\ne 0$）。'
+  - q: 诱导公式口诀是什么？
+    a: '"奇变偶不变，符号看象限"。$\dfrac{k\pi}{2}\pm\theta$ 形式：$k$ 为奇数时函数名变（正余互换），$k$ 为偶数时不变；符号由 $\theta$ 视为锐角时原角所在象限的函数符号决定。'
+  - q: $\sin\theta$、$\cos\theta$、$\tan\theta$ 的定义域和值域分别是什么？
+    a: '$\sin\theta$、$\cos\theta$ 定义域 $\mathbb{R}$、值域 $[-1,1]$；$\tan\theta$ 定义域 $\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\mid k\in\mathbb{Z}\right\}$、值域 $\mathbb{R}$。'
+related: [函数的概念与性质, 指数函数]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第一册 第五章《三角函数》
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-18
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 定义
+
+**弧度制**：长度等于半径的圆弧所对的圆心角叫 1 弧度（记 $1\,\text{rad}$）。圆周角 $=2\pi\,\text{rad}=360^\circ$。换算：
+
+$$1\,\text{rad}=\frac{180^\circ}{\pi}\approx 57.3^\circ,\quad 1^\circ=\frac{\pi}{180}\,\text{rad}$$
+
+**任意角三角函数**：在角 $\theta$ 终边上任取一点 $P(x,y)$（$P$ 不与原点重合），令 $r=\sqrt{x^2+y^2}>0$，定义：
+
+- 正弦：$\sin\theta=\dfrac{y}{r}$
+- 余弦：$\cos\theta=\dfrac{x}{r}$
+- 正切：$\tan\theta=\dfrac{y}{x}$（$x\ne 0$，即 $\theta\ne\dfrac{\pi}{2}+k\pi$）
+
+<GeoFigure slug="dan-wei-yuan-er-xiang-xian" caption="单位圆上 P＝(cosθ, sinθ)：θ＝120° 在第二象限，横坐标 cos120°＜0、纵坐标 sin120°＞0" maxWidth={360} />
+
+## 推导
+
+**同角三角函数关系**：
+
+$$\sin^2\theta+\cos^2\theta=1$$
+
+$$\tan\theta=\frac{\sin\theta}{\cos\theta}\quad(\cos\theta\ne 0)$$
+
+**诱导公式**（口诀"奇变偶不变，符号看象限"）：
+
+| 公式 | 结果 |
+| --- | --- |
+| $\sin(\pi+\theta)$ | $-\sin\theta$ |
+| $\cos(\pi+\theta)$ | $-\cos\theta$ |
+| $\sin(\pi-\theta)$ | $\sin\theta$ |
+| $\cos(\pi-\theta)$ | $-\cos\theta$ |
+| $\sin\left(\dfrac{\pi}{2}-\theta\right)$ | $\cos\theta$ |
+| $\cos\left(\dfrac{\pi}{2}-\theta\right)$ | $\sin\theta$ |
+| $\sin\left(\dfrac{\pi}{2}+\theta\right)$ | $\cos\theta$ |
+| $\cos\left(\dfrac{\pi}{2}+\theta\right)$ | $-\sin\theta$ |
+
+**三角函数的图象与性质**：
+
+把单位圆上的有向线段按角度展开，就得到正弦、余弦曲线——圆周上转一圈，图象正好走一个周期。
+
+<GeoFigure slug="dan-wei-yuan-san-jiao-han-shu-xian" caption="单位圆中 θ≈50°：蓝线 cosθ≈0.64、红线 sinθ≈0.77、绿线 tanθ≈1.19，三条有向线段把三个函数值画成了长度" maxWidth={360} />
+
+| 函数 | 定义域 | 值域 | 周期 | 奇偶性 | 单调性 |
+| --- | --- | --- | --- | --- | --- |
+| $y=\sin x$ | $\mathbb{R}$ | $[-1,1]$ | $2\pi$ | 奇 | $\left[-\dfrac{\pi}{2}+2k\pi,\dfrac{\pi}{2}+2k\pi\right]$ 增 |
+| $y=\cos x$ | $\mathbb{R}$ | $[-1,1]$ | $2\pi$ | 偶 | $\left[2k\pi-\pi,2k\pi\right]$ 增 |
+| $y=\tan x$ | $\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}$ | $\mathbb{R}$ | $\pi$ | 奇 | $\left(-\dfrac{\pi}{2}+k\pi,\dfrac{\pi}{2}+k\pi\right)$ 增 |
+
+## 典例精析
+
+**例 1**：化简 $\sin\left(\dfrac{3\pi}{2}-\theta\right)$。
+
+$\dfrac{3\pi}{2}=\dfrac{3}{2}\cdot\pi$，相当于 $3\cdot\dfrac{\pi}{2}$，由"奇变偶不变"，$3$ 是奇数，函数名变（$\sin\to\cos$）；$\theta$ 视为锐角时 $\dfrac{3\pi}{2}-\theta$ 在第三象限，$\sin$ 在三象限负，故 $\sin\left(\dfrac{3\pi}{2}-\theta\right)=-\cos\theta$。
+
+**例 2**：求函数 $y=2\sin\left(2x-\dfrac{\pi}{3}\right)$ 的周期、最大值及取得最大值时 $x$ 的集合。
+
+周期 $T=\dfrac{2\pi}{2}=\pi$；最大值 $2$，当 $\sin\left(2x-\dfrac{\pi}{3}\right)=1$ 时取得，即 $2x-\dfrac{\pi}{3}=\dfrac{\pi}{2}+2k\pi$，$x=\dfrac{5\pi}{12}+k\pi$，$k\in\mathbb{Z}$。
+
+故最大值 $2$，取得时 $x\in\left\{\dfrac{5\pi}{12}+k\pi\mid k\in\mathbb{Z}\right\}$。
+
+**例 3**：已知 $\sin\theta=\dfrac{3}{5}$（$\theta$ 为第二象限角），求 $\cos\theta$、$\tan\theta$。
+
+由 $\sin^2\theta+\cos^2\theta=1$ 得 $\cos^2\theta=1-\dfrac{9}{25}=\dfrac{16}{25}$，$\theta$ 在二象限 $\cos\theta<0$，故 $\cos\theta=-\dfrac{4}{5}$。
+
+$\tan\theta=\dfrac{\sin\theta}{\cos\theta}=\dfrac{3/5}{-4/5}=-\dfrac{3}{4}$。
+
+## 对比
+
+| 函数 | 图象形态 | 周期 | 关键点 |
+| --- | --- | --- | --- |
+| $y=\sin x$ | 正弦波 | $2\pi$ | 过原点、$\left(\dfrac{\pi}{2},1\right)$ 取最大 |
+| $y=\cos x$ | 余弦波 | $2\pi$ | 过 $(0,1)$、$\pi$ 处取最小 |
+| $y=\tan x$ | 渐近线分段 | $\pi$ | 过原点、$\dfrac{\pi}{2}$ 处无定义 |
+
+## 给家长的讲法
+
+晚饭后拿一个圆盘和一根筷子，把筷子一端按在盘心当半径，另一端从 12 点慢慢转一圈。每转到整点，就让孩子说出筷子末端的高度和左右位置，再和正弦、余弦的值对一对。转完一圈，孩子会看到高度先升后降、左右位置先右后左，图象的形状就是这样长出来的。一句话可复述：正弦看高度、余弦看左右，圆上转一圈就是图象走一个周期。
+
+## 课堂提示
+
+- **本页难点**：把弧度、终边坐标、诱导公式与图象性质串成一条线，而不是分散记忆。
+- **一句提问**：角 $\theta$ 的终边在第三象限时，$\sin\theta$、$\cos\theta$、$\tan\theta$ 各是什么符号？
+- **板书/操作**：画一个单位圆，标出 $30^\circ$、$120^\circ$、$210^\circ$、$300^\circ$ 的终边与坐标，让学生逐点填符号。

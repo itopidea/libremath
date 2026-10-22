@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import KnowledgePage from '~/layouts/KnowledgePage.astro';
+import StoryBlock from '~/components/StoryBlock.astro';
+import { getAllEntries, COLLECTION_LABELS } from '~/utils/collections';
+import {
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('formula', ({ data }) =>
+    import.meta.env.PROD ? data.status === 'published' : true,
+  );
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const selfHref = `/formula/${entry.id}`;
+const relatedLinks = resolveLinks(d.related, pageIndex, conceptIndex, selfHref);
+---
+
+<KnowledgePage
+  type="formula"
+  crumbLabel={COLLECTION_LABELS.formula}
+  crumbHref="/formula/"
+  data={d}
+  headings={headings}
+  relatedLinks={relatedLinks}
+>
+  {d.story && <StoryBlock slot="story" story={d.story} />}
+  <Content />
+</KnowledgePage>

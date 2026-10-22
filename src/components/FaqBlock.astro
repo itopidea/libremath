@@ -1,0 +1,53 @@
+---
+/**
+ * 常见问题（frontmatter.faq 唯一来源）。
+ * <details> 原生折叠，无需 JS；FAQPage JSON-LD 在 T6 注入，文本与此处一致。
+ */
+import { renderMath } from '~/utils/math-text.mjs';
+interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="faq-block" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <div class="faq-list">
+        {items.map((item) => (
+          <details>
+            <summary set:html={renderMath(item.q)} />
+            <div class="faq-a" set:html={renderMath(item.a)} />
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .faq-block {
+    margin: 2rem 0;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  details {
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    background: var(--lm-surface);
+    padding: 0.55rem 1rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.25rem 0;
+  }
+  .faq-a {
+    margin-top: 0.4em;
+    color: var(--lm-text-secondary);
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+title: '阿基米德折弦定理模型：折弦中点与垂足'
+slug: zhe-xian-ding-li
+aliases: ["阿基米德折弦定理", "折弦定理"]
+summary: '阿基米德折弦定理给出：折弦所对弧（含折点的弧）的中点，向折弦中较长的一段弦作垂线，垂足把折弦总长平分（长段远端部分等于短弦加长段近端部分）；是圆中折线段和差的经典结论。'
+tags: [数学模型, 几何模型, 圆, 折弦定理, 阿基米德]
+grade: 9
+term: 上
+concepts: [圆周角, 全等三角形的判定]
+prerequisites:
+  - '$M$ 必须是含折点 $B$ 的弧 $AC$（弧 $ABC$）的中点，即沿该弧 $\overset{\frown}{AM}=\overset{\frown}{MC}$，不是另一段弧的中点'
+  - '垂足 $D$ 在较长弦（图中 $BC$）上，结论 $CD=AB+BD=\frac{AB+BC}{2}$：垂足把折弦总长平分'
+priorConcepts: [圆周角, 全等三角形的判定, 等腰三角形的性质与判定]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '弧中点认错：$M$ 是含折点 $B$ 的弧 $AC$（弧 $ABC$）的中点，不是不含 $B$ 的那段弧的中点'
+  - '折弦认错：折弦是 $A\to B\to C$，两段是弦 $AB$、$BC$；垂足落在较长段上，等号从长段远端量起'
+  - '垂足位置混淆：$D$ 是 $M$ 到较长弦（图中 $BC$）的垂足，不是 $BC$ 的中点'
+examples:
+  positive:
+    - '$M$ 为弧 $ABC$ 的中点，$MD\perp$ 较长弦 $BC$ 于 $D$，则 $CD=AB+BD=\frac{AB+BC}{2}$'
+  negative:
+    - '$M$ 不是弧中点时，垂足不平分折弦'
+faq:
+  - q: '折弦定理的核心是什么？'
+    a: '弧中点向折弦中较长的一段弦作垂线，垂足把折弦总长平分：如图 $CD=AB+BD=\frac12(AB+BC)$，实现弧相等向线段和差的转化。'
+  - q: '折弦定理怎么证明？'
+    a: '连接 $MA$、$MC$，由 $M$ 为弧 $ABC$ 中点得 $MA=MC$；在较长弦 $BC$ 上截取 $CE=AB$，由 $\angle MAB=\angle MCE$（同对弧 $MB$ 的圆周角）用 SAS 证 $\triangle MAB\cong\triangle MCE$，得 $MB=ME$；等腰 $\triangle MBE$ 中 $MD\perp BE$，故 $D$ 为 $BE$ 中点，$BD=DE$，于是 $CD=CE+ED=AB+BD$。'
+  - q: '折弦定理有什么用？'
+    a: '证线段和差、求折弦中一段的长、构造全等三角形。'
+related: [垂径定理, 圆周角, 全等三角形的判定, 四点共圆模型]
+evidence:
+  - '人教版（2024 审定）九年级上册 第二十九章《圆》（2026 秋起使用；圆周角综合应用，折弦定理为教材拓展模型）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '圆上顺次四点 $A$、$B$、$M$、$C$，$M$ 为弧 $ABC$（含 $B$ 的弧 $AC$）中点；$MD\perp$ 较长弦 $BC$ 于 $D$，$MC$ 为虚线。'
+standard_form: '$M$ 为含折点 $B$ 的弧 $AC$（弧 $ABC$）中点，$MD\perp$ 较长弦 $BC$ 于 $D$，则 $CD=AB+BD=\frac{AB+BC}{2}$，垂足把折弦总长平分。'
+solve_strategy:
+  - '认准弧：$M$ 是含折点 $B$ 的弧 $AC$（弧 $ABC$）的中点，不是另一段弧的中点'
+  - '落垂足：$MD\perp$ 较长弦（图中 $BC$）于 $D$'
+  - '写和差：$CD=AB+BD=\frac{AB+BC}{2}$，等价于 $BD=\frac{BC-AB}{2}$'
+  - '求线段：用折弦两段的和差关系求未知线段'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，圆上顺次四点 $A$、$B$、$M$、$C$，$AB$、$BC$ 组成一条折弦，$M$ 是含折点 $B$ 的弧 $AC$（弧 $ABC$）的中点；$MD\perp$ 较长的一段弦 $BC$ 于 $D$，$MC$ 为虚线辅助线。
+
+<GeoFigure slug="zhe-xian-ding-li" caption="M 为含折点 B 的弧 AC（弧 ABC）中点，MD 垂直较长弦 BC 于 D，则 CD = AB + BD" />
+
+## 核心结论与推导
+
+**结论（阿基米德折弦定理）**：$M$ 为弧 $ABC$ 的中点，$MD\perp BC$ 于 $D$，则
+
+$$
+CD=AB+BD=\frac{AB+BC}{2}.
+$$
+
+即垂足 $D$ 把折弦总长 $AB+BC$ 平分。
+
+**推导**：连接 $MA$、$MC$。由 $M$ 为弧 $ABC$ 中点，得 $\overset{\frown}{AM}=\overset{\frown}{MC}$，故 $MA=MC$（等弧对等弦）。
+
+在 $BC$ 上截取 $CE=AB$，连接 $ME$。由 $\angle MAB=\angle MCE$（同对弧 $MB$ 的圆周角，$E$ 在弦 $BC$ 上），且 $MA=MC$、$AB=CE$，得 $\triangle MAB\cong\triangle MCE$（SAS），故 $MB=ME$，即 $\triangle MBE$ 为等腰三角形。又 $MD\perp BE$，故 $D$ 为 $BE$ 的中点，$BD=DE$。于是
+
+$$
+CD=CE+ED=AB+BD.
+$$
+
+结合 $CD+BD=BC$，即得 $CD=\frac{AB+BC}{2}$。$\blacksquare$
+
+## 典例精析
+
+**例**：如图，$M$ 为弧 $ABC$ 的中点，$MD\perp$ 较长弦 $BC$ 于 $D$，折弦两段 $AB=6$、$BC=10$。求 $BD$ 与 $CD$。
+
+**解**：由折弦定理，
+
+$$
+CD=\frac{AB+BC}{2}=\frac{6+10}{2}=8,
+$$
+
+故 $BD=BC-CD=10-8=2$（也即 $BD=\frac{BC-AB}{2}=2$）。
+
+## 常见变式
+
+1. **和差转化型**：垂足落在较长段上，结论可改写为 $BD=\frac{BC-AB}{2}$，用于求较短的一段。
+2. **折弦求长**：已知折弦总长和一段，用垂足的平分关系求另一段。
+3. **逆定理**：若 $MD\perp BC$ 且 $CD=AB+BD$，可反推 $M$ 为弧 $ABC$ 的中点。
+
+## 对比与联系
+
+| 模型 | 条件 | 结论 |
+| --- | --- | --- |
+| 折弦定理 | 含折点的弧中点 + 垂直较长弦 | $CD=AB+BD$，垂足平分折弦总长 |
+| 垂径定理 | 直径垂直弦 | 直径平分弦 |
+| 圆周角定理 | 同弧 | 圆周角相等 |
+

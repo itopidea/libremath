@@ -1,0 +1,93 @@
+---
+title: '沙漏模型：梯形里的平行截割相似'
+slug: sha-lou-moxing
+aliases: [沙漏模型, 梯形沙漏, X形平行截割]
+summary: '沙漏模型研究三角形顶点被平行于底边的直线截割后，截线与底边、两腰构成的大小两个相似三角形：对应边成比例、截线比等于顶距比，是小学奥数与初中相似三角形的衔接模型。'
+tags: [数学模型, 几何模型, 相似三角形, 沙漏模型, 比例]
+grade: 9
+term: 下
+concepts: [相似三角形, 三角形面积与等积变换]
+prerequisites:
+  - '截线 $AB$ 必须平行于底边 $DC$，两个三角形 $PAB$、$PDC$ 共顶角 $P$'
+  - '对应关系是 $P\to P$、$A\to D$、$B\to C$，写比例时对应边不能错位'
+priorConcepts: [相似三角形, 平行线的判定与性质, 比例]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '把沙漏当鸟头：沙漏是平行截割（相似），鸟头一般情形不平行；图形朝向也不同（沙漏大小三角顶对顶）'
+  - '面积比忘平方：相似三角形面积比是对应边比（相似比）的平方'
+  - '截线位置看反：$AB$ 越靠近顶点 $P$ 越短，比例以顶距为准'
+examples:
+  positive:
+    - '图中 $AB\parallel DC$，则 $\triangle PAB\backsim\triangle PDC$，$\frac{PA}{PD}=\frac{PB}{PC}=\frac{AB}{DC}$，面积比为该比的平方'
+  negative:
+    - '$AB$ 不平行于 $DC$ 时两三角形不相似，不能写对应边连比'
+faq:
+  - q: '沙漏和鸟头图看起来差不多，区别在哪？'
+    a: '鸟头是小三角形与大三角形同向套在同一顶角内（A 字朝向）；沙漏是小三角形顶在尖上、底边梯形在下，整图形似沙漏，实质是「平行截割」——只要 $AB\parallel DC$，两者都是相似，比例写法完全一致。'
+  - q: '梯形的两腰延长一定交于一点吗？'
+    a: '非平行的两腰延长必交于一点 $P$（平行四边形除外），交点与上下底构成沙漏；这正是用相似研究梯形的入口。'
+  - q: '求截线长度的关键是什么？'
+    a: '找顶距比：$AB:DC=PA:PD$；若给梯形高 $h$、顶到截线距离 $h_1$，则 $AB:DC=h_1:(h_1+h)$。'
+related: [相似三角形, 鸟头模型, A字模型, 8字模型, 平行线的判定与性质]
+evidence:
+  - '人教版（2024 审定）九年级下册 第三十一章《相似》（2027 春起使用）（相似三角形的判定）'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '大三角形 $PDC$ 中，$A$ 在腰 $PD$ 上、$B$ 在腰 $PC$ 上，$AB\parallel DC$；小三角形 $PAB$ 在上、梯形 $ABCD$ 在下，整体形似沙漏。'
+standard_form: '平行截割：$\triangle PAB\backsim\triangle PDC$，对应边比 $=$ 顶距比，面积比 $=$ 顶距比平方。'
+solve_strategy:
+  - '认平行：确认截线 $AB\parallel DC$'
+  - '定对应：$P\leftrightarrow P$，$A\leftrightarrow D$，$B\leftrightarrow C$'
+  - '写比例：$\frac{PA}{PD}=\frac{PB}{PC}=\frac{AB}{DC}=k$'
+  - '面积：面积比 $=k^2$；梯形面积 $=$ 大三角面积 $\times(1-k^2)$'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+如图，大三角形 $PDC$ 中，$A$ 在腰 $PD$ 上、$B$ 在腰 $PC$ 上，$AB\parallel DC$。小三角形 $PAB$ 与梯形 $ABCD$ 上下相接，整图上窄下宽，形似沙漏。
+
+<GeoFigure slug="sha-lou-moxing" caption="AB 平行 DC，三角形 PAB 相似于三角形 PDC，构成沙漏" />
+
+## 核心结论与推导
+
+**结论**：
+
+$$\triangle PAB\backsim\triangle PDC,\qquad \frac{PA}{PD}=\frac{PB}{PC}=\frac{AB}{DC},$$
+
+$$\frac{S_{\triangle PAB}}{S_{\triangle PDC}}=\left(\frac{AB}{DC}\right)^2.$$
+
+**推导**：因为 $AB\parallel DC$，由平行线截两腰得同位角相等：$\angle PAB=\angle PDC$，$\angle PBA=\angle PCD$，又共用顶角 $\angle P$，故由「两角分别相等」判定
+
+$$\triangle PAB\backsim\triangle PDC.$$
+
+对应边成比例，比例系数（相似比）为顶距之比；相似三角形面积比等于相似比的平方。$\blacksquare$
+
+## 典例精析
+
+**例**：如图，$AB\parallel DC$，$PA=4$，$AD=2$，$DC=9$。求 $AB$ 的长与大小三角形面积比。
+
+**解**：$PD=PA+AD=6$，相似比 $k=PA:PD=4:6=2:3$，故
+
+$$AB=DC\cdot k=9\times\frac{2}{3}=6,$$
+
+$$\frac{S_{\triangle PAB}}{S_{\triangle PDC}}=k^2=\left(\frac{2}{3}\right)^2=\frac{4}{9}.$$
+
+## 常见变式
+
+1. **梯形补沙漏**：梯形两腰延长交于 $P$，用相似求上下底与两腰被截的比例。
+2. **多层沙漏**：多条平行截线，各截线长与各自顶距成正比；截线等距排列时，各截线长依次成等差。
+3. **梯形面积拆分**：已知小三角与大三角面积比，梯形面积占比 $=1-k^2$。
+
+## 对比与联系
+
+| 模型 | 平行 | 朝向 | 比例形式 |
+| --- | --- | --- | --- |
+| 沙漏模型 | $AB\parallel DC$ | 小三角顶在上 | 顶距比 |
+| A 字模型 | 截线平行底 | 小三角套在内 | 顶距比 |
+| 鸟头模型 | 一般不平行 | 小三角套在内 | 夹边乘积比 |
+| 8 字模型 | 两线相交 | 对顶朝向 | 角关系为主 |

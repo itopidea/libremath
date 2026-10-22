@@ -1,0 +1,25 @@
+<svg viewBox="0 0 420 270" width="420" height="270" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="两点之间构造直角三角形，水平边是横坐标差，竖直边是纵坐标差，斜边是两点距离，中点是两端坐标的平均">
+  <title>两点距离与中点</title>
+  <line x1="40" y1="230" x2="390" y2="230" stroke="#374151" stroke-width="1.6" />
+  <line x1="70" y1="260" x2="70" y2="30" stroke="#374151" stroke-width="1.6" />
+  <line x1="120" y1="180" x2="320" y2="180" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <line x1="320" y1="180" x2="320" y2="70" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" />
+  <line x1="120" y1="180" x2="320" y2="70" stroke="#dc2626" stroke-width="2.4" />
+  <g fill="#2563eb">
+    <circle cx="120" cy="180" r="4.5" /><circle cx="320" cy="70" r="4.5" />
+  </g>
+  <g fill="#111827">
+    <circle cx="220" cy="125" r="4" />
+  </g>
+  <g fill="#111827" font-size="13">
+    <text x="98" y="196">A(x₁,y₁)</text>
+    <text x="328" y="66">B(x₂,y₂)</text>
+    <text x="226" y="120">M</text>
+  </g>
+  <g fill="#6b7280" font-size="13">
+    <text x="220" y="196" text-anchor="middle">|x₂−x₁|</text>
+    <text x="328" y="128">|y₂−y₁|</text>
+    <text x="196" y="112" text-anchor="end">d</text>
+  </g>
+  <text x="210" y="262" fill="#6b7280" font-size="13" text-anchor="middle">M 的坐标是两端坐标的平均，AB 的长是勾股定理算出的斜边</text>
+</svg>

@@ -1,0 +1,90 @@
+---
+title: 对数运算公式
+slug: dui-shu-yun-suan-gong-shi
+aliases: [对数的运算法则, 换底公式速查]
+summary: '对数定义 $a^x=N\iff x=\log_a N$，三条运算法则与换底公式 $\log_a N=\frac{\log_b N}{\log_b a}$ 的速查与推导。'
+tags: [高中, 高一, 对数, 运算]
+grade: 10
+term: 上
+concepts: [对数运算公式]
+prerequisites:
+  - 真数 $N>0$、底数 $a>0$ 且 $a\ne 1$
+  - 三条运算法则要求真数同时有意义（各真数均为正）
+pitfalls:
+  - '$\log_a(M+N)$ 一般不等于 $\log_a M+\log_a N$，对数没有「和的法则」'
+  - '$\log_a M^n$ 中 n 是任意实数（要求 $M>0$）；$\log_a M^2$ 对 $M\ne0$ 都有意义，但等于 $2\log_a|M|$，要写成 $2\log_a M$ 必须 $M>0$'
+  - 换底公式分母是 $\log_b a$（底数位置），与 $\log_b N$ 位置不能颠倒
+examples:
+  positive:
+    - '$\lg 25+\lg 4=\lg 100=2$'
+    - '$\log_2 5\times\log_5 8=\frac{\lg 5}{\lg 2}\times\frac{\lg 8}{\lg 5}=\frac{\lg 8}{\lg 2}=3$'
+  negative:
+    - '$\log_2(3+5)=\log_2 3+\log_2 5$——错误，左边 $=\log_2 8=3$，右边 $\approx 3.9$，不等'
+    - '$\log_a M^2=(\log_a M)^2$——移指数得 $2\log_a M$，与「先算对数再平方」不是一回事'
+faq:
+  - q: 换底公式选什么底最方便？
+    a: 一般换到常用对数（lg）或自然对数（ln），因为计算器直接提供；化简连乘式时换到同一个底，让中间因式约分。
+  - q: 为什么真数必须大于 0？
+    a: '$\log_a N=x$ 等价于 $a^x=N$，而 $a^x>0$ 恒成立，所以 N 不可能是零或负数。'
+  - q: $a^{\log_a N}=N$ 怎么来的、怎么用？
+    a: 设 $x=\log_a N$ 则 $a^x=N$，代回即得恒等式。用它把「指数上带对数」的式子化简，如 $2^{\log_2 5}=5$。
+related: [对数, 对数函数, 指数运算公式]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第一册 第四章《指数函数与对数函数》§4.3
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-12
+---
+
+## 定义
+
+**对数定义**（$a>0$，$a\ne 1$，$N>0$）：
+
+$$a^x=N \iff x=\log_a N \qquad a^{\log_a N}=N$$
+
+**三条运算法则**（$M,N>0$）：
+
+$$\log_a(MN)=\log_a M+\log_a N \qquad \log_a\frac{M}{N}=\log_a M-\log_a N \qquad \log_a M^n=n\log_a M$$
+
+**换底公式与推论**（$a,b>0$，$a,b\ne 1$）：
+
+$$\log_a N=\frac{\log_b N}{\log_b a} \qquad \log_a b\cdot\log_b a=1 \qquad \log_{a^m}b^n=\frac{n}{m}\log_a b$$
+
+常用对数 $\lg N=\log_{10}N$，自然对数 $\ln N=\log_e N$（$e\approx 2.718$）。
+
+## 推导
+
+**运算法则**（由指数律翻译）：设 $\log_a M=p$、$\log_a N=q$，则 $a^p=M$、$a^q=N$。于是 $MN=a^p\cdot a^q=a^{p+q}$，按定义取对数即 $\log_a(MN)=p+q$。除法与乘方情形同理（$M^n=(a^p)^n=a^{np}$）。$\blacksquare$
+
+**换底公式**：设 $\log_a N=x$，即 $a^x=N$。两边取以 b 为底的对数：
+
+$$\log_b a^x=\log_b N \implies x\log_b a=\log_b N \implies x=\frac{\log_b N}{\log_b a}$$
+
+推论 $\log_a b\cdot\log_b a=1$ 是换底到 b 后两个因子相乘约分的直接结果。$\blacksquare$
+
+## 典例精析
+
+**例 1**（求值）计算 $\log_2 3\times\log_3 4\times\log_4 8$。
+
+统一换底到 2：
+
+$$\log_2 3\times\frac{\log_2 4}{\log_2 3}\times\frac{\log_2 8}{\log_2 4}=\log_2 8=3$$
+
+**例 2**（化简）已知 $\lg 2=0.301$，求 $\lg 5$。
+
+$$\lg 5=\lg\frac{10}{2}=\lg 10-\lg 2=1-0.301=0.699$$
+
+## 对比
+
+| 对数法则 | 对应的指数法则 | 备注 |
+| --- | --- | --- |
+| $\log_a(MN)=\log_a M+\log_a N$ | $a^p\cdot a^q=a^{p+q}$ | 乘变加 |
+| $\log_a\frac{M}{N}=\log_a M-\log_a N$ | $a^p\div a^q=a^{p-q}$ | 除变减 |
+| $\log_a M^n=n\log_a M$ | $(a^p)^n=a^{np}$ | 幂指数提出来 |
+
+| 无对应法则的式子 | 说明 |
+| --- | --- |
+| $\log_a(M+N)$ | 不能拆，只能先算和再取对数 |
+| $\frac{\log_a M}{\log_a N}$ | 不等于 $\log_a(M-N)$ 或 $\log_a\frac{M}{N}$ |

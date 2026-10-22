@@ -1,0 +1,189 @@
+---
+/**
+ * 母题知识地图：题目居中，解法按学段分列，思想方法汇总为一簇。
+ * 纯 SVG 静态渲染，无 JS 依赖。
+ */
+import { renderMath } from '~/utils/math-text.mjs';
+
+interface Solution {
+  name: string;
+  stage: '小学' | '初中' | '高中' | '大学';
+  tools: string[];
+  idea: string[];
+  insight: string;
+}
+interface Props {
+  problemLatex: string;
+  solutions: Solution[];
+  mapLabel?: string;
+}
+const { problemLatex, solutions, mapLabel } = Astro.props;
+
+const STAGES = ['小学', '初中', '高中', '大学'] as const;
+const stageX: Record<string, number> = { 小学: 145, 初中: 380, 高中: 615, 大学: 850 };
+const anchorY = 130;
+const stepY = 88;
+const colW = 190;
+
+const ideas = [...new Set(solutions.flatMap((s) => s.idea))];
+const byStage = STAGES.map((st) => solutions.filter((s) => s.stage === st));
+// 思想方法簇的纵向位置随最长学段列动态下沉，避免多解法时与节点重叠
+const maxRows = Math.max(1, ...byStage.map((col) => col.length));
+const ideaY = Math.max(
+  470,
+  anchorY + 24 + (maxRows - 1) * stepY + 60 + 56,
+);
+const svgH = ideaY + Math.ceil(ideas.length / 4) * 46 + 16;
+
+const problemHtml = renderMath(mapLabel ?? problemLatex);
+const anchorIdx = new Map(
+  solutions.map((s, i) => [s.name, `sol-${i}`]),
+);
+---
+
+<div class="pmap-wrap no-print">
+  <svg
+    class="pmap"
+    viewBox={`0 0 980 ${svgH}`}
+    role="img"
+    aria-label="本题解法与思想方法知识地图"
+  >
+    {/* 中心题目节点 */}
+    <rect x="370" y="12" width="240" height="64" rx="10" class="node-problem" />
+    <foreignObject x="378" y="18" width="224" height="52">
+      <div class="pmap-fo pmap-problem-text" set:html={problemHtml} />
+    </foreignObject>
+
+    {/* 学段标签与连线 */}
+    {STAGES.map((st) => (
+      <>
+        <line x1="490" y1="76" x2={stageX[st]} y2={anchorY - 8} class="edge" />
+        <text x={stageX[st]} y={anchorY - 16} text-anchor="middle" class="stage-label">
+          {st}
+        </text>
+      </>
+    ))}
+
+    {/* 解法节点 */}
+    {STAGES.map((st) =>
+      byStage[STAGES.indexOf(st)].map((s, j) => {
+        const cy = anchorY + j * stepY + 24;
+        const x = stageX[st] - colW / 2;
+        return (
+          <g>
+            <line x1={stageX[st]} y1={anchorY - 8} x2={stageX[st]} y2={cy} class="edge-soft" />
+            <a href={`#${anchorIdx.get(s.name)}`}>
+              <rect x={x} y={cy} width={colW} height="60" rx="8" class="node-sol" />
+              <text x={stageX[st]} y={cy + 26} text-anchor="middle" class="sol-name">
+                {s.name.length > 8 ? s.name.slice(0, 8) + '…' : s.name}
+              </text>
+              <text x={stageX[st]} y={cy + 47} text-anchor="middle" class="sol-tools">
+                {(() => {
+                  const t = s.tools.slice(0, 3).join(' · ');
+                  return t.length > 13 ? t.slice(0, 13) + '…' : t;
+                })()}
+              </text>
+            </a>
+          </g>
+        );
+      }),
+    )}
+
+    {/* 思想方法汇总簇 */}
+    <text x="490" y={ideaY - 14} text-anchor="middle" class="idea-title">
+      贯穿的数学思想
+    </text>
+    {ideas.map((idea, i) => {
+      const cols = 4;
+      const w = 190;
+      const gap = 16;
+      const rows = Math.ceil(ideas.length / cols);
+      const row = Math.floor(i / cols);
+      const inRow = row === rows - 1 ? ideas.length - row * cols : cols;
+      const totalW = inRow * (w + gap) - gap;
+      const startX = 490 - totalW / 2;
+      const col = i % cols;
+      const x = startX + col * (w + gap);
+      const y = ideaY + row * 46;
+      return (
+        <g>
+          <rect x={x} y={y} width={w} height="36" rx="18" class="node-idea" />
+          <text x={x + w / 2} y={y + 24} text-anchor="middle" class="idea-name">
+            {idea}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+</div>
+
+<style>
+  .pmap-wrap {
+    margin: 1.2rem 0 0.5rem;
+    overflow-x: auto;
+  }
+  .pmap {
+    min-width: 720px;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .node-problem {
+    fill: var(--color-brand);
+  }
+  .pmap-fo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #fff;
+    font-size: 17px;
+    text-align: center;
+  }
+  .pmap-fo :where(.katex) {
+    color: #fff;
+    font-size: 1em;
+  }
+  .edge {
+    stroke: #cbd5e1;
+    stroke-width: 1.4;
+  }
+  .edge-soft {
+    stroke: #e2e8f0;
+    stroke-width: 1.2;
+  }
+  .stage-label {
+    font-size: 17px;
+    font-weight: 600;
+    fill: #475569;
+  }
+  .node-sol {
+    fill: var(--color-card-soft);
+    stroke: var(--color-neutral-border);
+  }
+  a:hover .node-sol {
+    stroke: var(--color-brand);
+  }
+  .sol-name {
+    font-size: 16px;
+    font-weight: 600;
+    fill: #1f2328;
+  }
+  .sol-tools {
+    font-size: 13.5px;
+    fill: #64748b;
+  }
+  .idea-title {
+    font-size: 17px;
+    font-weight: 600;
+    fill: #475569;
+  }
+  .node-idea {
+    fill: #eef2ff;
+    stroke: #c7d2fe;
+  }
+  .idea-name {
+    font-size: 15px;
+    fill: #3730a3;
+  }
+</style>

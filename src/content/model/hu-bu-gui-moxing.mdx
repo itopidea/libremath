@@ -1,0 +1,92 @@
+---
+title: '胡不归模型：加权路径最短问题'
+slug: hu-bu-gui-moxing
+aliases: [胡不归问题, 加权最短路径]
+summary: '胡不归模型求 PA 加 k 倍 PB（k 小于 1）的最小值，核心手法是构造正弦为 k 的角，把带系数的线段转化为垂线段，再用垂线段最短一锤定音，是折射定律的几何原型。'
+tags: [数学模型, 几何模型, 最值, 中考压轴]
+grade: 9
+term: 下
+concepts: [垂线段最短, 锐角三角函数, 解直角三角形]
+prerequisites:
+  - '系数必须满足 $0 < k < 1$；$k \geq 1$ 时 $\sin\alpha=k$ 无角可取，本模型不适用，需另行讨论端点或改用其他模型'
+  - '动点 $P$ 在定直线上滑动，且带系数的线段一端是直线上的定点'
+priorConcepts: [垂线段最短, 锐角三角函数, 将军饮马模型]
+curriculum: [图形与几何·图形的性质]
+pitfalls:
+  - '构造角方向作反：射线要作在 $B$ 的另一侧（与 $A$ 分居直线两侧），同侧拼不出垂线段'
+  - '正弦余弦张冠李戴：$PH=PB \sin \alpha$ 要求 $\sin \alpha=k$，错用 $\cos \alpha$ 满盘皆错'
+  - '最小值位置说错：最优点是 $A$ 向构造射线所作垂线与 $l$ 的交点，不是 $AB$ 与 $l$ 的交点'
+examples:
+  positive:
+    - '$B \in l$，$A \notin l$，求 $PA+\frac{1}{2}PB$ 最小：作射线 $BG$ 与 $l$ 成 $30°$，$PH \perp BG$ 于 $H$，$PA+\frac{1}{2}PB=PA+PH \geq AH_{\min}$'
+  negative:
+    - '把 $\frac{1}{2}PB$ 直接等同于 $P$ 到某定点距离的一半再套将军饮马：系数不匹配时对称法失效'
+faq:
+  - q: '胡不归是什么意思？'
+    a: '典出古代趣题：游子得知父亲病危，从驿道上的 $B$ 点回家 $A$，驿道快、田野慢，问在何处 $P$ 离开驿道到家最快。「胡不归」即「为何不归来」。'
+  - q: '为什么构造角要取 $\sin \alpha=k$？'
+    a: '作 $PH \perp BG$，则 $PH=PB \sin \alpha$。取 $\sin \alpha=k$ 后 $k \cdot PB$ 正好换成垂线段 $PH$，带系数的和就变成普通折线 $PA+PH$。'
+  - q: '最小值等于什么？'
+    a: '等于点 $A$ 到构造射线 $BG$ 的垂线段长（垂线段最短），此时 $A$、$P$、$H$ 共线且垂直于 $BG$。'
+  - q: '和将军饮马的本质区别？'
+    a: '将军饮马处理等系数（$1:1$）的折线，用轴对称；胡不归处理不等系数（$1:k$）的折线，用三角函数化系数为垂线段。对称法推不出带系数的结论。'
+related: [垂线段最短, 锐角三角函数, 解直角三角形, 将军饮马模型, 阿氏圆模型]
+evidence:
+  - '人教版（2024 审定）九年级下册 第三十二章《锐角三角函数》'
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+structure: '点 $B$ 在定直线 $l$（驿道）上，$A$ 在 $l$ 外（家），动点 $P$ 在 $l$ 上滑动，求 $PA+k \cdot PB$（$0 < k < 1$）的最小值。'
+standard_form: '$B \in l$，$A \notin l$，$P \in l$，$0 < k < 1$，作射线 $BG$ 与 $l$ 夹角 $\alpha=\arcsin k$（在 $B$ 的另一侧），则 $(PA+k \cdot PB)_{\min}$ 等于 $A$ 到 $BG$ 的垂线段长。'
+solve_strategy:
+  - '识系数：确认目标式为 $PA+k \cdot PB$ 且 $0 < k < 1$'
+  - '作构造角：过 $B$ 在 $A$ 的异侧作射线 $BG$，使 $\angle PBG=\alpha$，$\sin \alpha=k$'
+  - '化系数：作 $PH \perp BG$ 于 $H$，则 $k \cdot PB=PH$，目标变为 $PA+PH$'
+  - '垂线段最短：$A$、$P$、$H$ 共线垂直于 $BG$ 时取最小，最小值为 $A$ 到 $BG$ 的距离'
+problems: []
+---
+
+import GeoFigure from '~/components/GeoFigure.astro';
+
+## 模型结构
+
+直线 $l$ 是驿道，$B$ 在道上（出发处），$A$ 在道外（家）。$P$ 是道上的「下道点」。在 $B$ 的另一侧作射线 $BG$ 与 $l$ 成角 $\alpha$（图中 $\alpha=30°$），作 $PH \perp BG$ 于 $H$，则 $PH=PB \sin \alpha$，带系数线段被换成了垂线段。
+
+<GeoFigure slug="hu-bu-gui-moxing" caption="B 在驿道 l 上，A 在道外，作 30° 射线 BG，PH⊥BG 化系数为垂线段，垂足 H 落在射线 BG 上" />
+
+## 核心结论与推导
+
+**结论**：$(PA+k \cdot PB)_{\min}=A$ 到构造射线 $BG$ 的垂线段长，其中 $\alpha=\arcsin k$。
+
+**证明**：设 $\sin \alpha=k$。对任意 $P \in l$，作 $PH \perp BG$ 于 $H$，直角三角形中
+
+$$PH=PB \sin \alpha=k \cdot PB,$$
+
+故 $PA+k \cdot PB=PA+PH \geq AH^{\prime}$，其中 $AH^{\prime}$ 是 $A$ 到直线 $BG$ 的垂线段（点到直线，垂线段最短）。等号当 $A$、$P$、$H$ 共线且该线垂直于 $BG$ 时取得。$\blacksquare$
+
+当 $k=\frac{1}{2}$ 时 $\alpha=30°$，是中考最常考的取值。
+
+## 典例精析
+
+**例**：如图，$A$ 到驿道 $l$ 的距离为 $4$，$AB=8$，求 $PA+\frac{1}{2}PB$ 的最小值。
+
+**解**：作射线 $BG$ 使 $\angle PBG=30°$（在 $A$ 的异侧），则 $\frac{1}{2}PB=PH$。由 $A$ 到 $l$ 的距离为 $4$、$AB=8$，知直线 $AB$ 与 $l$ 的夹角满足 $\sin\angle(AB,l)=\frac{4}{8}=\frac{1}{2}$，即该夹角为 $30°$。直线 $BG$ 与 $l$ 也成 $30°$ 且与 $AB$ 分居 $l$ 两侧，故直线 $AB$ 与 $BG$ 的夹角为 $30°+30°=60°$。最小值等于 $A$ 到直线 $BG$ 的垂线段长：
+
+$$h=AB\sin 60°=8\times\frac{\sqrt{3}}{2}=4\sqrt{3}.$$
+
+**点评**：「构造角 → 垂线段 → 解直角三角形」三步走，系数 $k$ 特殊角（$\frac{1}{2}$、$\frac{\sqrt{2}}{2}$、$\frac{\sqrt{3}}{2}$）时全程无需求导。
+
+## 常见变式
+
+1. **双权重型**：$k_1 \cdot PA+k_2 \cdot PB$ 先提公因子化为标准形。
+2. **折射定律版**：光在两种介质中的最速路径，即 $\frac{\sin \theta_1}{\sin \theta_2}=\frac{v_1}{v_2}$，胡不归是其 $k$ 倍形式的几何解。
+3. **圆上动点版**：$P$ 改在圆上滑动时，胡不归手法失效，转用阿氏圆模型。
+
+## 对比与联系
+
+| 模型 | 系数结构 | 核心手法 |
+| --- | --- | --- |
+| 将军饮马 | $PA+PB$ | 轴对称化折为直 |
+| 胡不归 | $PA+k \cdot PB$（直线上动点） | 构造角化垂线段 |
+| 阿氏圆 | $PA+k \cdot PB$（圆上动点） | 反演点化定比 |

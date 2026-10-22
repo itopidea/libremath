@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 205" width="320" height="205" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="梯形ABCD：上底a、下底b，两底之间的垂直距离是高h，不平行的两边是腰">
+  <polygon points="35,160 285,160 225,55 95,55" fill="#eff6ff" stroke="#374151" stroke-width="2" />
+  <line x1="95" y1="55" x2="95" y2="160" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M95 150 h10 v10" fill="none" stroke="#dc2626" stroke-width="1.5" />
+  <g fill="#111827" font-size="17">
+    <text x="22" y="179">A</text><text x="290" y="179">B</text>
+    <text x="231" y="48">C</text><text x="84" y="48">D</text>
+  </g>
+  <g fill="#dc2626" font-size="17">
+    <text x="140" y="46">上底 a</text>
+    <text x="140" y="185">下底 b</text>
+    <text x="76" y="112">h</text>
+  </g>
+  <g fill="#6b7280" font-size="14">
+    <text x="52" y="118">腰</text><text x="250" y="118">腰</text>
+  </g>
+</svg>

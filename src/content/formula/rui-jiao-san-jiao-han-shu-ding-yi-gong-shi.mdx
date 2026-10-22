@@ -1,0 +1,123 @@
+---
+title: 锐角三角函数定义公式
+slug: rui-jiao-san-jiao-han-shu-ding-yi-gong-shi
+aliases: [锐角三角函数定义, 正弦余弦正切定义]
+summary: '在直角三角形中，sinA=对边/斜边，cosA=邻边/斜边，tanA=对边/邻边；三边关系由勾股定理保证。'
+tags: [初中, 九年级, 锐角三角函数, 正弦, 余弦, 正切]
+grade: 9
+term: 下
+concepts: [锐角三角函数, 正弦, 余弦, 正切]
+prerequisites:
+  - 掌握直角三角形的边的名称（斜边、直角边）
+  - 熟悉勾股定理
+pitfalls:
+  - 「对边」「邻边」找错：它们是相对于某个锐角而言的，不是固定的
+  - 把 sin 写成邻边比斜边，或把 tan 写成斜边比邻边
+  - 记错特殊角（30°、45°、60°）的三角函数值
+examples:
+  positive:
+    - 'Rt△ABC 中 ∠C=90°，AC=3，BC=4，则 sinA=4/5，cosA=3/5，tanA=4/3'
+  negative:
+    - '把 sinA 写成 BC/AC=4/3——分母误用邻边（BC/AC 其实是 tanA），sinA 应为 BC/AB=4/5'
+faq:
+  - q: 为什么三角函数只和角度有关，和三角形大小无关？
+    a: 相似三角形对应边成比例，所以比值是固定的，只由角度决定。
+  - q: 对边和邻边怎么区分？
+    a: 对边是这个角对面的那条直角边，邻边是这个角旁边的那条直角边（不是斜边）。
+  - q: sin、cos、tan 之间有什么关系？
+    a: sin²A+cos²A=1；tanA=sinA/cosA。
+related: [特殊角的三角函数值, 勾股定理]
+curriculum: [图形与几何·图形的性质]
+evidence:
+  - 人教版（2024 审定）九年级下册 第三十二章《锐角三角函数》（2027 春起使用）
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-10
+---
+
+import FormulaBlock from '~/components/FormulaBlock.astro';
+
+## 定义
+
+在直角三角形中，设一个锐角为 $A$，则：
+
+**正弦**（sine）：
+
+<FormulaBlock latex="\sin A=\frac{\text{对边}}{\text{斜边}}" plain="sin A = 对边 / 斜边" />
+
+**余弦**（cosine）：
+
+<FormulaBlock latex="\cos A=\frac{\text{邻边}}{\text{斜边}}" plain="cos A = 邻边 / 斜边" />
+
+**正切**（tangent）：
+
+<FormulaBlock latex="\tan A=\frac{\text{对边}}{\text{邻边}}" plain="tan A = 对边 / 邻边" />
+
+## 边的名称
+
+在 $\text{Rt}\triangle ABC$ 中，$\angle C=90^\circ$：
+
+- **斜边**：直角所对的边 $AB$（最长边）
+- **对边**：相对于锐角 $A$，对面的直角边 $BC$
+- **邻边**：相对于锐角 $A$，旁边的直角边 $AC$
+
+对边和邻边是**相对于某个锐角**而言的。换一个锐角（如 $\angle B$），对边和邻边就互换了。
+
+## 推导（相似三角形）
+
+对于确定的锐角 $A$，所有含 $\angle A$ 的直角三角形都相似，因此对应边的比值是固定的：
+
+$$\frac{BC}{AB}=\frac{B'C'}{A'B'}=\sin A$$
+
+所以三角函数值只由**角度**决定，与三角形的大小无关。
+
+## 三个函数的关系
+
+**平方关系**：
+
+$$\sin^2 A+\cos^2 A=1$$
+
+由勾股定理 $a^2+b^2=c^2$，两边除以 $c^2$ 即得。
+
+**商数关系**：
+
+$$\tan A=\frac{\sin A}{\cos A}$$
+
+## 特殊角的值
+
+| 角度 | $\sin$ | $\cos$ | $\tan$ |
+| --- | --- | --- | --- |
+| $30^\circ$ | $\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{3}}{3}$ |
+| $45^\circ$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{2}}{2}$ | $1$ |
+| $60^\circ$ | $\frac{\sqrt{3}}{2}$ | $\frac{1}{2}$ | $\sqrt{3}$ |
+
+## 典例精析
+
+**例 1** $\text{Rt}\triangle ABC$ 中，$\angle C=90^\circ$，$AC=3$，$BC=4$，求 $\sin A$、$\cos A$、$\tan A$。
+
+先求斜边：$AB=\sqrt{3^2+4^2}=5$。
+
+$$\sin A=\frac{BC}{AB}=\frac{4}{5},\quad \cos A=\frac{AC}{AB}=\frac{3}{5},\quad \tan A=\frac{BC}{AC}=\frac{4}{3}$$
+
+**例 2** 已知 $\sin A=\frac{3}{5}$，求 $\cos A$ 和 $\tan A$。
+
+由 $\sin^2 A+\cos^2 A=1$：
+
+$$\cos A=\sqrt{1-\left(\frac{3}{5}\right)^2}=\sqrt{\frac{16}{25}}=\frac{4}{5}$$
+
+$$\tan A=\frac{\sin A}{\cos A}=\frac{3/5}{4/5}=\frac{3}{4}$$
+
+## 对比
+
+| 函数 | 定义 | 取值范围（锐角） |
+| --- | --- | --- |
+| $\sin A$ | 对边/斜边 | $0<\sin A<1$ |
+| $\cos A$ | 邻边/斜边 | $0<\cos A<1$ |
+| $\tan A$ | 对边/邻边 | $\tan A>0$ |
+
+## 记忆口诀
+
+「**正弦对比斜，余弦邻比斜，正切对比邻**」——三句话分别对应三个函数的定义。
+
+另一个办法是按分母记：名字带「弦」的正弦、余弦，分母都是斜边；名字带「切」的正切，分母是邻边。分子再记「正弦对边、余弦邻边、正切对边」。家长可以让孩子拿三角尺指一遍：角 $A$ 对面的直角边是对边，挨着角 $A$ 的那条直角边是邻边。

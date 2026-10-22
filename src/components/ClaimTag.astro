@@ -1,0 +1,39 @@
+---
+/** story 段落级史实定性徽标：史实 / 传说 / 有争议 */
+type ClaimType = '史实' | '传说' | '有争议';
+interface Props {
+  type: ClaimType;
+}
+const { type } = Astro.props;
+---
+
+<span class={`claim-tag claim-${type}`} title={`本条内容定性：${type}`}>{type}</span>
+
+<style>
+  .claim-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 4px;
+    padding: 0.05rem 0.45rem;
+    margin-right: 0.4em;
+    vertical-align: 0.12em;
+    white-space: nowrap;
+  }
+  .claim-史实 {
+    background: #e7f6ec;
+    color: #15803d;
+    border: 1px solid #b7e0c4;
+  }
+  .claim-传说 {
+    background: #fff7e6;
+    color: #b45309;
+    border: 1px solid #f3d9a4;
+  }
+  .claim-有争议 {
+    background: #f1ecfe;
+    color: #6d28d9;
+    border: 1px solid #d8ccf7;
+  }
+</style>
