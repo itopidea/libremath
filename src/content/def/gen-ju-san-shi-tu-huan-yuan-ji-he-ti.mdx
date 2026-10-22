@@ -37,8 +37,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -56,6 +58,8 @@ updated: 2026-10-10
 - 左视图给每一排的最高层数
 
 每个位置的实际层数 ≤ 该列最高层数与该排最高层数的较小值。
+
+<GeoFigure slug="cube-stack-321210101" caption="俯视图每格数字表示该位置小正方体的个数；按列、排取高度上限，就能还原立体图并读出正视图、左视图" maxWidth={420} />
 
 **第三步：讨论所有可能**
 

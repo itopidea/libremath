@@ -1,5 +1,7 @@
 # GeoFigure 能力需求书（LibreMath 教学图示场景）
 
+> **2026-10-22 更新**：现行详细需求已整理为 [geofigure-requirements-20261022.md](./geofigure-requirements-20261022.md)；以下批次记录保留作为历史。
+
 > 提交方：LibreMath（K12 数学知识站）
 > 日期：2026-10-18
 > 使用现状：55 个模板中已使用 22 个，站内 144 幅图 / 678 篇内容（配图率 21%）

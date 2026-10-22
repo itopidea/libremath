@@ -41,8 +41,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -57,6 +59,8 @@ $$\varphi_{\mu,\sigma}(x)=\frac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x-\mu
 - **钟形曲线**：中间高、两边低，关于直线 $x=\mu$ 对称
 - **$\sigma$ 越小**，曲线越**高瘦**（数据集中）；**$\sigma$ 越大**，曲线越**扁平**（数据分散）
 - 曲线与 $x$ 轴之间的面积为 1
+
+<GeoFigure slug="normal-1sigma" caption="N(0,1) 曲线关于 x＝0 对称；±1σ 区间阴影面积约 68.3%，±2σ 约 95.4%，±3σ 约 99.7%" maxWidth={400} />
 
 ## $3\sigma$ 原则
 

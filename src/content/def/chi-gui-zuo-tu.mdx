@@ -35,8 +35,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-09-22
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -63,6 +65,8 @@ updated: 2026-09-22
 **作垂直平分线**：分别以线段端点 $A、B$ 为圆心、大于 $\frac{1}{2}AB$ 的等长为半径画弧，两弧分别交于线段两侧的 $P、Q$；直线 $PQ$ 即垂直平分线。
 
 证明：$PA=PB$（同半径），$P$ 在 $AB$ 的垂直平分线上；同理 $Q$ 也在；两点确定一条直线，故 $PQ$ 是垂直平分线。$\blacksquare$
+
+<GeoFigure slug="compass-perp" caption="分别以 A、B 为圆心、大于 AB/2 的等长为半径画弧，两弧交于 C、D；直线 CD 就是 AB 的垂直平分线，CA＝CB、DA＝DB" maxWidth={320} />
 
 **过直线外一点 $P$ 作垂线**：以 $P$ 为心取适当半径画弧，交直线于 $A、B$（$PA=PB$，$P$ 在 $AB$ 垂直平分线上）；再作线段 $AB$ 的垂直平分线即可。点在直线上时，先以该点为心画弧在直线上截出 $A、B$，作法相同。$\blacksquare$
 

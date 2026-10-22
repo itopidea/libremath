@@ -36,8 +36,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-18
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -62,6 +64,8 @@ $$1\text{时}=60\text{分}\qquad 1\text{分}=60\text{秒}$$
 钟面上有 12 个数字，把钟面分成 12 个大格，每个大格又分 5 个小格，一共 60 个小格。
 
 时针短而粗、走得慢，分针长一些、走得快。分针走 1 圈（60 分），时针正好走 1 大格（1 时），所以 1 时 = 60 分。
+
+<GeoFigure slug="clock-8-30" caption="8:30：时针在 8 和 9 之间，分针指向 6；8 时 30 分也可以记作 8:30" maxWidth={320} />
 
 认读方法：先看时针过了几，就是几时多；再看分针指向几，分针每走 1 大格是 5 分，指着 3 就是 $3\times5=15$ 分。
 

@@ -37,14 +37,18 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
 **描述路线图**：把行走路线按先后顺序分段，逐段说明「从哪出发、沿什么方向、走多远、到哪儿」。
 
 **绘制路线图**：按文字描述，逐段在图上画出方向和距离。
+
+<GeoFigure slug="coord-route-school-park-bookstore" caption="路线按段描述：从学校 (0,0) 到公园 (3,4)，再到书店 (6,2)；每段都要以起点为观测点说清方向和距离" maxWidth={340} />
 
 ## 方法
 

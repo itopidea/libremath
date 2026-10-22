@@ -37,8 +37,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-09
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -56,6 +58,8 @@ updated: 2026-10-09
 **第二步：找行**。从前往后数，确定在第几行。
 
 **第三步：写数对**。先列后行，中间用逗号隔开，外面加括号。
+
+<GeoFigure slug="coord-point-3-4" caption="数对 (3,4)：从原点 O 出发先向右 3 格（列），再向上 4 格（行）；交换顺序得到的 (4,3) 是另一个点" maxWidth={340} />
 
 **例** 教室里小红的座位：
 

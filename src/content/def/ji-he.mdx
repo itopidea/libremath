@@ -38,8 +38,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -73,6 +75,8 @@ $$A\cup B=\{x\mid x\in A\ \text{或}\ x\in B\}$$
 $$A\cap B=\{x\mid x\in A\ \text{且}\ x\in B\}$$
 
 $$\complement_UA=\{x\mid x\in U\ \text{且}\ x\notin A\}$$
+
+<GeoFigure slug="venn-2-intersection" caption="A∩B 是两圆的重叠部分（阴影）：元素 2 同时属于 A、B，元素 1 只属于 A，元素 3 只属于 B" maxWidth={300} />
 
 **运算律**：
 

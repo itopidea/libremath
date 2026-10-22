@@ -35,8 +35,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -51,6 +53,8 @@ $$ax^2+bx+c=0$$
 | $\Delta>0$ | 两个不相等实数根 | 两个交点 |
 | $\Delta=0$ | 两个相等实数根（一个根） | 一个交点（顶点在轴上） |
 | $\Delta<0$ | 无实数根 | 没有交点 |
+
+<GeoFigure slug="quadratic-roots" caption="y＝x²－2x－3 与 x 轴交于 (－1,0)、(3,0)，所以方程 x²－2x－3＝0 的根是 x＝－1 和 x＝3；Δ＝16＞0" maxWidth={360} />
 
 ## 推导
 

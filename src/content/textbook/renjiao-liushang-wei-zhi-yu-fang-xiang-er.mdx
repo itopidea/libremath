@@ -43,8 +43,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -91,6 +93,8 @@ updated: 2026-10-10
 **例**：从家出发，先向东偏北 45° 走 200 米到超市，再向南偏东 30° 走 150 米到学校。
 
 **相对方向**：A 在 B 的北偏东 30°，则 B 在 A 的南偏西 30°（观测点互换后方向反转 180°，偏转角度不变；北偏东 30° 与南偏西 30° 互为反方向）。
+
+<GeoFigure slug="coord-bearing-30-5" caption="以观测点 O 为基准，北偏东 30° 方向 5 km 确定目标位置；若观测点互换，反方向是南偏西 30°" maxWidth={360} />
 
 > 易错提醒：北偏东 30° 的反方向是南偏西 30°，不是南偏西 60°。
 

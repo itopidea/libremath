@@ -394,6 +394,121 @@ MAPPING = {
     # 已实测弃用（2026-10-18）：fraction_bar compare 不支持异分母（静默只画一条）；
     # number_line 小数刻度被取整；balance_equation 底部固定「等式性质」文字与等量代换冲突；
     # bar_model compare 强制显示「总量/相差」且可出负差值。缺口已登记 docs/geofigure-capability-requests.md
+    # —— 批次 F：GeoFigure 2026-10-22 新版能力（P0 修复 + 函数/统计/集合/小学学具/几何/位置）——
+    # 参数均按新版 /api/v1/templates 口径实测；vertical-23x14 已有手绘静态图，不在此重渲染。
+    "exp-two-curves": (
+        "function_plot",
+        {"kind": "expression",
+         "curves": [{"expression": "2^x", "domain": [-2, 2], "label": "y=2^x"},
+                    {"expression": "(1/2)^x", "domain": [-2, 2], "label": "y=(1/2)^x"}],
+         "x_min": -3, "x_max": 3, "y_min": -1, "y_max": 5, "points": [0],
+         "show_key_points": "off"},
+    ),
+    "log-single": (
+        "function_plot",
+        {"kind": "expression",
+         "curves": [{"expression": "log(x)/log(2)", "domain": [0.05, 8], "label": "y=log₂x"}],
+         "x_min": 0, "x_max": 8, "y_min": -2, "y_max": 4, "points": [1]},
+    ),
+    "quadratic-roots": (
+        "function_plot",
+        {"kind": "quadratic", "a": 1, "b": -2, "c": -3,
+         "x_min": -4, "x_max": 4, "y_min": -5, "y_max": 6,
+         "points": [-1, 3], "show_key_points": "on", "grid": "on"},
+    ),
+    "normal-1sigma": (
+        "normal_curve",
+        {"mu": 0, "sigma": 1, "shade": [-1, 1], "show_3sigma": "on"},
+    ),
+    "regression-fit": (
+        "scatter_plot",
+        {"points": [{"x": 1, "y": 2.1}, {"x": 2, "y": 3.9}, {"x": 3, "y": 6.2},
+                    {"x": 4, "y": 7.8}, {"x": 5, "y": 10.1}],
+         "fit": "on", "show_equation": "on", "show_r2": "on", "residuals": "on"},
+    ),
+    "box-plot-1to7": (
+        "box_plot", {"values": [1, 2, 3, 4, 5, 6, 7], "show_outliers": "on"},
+    ),
+    "venn-2-intersection": (
+        "venn_diagram",
+        {"sets": 2, "labels": ["A", "B"], "highlight": ["ab"],
+         "elements": [{"region": "a", "text": "1"}, {"region": "ab", "text": "2"},
+                      {"region": "b", "text": "3"}], "show_counts": "off"},
+    ),
+    "counting-outfits": (
+        "counting_diagram",
+        {"layers": [{"name": "上衣", "options": ["红", "蓝", "白"]},
+                    {"name": "裤子", "options": ["长", "短"]}]},
+    ),
+    "fraction-compare-1-4-3-4": (
+        "fraction_bar",
+        {"denominator": 4, "numerators": [1, 3], "mode": "compare"},
+    ),
+    "fraction-add-1-2-1-3": (
+        "fraction_bar",
+        {"denominator": 2, "numerators": [1], "denominator2": 3, "mode": "add"},
+    ),
+    "ratio-3-2-25": (
+        "ratio_double_line",
+        {"ratio_a": 3, "ratio_b": 2, "total": 25, "labels": ["甲", "乙"]},
+    ),
+    "fraction-word-2-3-12": (
+        "fraction_word_problem",
+        {"numerator": 2, "denominator": 3, "known_value": 12,
+         "unknown": "whole", "unit_label": "元"},
+    ),
+    "protractor-60": ("protractor", {"angle": 60}),
+    "place-value-1234567890": (
+        "place_value_chart",
+        {"number": "1234567890", "highlight": 0, "show_reading": "on"},
+    ),
+    "money-change-38-50": (
+        "money_model",
+        {"denominations": [20, 20, 10], "counts": [1, 1, 1],
+         "mode": "change", "price": 38, "paid": 50},
+    ),
+    "clock-8-30": (
+        "clock_face",
+        {"hour": 8, "minute": 30, "second": 0, "show_second": "off",
+         "digital": "on", "format": "12"},
+    ),
+    "compass-perp": (
+        "compass_construction",
+        {"mode": "perpendicular_bisector", "step": 3, "size": 8},
+    ),
+    "cube-stack-321210101": (
+        "cube_stack_view",
+        {"heights": [3, 2, 1, 2, 1, 0, 1, 0, 1], "cols": 3,
+         "view": "all", "show_counts": "on"},
+    ),
+    "vector3d-abc": (
+        "vector3d",
+        {"points": [{"name": "A", "x": 2, "y": 0, "z": 0, "label": "A"},
+                    {"name": "B", "x": 0, "y": 2, "z": 0, "label": "B"},
+                    {"name": "C", "x": 0, "y": 0, "z": 2, "label": "C"}],
+         "vectors": [{"from": "O", "to": "A", "label": "a"},
+                     {"from": "O", "to": "B", "label": "b"},
+                     {"from": "O", "to": "C", "label": "c"}], "plane": "off"},
+    ),
+    "coord-point-3-4": (
+        "coordinate-system",
+        {"x_min": 0, "x_max": 8, "y_min": 0, "y_max": 6, "tick_step": 1,
+         "points": [{"x": 3, "y": 4, "label": "(3,4)"}], "grid": "on"},
+    ),
+    "coord-bearing-30-5": (
+        "coordinate-system",
+        {"x_min": -2, "x_max": 6, "y_min": -2, "y_max": 6, "tick_step": 1,
+         "rays": [{"angle": 30, "distance": 5, "label": "北偏东30°，5 km"}],
+         "observer": "O", "compass": "on", "distance_unit": "km", "grid": "on"},
+    ),
+    "coord-route-school-park-bookstore": (
+        "coordinate-system",
+        {"x_min": 0, "x_max": 7, "y_min": 0, "y_max": 6, "tick_step": 1,
+         "points": [{"x": 0, "y": 0, "label": "学校"},
+                    {"x": 3, "y": 4, "label": "公园"},
+                    {"x": 6, "y": 2, "label": "书店"}],
+         "connect": "line", "connect_arrow": "on", "grid": "on"},
+    ),
 }
 
 

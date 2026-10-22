@@ -38,9 +38,11 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 story: dui-shu-de-fa-ming
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -74,6 +76,8 @@ story: dui-shu-de-fa-ming
 | 当 $x>1$ 时 | $y>0$ | $y<0$ |
 | 当 $0<x<1$ 时 | $y<0$ | $y>0$ |
 | 图象走向 | 自左向右上升 | 自左向右下降 |
+
+<GeoFigure slug="log-single" caption="y＝log₂x 过定点 (1,0)，在 (0,＋∞) 上单调递增；x 越接近 0，图象越贴近 y 轴但不相交" maxWidth={340} />
 
 **反函数关系**：$y=a^x$ 与 $y=\log_a x$ 互为反函数，图象关于直线 $y=x$ 对称；定义域值域互换。
 

@@ -41,8 +41,10 @@ evidence:
 author: 王老师
 reviewer: 李老师
 status: published
-updated: 2026-10-10
+updated: 2026-10-22
 ---
+
+import GeoFigure from '~/components/GeoFigure.astro';
 
 ## 定义
 
@@ -63,6 +65,8 @@ $$r=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum (x_i-\bar{x})^2\sum (y_i-\
 $r\in[-1,1]$。$|r|$ 越大线性相关越强；$r>0$ 正相关、$r<0$ 负相关、$r\approx 0$ 无显著线性相关。
 
 **残差**：$\hat{e}_i=y_i-\hat{y}_i$，反映实际值与回归估计值之差。
+
+<GeoFigure slug="regression-fit" caption="5 个散点的最小二乘拟合直线为 y≈1.99x＋0.05，R²≈0.997；竖直短线是各点到拟合线的残差" maxWidth={400} />
 
 **2×2 列联表**：分类变量 $X$（属性 $A_1$/$A_2$）与 $Y$（属性 $B_1$/$B_2$）的频数表
 
