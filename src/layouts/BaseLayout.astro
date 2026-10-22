@@ -404,9 +404,17 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
   #pagefind-search :global(.pagefind-ui__filter-name) {
     color: var(--lm-text);
   }
+  /* 手机端：抽屉的 offsetParent 是窄搜索框内的 form，absolute 会以搜索框为基准跑出屏幕，
+     故改为相对视口固定到顶栏下方并左右留边；top 对应顶栏高度（0.55rem×2 + 42px 按钮 + 1px 边框） */
   @media (max-width: 720px) {
     #pagefind-search :global(.pagefind-ui__drawer) {
-      width: 92vw;
+      position: fixed;
+      top: calc(1.1rem + 43px);
+      left: 0.9rem;
+      right: 0.9rem;
+      width: auto;
+      max-height: 65vh;
+      max-height: 65dvh;
     }
   }
   main {
