@@ -6387,6 +6387,14 @@
   prereq_strength: {圆: hard}
   curriculum: [图形与几何·图形的认识与测量]
 
+- name: 平面图形的面积公式
+  aliases: [平面图形面积, 六个图形面积]
+  slug: ping-mian-tu-xing-mian-ji
+  type: def
+  prereq: [面积]
+  prereq_strength: {面积: soft}
+  curriculum: [图形与几何·图形的认识与测量]
+
 - name: 立方和与立方差公式
   aliases: [立方和公式, 立方差公式]
   slug: li-fang-he-yu-li-fang-cha-gong-shi
