@@ -4,6 +4,9 @@
  *  1. 先查已发布页面的 title / aliases → 命中得 /{type}/{slug}
  *  2. 再查 concepts.yaml 的 name / aliases（slug 非空）
  *  3. 都不命中（或概念页未创建）→ 无 href，前端不展示该词条，杜绝死链
+ * 装配口径：一个术语只认一个主人——先登记 title / name，再用 aliases 填空，
+ * 同词先到先得（见 assembleIndex），与 src/plugins/autolink.mjs 保持一致，
+ * 避免正文自动内链与「相关概念」对同一个词给出不同目标。
  * 构建期纯函数，供 6 个 [slug].astro 共用。
  */
 import fs from 'node:fs';
@@ -38,16 +41,15 @@ export function buildPageIndex(collectionsMap) {
   if (useCache && pageIndexCache && pageIndexSource === collectionsMap) {
     return pageIndexCache;
   }
-  const index = new Map();
+  const items = [];
   for (const [type, entries] of Object.entries(collectionsMap)) {
     for (const entry of entries) {
       const d = entry.data ?? entry;
       const slug = entry.id ?? d.slug;
-      const href = `/${type}/${slug}`;
-      index.set(d.title, href);
-      for (const alias of d.aliases ?? []) index.set(alias, href);
+      items.push({ href: `/${type}/${slug}`, name: d.title, aliases: d.aliases });
     }
   }
+  const index = assembleIndex(items);
   if (useCache) { pageIndexCache = index; pageIndexSource = collectionsMap; }
   return index;
 }
@@ -55,14 +57,36 @@ export function buildPageIndex(collectionsMap) {
 /** concepts.yaml 的 name/aliases → href（slug 为空表示页面未创建，跳过） */
 export function buildConceptIndex(concepts = loadConcepts()) {
   if (useCache && conceptIndexCache) return conceptIndexCache;
-  const index = new Map();
+  const items = [];
   for (const c of concepts) {
     if (!c.slug || !c.type) continue;
-    const href = `/${c.type}/${c.slug}`;
-    index.set(c.name, href);
-    for (const alias of c.aliases ?? []) index.set(alias, href);
+    items.push({
+      href: `/${c.type}/${c.slug}`,
+      name: c.name,
+      aliases: c.aliases,
+      // autolinkName: false 的条目不让 name 参与装配（同名异义时让位），与 autolink 一致
+      nameOptOut: c.autolinkName === false,
+    });
   }
+  const index = assembleIndex(items);
   if (useCache) conceptIndexCache = index;
+  return index;
+}
+
+/**
+ * 术语 → href 的统一装配：先登记各条目的「本名」（页面 title / 概念 name），
+ * 再用 aliases 填空，同一术语先到先得。
+ * 旧实现是一遍 set()，后写覆盖前写，导致一个词链向哪个页面取决于 YAML 行序，
+ * 「正弦定理」曾被平面向量页的别名抢走。口径与 src/plugins/autolink.mjs 保持一致。
+ * @param {{href:string, name:string, aliases?:string[], nameOptOut?:boolean}[]} items
+ */
+function assembleIndex(items) {
+  const index = new Map();
+  const claim = (term, href) => {
+    if (term && !index.has(term)) index.set(term, href);
+  };
+  for (const it of items) if (!it.nameOptOut) claim(it.name, it.href);
+  for (const it of items) for (const alias of it.aliases ?? []) claim(alias, it.href);
   return index;
 }
 

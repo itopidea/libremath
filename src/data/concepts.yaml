@@ -561,7 +561,7 @@
   curriculum: [图形与几何·图形与坐标]
 
 - name: 全等三角形
-  aliases: [全等, 全等判定]
+  aliases: [全等判定]
   slug: quan-deng-san-jiao-xing
   type: def
   prereq: []
@@ -774,7 +774,7 @@
 
 - name: 圆幂定理
   aliases: [相交弦定理, 切割线定理, 割线定理]
-  slug: yuan-mi-ding-li-moxing
+  slug: yuan-mi-ding-li
   type: theorem
   prereq: [相似三角形, 圆周角]
   prereq_strength: {相似三角形: hard, 圆周角: hard}
@@ -821,7 +821,7 @@
   curriculum: [图形与几何·图形的变化]
 
 - name: 中心对称的性质
-  aliases: [中心对称, 中心对称图形]
+  aliases: [中心对称的性质定理, 关于中心对称的性质]
   slug: zhong-xin-dui-chen-de-xing-zhi
   type: theorem
   prereq: [旋转的性质]
@@ -829,7 +829,7 @@
   curriculum: [图形与几何·图形的变化]
 
 - name: 位似图形的性质
-  aliases: [位似, 位似变换, 位似中心]
+  aliases: [位似图形的性质定理, 位似图形对应边平行]
   slug: wei-si-tu-xing-de-xing-zhi
   type: theorem
   prereq: [相似三角形]
@@ -894,7 +894,7 @@
   curriculum: [图形与几何·图形的性质]
 
 - name: 直线与圆的位置关系
-  aliases: [相离, 相切, 相交, 直线圆位置, 弦长公式]
+  aliases: [直线圆位置, 弦长公式]
   slug: zhi-xian-yu-yuan-de-wei-zhi-guan-xi
   type: def
   prereq: [圆, 切线的判定与性质]
@@ -1255,7 +1255,7 @@
   curriculum: [数与代数·函数]
 
 - name: 充要条件
-  aliases: [充分条件, 必要条件, 全称量词, 存在量词]
+  aliases: [充分条件, 必要条件]
   slug: chong-yao-tiao-jian
   type: def
   prereq: [集合]
@@ -1296,8 +1296,8 @@
   curriculum: [数与代数·函数]
 
 - name: 全称量词
-  aliases: [全称量词命题, 任意, ∀]
-  slug: chong-yao-tiao-jian
+  aliases: [全称量词命题, ∀]
+  slug: quan-cheng-liang-ci-yu-cun-zai-liang-ci
   type: def
   prereq: [集合]
   prereq_strength: {集合: hard}
@@ -1305,10 +1305,18 @@
 
 - name: 存在量词
   aliases: [存在量词命题, ∃]
-  slug: chong-yao-tiao-jian
+  slug: quan-cheng-liang-ci-yu-cun-zai-liang-ci
   type: def
   prereq: [集合]
   prereq_strength: {集合: hard}
+  curriculum: [数与代数·函数]
+
+- name: 全称量词与存在量词
+  aliases: [量词, 量词的否定, 全称命题与存在命题]
+  slug: quan-cheng-liang-ci-yu-cun-zai-liang-ci
+  type: def
+  prereq: [全称量词, 存在量词]
+  prereq_strength: {全称量词: hard, 存在量词: hard}
   curriculum: [数与代数·函数]
 
 # 必修第一册第 2-5 章教材节标题挂靠（承载页见各条 slug；无独立承载页者 slug 留 null）
@@ -1361,8 +1369,16 @@
   curriculum: [数与代数·函数]
 
 - name: 函数的应用
-  aliases: [函数模型及其应用, 函数零点, 二分法, 不同函数增长的差异]
+  aliases: [函数模型及其应用, 不同函数增长的差异]
   slug: null
+  type: def
+  prereq: [函数的概念]
+  prereq_strength: {函数的概念: hard}
+  curriculum: [数与代数·函数]
+
+- name: 函数的零点与方程的根
+  aliases: [函数的零点, 零点, 零点存在定理, 零点存在性定理, 二分法, 方程的根与函数的零点]
+  slug: han-shu-de-ling-dian-yu-fang-cheng-de-jie
   type: def
   prereq: [函数的概念]
   prereq_strength: {函数的概念: hard}
@@ -1440,9 +1456,9 @@
   prereq_strength: {诱导公式: hard}
   curriculum: [数与代数·函数]
 
-- name: 函数y=Asin(ωx+φ)
-  aliases: [正弦型函数, 振幅变换, 周期变换, 相位变换]
-  slug: null
+- name: 三角函数图象变换
+  aliases: [函数y=Asin(ωx+φ), 正弦型函数, 振幅变换, 周期变换, 相位变换, 先平移后伸缩, 先伸缩后平移]
+  slug: san-jiao-han-shu-tu-xiang-bian-huan
   type: def
   prereq: [三角函数的图象与性质]
   prereq_strength: {三角函数的图象与性质: hard}
@@ -1452,8 +1468,8 @@
   aliases: [匀速圆周运动模型, 简谐运动, 三角函数建模]
   slug: san-jiao-han-shu
   type: def
-  prereq: [函数y=Asin(ωx+φ)]
-  prereq_strength: {函数y=Asin(ωx+φ): hard}
+  prereq: [三角函数图象变换]
+  prereq_strength: {三角函数图象变换: hard}
   curriculum: [数与代数·函数]
 
 - name: 三角恒等变换
@@ -1684,7 +1700,7 @@
   curriculum: [统计与概率·概率与统计]
 
 - name: 随机事件与概率
-  aliases: [有限样本空间, 随机事件, 事件的关系和运算, 古典概型, 概率的基本性质]
+  aliases: [样本空间, 有限样本空间, 随机事件, 事件的关系和运算, 古典概型, 概率的基本性质]
   slug: sui-ji-shi-jian-yu-gai-lv
   type: def
   prereq: []
@@ -1706,6 +1722,14 @@
   prereq_strength: {随机事件与概率: hard}
   curriculum: [统计与概率·概率与统计]
 
+- name: 频数与频率
+  aliases: [频数, 频率, 频数与频率的区别]
+  slug: pin-shu-yu-pin-lv
+  type: def
+  prereq: [数据的收集与整理]
+  prereq_strength: {数据的收集与整理: hard}
+  curriculum: [统计与概率·抽样与数据分析]
+
 - name: 空间向量与立体几何
   aliases: [空间向量]
   slug: kong-jian-xiang-liang
@@ -1715,7 +1739,7 @@
   curriculum: [图形与几何·几何与代数]
 
 - name: 直线与方程
-  aliases: [直线方程, 倾斜角, 斜率]
+  aliases: [直线方程]
   slug: zhi-xian-yu-fang-cheng
   type: def
   prereq: []
@@ -1770,19 +1794,20 @@
   prereq_strength: {空间向量的坐标表示: hard}
   curriculum: [数与代数·几何与代数]
 
-- name: 直线的倾斜角与斜率
-  aliases: [倾斜角, 斜率, 斜率公式]
-  slug: zhi-xian-yu-fang-cheng
+- name: 倾斜角与斜率
+  aliases: [直线的倾斜角与斜率, 倾斜角, 斜率, 斜率公式, 倾斜角范围]
+  slug: qing-xie-jiao-yu-xie-lv
   type: def
-  prereq: []
+  prereq: [平面直角坐标系]
+  prereq_strength: {平面直角坐标系: hard}
   curriculum: [图形与几何·几何与代数]
 
 - name: 直线方程
   aliases: [点斜式, 两点式, 截距式, 一般式]
   slug: zhi-xian-yu-fang-cheng
   type: def
-  prereq: [直线的倾斜角与斜率]
-  prereq_strength: {直线的倾斜角与斜率: hard}
+  prereq: [倾斜角与斜率]
+  prereq_strength: {倾斜角与斜率: hard}
   curriculum: [图形与几何·几何与代数]
 
 - name: 直线的交点坐标与距离公式
@@ -1818,7 +1843,7 @@
   curriculum: [图形与几何·几何与代数]
 
 - name: 圆锥曲线的简单几何性质
-  aliases: [范围, 对称性, 顶点, 离心率]
+  aliases: [圆锥曲线的离心率, 圆锥曲线的顶点, 圆锥曲线的对称性]
   slug: yuan-zhui-qu-xian
   type: def
   prereq: [椭圆, 双曲线, 抛物线]
@@ -1907,7 +1932,7 @@
   curriculum: [数与代数·函数]
 
 - name: 导数在研究函数中的应用
-  aliases: [单调性与导数, 极值, 最值, 零点]
+  aliases: [单调性与导数, 极值, 最值, 导数与零点]
   slug: dao-shu-gao-zhong
   type: def
   prereq: [导数的运算]
@@ -1952,7 +1977,8 @@
   curriculum: [统计与概率·概率与统计]
 
 - name: 排列
-  aliases: [排列数, 排列数公式]
+  aliases: [排列数, 排列数公式, 排列组合]
+  autolinkName: false
   slug: pai-lie-yu-zu-he
   type: def
   prereq: [分步乘法计数原理]
@@ -1961,6 +1987,7 @@
 
 - name: 组合
   aliases: [组合数, 组合数公式]
+  autolinkName: false
   slug: pai-lie-yu-zu-he
   type: def
   prereq: [排列]
@@ -2390,7 +2417,7 @@
 # 因此概念登记到年级聚合页 slug，aliases 覆盖该年级全部易错关键词以便内链命中
 
 - name: 几和第几
-  aliases: [基数与序数, 第几, 凑十法, 进位加法, 退位减法, 大于小于]
+  aliases: [基数与序数, 凑十法, 进位加法, 退位减法, 大于小于]
   slug: yi-nian-ji-yi-cuo-qing-dan
   type: def
   prereq: []
@@ -2404,7 +2431,7 @@
   curriculum: [数与代数·数与运算]
 
 - name: 倍的认识
-  aliases: [倍, 谁是谁的几倍, 周长与面积, 时分秒, 闰年]
+  aliases: [谁是谁的几倍, 时分秒, 闰年]
   slug: san-nian-ji-yi-cuo-qing-dan
   type: def
   prereq: []
@@ -3210,6 +3237,7 @@
 
 - name: 定理
   aliases: [基本事实, 公理]
+  autolinkName: false
   slug: ming-ti-ding-li-yu-zheng-ming
   type: def
   prereq: [命题、定理与证明]
@@ -3349,7 +3377,7 @@
   curriculum: [统计与概率·抽样与数据分析]
 
 - name: 直方图
-  aliases: [频数, 频率, 组距, 组数]
+  aliases: [组距]
   slug: shu-ju-de-shou-ji-yu-zheng-li
   type: def
   prereq: [数据的收集与整理]
@@ -3465,17 +3493,17 @@
 
 # 第 15 章 轴对称（挂已有页）
 - name: 轴对称
-  aliases: [两个图形成轴对称, 轴对称图形, 对称轴]
-  slug: zhou-dui-chen-de-xing-zhi
-  type: theorem
+  aliases: [两个图形成轴对称, 对称轴]
+  slug: zhou-dui-chen-yu-zhou-dui-chen-tu-xing
+  type: def
   prereq: [全等图形]
   prereq_strength: {全等图形: hard}
   curriculum: [图形与几何·图形的变化]
 
 - name: 轴对称图形
   aliases: [轴对称图形的概念]
-  slug: zhou-dui-chen-de-xing-zhi
-  type: theorem
+  slug: zhou-dui-chen-yu-zhou-dui-chen-tu-xing
+  type: def
   prereq: [轴对称]
   prereq_strength: {轴对称: hard}
   curriculum: [图形与几何·图形的变化]
@@ -3964,7 +3992,7 @@
   curriculum: [数与代数·函数]
 
 - name: 二次函数的性质
-  aliases: [开口方向, 顶点坐标, 对称轴, 增减性, 二次函数最值]
+  aliases: [开口方向, 顶点坐标, 抛物线对称轴, 增减性, 二次函数最值]
   slug: er-ci-han-shu
   type: def
   prereq: [二次函数]
@@ -3998,16 +4026,16 @@
 
 - name: 中心对称
   aliases: [成中心对称]
-  slug: zhong-xin-dui-chen-de-xing-zhi
-  type: theorem
+  slug: zhong-xin-dui-chen-yu-zhong-xin-dui-chen-tu-xing
+  type: def
   prereq: [旋转的性质]
   prereq_strength: {旋转的性质: hard}
   curriculum: [图形与几何·图形的变化]
 
 - name: 中心对称图形
   aliases: [中心对称图形的判别]
-  slug: zhong-xin-dui-chen-de-xing-zhi
-  type: theorem
+  slug: zhong-xin-dui-chen-yu-zhong-xin-dui-chen-tu-xing
+  type: def
   prereq: [中心对称]
   prereq_strength: {中心对称: hard}
   curriculum: [图形与几何·图形的变化]
@@ -4127,10 +4155,10 @@
   prereq_strength: {相似三角形: hard, 平行线分线段成比例定理: hard}
   curriculum: [图形与几何·图形的变化]
 
-- name: 位似
-  aliases: [位似变换, 位似中心, 位似比]
-  slug: wei-si-tu-xing-de-xing-zhi
-  type: theorem
+- name: 位似与相似
+  aliases: [位似, 位似图形, 位似变换, 位似中心, 位似比, 内位似, 外位似]
+  slug: wei-si-yu-xiang-si
+  type: def
   prereq: [相似三角形]
   prereq_strength: {相似三角形: hard}
   curriculum: [图形与几何·图形的变化]
@@ -4178,7 +4206,7 @@
 # --- 九年级教材挂靠（2024 版节标题挂靠到已有承载页）---
 # 九上第 25 章《一元二次方程》
 - name: 一元二次方程的一般形式
-  aliases: [一般形式]
+  aliases: [二次方程一般形式]
   slug: yi-yuan-er-ci-fang-cheng
   type: def
   prereq: [一元二次方程]
@@ -4805,7 +4833,7 @@
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 组合图形的面积
-  aliases: [组合图形面积计算]
+  aliases: [组合图形, 组合图形面积计算]
   slug: zu-he-tu-xing-de-mian-ji
   type: def
   prereq: [梯形的面积]
@@ -5106,7 +5134,7 @@
 
 - name: 亿以内数的认识
   aliases: [数位顺序表, 亿以内数]
-  slug: null
+  slug: yi-yi-nei-shu-de-ren-shi
   type: def
   prereq: [万以内数的认识]
   prereq_strength: {万以内数的认识: hard}
@@ -5256,15 +5284,15 @@
 
 - name: 画垂线
   aliases: [过直线上一点画垂线, 过直线外一点画垂线]
-  slug: null
+  slug: hua-chui-xian
   type: def
   prereq: [平行与垂直]
   prereq_strength: {平行与垂直: hard}
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 点到直线的距离
-  aliases: [垂线段最短]
-  slug: null
+  aliases: [垂线段的长度]
+  slug: dian-dao-zhi-xian-de-ju-li
   type: def
   prereq: [画垂线]
   prereq_strength: {画垂线: hard}
@@ -5352,7 +5380,7 @@
 
 - name: 条形统计图
   aliases: [条形图]
-  slug: null
+  slug: tiao-xing-tong-ji-tu
   type: def
   prereq: [统计表]
   prereq_strength: {统计表: hard}
@@ -5591,7 +5619,7 @@
 
 - name: 平移
   aliases: [平移的方向和距离]
-  slug: null
+  slug: ping-yi
   type: def
   prereq: [轴对称]
   prereq_strength: {轴对称: hard}
@@ -5739,7 +5767,7 @@
 
 - name: 长度单位的换算
   aliases: []
-  slug: null
+  slug: chang-du-dan-wei-de-huan-suan
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -6632,7 +6660,7 @@
 
 - name: 全等图形
   aliases: [能够完全重合的图形]
-  slug: null
+  slug: quan-deng-tu-xing
   type: def
   prereq: [平面图形]
   prereq_strength: {平面图形: hard}
@@ -6640,7 +6668,7 @@
 
 - name: 整数
   aliases: [正整数和零]
-  slug: null
+  slug: zheng-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -7141,7 +7169,7 @@
 
 - name: 周长
   aliases: [周长的意义, 什么是周长]
-  slug: null
+  slug: zhou-chang-yu-mian-ji
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -7162,7 +7190,7 @@
 
 - name: 面积
   aliases: [面积的意义, 什么是面积]
-  slug: null
+  slug: zhou-chang-yu-mian-ji
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -7208,3 +7236,35 @@
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
+
+- name: 周长与面积
+  aliases: [周长与面积的区别, 周长和面积]
+  slug: zhou-chang-yu-mian-ji
+  type: def
+  prereq: [长方形与正方形的周长公式]
+  prereq_strength: {长方形与正方形的周长公式: hard}
+  curriculum: [图形与几何·图形的认识与测量]
+
+- name: 互斥事件与对立事件
+  aliases: [互斥事件, 对立事件, 互斥与对立, 对立事件与互斥事件]
+  slug: hu-chi-shi-jian-yu-dui-li-shi-jian
+  type: def
+  prereq: [随机事件与概率]
+  prereq_strength: {随机事件与概率: hard}
+  curriculum: [统计与概率·概率与统计]
+
+- name: 轴对称与轴对称图形
+  aliases: [轴对称与轴对称图形的区别]
+  slug: zhou-dui-chen-yu-zhou-dui-chen-tu-xing
+  type: def
+  prereq: [轴对称, 轴对称图形]
+  prereq_strength: {轴对称: hard, 轴对称图形: hard}
+  curriculum: [图形与几何·图形的变化]
+
+- name: 中心对称与中心对称图形
+  aliases: [中心对称与中心对称图形的区别]
+  slug: zhong-xin-dui-chen-yu-zhong-xin-dui-chen-tu-xing
+  type: def
+  prereq: [中心对称, 中心对称图形]
+  prereq_strength: {中心对称: hard, 中心对称图形: hard}
+  curriculum: [图形与几何·图形的变化]

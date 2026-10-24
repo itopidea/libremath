@@ -1,0 +1,338 @@
+{
+  "source": "libremath",
+  "rule_version": "2026-10-23.2",
+  "graph_version": "2026-10-23.1",
+  "generated_at": "2026-10-24T06:35:58.361Z",
+  "counts": {
+    "blocker": 0,
+    "major": 9,
+    "minor": 3,
+    "info": 24
+  },
+  "issues": [
+    {
+      "fingerprint": "63791cb64aefc791cf78a8aaef598470c49549b07fc26bf027fc38d2bb28e491",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：0的认识",
+      "source_id": "0的认识",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "36b14afec513a9360014e5aad7c185c0aff1de9910a6f2f323f363722ee6c500",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：厘米",
+      "source_id": "厘米",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "d74e63cdeb17b1df84a38ee780e0303c4399c9d026e8f7df81ad6ff753acbebc",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：米",
+      "source_id": "米",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "9d5dc32ce6f6204c6942b449278191f57a4c104f9540f88bd56663dc68d06321",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：平行与垂直",
+      "source_id": "平行与垂直",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "15a53cb6bc4a78ed0ae4491a561373517eb4283071943258de3746209eaed1b8",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：数据的简单整理",
+      "source_id": "数据的简单整理",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "c45e4e79bc6ce35c0a15f6c11f31eebc7b398061133f33ac3d16f0f43569b46d",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：统计表",
+      "source_id": "统计表",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "107394ce8c5eaefd2908c037e81f08268639309649ffdf4ff60970a62a15a1ad",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：万以内数的认识",
+      "source_id": "万以内数的认识",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "9aab8ac436f1564e58f77824c01685008aef14780b52f5c719668a7918e9c515",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：线段、直线、射线",
+      "source_id": "线段、直线、射线",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "b797aae6485d1f5c904a8f0fbd86f0a3aae6b816a9b060b42ec905d3dd5cfec7",
+      "rule": "K03",
+      "severity": "major",
+      "status": "open",
+      "title": "前置概念无页面：长度的测量",
+      "source_id": "长度的测量",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "c01f28f530dc244e39cfa603e451d177877c7dee938882c6c17ff3ab7eaab4ac",
+      "rule": "K09",
+      "severity": "minor",
+      "status": "open",
+      "title": "页面概念别名歧义：1 个词",
+      "source_id": "beishida-liushang-shu-ju-de-biao-shi-he-fen-xi-san",
+      "kind": "page"
+    },
+    {
+      "fingerprint": "63ecdc89f7b979728494d7207f4ba6e0c64cca05ddd71d6e1a33acacb2ed8f9f",
+      "rule": "K09",
+      "severity": "minor",
+      "status": "open",
+      "title": "页面概念别名歧义：5 个词",
+      "source_id": "beishida-sishang-yun-suan-lv",
+      "kind": "page"
+    },
+    {
+      "fingerprint": "d5c1e0ece7d26006d0bec2817e79c86a73be31422044bf796919919023f4d48e",
+      "rule": "K09",
+      "severity": "minor",
+      "status": "open",
+      "title": "页面概念别名歧义：2 个词",
+      "source_id": "renjiao-bashang-zhou-dui-chen",
+      "kind": "page"
+    },
+    {
+      "fingerprint": "30b4d643f732f6eeec3b3953b434ce6b82a6661a4ef6642aee7ac61484ae8033",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：表内除法",
+      "source_id": "表内除法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "6696f00f976e8c697f29fd6bb44193864200f539fb1fe8799e8e9f7674739547",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：除数不接近整十数的笔算除法",
+      "source_id": "除数不接近整十数的笔算除法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "9c5455b91b475b4fef26d6334775f34806d4fd285d35450fbc0cd208865f4684",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：除数接近整十数的笔算除法",
+      "source_id": "除数接近整十数的笔算除法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "10e4a9d10eb24be42597340cab7aa7cab29f258711d0488873a4cd9f2f4d8a7c",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：除数是整十数的笔算除法",
+      "source_id": "除数是整十数的笔算除法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "df8295c83d75adc8818a22e815ae78428d5cc71b1deb4c55f5c100383bc8787e",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：从不同位置观察同一物体",
+      "source_id": "从不同位置观察同一物体",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "79db336764f2ce364e762f92c56f9deee72cefc11e0a1844e172ce1ebe914530",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：公顷",
+      "source_id": "公顷",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "f4ebb39de2b1f2f652e2d0ac6394862895de9eab2aabe6c43a972339b2ce51de",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：绘制条形统计图",
+      "source_id": "绘制条形统计图",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "1cd81356413ebea50c1693e101e51b49f315ae91268e3db594f892182ce6d186",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：计算工具的认识",
+      "source_id": "计算工具的认识",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "8c7edf08a146bedcab185967827fc5a12bfc9897bd4a384991072db61b801d5b",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：口算除法",
+      "source_id": "口算除法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "35a69f3a73dd1a2118eead53f74667e40df6fcf094dbe4ed7ce77ec212ae15d7",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：平方米",
+      "source_id": "平方米",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "0cd4b7b61ce1cbabc8d016d54f24de602df33cf7993bc18fa122c4f2b85a68a1",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：认识条形统计图",
+      "source_id": "认识条形统计图",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "83bf36d4a4ff487904a25019940b68bf9feb503f193a6a6b21bc64ea35a37545",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：商的变化规律",
+      "source_id": "商的变化规律",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "af06730a60aaff7c96a63fdd9b653880055461e72b2dc91ffde6ec0b76322e41",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：商是两位数的笔算除法",
+      "source_id": "商是两位数的笔算除法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "efdd21ffb57a30d61c72f4adde4b0ee62489b3630e41d0d8a56d8500307000d9",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：四分位数",
+      "source_id": "四分位数",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "43348843cec73028a90209d8d606a7fe57adb00eeb9c5535d3825e56b400dbcb",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：小数的近似数",
+      "source_id": "小数的近似数",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "855137d09d9c2309b6aa63a30fe879172e9c70eb37aa46d83cf998cd99c51e00",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：小数加减混合运算",
+      "source_id": "小数加减混合运算",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "8d310fd9b3fb3d321c435619c8c71c77749c786db55a07f703b05fce295df16c",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：亿以内数的改写",
+      "source_id": "亿以内数的改写",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "9f98e969846dde7714f33ef434a73e1e513831731cccd3fa5cbb57293e875bac",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：整数乘除法",
+      "source_id": "整数乘除法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "fbeb82de9dacffddba0bb564f02656972f2690756d52cdb1cc32ea32a738fb57",
+      "rule": "K03",
+      "severity": "info",
+      "status": "open",
+      "title": "前置概念无页面：整数加减法",
+      "source_id": "整数加减法",
+      "kind": "concept"
+    },
+    {
+      "fingerprint": "91e8da402fd1b290cf08067e1c055c24275276362c475582c6a1a3748f19cc63",
+      "rule": "K12",
+      "severity": "info",
+      "status": "open",
+      "title": "内容页未挂概念：哥尼斯堡七桥问题：一笔画为什么不可能",
+      "source_id": "ge-ni-si-bao-qi-qiao-wen-ti",
+      "kind": "page"
+    },
+    {
+      "fingerprint": "de56e5672b676df1af3cb24384d534e7aff174ba0e016c26e534eda3bb99be72",
+      "rule": "K12",
+      "severity": "info",
+      "status": "open",
+      "title": "内容页未挂概念：幻方与洛书：九宫格里最早的纵横图",
+      "source_id": "huan-fang-yu-luo-shu",
+      "kind": "page"
+    },
+    {
+      "fingerprint": "d0d73c2b5046c27e2f13497cfe90ab668fc0fcf3fe39f437244ec8edae2c5164",
+      "rule": "K12",
+      "severity": "info",
+      "status": "open",
+      "title": "内容页未挂概念：莫比乌斯带：只有一个面的纸环",
+      "source_id": "mo-bi-wu-si-dai",
+      "kind": "page"
+    },
+    {
+      "fingerprint": "b0d605715bcc88f2f716e913f93bcc901490e0d9899ec837fde27d588db5ae20",
+      "rule": "K12",
+      "severity": "info",
+      "status": "open",
+      "title": "内容页未挂概念：欧几里得与《几何原本》：一本统治课堂两千年的书",
+      "source_id": "ou-ji-li-de-yu-ji-he-yuan-ben",
+      "kind": "page"
+    },
+    {
+      "fingerprint": "151391defdfa58fb55cd7e3c09cc1f5aacd855b00203b84ae7ac3a4111cbecda",
+      "rule": "K12",
+      "severity": "info",
+      "status": "open",
+      "title": "内容页未挂概念：平面图形的面积公式",
+      "source_id": "ping-mian-tu-xing-mian-ji",
+      "kind": "page"
+    }
+  ]
+}

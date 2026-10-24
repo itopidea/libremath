@@ -13,6 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node scripts/validate-content.mjs",
+    "check:katex": "node scripts/katex-check.mjs",
+    "content:ci": "node scripts/entropy-ci.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:size": "node scripts/size-report.mjs",
     "test": "vitest run --passWithNoTests"

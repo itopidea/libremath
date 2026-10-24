@@ -12,7 +12,7 @@ prerequisites:
   - 已掌握立体几何中的线面位置关系
 pitfalls:
   - 把空间向量数量积 $\vec{a}\cdot\vec{b}$ 当作向量结果（实际为数）
-  - 求异面直线所成角时取错夹角范围（应为 $\left[0,\dfrac{\pi}{2}\right]$）
+  - 求异面直线所成角时取错夹角范围（应为 $\left(0,\dfrac{\pi}{2}\right]$，不含 0；一旦取到 0 就变成平行或重合，不再是异面直线）
   - 用方向向量法求线面角时忘记取绝对值（夹角可能为钝角需修正）
   - 求二面角时向量法向量的方向判断错（指向内侧还是外侧）
 examples:
@@ -28,7 +28,7 @@ faq:
   - q: 空间向量数量积的坐标公式是什么？
     a: '设 $\vec{a}=(x_1,y_1,z_1)$、$\vec{b}=(x_2,y_2,z_2)$，则 $\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2+z_1z_2$。'
   - q: 如何用向量法求异面直线所成角？
-    a: '取两直线的方向向量 $\vec{u}$、$\vec{v}$，则 $\cos\theta=\dfrac{|\vec{u}\cdot\vec{v}|}{|\vec{u}||\vec{v}|}$（取绝对值，因异面直线夹角取 $\left[0,\dfrac{\pi}{2}\right]$）。'
+    a: '取两直线的方向向量 $\vec{u}$、$\vec{v}$，则 $\cos\theta=\dfrac{|\vec{u}\cdot\vec{v}|}{|\vec{u}||\vec{v}|}$（取绝对值，因异面直线夹角取 $\left(0,\dfrac{\pi}{2}\right]$，不含 0——方向向量平行时两直线平行，已不是异面直线）。'
   - q: 如何用向量法求线面角？
     a: '求平面法向量 $\vec{n}$ 与直线方向向量 $\vec{d}$，则线面角 $\theta$ 满足 $\sin\theta=\dfrac{|\vec{d}\cdot\vec{n}|}{|\vec{d}||\vec{n}|}$。'
 related: [平面向量, 立体几何初步, 直线与方程]

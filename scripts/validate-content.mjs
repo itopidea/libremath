@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * 内容校验（Dev Spec v3 §8.1，共 17 条；规则 17 为防占位符复发的补充规则）。
- * 规则 1（Zod 结构）由 `astro check` 覆盖，CI 中先于本脚本运行；本脚本负责规则 2-16。
+ * 内容校验（Dev Spec v3 §8.1 的规则 1-16，加上线上审查陆续补的 17-33，共 33 条；
+ * 规则 17 为防占位符复发的补充规则，29 管「占位审校人不得静默发布」，30 管「表格里的绝对值」，31 管「同一术语被多条条目认领」，32 管「概念登记的 type 必须是已注册集合」，33 管「登记的 slug 必须有对应页面」）。
+ * 规则 1（Zod 结构）由 `astro check` 覆盖，CI 中先于本脚本运行；本脚本负责规则 2-33。
  * error → exit 1；warning 不阻断。
  */
 import fs from 'node:fs';
@@ -95,6 +96,9 @@ function collectStrings(value, out = []) {
 /** 规则 17：AI 批量生成失败时常见的占位残留 */
 const PLACEHOLDER_RE =
   /见(?:上文|正文|下述|下面|本章)|详见(?:上文|正文|下述|下面)|待补充|待补写|见「[^」]{0,20}部分」/g;
+
+/** 规则 29 用：reviewer 字段写成这些值，等同于「还没人复核」 */
+const PLACEHOLDER_REVIEWER_RE = /待人工复核|待复核|待审|待补充|待定|待填|占位|TBD|TODO/i;
 
 const errors = [];
 const warnings = [];
@@ -313,6 +317,36 @@ for (const p of pages) {
     else pw(msg);
   }
 
+  // 规则 29：reviewer 为占位值时不得静默 published
+  // 站点约定 published = 维护者终审通过（CONTRIBUTING.md §2），而规则 3 只比较字符串是否相等，
+  // 拿「待人工复核」当 reviewer 值也能放行。此处补齐：占位 reviewer + published 必须显式豁免。
+  if (d.status === 'published' && d.reviewer && PLACEHOLDER_REVIEWER_RE.test(String(d.reviewer))) {
+    const waiver = typeof d.reviewWaiver === 'string' ? d.reviewWaiver.trim() : '';
+    if (!waiver) {
+      pe(
+        `published 页 reviewer「${d.reviewer}」是占位值：要么复核后填真实审校人，要么降回 review；` +
+          '确需带占位发布必须写 reviewWaiver: <含决定日期的说明>（规则 29）'
+      );
+    } else if (!/\d{4}-\d{2}-\d{2}/.test(waiver)) {
+      pe(`reviewWaiver 必须写明决定日期（YYYY-MM-DD），当前「${waiver}」（规则 29）`);
+    }
+  }
+
+  // 规则 30：Markdown 表格单元里的数学式不得使用「反斜杠+竖线」转义绝对值
+  // GFM 表格用 \| 转义竖线，但 remark-math 先一步把 \| 当成 KaTeX 的平行符 ‖，
+  // 结果学生看到的是 ∥a∥ 而不是 |a|，且构建期不报错（2026-10-24 审查发现）。
+  for (const [i, line] of body.split('\n').entries()) {
+    if (!/^\s*\|.*\|\s*$/.test(line)) continue;
+    for (const math of line.match(/\$[^$]+\$/g) ?? []) {
+      if (/\\\|/.test(math)) {
+        pe(
+          `第 ${i + 1} 行表格单元里的数学式使用了「反斜杠+竖线」写法（${math}），` +
+            '会被 KaTeX 渲染成平行符 ‖ 而非绝对值；改用 \\lvert ... \\rvert（规则 30）'
+        );
+      }
+    }
+  }
+
   errors.push(...pageErrors);
   warnings.push(...pageWarnings);
   report.push({
@@ -356,6 +390,87 @@ for (const c of conceptsList) {
     if (!VALID_STRENGTH.has(strength[k])) {
       addErr('concepts.yaml', `概念「${c.name}」的 prereq_strength「${k}」取值非法：${strength[k]}`);
     }
+  }
+}
+
+/* ---------- 规则 31：同一术语被多条概念条目认领（autolink 目标歧义） ----------
+   与 src/plugins/autolink.mjs 的两遍装配口径保持一致：先 name，后别名，同批内先到先得。
+   「别名撞了别人的 name」由 name 拥有者胜出，属于已消歧；
+   「多个别名认领同一个无主词」只能靠 YAML 行序，必须人工定性。 */
+{
+  const withPage = conceptsList.filter((c) => c.slug && c.type);
+  const hrefOf = (c) => `/${c.type}/${c.slug}`;
+  const nameOwner = new Map();
+  for (const c of withPage) if (!nameOwner.has(c.name)) nameOwner.set(c.name, c);
+  const aliasClaims = new Map();
+  for (const c of withPage) {
+    for (const a of c.aliases ?? []) {
+      if (!aliasClaims.has(a)) aliasClaims.set(a, []);
+      aliasClaims.get(a).push(c);
+    }
+  }
+  for (const [term, owners] of aliasClaims) {
+    const owner = nameOwner.get(term);
+    const hrefs = new Set(owners.map(hrefOf));
+    if (owner) hrefs.add(hrefOf(owner)); // name 拥有者也是竞争方，不能只比别名之间
+    if (hrefs.size < 2) continue;
+    if (owner) {
+      const losers = [...new Set(owners.filter((c) => hrefOf(c) !== hrefOf(owner)).map((c) => c.name))];
+      if (!losers.length) continue; // 只有 name 拥有者自己把它列为别名，不算冲突
+      addWarn(
+        'concepts.yaml',
+        `术语「${term}」是「${owner.name}」(${hrefOf(owner)}) 的 name，却被 ${losers.join('、')} 列为别名；` +
+          `autolink 已固定链向 name 拥有者，请把该别名从 ${losers.join('、')} 摘掉，或给「${owner.name}」写 autolinkName: false 让位（规则 31）`,
+      );
+    } else {
+      addWarn(
+        'concepts.yaml',
+        `术语「${term}」被 ${hrefs.size} 条条目同时作为别名认领（${owners.map((c) => c.name).join('、')}），` +
+          `链向目标由 YAML 行序决定；请保留最对口的一条，其余摘词或写 autolinkName: false（规则 31）`,
+      );
+    }
+  }
+}
+
+/* ---------- 规则 32：concepts.yaml 的 type 必须是已注册集合 ----------
+   autolink 按 `/${type}/${slug}` 生成链接；type 写错等于批量死链。
+   现网有 16 条小学题型挂在 type: pattern（站点没有这个集合），靠 slug=null 侥幸不成死链。 */
+{
+  const collections = new Set(pages.map((p) => p.type));
+  const ghost = conceptsList.filter((c) => c.type && !collections.has(c.type));
+  const wouldBreak = ghost.filter((c) => c.slug);
+  for (const c of wouldBreak) {
+    addErr(
+      'concepts.yaml',
+      `概念「${c.name}」的 type「${c.type}」不是已注册集合，却已填 slug ${c.slug}；` +
+        `autolink 会生成 /${c.type}/${c.slug} 死链，请把 type 改成 def/model/idea 等已有集合（规则 32）`,
+    );
+  }
+  const parked = ghost.filter((c) => !c.slug);
+  if (parked.length) {
+    const types = [...new Set(parked.map((c) => c.type))].join('、');
+    addWarn(
+      'concepts.yaml',
+      `${parked.length} 个概念登记在不存在的集合「${types}」下（${parked
+        .slice(0, 6)
+        .map((c) => c.name)
+        .join('、')}${parked.length > 6 ? ' 等' : ''}）；slug 均为空所以暂不成死链，` +
+        `但这些概念无处安放，请改挂到已有集合或正式建集合（规则 32）`,
+    );
+  }
+}
+
+/* ---------- 规则 33：concepts.yaml 的 slug 必须有对应页面文件 ----------
+   autolink 与 resolve-links 都直接拼 `/${type}/${slug}` 且不查文件是否存在，
+   写错 slug（如 圆幂定理 曾指向 yuan-mi-ding-li-moxing）= 全站该术语变死链。 */
+for (const c of conceptsList) {
+  if (!c.slug || !c.type) continue;
+  if (!pages.some((p) => p.type === c.type && p.d.slug === c.slug)) {
+    addErr(
+      'concepts.yaml',
+      `概念「${c.name}」登记为 /${c.type}/${c.slug}，但 src/content/${c.type}/${c.slug}.mdx 不存在；` +
+        `autolink 会把所有命中的术语链成死链（规则 33）`,
+    );
   }
 }
 

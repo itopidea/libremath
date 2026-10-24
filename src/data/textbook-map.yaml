@@ -1089,8 +1089,8 @@
   edition: 北师大版（2024 审定）
   edition_id: 北师大版
   in_use: 2026 秋起
-  source: 北师大版（2024 审定）九年级上册目录；2026-10 网络双源核对（51jiaoxi 教材页 + 2026-2027 新教材资源），待纸质课本复核
-  verified_at: 2026-10-22
+  source: 北师大版（2024 审定）九年级上册目录；2026-10-24 四源复核（douban 北师大目录长文 + 2024 新版目录帖 + zxxk 2025-2026 九上课件包 + dzkbw 电子课本），确认九上为 1 特殊平行四边形 / 2 一元二次方程 / 3 概率的进一步认识 / 4 图形的相似 / 5 投影与视图 / 6 反比例函数
+  verified_at: 2026-10-24
   chapters:
     - no: 1
       title: 特殊平行四边形
@@ -1103,25 +1103,25 @@
       concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
       curriculum: [数与代数·方程与不等式]
     - no: 3
-      title: 图形的相似
-      slug: beishida-jiushang-tu-xing-de-xiang-si
-      concepts: [图形的相似, 比例的基本性质, 平行线分线段成比例定理, 相似多边形, 相似三角形的判定, 相似三角形的性质, 位似图形的性质, 黄金分割]
-      curriculum: [图形与几何·图形的变化]
-    - no: 4
-      title: 投影与视图
-      slug: beishida-jiushang-tou-ying-yu-shi-tu
-      concepts: [投影与视图, 投影, 平行投影, 中心投影, 正投影, 视图, 三视图]
-      curriculum: [图形与几何·图形的变化]
-    - no: 5
-      title: 二次函数
-      slug: beishida-jiushang-er-ci-han-shu
-      concepts: [二次函数, 二次函数的图象, 二次函数的性质, 实际问题与二次函数, 二次函数与一元二次方程]
-      curriculum: [数与代数·函数]
-    - no: 6
       title: 概率的进一步认识
       slug: beishida-jiushang-gai-lv-de-jin-yi-bu-ren-shi
       concepts: [概率, 用列举法求概率, 用频率估计概率]
       curriculum: [统计与概率·随机事件的概率]
+    - no: 4
+      title: 图形的相似
+      slug: beishida-jiushang-tu-xing-de-xiang-si
+      concepts: [图形的相似, 比例的基本性质, 平行线分线段成比例定理, 相似多边形, 相似三角形的判定, 相似三角形的性质, 位似图形的性质, 黄金分割]
+      curriculum: [图形与几何·图形的变化]
+    - no: 5
+      title: 投影与视图
+      slug: beishida-jiushang-tou-ying-yu-shi-tu
+      concepts: [投影与视图, 投影, 平行投影, 中心投影, 正投影, 视图, 三视图]
+      curriculum: [图形与几何·图形的变化]
+    - no: 6
+      title: 反比例函数
+      slug: beishida-jiushang-fan-bi-li-han-shu
+      concepts: [反比例函数, 反比例函数的图象, 反比例函数的性质, 实际问题与反比例函数]
+      curriculum: [数与代数·函数]
 
 - volume: jiuxia
   grade: 9
@@ -1129,8 +1129,8 @@
   edition: 北师大版（2024 审定）
   edition_id: 北师大版
   in_use: 2027 春起
-  source: 北师大版（2024 审定）九年级下册目录；2026-10 网络双源核对（51jiaoxi 教材页 + 2027 春季新版电子课本信息），待纸质课本复核
-  verified_at: 2026-10-22
+  source: 北师大版（2024 审定）九年级下册目录；2026-10-24 四源复核（同上），确认九下为 1 直角三角形的边角关系 / 2 二次函数 / 3 圆
+  verified_at: 2026-10-24
   chapters:
     - no: 1
       title: 直角三角形的边角关系
@@ -1138,9 +1138,9 @@
       concepts: [锐角三角函数, 正弦, 余弦, 正切, 特殊角的三角函数值, 解直角三角形, 解直角三角形的应用]
       curriculum: [图形与几何·图形的变化]
     - no: 2
-      title: 反比例函数
-      slug: beishida-jiuxia-fan-bi-li-han-shu
-      concepts: [反比例函数, 反比例函数的图象, 反比例函数的性质, 实际问题与反比例函数]
+      title: 二次函数
+      slug: beishida-jiuxia-er-ci-han-shu
+      concepts: [二次函数, 二次函数的图象, 二次函数的性质, 实际问题与二次函数, 二次函数与一元二次方程]
       curriculum: [数与代数·函数]
     - no: 3
       title: 圆

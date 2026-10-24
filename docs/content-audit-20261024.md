@@ -7,6 +7,113 @@
 
 ---
 
+## 〇、P0 处置记录（同日，报告交付后）
+
+五项 P0 已全部落地，改动均未提交，等维护者复核后自行 commit：
+
+| 条目 | 处置 | 落点 |
+|---|---|---|
+| 1.1 章序错挂 | **已重排**：`textbook-map.yaml` 九上改为 3 概率 / 4 相似 / 5 投影与视图 / 6 反比例函数，九下改为 1 边角关系 / 2 二次函数 / 3 圆；两个换册页的**文件与 slug 一起改**（`beishida-jiushang-er-ci-han-shu` → `beishida-jiuxia-er-ci-han-shu`，`beishida-jiuxia-fan-bi-li-han-shu` → `beishida-jiushang-fan-bi-li-han-shu`），配图 svg 同步改名，`redirects.json` 加了 4 条 301（带/不带尾斜杠各一条）；9 个页面的 title / summary / tags / term / faq「本章位置」「学完接哪一章」/ unit / evidence / 正文交叉引用全部改齐，反比例函数页的 11 处小节号 `2.x` 改成 `6.x` | 总账 + 9 页 + 1 svg + redirects.json |
+| 1.1 依据 | 章序已由报告里的"网络双源"升级为**四源复核**（douban 北师大目录长文、2024 新版目录帖、学科网 2025-2026 九上课件包、dzkbw 电子课本），`source`/`verified_at` 已写进总账；小节级仍需纸书复核 | textbook-map.yaml:1092,1132 |
+| 1.2 36 页占位审校 | **按维护者决定不下架**：36 页保持 published，每页新增 `reviewWaiver: 2026-10-24 内容审查时经维护者确认：暂不下架，保留 published，待逐页复核后改填真实审校人（规则 29 豁免声明）`。校验**规则 29** 从此拦截"占位 reviewer + published"且**没有**豁免声明的新页面 | 36 个 def 页 + 规则 29 |
+| 1.3 两处渲染错 | 已修（`\text{}` 嵌套改写、`\Arg` 改为 `\arg z+2k\pi\ (k\in\mathbb{Z})`） | 2 页 |
+| 1.4 五处陈述/渲染错 | 已修（二项式通项补回 `a^{n-k}`、两处表格绝对值改 `\lvert\rvert`、"二元一次不等式组"改回"一元"、异面角范围含 0 改为 `(0,π/2]` 并把 pitfalls 与 faq 两处都补齐理由）；低优先级的计数中间步 `=64+36=100` 改为 `=60+36+4=100`；例 2 小标题"顶点越界"改为"顶点落在范围端点"，例 3 补了一句降价模型出处 | 7 页 |
+| 1.5 防复发 | 校验**规则 30**（表格单元内数学式含"反斜杠+竖线"即报错）；新增常驻门禁 **`pnpm check:katex`**（`scripts/katex-check.mjs`，实测扫描 864 页 / 36192 条公式，吞掉 17 条字体度量告警，有缺陷退出码 1）；README / CONTRIBUTING 的规则条数从 16 / 19 统一改为 30，并把 `check:katex` 写进提交前命令链 | 2 脚本 + 2 文档 |
+
+复核结果（构建前）：`pnpm validate` 864 页 0 error 0 warning、`pnpm check:katex` 扫描 864 页 / 36192 条公式无渲染缺陷、`astro check` 0 error。
+`redirects.json` 的 4 条目标页要在**构建完成后**才存在（规则 11 会校验目标存在），因此生产构建跑完后又复验了一遍：
+
+| 构建后复核 | 实测结果 |
+|---|---|
+| `pnpm build` | 944 page(s) built in 519.92s，`Complete!`；后置链路 `geo-files.mjs → export-data.mjs → pagefind` 全部走完 |
+| `dist/_redirects` | 由 `redirects.json` 生成 4 条 301（新旧 slug 各带/不带尾斜杠），与预期逐行一致 |
+| 新旧 slug 产出 | `dist/textbook/beishida-jiuxia-er-ci-han-shu/`、`dist/textbook/beishida-jiushang-fan-bi-li-han-shu/` 均已产出；旧 slug `beishida-jiushang-er-ci-han-shu`、`beishida-jiuxia-fan-bi-li-han-shu` 不再产出页面（只留 301） |
+| `pnpm validate` | 864 页 **0 error 0 warning**（含规则 11 的 4 条 redirect 目标存在性） |
+| `pnpm check:links` | 检查 944 个 HTML、33541 条内链，**无死链**（说明正文/导航里没有残留指向旧 slug 的链接） |
+| `pnpm check:katex` | 864 页 / 36192 条公式，无渲染缺陷 |
+| dist 渲染抽查 | 相反数、二次根式两页产物中已无 `‖`/`∥a∥`；二项式定理页产物中 `C_n^k` 的每处后继均为 `a^{n-k}b^k`，无残留漏因子的 `C_n^kb^{k}`；九下页含"第二章 二次函数"、九上反比例页含"第六章"，且未出现旧的错挂章名串 |
+| 1.2 的 36 页 | 36 页带 `reviewWaiver` 且全部产出到 `dist`，确认"保留 published 未下架"的决定实际生效 |
+| 发布口径 | 全站 864 页中 863 published、1 review（`textbook/renjiao-sishang-jia-fa-mo-xing-he-cheng-fa-mo-xing.mdx`，历史遗留、与本次 36 页无关） |
+
+### 建议的拆分提交（按 CONTRIBUTING.md:104「一事一提交」）
+
+工作区里除本次 P0 外，还混着**上一轮未提交的批次**（拆页新建的 10 个 def 页、清别名涉及的 5 页 + `autolink.mjs` + `concepts.yaml`、`scripts/entropy-ci.mjs` 与 `.entropy-baseline.json`）。本次 P0 的改动可分 5 个提交，逐个 `git add` 指定文件，**不要用 `git add -A`**；提交身份用内联 `git -c user.name=itopidea -c user.email=itopidea@gmail.com commit`：
+
+| 提交 | 文件 |
+|---|---|
+| ① 内容实错修复（1.3 的 1 处 + 1.4 的 6 处 + 1 页表述修订，共 8 个文件） | `theorem/er-xiang-shi-ding-li`、`def/er-ci-gen-shi`、`def/xiang-fan-shu`、`def/er-yuan-yi-ci-fang-cheng-zu`、`def/kong-jian-xiang-liang`、`def/ji-shu-yuan-li`、`textbook/renjiao-bixiu-er-fu-shu`、`def/er-ci-han-shu-yu-li-run-zui-da-hua`（表述修订） |
+| ② 1.1 北师大九上/九下章序重排 | `src/data/textbook-map.yaml`、`src/data/redirects.json`、`public/geo/models/` 的 svg 改名、9 个 `textbook/beishida-*` 页（含 2 个 `git mv`） |
+| ③ 1.2 的 36 页豁免声明 | 36 个 `src/content/def/*.mdx`（diff 只含一行 `reviewWaiver`） |
+| ④ 防复发门禁 | `scripts/validate-content.mjs`（规则 29/30）、`scripts/katex-check.mjs`（新增）、`package.json` |
+| ⑤ 文档口径 | `README.md`、`CONTRIBUTING.md`、`docs/content-audit-20261024.md` |
+
+两处要注意的耦合：**①里的 `def/han-shu-de-ling-dian-yu-fang-cheng-de-jie.mdx` 目前是未跟踪文件**（属于上一轮"拆页"批次），它的 `\text{}` 嵌套修复要随那个新页一起提交，不能单列进 ①；②与③互不重叠，③的 36 页 diff 已机器核对为"纯 `reviewWaiver` 一行"。
+
+---
+
+## 〇-2、P1 处置记录（同日第二轮）
+
+P1 六条里，**2.1 / 2.2 / 2.5 / 2.6 已全部落地并独立复核**（2.1 闭合 major 概念页 6 页，剩余工作面见「2.1 收尾数字」）；2.3 / 2.4 属内容工程里程碑，只出方案不动手（理由见末尾）。
+
+| 条目 | 处置 | 证据 |
+|---|---|---|
+| 2.2 术语认领冲突 | ①`src/plugins/autolink.mjs` 改**两遍装配**：先登记各条目 `name`，再用 `aliases` 填空，同词先到先得；歧义>10 条时构建期汇总告警。②`src/utils/resolve-links.mjs` 的 `buildPageIndex`/`buildConceptIndex` 统一走同一个 `assembleIndex()`，三处索引（含 `GradeNetwork.astro` 的先到先得）口径一致，`autolinkName: false` 在两条路径都生效。③校验**规则 31**：A 类（别名撞他人 name）30 条 + B 类（别名 vs 别名）46 条 = 76 条告警，只警告不阻断（歧义需要人工定性，不能一刀切 error）。④CONTRIBUTING 补「一个术语只认一个主人」的登记规范 | 单元级实测（构造含 8 个术语的段落跑插件）：`正弦定理 → /theorem/zheng-xian-ding-li`、`余弦定理 → /theorem/yu-xian-ding-li`、`均值 → /def/ping-jun-shu`——三处都是旧实现链错的词 |
+| 2.2 顺带揪出的死链 | `concepts.yaml:775` 的「圆幂定理」条目 slug 写成 `yuan-mi-ding-li-moxing`，而真实文件是 `theorem/yuan-mi-ding-li.mdx`。旧实现下这个词被 model 条目最后覆盖，侥幸没炸；**name 优先后它会变成全站所有「圆幂定理/相交弦定理/切割线定理/割线定理」的链接都指向不存在的页面**。已改 slug，并加校验**规则 33**（概念条目的 slug 必须有对应页面文件，直接 error） | 规则 33 上线后全量清点：仅这 1 处违规（`1 errors` → 修复后 `0 errors`）；`buildConceptIndex()` 实测 `圆幂定理 → /theorem/yuan-mi-ding-li` |
+| 2.1 小学概念空链 | entropy 判 major 的 7 条概念（点到直线的距离、平移、全等图形、条形统计图、线段/直线/射线、长度单位的换算、整数）→ 新建 **6 个 def 页**（线段/直线/射线合并在既有页 `def/zhi-xian-yu-xian-duan-de-ji-ben-shi-shi`，不另建页）：`dian-dao-zhi-xian-de-ju-li`、`ping-yi`、`quan-deng-tu-xing`、`tiao-xing-tong-ji-tu`、`chang-du-dan-wei-de-huan-suan`、`zheng-shu`，并把 6 个 `slug: null` 填成真实 slug | 空链闭合实测（口径：有页面的概念条目，其 `prereq` 指向的概念名解析不到已发布页面）：**6 → 2**，闭合的正是这 6 个词；仍缺 `画垂线`、`统计表` 两条。六页的教材落点逐条对过 `textbook-map.yaml` 的 `no` 字段（人教四上 no=5、七下 no=7；人教三下 no=1、四下 no=7、北师大三下 no=2；北师大七下 no=4、人教八上 no=14；人教四上 no=6、三下 no=5、北师大三下 no=7、七下 no=12；人教三上 no=3、二上 no=4、北师大三上 no=2；人教四上 no=1、一上 no=1、二下 no=4、六下 no=1、七上 no=1），全部一致。详见下方「2.1 收尾数字」 |
+| 2.5 缺板块 + 术语越级 | 7 个三年级页补「给家长的讲法」（230–280 字/页）、19 个四~六年级页补「课堂提示」（180–240 字/页，含 wushang 全 7 页、wuxia 6 页）；二年级「交换律验算」改大白话，北师大五上三角形页去「定理」表述并把 concepts 换成已登记别名「内角和」；1–3 年级出现三大运算律的 5 页逐页改小学口径 | 我独立复扫（不采信子代理自述）：1–3 年级缺「给家长的讲法」**0**、4–6 年级缺「课堂提示」**0**、1–3 年级含交换律/结合律/分配律**0 页**、1–3 年级含「定理」**0 页**；抽查 `renjiao-sanshang-guan-cha-wu-ti` 新增板块，内容确为当页知识（圆柱从上往下看也是圆→一个方向定不了），非套话 |
+| 2.6 文档脱节 | README 覆盖表改成实测（864 页 / 863 published / 1 review；小学 342、初中 381、高中 140；教材同步 166/130/18）并删掉过时的「素材总量 175/182/22」口径，保留「旧素材 grade 不可信」的提醒；路由表 5 个集合补成 10 个并附实测页数；CONTRIBUTING「当前只做人教版」改成 5 版本 50 册 315 章的实测构成；`editions.yaml` 头注补小学已覆盖；`about.astro` 教材同步一句补上小学册次；`validate-content.mjs` 头注从「共 17 条 / 负责 2-16」改成实际条数与实际区间 | 数字全部由脚本实测得到（`gray-matter` 遍历 10 个集合 + `textbook-map.yaml` 按 edition/学段聚合），不是照抄报告初稿——初稿里「人教 144 页」其实是 `renjiao` 前缀把人教A版高中 18 页算进去了，真实是 人教版 126 + 人教A版 18 |
+| 门禁计数 | 规则从 30 扩到 **33**（31 术语认领冲突、32 概念 type 必须是已注册集合、33 概念 slug 必须有页面文件），README / CONTRIBUTING / 脚本头注三处计数已同步为 33 | `pnpm validate` 当前 `合计 870 页：81 warnings`（80 条来自规则 31、1 条来自规则 32；另有 5 个 `dist`/`redirects` 构建产物项，构建跑完即消）；规则 31 由 76 → 80 的增量全部来自 2.1 新页登记，不产生死链。warning 不阻断发布 |
+
+**规则 32 的新发现（报告正文没有）**：`concepts.yaml` 有 **16 个小学奥数题型**（和差问题、和倍问题、差倍问题、归一问题、归总问题、年龄问题、盈亏问题、工程问题、行程问题、相遇问题、追及问题、流水行船、列车过桥、浓度问题、利润问题、容斥问题）登记在 `type: pattern` 下，而站点**根本没有 pattern 集合**。现在靠 `slug: null` 侥幸没生成死链，但任何人给它们补上 slug 就会批量制造死链。这 16 个题型同时是一块真实的内容缺口——它们正是小学高年级应用题的主体。落地选项：改挂 `type: model`（与既有 99 个解题模型同类），或正式建 pattern 集合。
+
+### 2.1 收尾数字
+
+**新建的 6 页**（7 条 major 概念 → 6 页，因线段/直线/射线合并在既有页内）：
+
+| slug | 学段册次 | 行数 | 字节 |
+|---|---|---|---|
+| `def/dian-dao-zhi-xian-de-ju-li` | 4 上 | 129 | 10040 |
+| `def/ping-yi` | 3 下 | 130 | 9462 |
+| `def/quan-deng-tu-xing` | 7 下 | 135 | 9279 |
+| `def/tiao-xing-tong-ji-tu` | 4 上 | 165 | 14310 |
+| `def/chang-du-dan-wei-de-huan-suan` | 3 上 | 160 | 12513 |
+| `def/zheng-shu` | 4 上 | 171 | 15023 |
+
+**空链闭合——三种口径分开写**。上一轮我把一个未记录定义的数字写进了报告（见下方更正），这次把口径逐条钉死，三种切法的数字**不可互相加减**：
+
+| 口径 | 定义 | before | after |
+|---|---|---|---|
+| C（本次闭合指标） | `concepts.yaml` 中**自己有页面**的条目，其 `prereq` 指向的概念名解析不到已发布页面 | 6 | **2**（仍缺 `画垂线`、`统计表`） |
+| A（entropy K03 字面等价） | 已发布页 `priorConcepts` 解析不到页面 | 1 | 1（剩 `线段、直线、射线` 这条聚合概念，`slug` 仍为 null） |
+| B（真实工作面） | 已发布页 `concepts` 解析不到页面 | 173 | 172 |
+
+B 按学段再拆（只统计教材页 `concepts`）：**小学 186 / 初中 31 / 高中 3**。这才是「小学目录齐、知识页空」的真实体量——本轮 6 页只啃掉了 major 尖上的部分。
+
+> **更正上一轮写下的「31 条」**：我试图复现〇-2 里「K03 等价口径自测得 31 条」这句，用上表四种切法都得不到 31；最接近的是一个巧合——初中教材页的同类缺口恰为 31。该数字当时未记录脚本口径，属不可复现结论，现由上表取代。教训写在这儿：**任何缺口数字必须与口径定义同时落盘**，否则下一轮无法复核。
+
+**内容复核（不采信子代理自述，逐条核）**
+
+- 教材落点 **19 处**（6 页的 evidence 中除 1 条课程标准外的全部教材条目）与 `textbook-map.yaml` 的 `no` 字段全部一致（人教四上 no=5/6/1、七下 no=7/12、三下 no=1/5、四下 no=7、三上 no=3、二上 no=4、二下 no=4、一上 no=1、六下 no=1、七上 no=1；北师大三下 no=2/7、三上 no=2、七下 no=4、八上 no=14）。小节级（如「4.2 全等三角形」「含『自然数都是整数』」）总账无 `sections` 字段，仍属 1.1 已声明的纸书复核范围。
+- 修掉 **2 处真硬伤**：
+  1. `zheng-shu` 例 2 把 `50505` 说成「两个 5」、并把百位的 5 讲成十位 → 改为万位/百位/个位三个 5，frontmatter 反例同步；
+  2. `dian-dao-zhi-xian-de-ju-li` 把「点 $(x_0,y_0)$ 到直线 $Ax+By+C=0$ 的距离公式」写成七年级下册给出 → 初中课本无此公式，改标为高中阶段内容。
+- 修掉 **4 处学段/口径表述**：`tiao-xing-tong-ji-tu` 的「扇形统计图＝六年级上册」对人教 2024 不成立（人教在七下 no=12，六上是北师大），改为分版本写明；同页「频数分布直方图纵轴表示频数与组距」→ 组距在横轴，纵轴只表示频数（与既有 `def/pin-shu-fen-bu-zhi-fang-tu`、`def/pin-shu-yu-pin-lv` 对齐）；`ping-yi` 的「到高中才左加右减」→ 九年级二次函数已开始用，且原句「八年级下册用平移研究变换与坐标」总账无对应单元，改为七下第九章《平面直角坐标系》用坐标表示平移；`chang-du-dan-wei-de-huan-suan` 的「三上只学整数换算（4 分米 $=0.4$ 米）」会被读成 0.4 米是错的 → 改为「小化大只出能被进率整除的数，写成小数是下册《小数的初步认识》之后」。另在 `zheng-shu` 补一句：$3.0$ 带小数点但值仍是整数，「看写法」只是小学阶段的判断线索。
+- 子代理自行修正的两处一并记录：面积单位起学年级由「四年级」改为「三年级下册《图形的面积》」（总账 3 下 no=4 可查，比我原读到的版本更准）；`整数` 页 title 因 Zod `min(4)` 拒收两字标题，改为「整数：自然数都是整数」，`concepts.yaml` 概念名仍逐字为「整数」，内链不受影响。
+
+**发布状态**：6 页按维护者 2026-10-24 的决定直接 `status: published`。这是**本轮一次性处置，只适用于新建页**，既有 draft/review 页一律未动；`CONTRIBUTING.md:34`「新页默认 draft」的规则原文保持不变。
+
+**门禁实测**：`pnpm validate` 合计 870 页 / **81 warnings**（规则 31 80 + 规则 32 1），5 个 error 全是 `dist/llms.txt` 与 `redirects.json` 的构建产物项；`pnpm check:katex` 870 页 36393 条公式 ✓ 无渲染缺陷；`astro check` 0 errors。规则 31 由 76 → 80，新增 4 条全部来自新页登记后 name 撞上既有条目的别名（`平移`、`点到直线的距离`、`条形统计图`↔`条形图` 一对两条）——autolink 已把目标固定给 name 拥有者（即新页），**不产生死链**；是否摘别名仍按 2.2 口径留维护者定夺。
+
+**构建后复验（待补）**：首次构建被中断——本机仅 3.7GB 内存，`pnpm build` 自带 `--max-old-space-size=3072`，我又并行发起了三个遍历全站 870 个文件的统计脚本，整机卡死重启，`dist` 只剩 233 页且缺 `llms.txt`/`_redirects`。已单独重跑（期间不并行任何命令），待补：六页 HTML 是否产出、`pnpm check:links` 结果、以及 dist 内抽查「平移 / 点到直线的距离 / 条形统计图 / 整数」四个词的自动内链目标。
+
+### 2.3 / 2.4 为什么这轮没动
+
+- **2.3 的 `priorConcepts` 回填**：我做了只读干跑，580 个空值页里有 **444 页**可以直接从 `concepts.yaml` 的 `prereq` 机械推出候选（空值分布：textbook 308、def 129、theorem 55、formula 54、story 27、guide 7）。但这是 444 个文件、会同时改写知识图谱（`GradeNetwork`）与「前置缺失」提示的批量改动，且报告原话是「自动预填**再人工确认**」——所以我只出方案不落盘。要推进的话建议按集合分批（先 theorem 55 页，收益最直接），每批 `pnpm validate && pnpm content:ci` 后再进下一批。
+- **2.3 的高中 model/problem 空白**与 **2.4 的北师大高中、苏科/浙教小学**：属于新增内容里程碑，不是修 bug；写作量按上一轮整册扩充的经验在数百页级，需要单独排期与教材目录核实（北师大高中目录我还没核到章级，凭印象建册会重演 1.1 的错挂）。
+- **2.1 的另一半**：本轮 6 页只闭合了「有页面概念的 prereq 指不到页面」这一层（6 → 2）。真正的大头是「教材页 `concepts` 挂着概念名却没有知识页」，实测 **小学 186 / 初中 31 / 高中 3**，几乎全是小学计算与统计子项（亿以内数的认识/改写、除数是整十数的笔算除法、商的变化规律、统计表、绘制条形统计图…）——骨架齐、肉没长，属于同一块需要整批排期的活。（本条数字取代我上一轮写下的「31 条 K03 等价口径」；那句未记录脚本口径、现已无法复现，详见「2.1 收尾数字」的更正段。）
+
+---
+
 ## 一、P0：必须马上修
 
 ### 1.1 北师大版九上/九下的函数章整体错挂（学生按页找不到课本内容）
@@ -234,9 +341,9 @@ README 那张"K12 缺口看这里"的表是外人判断项目价值的第一入�
 
 ## 五、建议的修复顺序
 
-1. **今天就能改完的 7 处实错**：1.4 的 5 条（`er-xiang-shi-ding-li.mdx:46` 补回 `a^{n-k}` 优先级最高）+ 1.3 的 2 条渲染错。都是单行改动，教学危害却最大。
-2. 改 1.1 北师大九上/九下（6 页 + 总账），并拿纸书复核人教六上/六下与北师大九上（见"未证实项"）。
-3. 把 1.2 的 36 页 `reviewer: 待人工复核` 批量降回 review 再逐页复核；同时把三条硬规则加进 `validate-content.mjs`——占位 reviewer 不得 published、全量 KaTeX 渲染检查、表格单元内 `$...$` 含 `\|` 即报错；给 `autolink.mjs:44` 加冲突 warn。这一步把同类问题永久挡在门外。
+1. ✅ **今天就能改完的 7 处实错**（已完成，见「〇、P0 处置记录」）：1.4 的 5 条（`er-xiang-shi-ding-li.mdx:46` 补回 `a^{n-k}` 优先级最高）+ 1.3 的 2 条渲染错。都是单行改动，教学危害却最大。
+2. ✅ 改 1.1 北师大九上/九下（已重排 + 四源核实 + 301）（6 页 + 总账），并拿纸书复核人教六上/六下与北师大九上（见"未证实项"）。
+3. ⚠️ 1.2 的 36 页经维护者决定**不降回 review**，改为保留 published + 每页 `reviewWaiver` 声明。三条防复发规则已全部落地：规则 29（占位 reviewer + published 且无豁免声明即报错）、规则 30（表格单元内数学式含反斜杠竖线即报错）、`pnpm check:katex`（全站公式真实渲染检查）。**唯独 2.2 的 `autolink.mjs:44` 别名冲突 warn 没做**，它属于 P1，下一轮再动。
 4. 更新 2.6 的 README / CONTRIBUTING / editions.yaml 头注释 / about.astro 硬编码句与"规则数"三处口径；处置根目录 `校检报告`。
 5. 按 2.1/2.4 补内容：先消化 entropy 判 major 的 7 条小学概念页（顺带清掉小学 47–50% 空链里最有价值的部分），再开北师大高中；同时补 2.5 的 26 页缺失板块。
 6. 排一次 `priorConcepts` 回填（580 页，可从 `concepts.yaml` 的 `prereq` 自动预填再人工确认），并给高中补 model/problem。
@@ -258,6 +365,6 @@ README 那张"K12 缺口看这里"的表是外人判断项目价值的第一入�
 ## 附：本次审查的可复现手段
 
 - 机器门禁复跑：`pnpm validate`（864 页 0/0）、`pnpm check:links`（944 页 33541 内链 0 死链）、`pnpm test`（空跑）、`pnpm check:size`（303 页 >80KB）。
-- 临时脚本在 `/tmp/`：`gap.mjs`（总账↔页面对账）、`gap3.mjs`（署名/status/年级矩阵）、`conflict.mjs`（别名重复认领）、`ktx2.mjs`（全站 KaTeX 真实渲染，**建议收进 `scripts/` 做常驻门禁**）、`orphan.mjs`（学段空链率）、`section.mjs`（小学板块覆盖）、`thin2.mjs`（priorConcepts/厚度）、`geo.mjs`（配图缺失）。这些都不含一次性逻辑，值得固化成 `pnpm content:report`。
+- 临时脚本在 `/tmp/`：`gap.mjs`（总账↔页面对账）、`gap3.mjs`（署名/status/年级矩阵）、`conflict.mjs`（别名重复认领）、`ktx2.mjs`（全站 KaTeX 真实渲染，**本次已收进 `scripts/katex-check.mjs` 成为常驻门禁 `pnpm check:katex`**）、`orphan.mjs`（学段空链率）、`section.mjs`（小学板块覆盖）、`thin2.mjs`（priorConcepts/厚度）、`geo.mjs`（配图缺失）。这些都不含一次性逻辑，值得固化成 `pnpm content:report`。
 - 子代理分工与收口：数学正确性（`theorem/` 56 页全读 + `def/` 约 110 页全读，报 6 条）、小学页面语义审查、教材目录联网核实、元数据与缺口对账。**数学正确性那一路的 6 条结论我逐条复核过，采信 5 条、否掉 1 条假阳性**（复核方式见下两条）。
 - 1.4 的复核命令（都是只读）：`sed -n '40,55p' src/content/theorem/er-xiang-shi-ding-li.mdx`（看漏因子那行与下面正确的求和式并存）；`grep -rn '\$[^$]*\\|' src/content --include=*.mdx`（全站仅 2 处踩 `\|`）；用 Python 在 `dist/def/er-ci-gen-shi/index.html`、`dist/def/xiang-fan-shu/index.html` 里定位表格 `<td>`，实测渲染为 `∥a∥` 而非 `|a|`。注意 `dist/` 里有 59 个 HTML 含 `∥`，绝大多数是正当的"平行"符号，别被这个计数吓到——真正的错只有那 2 处绝对值。

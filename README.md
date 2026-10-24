@@ -9,17 +9,22 @@
 
 ## 当前覆盖情况（K12 缺口看这里）
 
-| 学段 | 已发布 | 素材总量 | 状态 |
+全站 864 页内容，863 页 `status: published`（生产构建只发布 published）、1 页 review。按学段实测：
+
+| 学段 | 已发布 | 其中教材同步页 | 状态 |
 | --- | --- | --- | --- |
-| 小学（1–6 年级） | 6 | 175 | 素材多为占位符、未过校验，待重写 |
-| 初中（7–9 年级） | 118 | 182 | 主力，可用 |
-| 高中（10–12 年级） | 22 | 22 | 较薄，12 年级仅 3 篇 |
+| 小学（1–6 年级） | 342 | 166 | 人教版 12 册 + 北师大版 9 册整册上线（该学段共 167 章，1 章仍在 review）；缺口在概念层——章节页引用的概念约半数还没有知识页（见审查报告 2.1） |
+| 初中（7–9 年级） | 381 | 130 | 主力，可用；人教 / 北师大 / 苏科 / 浙教 四版本初中 6/6 册齐 |
+| 高中（10–12 年级） | 140 | 18 | 人教 A 版必修 2 册 + 选择性必修 3 册共 18 页齐；model（0 页于 10/12 年级）与 problem 层最薄 |
 
-补齐顺序建议：先把小学素材重写为合格页面（量大且题库刚需），再补高中。
+教材同步共 315 个章节页（5 个版本 50 册），与 `src/data/textbook-map.yaml` 总账逐条对账（校验规则 21/22）。
 
-- 小学待写目录见 [`docs/primary-roadmap.md`](docs/primary-roadmap.md)（按人教版教材章节分三批）
-- 注意：现有标着 `grade: 1–6` 的 175 篇素材**学段标注不可信**（其中混入了大量初高中选题），
-  复用前必须逐篇重新核对学段，不能直接按 `grade` 认定是小学内容
+当前价值最高的三块空白（按 ROI，详见 [`docs/content-audit-20261024.md`](docs/content-audit-20261024.md) 2.1/2.3/2.4）：**小学概念页**（先补 entropy 判 major 的 7 条）、**北师大版高中整学段**、**高中建模与一题多解**。
+
+- 小学教材同步已按 [`docs/primary-roadmap.md`](docs/primary-roadmap.md) 的三批目录执行完毕，该文档现留作历史依据与选题原则。
+- 沿用提醒：小学目录当初是**按人教版实际章节重列**的，不沿用历史素材的 `grade` 值——旧素材里
+  「全等三角形 vs 相似三角形」「反比例函数 vs 一次函数」这类初中内容被错标过 5–6 年级。
+  复用任何 `grade: 1–6` 的老素材前，必须逐篇重新核对学段。
 
 ## 环境
 
@@ -34,7 +39,9 @@ pnpm dev            # 本地开发（draft/review 页面可见）
 pnpm build          # astro build → GEO 文件 → pagefind 索引
 pnpm preview        # 预览构建产物
 pnpm check          # astro check：TypeScript + 模板类型
-pnpm validate       # 内容校验（16 条规则，C 级页面阻断）
+pnpm validate       # 内容校验（33 条规则，C 级页面阻断）
+pnpm check:katex    # 全站公式真实渲染检查（发现红字/裸源码级缺陷即阻断）
+pnpm content:ci     # Entropy 跨页概念审计（需 ../entropy 与 PHP 8.4；新增 major 阻断）
 pnpm check:links    # dist 死链与锚点检查
 pnpm check:size     # 单页 HTML 体积报告（>80KB 警告）
 pnpm test           # vitest
@@ -50,18 +57,26 @@ pnpm test           # vitest
 3. 正文写 `## 定义`（def 必填，自动渲染成卡片）、对比用真 Markdown 表格、推导自由叙述；
    公式一律用 `$...$` / `$$...$$`，禁止图片公式。
 4. `curriculum` 只能填 `taxonomy.yaml` 字典中的「领域·主题」；教材 evidence 必须含审定年份。
-5. `pnpm check && pnpm build && pnpm validate && pnpm check:links` 全绿后再提交；
+5. `pnpm check && pnpm build && pnpm validate && pnpm check:katex && pnpm check:links` 全绿后再提交；
+   涉及概念或前置关系时再跑 `pnpm content:ci`（需同级 `entropy` 仓库）；
    确认无误把 `status` 改为 `published`（生产构建只发布 published）。
 
 ## 内容类型与路由
 
-| 集合 | 路由 | 说明 |
-| --- | --- | --- |
-| def | `/def/{slug}` | 概念辨析 |
-| theorem | `/theorem/{slug}` | 定理推导 |
-| formula | `/formula/{slug}` | 公式速查（FormulaBlock） |
-| textbook | `/textbook/{slug}` | 教材同步（textbook + curriculum 必填） |
-| story | `/story/{slug}` | 数学故事（sources + claim_type 必填） |
+`src/content.config.ts` 定义 10 个集合（页数按 2026-10-24 实测）：
+
+| 集合 | 路由 | 页数 | 说明 |
+| --- | --- | --- | --- |
+| def | `/def/{slug}` | 252 | 概念辨析 |
+| theorem | `/theorem/{slug}` | 56 | 定理推导 |
+| formula | `/formula/{slug}` | 54 | 公式速查（FormulaBlock） |
+| textbook | `/textbook/{slug}` | 315 | 教材同步（textbook + curriculum 必填） |
+| story | `/story/{slug}` | 38 | 数学故事（sources + claim_type 必填） |
+| model | `/model/{slug}` | 99 | 解题模型 |
+| idea | `/idea/{slug}` | 19 | 思想方法 |
+| application | `/application/{slug}` | 14 | 应用场景 |
+| problem | `/problem/{slug}` | 10 | 经典题与一题多解 |
+| guide | `/guide/{slug}` | 7 | 家长 / 学生 / 教师 / 学段导读 |
 
 ## 部署（Cloudflare Pages）
 

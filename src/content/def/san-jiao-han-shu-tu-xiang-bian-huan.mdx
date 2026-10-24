@@ -1,0 +1,160 @@
+---
+title: 三角函数图象变换：先平移还是先伸缩
+slug: san-jiao-han-shu-tu-xiang-bian-huan
+aliases: [三角函数图象变换, 函数y=Asin(ωx+φ), 正弦型函数, 振幅变换, 周期变换, 相位变换, 先平移后伸缩, 先伸缩后平移]
+summary: '由 y=sin x 得到 y=A sin(ωx+φ)：先平移后伸缩时平移 |φ|，先伸缩后平移时平移 |φ|/ω。顺序不同、平移量不同，是三角函数图象变换最常见的失分点。'
+tags: [高中, 高一, 三角函数, 图象变换, 易错]
+grade: 10
+term: 上
+concepts: [三角函数图象变换, 三角函数的图象与性质]
+prerequisites:
+  - '所有平移都是对自变量 x 本身做加减：y=sin(ωx+φ) 中提出 ω 后是 sin[ω(x+φ/ω)]，平移量才是 |φ|/ω'
+  - '讨论变换前先化 A>0、ω>0：A<0 或 ω<0 时先用诱导公式把符号提出去，否则振幅、周期、平移方向都会判断错'
+  - '横坐标伸缩 1/ω 倍与左右平移是两种不同变换，先后顺序不能随意交换'
+pitfalls:
+  - 先伸缩后平移时仍平移 |φ|，正确平移量是 |φ|/ω
+  - 把「左加右减」用在 ωx+φ 整体上，未先提出 ω
+  - 振幅变换与周期变换混淆：A 管纵坐标，ω 管横坐标，两者互不影响
+  - 求周期时把 T 写成 2π/|φ| 或 ω/2π，正确公式是 T=2π/|ω|
+  - 由图象求 φ 时代入最高点却用错相位，或忽略 φ 的多值性
+examples:
+  positive:
+    - 'y=sin x 先左移 π/3 得 y=sin(x+π/3)，再横坐标压缩为 1/2 得 y=sin(2x+π/3)'
+    - 'y=sin x 先横坐标压缩为 1/2 得 y=sin 2x，再左移 π/6 得 y=sin[2(x+π/6)]=sin(2x+π/3)'
+  negative:
+    - '先伸缩后平移时把 y=sin 2x 左移 π/3 写成 sin(2x+π/3) 是错的，应为 sin[2(x+π/3)]=sin(2x+2π/3)'
+    - '说 y=3sin(2x+π/4) 的周期是 2π/(π/4)=8 是错的，周期只由 ω 决定，T=π'
+faq:
+  - q: 先平移后伸缩与先伸缩后平移，结果为什么能一样？
+    a: '因为两种路径最终都得到 sin(ωx+φ)。先平移时平移 φ，再伸缩把 x 换成 ωx；先伸缩时先得到 sin ωx，再平移 φ/ω 使 ω(x+φ/ω)=ωx+φ。路径不同，但复合后的表达式相同。'
+  - q: 怎样快速确定平移量？
+    a: '把目标式写成 sin[ω(x+h)] 的形式，h 就是相对 y=sin ωx 的平移量（h>0 左移）。若从 y=sin x 出发先平移，则平移量就是 φ/ω 对应的原变量。'
+  - q: A、ω、φ 分别控制图象的什么？
+    a: 'A 控制振幅（纵坐标伸缩），|A| 是最大值；ω 控制周期，T=2π/|ω|，ω 越大周期越短；φ 控制左右平移（相位），上下平移另加常数 k。'
+  - q: 由图象求解析式的步骤是什么？
+    a: '先由最高点、最低点求 A 与上下平移量；再由相邻零点或最值点间距离求周期 T，得 ω=2π/T；最后代入一个特殊点求 φ，并结合图象范围确定取值。'
+  - q: 为什么说「左加右减」容易错？
+    a: '因为「左加右减」是对自变量 x 说的。y=sin(ωx+φ) 中 x 的系数是 ω，直接看 +φ 会把平移量误判为 φ；应先写成 ω(x+φ/ω)，平移量才是 φ/ω。'
+related: [三角函数, 三角恒等变换, 函数的概念与性质]
+curriculum: [数与代数·函数]
+evidence:
+  - 人教 A 版（2019 审定）必修第一册 第五章《三角函数》§5.6 函数 y=A sin(ωx+φ)
+author: 王老师
+reviewer: 李老师
+status: published
+updated: 2026-10-23
+---
+
+## 定义
+
+形如
+
+$$y=A\sin(\omega x+\varphi)+k\quad(A>0,\ \omega>0)$$
+
+的函数叫**正弦型函数**。其中：
+
+- $A$ 叫**振幅**，图象的最大值为 $A+k$，最小值为 $-A+k$；
+- $T=\dfrac{2\pi}{\omega}$ 叫**周期**，$\omega$ 越大，周期越短；
+- $\omega x+\varphi$ 叫**相位**，$x=0$ 时的相位 $\varphi$ 叫**初相**；
+- $k$ 是上下平移量。
+
+由 $y=\sin x$ 出发，有四种基本变换：
+
+| 变换 | 操作 | 例子 |
+| --- | --- | --- |
+| 振幅变换 | 纵坐标变为原来的 $A$ 倍 | $y=\sin x\to y=3\sin x$ |
+| 周期变换 | 横坐标变为原来的 $\dfrac{1}{\omega}$ 倍 | $y=\sin x\to y=\sin 2x$ |
+| 相位变换 | 左右平移 $\lvert\varphi\rvert$，左加右减 | $y=\sin x\to y=\sin\left(x+\dfrac{\pi}{3}\right)$ |
+| 上下平移 | 整体加 $k$ | $y=\sin x\to y=\sin x+1$ |
+
+## 推导
+
+**目标**：由 $y=\sin x$ 得到 $y=\sin(\omega x+\varphi)$（以 $\omega=2$、$\varphi=\dfrac{\pi}{3}$ 为例）。
+
+**路径一：先平移，后伸缩。**
+
+1. 左移 $\dfrac{\pi}{3}$：$y=\sin x\to y=\sin\left(x+\dfrac{\pi}{3}\right)$；
+2. 横坐标压缩为原来的 $\dfrac12$：把 $x$ 换成 $2x$，得
+
+$$y=\sin\left(2x+\frac{\pi}{3}\right)$$
+
+这里平移量是 $\dfrac{\pi}{3}$。
+
+**路径二：先伸缩，后平移。**
+
+1. 横坐标压缩为原来的 $\dfrac12$：$y=\sin x\to y=\sin 2x$；
+2. 再左移。若仍左移 $\dfrac{\pi}{3}$，得到的是
+
+$$y=\sin\left[2\left(x+\frac{\pi}{3}\right)\right]=\sin\left(2x+\frac{2\pi}{3}\right)$$
+
+并不是目标式。要得到 $\sin\left(2x+\dfrac{\pi}{3}\right)$，应把目标写成
+
+$$\sin\left(2x+\frac{\pi}{3}\right)=\sin\left[2\left(x+\frac{\pi}{6}\right)\right]$$
+
+所以只需左移 $\dfrac{\pi}{6}=\dfrac{\varphi}{\omega}$。
+
+**结论**：从 $y=\sin\omega x$ 出发平移，平移量是 $\dfrac{|\varphi|}{\omega}$；从 $y=\sin x$ 出发先平移，平移量才是 $|\varphi|$。**先伸缩后平移，平移量要除以 $\omega$**。
+
+**由图象求解析式**：
+
+1. 由最大值 $M$、最小值 $m$ 求 $A=\dfrac{M-m}{2}$，$k=\dfrac{M+m}{2}$；
+2. 由相邻两个零点（或相邻最高点）的距离求周期 $T$，再由 $\omega=\dfrac{2\pi}{T}$ 求 $\omega$；
+3. 代入一个已知特殊点（如最高点）解出 $\varphi$，再根据 $\varphi$ 的取值范围取舍。
+
+## 典例精析
+
+**例 1（两种路径对照）**：说明怎样由 $y=\sin x$ 的图象得到 $y=3\sin\left(2x-\dfrac{\pi}{4}\right)$。
+
+先化为 $A>0$、$\omega>0$ 的标准形式，已是标准形式。
+
+路径一（先平移后伸缩）：右移 $\dfrac{\pi}{4}$ 得 $y=\sin\left(x-\dfrac{\pi}{4}\right)$；横坐标压缩为 $\dfrac12$ 得 $y=\sin\left(2x-\dfrac{\pi}{4}\right)$；纵坐标伸长为 $3$ 倍得 $y=3\sin\left(2x-\dfrac{\pi}{4}\right)$。
+
+路径二（先伸缩后平移）：横坐标压缩为 $\dfrac12$ 得 $y=\sin 2x$；右移 $\dfrac{\pi}{8}$（即 $\dfrac{\pi/4}{2}$）得 $y=\sin\left[2\left(x-\dfrac{\pi}{8}\right)\right]=\sin\left(2x-\dfrac{\pi}{4}\right)$；纵坐标伸长为 $3$ 倍。
+
+两条路径结果相同，但路径二的平移量是路径一的 $\dfrac12$。
+
+**例 2（由图象求解析式）**：某正弦型函数的最大值为 $3$、最小值为 $-1$，相邻最高点与最低点的横坐标之差为 $\dfrac{\pi}{2}$，且图象过点 $\left(\dfrac{\pi}{6},3\right)$，求解析式。
+
+由最值：
+
+$$A=\frac{3-(-1)}{2}=2,\qquad k=\frac{3+(-1)}{2}=1$$
+
+相邻最高点与最低点相差半个周期，故 $\dfrac{T}{2}=\dfrac{\pi}{2}$，$T=\pi$，$\omega=\dfrac{2\pi}{\pi}=2$。
+
+设 $y=2\sin(2x+\varphi)+1$。代入最高点 $\left(\dfrac{\pi}{6},3\right)$：
+
+$$2\sin\left(\frac{\pi}{3}+\varphi\right)+1=3\ \Longrightarrow\ \sin\left(\frac{\pi}{3}+\varphi\right)=1$$
+
+取 $\dfrac{\pi}{3}+\varphi=\dfrac{\pi}{2}$，得 $\varphi=\dfrac{\pi}{6}$。所以
+
+$$y=2\sin\left(2x+\frac{\pi}{6}\right)+1$$
+
+**例 3（易错辨析）**：把 $y=\sin 2x$ 的图象向右平移 $\dfrac{\pi}{6}$，得到的函数是什么？
+
+平移是对 $x$ 做减法：
+
+$$y=\sin\left[2\left(x-\frac{\pi}{6}\right)\right]=\sin\left(2x-\frac{\pi}{3}\right)$$
+
+若误以为「右移 $\dfrac{\pi}{6}$ 就是减 $\dfrac{\pi}{6}$」，会写成 $y=\sin\left(2x-\dfrac{\pi}{6}\right)$，这是把平移量当成了 $\dfrac{\pi}{6}$ 而非 $\dfrac{\pi}{3}$。判断时可代特殊点检验：原函数在 $x=\dfrac{\pi}{6}$ 处取 $\sin\dfrac{\pi}{3}$，平移后该点应移到 $x=\dfrac{\pi}{3}$ 处取相同函数值。
+
+## 对比
+
+| 项目 | 先平移后伸缩 | 先伸缩后平移 |
+| --- | --- | --- |
+| 第一步 | 平移 $\lvert\varphi\rvert$ | 横坐标伸缩 $\dfrac{1}{\omega}$ |
+| 第二步 | 横坐标伸缩 $\dfrac{1}{\omega}$ | 平移 $\dfrac{\lvert\varphi\rvert}{\omega}$ |
+| 平移依据 | 对 $x$ 直接加减 | 先写成 $\omega\left(x+\dfrac{\varphi}{\omega}\right)$ |
+| 常见错误 | 先伸缩后仍平移 $\lvert\varphi\rvert$ | 忘记除以 $\omega$ |
+
+| 参数 | 作用 | 从图象读出的方法 |
+| --- | --- | --- |
+| $A$ | 振幅 | $\dfrac{\text{最大值}-\text{最小值}}{2}$ |
+| $k$ | 上下平移 | $\dfrac{\text{最大值}+\text{最小值}}{2}$ |
+| $\omega$ | 周期 | $T=\dfrac{2\pi}{\omega}$，由相邻零点或最值点距离求 $T$ |
+| $\varphi$ | 初相 | 代入特殊点解方程，结合范围取舍 |
+
+## 课堂提示
+
+- **本页难点**：先伸缩后平移时，平移量要除以 $\omega$。
+- **一句提问**：同样是左移，为什么先压缩再平移只需移一半？
+- **板书/操作**：用「五点法」列表描出 $y=\sin x$、$y=\sin 2x$、$y=\sin\left(2x+\dfrac{\pi}{3}\right)$ 的关键点，让学生从坐标变化亲眼看出平移量是 $\dfrac{\pi}{6}$ 而不是 $\dfrac{\pi}{3}$。

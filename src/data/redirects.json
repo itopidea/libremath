@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "from": "/textbook/beishida-jiushang-er-ci-han-shu",
+    "to": "/textbook/beishida-jiuxia-er-ci-han-shu",
+    "status": 301
+  },
+  {
+    "from": "/textbook/beishida-jiushang-er-ci-han-shu/",
+    "to": "/textbook/beishida-jiuxia-er-ci-han-shu/",
+    "status": 301
+  },
+  {
+    "from": "/textbook/beishida-jiuxia-fan-bi-li-han-shu",
+    "to": "/textbook/beishida-jiushang-fan-bi-li-han-shu",
+    "status": 301
+  },
+  {
+    "from": "/textbook/beishida-jiuxia-fan-bi-li-han-shu/",
+    "to": "/textbook/beishida-jiushang-fan-bi-li-han-shu/",
+    "status": 301
+  }
+]
