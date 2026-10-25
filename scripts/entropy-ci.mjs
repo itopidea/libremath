@@ -59,6 +59,21 @@ async function main() {
       LIBREMATH_ROOT: ROOT,
     };
 
+    // 临时库每次都是全新文件，Entropy 要求显式迁移后才能导入。
+    log(jsonOutput, '[entropy-ci] 迁移临时库');
+    const migrateRun = spawnSync(php, ['bin/entropy', 'migrate'], {
+      cwd: entropyRoot,
+      env,
+      encoding: 'utf8',
+    });
+    if (migrateRun.error) throw new Error(`无法运行 PHP：${migrateRun.error.message}`);
+    if (migrateRun.status !== 0) {
+      process.stderr.write(migrateRun.stdout || '');
+      process.stderr.write(migrateRun.stderr || '');
+      throw new Error(`Entropy 临时库迁移失败（退出码 ${migrateRun.status}）`);
+    }
+    if (!jsonOutput) process.stdout.write(migrateRun.stdout);
+
     log(jsonOutput, '[entropy-ci] 导入 libremath（临时库，内容不上传）');
     const importRun = spawnSync(php, ['bin/entropy', 'import', 'libremath'], {
       cwd: entropyRoot,
