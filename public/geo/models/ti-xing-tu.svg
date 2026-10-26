@@ -1,17 +1,1 @@
-<svg viewBox="0 0 320 205" width="320" height="205" xmlns="http://www.w3.org/2000/svg" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="梯形ABCD：上底a、下底b，两底之间的垂直距离是高h，不平行的两边是腰">
-  <polygon points="35,160 285,160 225,55 95,55" fill="#eff6ff" stroke="#374151" stroke-width="2" />
-  <line x1="95" y1="55" x2="95" y2="160" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
-  <path d="M95 150 h10 v10" fill="none" stroke="#dc2626" stroke-width="1.5" />
-  <g fill="#111827" font-size="17">
-    <text x="22" y="179">A</text><text x="290" y="179">B</text>
-    <text x="231" y="48">C</text><text x="84" y="48">D</text>
-  </g>
-  <g fill="#dc2626" font-size="17">
-    <text x="140" y="46">上底 a</text>
-    <text x="140" y="185">下底 b</text>
-    <text x="76" y="112">h</text>
-  </g>
-  <g fill="#6b7280" font-size="14">
-    <text x="52" y="118">腰</text><text x="250" y="118">腰</text>
-  </g>
-</svg>
+<svg viewBox="0 0 240 200" width="240" height="200" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" data-svg-hash="6dbf4832fe0201a27544a88749dd20e7715ee824249cdd04b536298bcb7a79f8" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;Source Han Sans CN&quot;,&quot;PingFang SC&quot;,&quot;Hiragino Sans GB&quot;,&quot;Microsoft YaHei&quot;,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif" role="img" aria-label="梯形：上底 a、下底 b、高 h" data-scale="23.75" data-template="trapezoid" data-template-version="1"><title>梯形：上底 a、下底 b、高 h</title><g stroke="currentColor" stroke-width="1.5" fill="none" color="#374151"><line class="gf-edge" x1="25.00" y1="147.50" x2="215.00" y2="147.50" /><line class="gf-edge" x1="215.00" y1="147.50" x2="179.38" y2="52.50" /><line class="gf-edge" x1="179.38" y1="52.50" x2="60.62" y2="52.50" /><line class="gf-edge" x1="60.62" y1="52.50" x2="25.00" y2="147.50" /><text class="gf-label gf-vertex-label" x="13.00" y="161.50" font-size="14" fill="#111827" stroke="none">A</text><text class="gf-label gf-vertex-label" x="223.00" y="161.50" font-size="14" fill="#111827" stroke="none">B</text><text class="gf-label gf-vertex-label" x="187.38" y="46.50" font-size="14" fill="#111827" stroke="none">C</text><text class="gf-label gf-vertex-label" x="48.62" y="46.50" font-size="14" fill="#111827" stroke="none">D</text><line class="gf-aux" x1="60.62" y1="52.50" x2="60.62" y2="147.50" stroke-dasharray="5,3"/><text class="gf-label" x="66.62" y="163.50" font-size="13" fill="#111827" stroke="none">H</text><text class="gf-view-caption" x="80.62" y="109.50" font-size="12.00" fill="#dc2626" stroke="none" text-anchor="middle">高 h</text><text class="gf-view-caption" x="120.00" y="38.50" font-size="12.00" fill="#111827" stroke="none" text-anchor="middle">上底 a</text><text class="gf-view-caption" x="120.00" y="171.50" font-size="12.00" fill="#111827" stroke="none" text-anchor="middle">下底 b</text></g></svg>

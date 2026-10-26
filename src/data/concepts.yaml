@@ -2377,7 +2377,7 @@
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 运算定律
-  aliases: [加法交换律, 加法结合律, 乘法交换律, 乘法结合律, 乘法分配律, 简便计算]
+  aliases: [简便计算]
   slug: yun-suan-ding-lv
   type: def
   prereq: []
@@ -3369,7 +3369,7 @@
   curriculum: [统计与概率·抽样与数据分析]
 
 - name: 折线图
-  aliases: [折线统计图]
+  aliases: []
   slug: shu-ju-de-shou-ji-yu-zheng-li
   type: def
   prereq: [数据的收集与整理]
@@ -3967,16 +3967,16 @@
 
 - name: 四分位数
   aliases: [四分位距, 上四分位数, 下四分位数]
-  slug: null
-  type: def
+  slug: suke-jiushang-shu-ju-de-ji-zhong-qu-shi-he-li-san-cheng-du
+  type: textbook
   prereq: [中位数]
   prereq_strength: {中位数: hard}
   curriculum: [统计与概率·抽样与数据分析]
 
 - name: 箱线图
   aliases: [箱须图, 箱形图]
-  slug: null
-  type: def
+  slug: suke-jiushang-shu-ju-de-ji-zhong-qu-shi-he-li-san-cheng-du
+  type: textbook
   prereq: [四分位数, 中位数]
   prereq_strength: {四分位数: hard, 中位数: hard}
   curriculum: [统计与概率·抽样与数据分析]
@@ -5166,16 +5166,16 @@
 
 - name: 亿以内数的改写
   aliases: [整万数改写, 整亿数改写]
-  slug: null
-  type: def
+  slug: renjiao-sishang-da-shu-de-ren-shi
+  type: textbook
   prereq: [亿以内数的认识]
   prereq_strength: {亿以内数的认识: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 求近似数
   aliases: [四舍五入, 省略尾数]
-  slug: null
-  type: def
+  slug: renjiao-sishang-da-shu-de-ren-shi
+  type: textbook
   prereq: [亿以内数的改写]
   prereq_strength: {亿以内数的改写: hard}
   curriculum: [数与代数·数与运算]
@@ -5190,14 +5190,14 @@
 
 - name: 计算工具的认识
   aliases: [算盘, 计算器]
-  slug: null
+  slug: ji-suan-gong-ju-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 用计算器计算
   aliases: [计算器使用]
-  slug: null
+  slug: ji-suan-gong-ju-de-ren-shi
   type: def
   prereq: [计算工具的认识]
   prereq_strength: {计算工具的认识: hard}
@@ -5205,23 +5205,23 @@
 
 - name: 公顷
   aliases: [公顷的认识]
-  slug: null
-  type: def
+  slug: renjiao-sishang-gong-qing-he-ping-fang-qian-mi
+  type: textbook
   prereq: [平方米]
   prereq_strength: {平方米: hard}
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 平方千米
   aliases: [平方千米的认识]
-  slug: null
-  type: def
+  slug: renjiao-sishang-gong-qing-he-ping-fang-qian-mi
+  type: textbook
   prereq: [公顷]
   prereq_strength: {公顷: hard}
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 线段、直线、射线
-  aliases: [线段, 直线, 射线]
-  slug: null
+  aliases: [线段射线直线]
+  slug: xian-duan-zhi-xian-she-xian
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -5275,8 +5275,8 @@
   curriculum: [数与代数·数与运算]
 
 - name: 平行与垂直
-  aliases: [平行线, 垂线]
-  slug: null
+  aliases: [平行和垂直]
+  slug: ping-xing-yu-chui-zhi
   type: def
   prereq: [线段、直线、射线]
   prereq_strength: {线段、直线、射线: hard}
@@ -5324,48 +5324,48 @@
 
 - name: 口算除法
   aliases: [除法口算]
-  slug: null
-  type: def
+  slug: renjiao-sishang-chu-shu-shi-liang-wei-shu-de-chu-fa
+  type: textbook
   prereq: [表内除法]
   prereq_strength: {表内除法: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 除数是整十数的笔算除法
   aliases: [整十数除法]
-  slug: null
-  type: def
+  slug: renjiao-sishang-chu-shu-shi-liang-wei-shu-de-chu-fa
+  type: textbook
   prereq: [口算除法]
   prereq_strength: {口算除法: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 除数接近整十数的笔算除法
   aliases: [四舍五入试商]
-  slug: null
-  type: def
+  slug: renjiao-sishang-chu-shu-shi-liang-wei-shu-de-chu-fa
+  type: textbook
   prereq: [除数是整十数的笔算除法]
   prereq_strength: {除数是整十数的笔算除法: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 除数不接近整十数的笔算除法
   aliases: [灵活试商]
-  slug: null
-  type: def
+  slug: renjiao-sishang-chu-shu-shi-liang-wei-shu-de-chu-fa
+  type: textbook
   prereq: [除数接近整十数的笔算除法]
   prereq_strength: {除数接近整十数的笔算除法: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 商是两位数的笔算除法
   aliases: [三位数除以两位数]
-  slug: null
-  type: def
+  slug: renjiao-sishang-chu-shu-shi-liang-wei-shu-de-chu-fa
+  type: textbook
   prereq: [除数不接近整十数的笔算除法]
   prereq_strength: {除数不接近整十数的笔算除法: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 商的变化规律
   aliases: [商不变性质]
-  slug: null
-  type: def
+  slug: renjiao-sishang-chu-shu-shi-liang-wei-shu-de-chu-fa
+  type: textbook
   prereq: [商是两位数的笔算除法]
   prereq_strength: {商是两位数的笔算除法: hard}
   curriculum: [数与代数·数与运算]
@@ -5388,7 +5388,7 @@
 
 - name: 认识条形统计图
   aliases: [条形统计图的认识]
-  slug: null
+  slug: tiao-xing-tong-ji-tu
   type: def
   prereq: [条形统计图]
   prereq_strength: {条形统计图: hard}
@@ -5396,7 +5396,7 @@
 
 - name: 绘制条形统计图
   aliases: [画条形统计图]
-  slug: null
+  slug: tiao-xing-tong-ji-tu
   type: def
   prereq: [认识条形统计图]
   prereq_strength: {认识条形统计图: hard}
@@ -5458,8 +5458,8 @@
   curriculum: [数与代数·数与运算]
 
 - name: 从不同位置观察同一物体
-  aliases: [观察物体]
-  slug: null
+  aliases: [不同方向观察]
+  slug: guan-cha-wu-ti
   type: def
   prereq: [立体图形]
   prereq_strength: {立体图形: hard}
@@ -5555,16 +5555,16 @@
 
 - name: 小数的近似数
   aliases: [四舍五入求小数近似数]
-  slug: null
-  type: def
+  slug: renjiao-sixia-xiao-shu-de-yi-yi-he-xing-zhi
+  type: textbook
   prereq: [小数的性质]
   prereq_strength: {小数的性质: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 大数的改写
   aliases: [改写成用万或亿作单位的数]
-  slug: null
-  type: def
+  slug: renjiao-sixia-xiao-shu-de-yi-yi-he-xing-zhi
+  type: textbook
   prereq: [小数的近似数]
   prereq_strength: {小数的近似数: hard}
   curriculum: [数与代数·数与运算]
@@ -5578,7 +5578,7 @@
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 三角形的分类
-  aliases: [锐角三角形, 直角三角形, 钝角三角形, 等腰三角形, 等边三角形]
+  aliases: [锐角三角形, 直角三角形, 钝角三角形]
   slug: san-jiao-xing-de-san-bian-guan-xi-yu-nei-jiao-he
   type: def
   prereq: [三角形的特性]
@@ -5603,8 +5603,8 @@
 
 - name: 小数加减混合运算
   aliases: [小数四则混合运算]
-  slug: null
-  type: def
+  slug: renjiao-sixia-xiao-shu-de-jia-fa-he-jian-fa
+  type: textbook
   prereq: [小数的加法和减法]
   prereq_strength: {小数的加法和减法: hard}
   curriculum: [数与代数·数与运算]
@@ -5688,8 +5688,8 @@
 
 - name: 平方米
   aliases: []
-  slug: null
-  type: def
+  slug: renjiao-sanxia-tu-xing-de-mian-ji
+  type: textbook
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
 
@@ -5922,7 +5922,7 @@
 
 - name: 数据的简单整理
   aliases: []
-  slug: null
+  slug: tong-ji-biao-yu-shu-ju-de-jian-dan-zheng-li
   type: def
   prereq: []
   curriculum: [统计与概率·数据分类]
@@ -5964,21 +5964,21 @@
 
 - name: 厘米
   aliases: []
-  slug: null
+  slug: chang-du-dan-wei-yu-ce-liang
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 米
   aliases: []
-  slug: null
+  slug: chang-du-dan-wei-yu-ce-liang
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
 
 - name: 长度的测量
   aliases: []
-  slug: null
+  slug: chang-du-dan-wei-yu-ce-liang
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -6020,8 +6020,8 @@
 
 - name: 表内除法
   aliases: []
-  slug: null
-  type: def
+  slug: renjiao-ershang-biao-nei-chu-fa-yi
+  type: textbook
   prereq: []
   curriculum: [数与代数·数与运算]
 
@@ -6160,7 +6160,7 @@
 
 - name: 万以内数的认识
   aliases: []
-  slug: null
+  slug: wan-yi-nei-shu-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6230,7 +6230,7 @@
 
 - name: 0的认识
   aliases: []
-  slug: null
+  slug: ling-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6691,7 +6691,7 @@
 
 - name: 统计表
   aliases: [简单统计表]
-  slug: null
+  slug: tong-ji-biao-yu-shu-ju-de-jian-dan-zheng-li
   type: def
   prereq: []
   curriculum: [统计与概率·数据的收集、整理与表达]
@@ -6705,16 +6705,16 @@
 
 - name: 整数加减法
   aliases: []
-  slug: null
-  type: def
+  slug: renjiao-sixia-si-ze-yun-suan
+  type: textbook
   prereq: [整数加法]
   prereq_strength: {整数加法: hard}
   curriculum: [数与代数·数与运算]
 
 - name: 整数乘除法
   aliases: []
-  slug: null
-  type: def
+  slug: renjiao-sixia-si-ze-yun-suan
+  type: textbook
   prereq: [整数加减法]
   prereq_strength: {整数加减法: hard}
   curriculum: [数与代数·数与运算]
@@ -7268,3 +7268,32 @@
   prereq: [中心对称, 中心对称图形]
   prereq_strength: {中心对称: hard, 中心对称图形: hard}
   curriculum: [图形与几何·图形的变化]
+
+# --- 数学史故事（story 页承载） ---
+- name: 一笔画
+  aliases: [七桥问题, 哥尼斯堡七桥问题]
+  slug: ge-ni-si-bao-qi-qiao-wen-ti
+  type: story
+  prereq: []
+  curriculum: [图形与几何·图形的认识与测量]
+
+- name: 幻方
+  aliases: [洛书, 九宫格, 纵横图]
+  slug: huan-fang-yu-luo-shu
+  type: story
+  prereq: []
+  curriculum: [数与代数·数与运算]
+
+- name: 莫比乌斯带
+  aliases: [莫比乌斯环, 单侧曲面]
+  slug: mo-bi-wu-si-dai
+  type: story
+  prereq: []
+  curriculum: [图形与几何·图形的认识与测量]
+
+- name: 几何原本
+  aliases: [欧几里得《几何原本》]
+  slug: ou-ji-li-de-yu-ji-he-yuan-ben
+  type: story
+  prereq: []
+  curriculum: [图形与几何·图形的性质]

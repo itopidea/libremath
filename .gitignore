@@ -21,6 +21,9 @@ pnpm-debug.log*
 .vscode/
 *.swp
 
+# python cache
+__pycache__/
+
 # 环境变量（Cloudflare 统计 token 等，切勿提交）
 .env
 .env.local
