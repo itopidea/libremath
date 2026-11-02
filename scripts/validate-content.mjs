@@ -627,8 +627,11 @@ for (const { vol, ch, volName } of chapterIndex.values()) {
     if ((target.vol.edition_id ?? baseEditionLabel(target.vol.edition)) === (vol.edition_id ?? baseEditionLabel(vol.edition))) {
       addErr('textbook-map.yaml', `${volName}《${ch.title}》的对应章「${slug}」属于同一版本，无需登记`);
     }
-    if (target.vol.grade !== vol.grade) {
-      addWarn('textbook-map.yaml', `${volName}《${ch.title}》的对应章「${slug}」跨年级（${target.vol.grade} 年级），请人工复核`);
+    // 册次差异本来就是跨版本对应要呈现的信息（同一知识点人教 7 下、北师大 8 上是常态），
+    // 年级差 1 不告警；差 ≥2 才可能是挂错，留给人工复核
+    const gradeGap = Math.abs((target.vol.grade ?? 0) - (vol.grade ?? 0));
+    if (gradeGap >= 2) {
+      addWarn('textbook-map.yaml', `${volName}《${ch.title}》的对应章「${slug}」跨 ${gradeGap} 个年级（${vol.grade} → ${target.vol.grade}），请人工复核`);
     }
   }
 }
