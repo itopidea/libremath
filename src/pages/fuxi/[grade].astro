@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { REVIEW_PACK_PATHS } from '~/utils/review-deck';
+import { REVIEW_PACK_PATHS, REVIEW_GRADE_COPY } from '~/utils/review-deck';
 
 export const prerender = true;
 
@@ -11,14 +11,16 @@ export async function getStaticPaths() {
 
 const { grade } = Astro.params;
 const gradeNum = parseInt(grade!, 10);
+// 页面标题沿用 /fuxi 入口卡的中文写法（七年级/八年级/九年级），站点其余处也是这个口径
+const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
 ---
 
-<BaseLayout title={`${gradeNum}年级间隔复习`} description="复习器">
+<BaseLayout title={`${gradeLabel}间隔复习`} description="复习器">
   <main class="mx-auto max-w-3xl px-4 py-8" data-pagefind-ignore>
     <!-- 顶部导航 -->
     <div class="mb-6 flex items-center justify-between">
       <a href="/fuxi" class="text-sm text-blue-600 hover:underline">← 返回</a>
-      <h1 class="text-2xl font-bold">{gradeNum}年级复习</h1>
+      <h1 class="text-2xl font-bold">{gradeLabel}复习</h1>
       <div class="text-sm text-gray-600">
         <span id="progress">0 / 0</span>
       </div>

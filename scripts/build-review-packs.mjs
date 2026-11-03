@@ -23,9 +23,13 @@ const SRC = path.join(ROOT, 'dist/libremath.json');
 const OUT_DIR = path.join(ROOT, 'dist/fuxi/data');
 const PREVIEW = '/tmp/review-preview.html';
 
-// ———— 常量（方案 §8 T1：M1 范围与默认版别均写死为常量，可回滚） ————
-const BUILD_GRADES = [7, 8];                 // M1 只做初一初二
-const DEFAULT_EDITION = 'renjiao';           // 命中率矩阵见报告（别名扩展 72%，term 一致 93/99）
+// ———— 常量（方案 §8 T1：范围与默认版别均写死为常量，可回滚） ————
+// 年级范围必须与 src/utils/review-deck.ts 的 REVIEW_PACK_GRADES 同步，
+// 由 src/scripts/review/__tests__/review-deck.test.ts 直接读本文件源码比对——
+// 两边漂移的结果是概念页挂着入口而 /fuxi/{grade}/ 不存在（或反过来白建页面）。
+// 2026-11-03 扩到九年级：MAX 仍取 1（不改 g7/g8 已上线的卡片数量，存量进度零回归）。
+const BUILD_GRADES = [7, 8, 9];              // M1 初一初二 + M2 第一步：初三
+const DEFAULT_EDITION = 'renjiao';           // 命中率矩阵见报告（别名扩展 74%，term 一致 167/175）
 const AMBIGUITY_EDITIONS = ['renjiao', 'beishida', 'suke', 'zhejiao']; // 报告打印用
 const MAX = { cloze: 1, qa: 2, judge: 2, fixerror: 1 };
 const CONTENT_TYPES = ['def', 'theorem', 'formula', 'model', 'idea', 'application', 'problem'];
@@ -443,7 +447,7 @@ for (const g of BUILD_GRADES) {
 // ———— 报告 ————
 const attempted = BUILD_GRADES.reduce((n, g) => n + dump.entries.filter(e => e.grade === g && CONTENT_TYPES.includes(e.type)).length, 0);
 console.log('═══ build-review-packs 报告 ═══');
-console.log(`输入：${dump.entries.length} 条 published 条目 → M1 范围（grade ${BUILD_GRADES.join('/')}，内容型）${attempted} 条，packVersion=${PACK_VERSION}`);
+console.log(`输入：${dump.entries.length} 条 published 条目 → 卡包范围（grade ${BUILD_GRADES.join('/')}，内容型）${attempted} 条，packVersion=${PACK_VERSION}`);
 console.log('\n—— 每型产出/跳过 ——');
 for (const t of ['cloze', 'qa', 'judge', 'fixerror']) {
   const skipped = Object.entries(stats.skip[t] || {});
@@ -473,8 +477,8 @@ console.log(`judge 配平率：${judgeEntries ? '100%' : 'n/a'}（每条目 1 �
     const hits = (e.examples?.negative || []).filter(Boolean).map(splitError).filter(Boolean).length;
     if (hits) { usable++; pool += hits; }
   }
-  console.log(`fixerror 组成：题面取「示范」段（背面给讲解），池内可出 ${stats.fixerrorPool} 张 / M1 产出 ${stats.emitted.fixerror || 0} 张（MAX=1，池留给 M2）`);
-  console.log(`fixerror 全站上限：${usable}/${total} 条可切，共 ${pool} 张素材（M1 因 MAX=1 只取 ${stats.emitted.fixerror || 0}）`);
+  console.log(`fixerror 组成：题面取「示范」段（背面给讲解），池内可出 ${stats.fixerrorPool} 张 / 当前产出 ${stats.emitted.fixerror || 0} 张（MAX=1，余量留给后续提 MAX）`);
+  console.log(`fixerror 全站上限：${usable}/${total} 条可切，共 ${pool} 张素材（因 MAX=1 只取 ${stats.emitted.fixerror || 0}）`);
 }
 
 console.log('\n—— 教材章节关联矩阵（别名扩展，grade 匹配） ——');

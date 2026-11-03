@@ -8,8 +8,8 @@
  * 两者的运行时机不同，无法共享 import，只能靠这条测试钉住。
  */
 
-/** 已生成卡包的年级（M1 = 初一、初二） */
-export const REVIEW_PACK_GRADES = [7, 8];
+/** 已生成卡包的年级（须与生成器 BUILD_GRADES 一致，由 review-deck.test.ts 钉住） */
+export const REVIEW_PACK_GRADES = [7, 8, 9];
 
 /** 会产出卡片的知识条目类型（与生成器的 CONTENT_TYPES 一致） */
 export const REVIEW_CARD_SOURCE_TYPES = [
@@ -33,6 +33,7 @@ export const REVIEW_PACK_PATHS = REVIEW_PACK_GRADES.map(String);
 export const REVIEW_GRADE_COPY: Record<number, { label: string; note: string }> = {
   7: { label: '七年级', note: '有理数、整式、一元一次方程、几何图形初步' },
   8: { label: '八年级', note: '二元一次方程组、一次函数、三角形、全等三角形' },
+  9: { label: '九年级', note: '一元二次方程、二次函数、圆、相似与锐角三角函数' },
 };
 
 /** 该页该不该挂复习入口：年级有卡包、且条目类型是卡源 */

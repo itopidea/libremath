@@ -54,8 +54,10 @@ describe('复习卡包覆盖范围与生成器同源', () => {
   it('路由参数就是年级字符串，且不含无卡包的年级', () => {
     expect(REVIEW_PACK_PATHS).toEqual(REVIEW_PACK_GRADES.map(String));
     expect(REVIEW_PACK_PATHS).toContain('7');
+    expect(REVIEW_PACK_PATHS).toContain('9');
     // 生成器还没覆盖的年级绝不能出页面，否则概念页入口会指向 404
-    expect(REVIEW_PACK_PATHS).not.toContain('9');
+    expect(REVIEW_PACK_PATHS).not.toContain('10');
+    expect(REVIEW_PACK_PATHS).not.toContain('6');
   });
 
   it('年级选择页对每个卡包年级都有文案，不靠手写两行链接', () => {
@@ -73,13 +75,16 @@ describe('概念页入口的显示条件', () => {
     for (const type of REVIEW_CARD_SOURCE_TYPES) {
       expect(hasReviewDeck(type, 7), type).toBe(true);
       expect(hasReviewDeck(type, 8), type).toBe(true);
+      expect(hasReviewDeck(type, 9), type).toBe(true);
     }
   });
 
   it('非卡源类型与无卡包年级都不显示', () => {
     expect(hasReviewDeck('timeline', 7)).toBe(false);
     expect(hasReviewDeck('person', 8)).toBe(false);
-    expect(hasReviewDeck('def', 9)).toBe(false);
+    expect(hasReviewDeck('story', 9)).toBe(false);
+    // 十年级（高中）与六年级都不在卡包范围内，绝不能出入口
+    expect(hasReviewDeck('def', 10)).toBe(false);
     expect(hasReviewDeck('def', 6)).toBe(false);
     expect(hasReviewDeck('def', undefined)).toBe(false);
     expect(hasReviewDeck('def', null)).toBe(false);

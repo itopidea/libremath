@@ -115,10 +115,10 @@
 
 | 路径 | 产出 | 说明 |
 |---|---|---|
-| `/fuxi/` | SSG 壳 | 入口：选年级（M1 = 七年级/八年级，来自 `REVIEW_PACK_GRADES`）+ 说明"进度只存本机" |
-| `/fuxi/7/` `/fuxi/8/` | SSG 壳，每年级一页 | 复习器本体，`getStaticPaths` 只建有卡包的年级。HTML 内**不内联卡片数据**，运行时 fetch `/fuxi/data/g7.json` |
+| `/fuxi/` | SSG 壳 | 入口：选年级（当前 = 七/八/九年级，来自 `REVIEW_PACK_GRADES`）+ 说明"进度只存本机" |
+| `/fuxi/7/` `/fuxi/8/` `/fuxi/9/` | SSG 壳，每年级一页 | 复习器本体，`getStaticPaths` 只建有卡包的年级。HTML 内**不内联卡片数据**，运行时 fetch `/fuxi/data/g7.json` |
 | `/fuxi/data/g{N}.json` | 构建期生成到 `dist/` | **manifest**（版别、章节序、分片清单）。客户端先取它，再按 `shards` 取分片 |
-| `/fuxi/data/g{N}-{s\|x\|u}[-a\|b].json` | 构建期生成到 `dist/` | 卡片分片，按 `term`（上/下/未标）切，单片再超 400 KB 就按卡型二分。T1 实测最大 231.1 KB / gzip 25.8 KB，全部达标 |
+| `/fuxi/data/g{N}-{s\|x\|u}[-a\|b].json` | 构建期生成到 `dist/` | 卡片分片，按 `term`（上/下/未标）切，单片再超 400 KB 就按卡型二分。实测最大 `g9-s.json` 255.3 KB / gzip 29.5 KB，全部达标 |
 
 `public/_headers` 追加规则（对应 §2 允许清单①，v1.1 给出具体建议）：`/fuxi/data/*` → `Cache-Control: public, max-age=3600`。文件名不带 hash，该 TTL 同时是内容修订的传达延迟上限，不要拉到天级；客户端 packVersion 对账（§6）再兜一层。
 
@@ -128,7 +128,7 @@
 - pagefind：壳页根节点挂 `data-pagefind-ignore`（pagefind 官方排除属性），同时挡住头部导航与页脚文本。验收：preview 站内搜索 `/fuxi` 不返回复习页。
 - sitemap：已拍板放行（§2②）——`astro.config.mjs` 给 `sitemap()` 加一行 `filter: (url) => !new URL(url).pathname.startsWith("/fuxi/")`。除该选项外，已装版本没有别的逐页排除路径。验收见 §8 T2。
 
-**入口挂载（唯一确定要改的现有模板，T4 单独提交）**：在 `src/layouts/KnowledgePage.astro` 的 pager 区块之前插入一个纯静态组件 `src/components/KnowledgeReviewEntry.astro`，约 10 行、零 JS，内容为"把这一节变成自测卡 / 复习这一节 →"并链到 `/fuxi/{grade}/#from-{slug}`。这是全站 800+ 知识页共同的获客入口，也是本方案成立的分发理由，不要省掉。**条件渲染（v1.1）**：组件仅在 `grade` 属于"已生成 pack 的年级"（M1 = g7/g8）且条目类型在 `REVIEW_CARD_SOURCE_TYPES` 里时渲染链接，无数据年级不出入口，不留"一点就 404"的死链；`[grade]` 路由的 `getStaticPaths` 同样只建有数据的年级。此挂载改动核心布局，必须做成**可独立回滚的单独 commit**。
+**入口挂载（唯一确定要改的现有模板，T4 单独提交）**：在 `src/layouts/KnowledgePage.astro` 的 pager 区块之前插入一个纯静态组件 `src/components/KnowledgeReviewEntry.astro`，约 10 行、零 JS，内容为"把这一节变成自测卡 / 复习这一节 →"并链到 `/fuxi/{grade}/#from-{slug}`。这是全站 800+ 知识页共同的获客入口，也是本方案成立的分发理由，不要省掉。**条件渲染（v1.1）**：组件仅在 `grade` 属于"已生成 pack 的年级"（当前 g7/g8/g9）且条目类型在 `REVIEW_CARD_SOURCE_TYPES` 里时渲染链接，无数据年级不出入口，不留"一点就 404"的死链；`[grade]` 路由的 `getStaticPaths` 同样只建有数据的年级。此挂载改动核心布局，必须做成**可独立回滚的单独 commit**。
 
 > 命名落地说明：`src/components/ReviewEntry.astro` 是 `/fuxi/` 首页的**年级选择块**，概念页入口是 `src/components/KnowledgeReviewEntry.astro`，两个组件都在 §5 的索引排除范围内。两者的共同事实来源是 `src/utils/review-deck.ts`（年级、卡源类型、深链形状、年级文案），构建期生成器 `scripts/build-review-packs.mjs` 的 `BUILD_GRADES`/`CONTENT_TYPES` 一旦与它漂移，由 `src/scripts/review/__tests__/review-deck.test.ts` 直接读生成器源码比对并报错红灯。
 
@@ -238,8 +238,22 @@ settings (localStorage)          lm-review-graded, lm-review-target, lm-review-p
 > 反向死链为零：138 条 `#from-{slug}` 全部能在**对应年级**的卡包里取到 slug（g7=51、g8=87）；九年级及以上 def 页抽查 74 个、story 10 个七/八年级页、guide/textbook 全部 0 入口。
 > 真机点击闭环：`/def/you-li-shu/` 入口（计算样式 `rgb(248,250,252)` 底 + 品牌蓝 CTA，说明 scoped CSS 与 Tailwind 类都进了构建产物）→ `/fuxi/7/#from-you-li-shu` → 地址栏被 `replaceState` 收成 `/fuxi/7/`，`#deck-note` 显示「已把《有理数的概念与分类》的 5 张卡片排在最前面」，进度从 `1 / 20` 变 `1 / 25`（该节 5 张全被捞回队首，首位徽标「填空」）。
 > 空队列回退：`#from-ku-mi-ma`（不存在的 slug）→ 提示「这一节还没有生成卡片，下面是今天的常规队列」，队列仍是 20 张、正常开局，不是死路。
-> 体积与索引：`/fuxi/7` `/fuxi/8` 各 52.8 KB（< 80 KB 门禁），内联脚本 37.1 KB / **gzip 12.5 KB**（< 45 KB 上限）；`/fuxi/` 7.7 KB。pagefind 索引里 `把这一节变成自测卡`/`复习这一节`/`今日复习队列`/`Leitner`/`间隔复习` **全部 0 命中**（概念页入口块挂了 `data-pagefind-ignore`，没把这句话灌进 138 页语料）；`sitemap-0.xml` 不含 `fuxi`。
+> 体积与索引：`/fuxi/7` `/fuxi/8` 各 52.8 KB（< 80 KB 门禁），内联脚本 43.7 KB / **gzip 13.2 KB**（< 45 KB 上限，2026-11-03 九年级上线后复测；早先记的 37.1 KB 是自录卡与导入功能合入前的量）；`/fuxi/` 8.0 KB。pagefind 语料里没有复习 UI 文案（概念页入口块挂了 `data-pagefind-ignore`，没把这句话灌进语料）；`sitemap-0.xml` 不含 `fuxi`。
 > 门禁：`validate` exit 0、`check:links` 35001 条内链**无死链**（豁免生效后仍校验目标页存在性）、`check:katex` 879 页 36445 条公式无缺陷、`check:size` 仅告警、`test` 73 passed。
+
+**M2 第一步 · 卡包扩到九年级 —— ✅ 已上线 2026-11-03**
+年级范围只有两处：生成器 `BUILD_GRADES` 与页面 `REVIEW_PACK_GRADES`（后者被 `[grade].astro` 的 `getStaticPaths`、概念页入口的条件渲染、`/fuxi` 年级选择块共用）。改这两处即可，复习器本体、卡片 schema、队列与对账逻辑一行没动——这正是 §5 把范围收敛成单一事实来源想要的结果。
+`MAX` 保持 1（fixerror/judge 不加倍），因此 **g7/g8 的分片逐字节不变**：改完后单跑生成器，`diff -rq` 只见 4 个 `g9*` 新增文件，存量用户的 cardKey、进度与看到的卡片内容都不受影响；`packVersion` 仍是 `2026-11-03`，连对账都不会触发。
+生成器报告（九年级）：卡包范围 236 条 → **826 张**（cloze 160 / qa 472 / judge 104 / fixerror 90），其中 g9 = **328 张**（九上 200 / 九下 125 / 未标 3）。质量闸门照旧：judge 配平率 100%、可猜测度 52.9%（越接近 50% 越安全）、出卡条目 52/236（22%）；cloze 跳过率 32.2%（76/236 三源皆不中）；人教版章节命中 175/236（74%）；KaTeX 0 失败 0 退化。分片最大 `g9-s.json` 255.3 KB / gzip 29.5 KB（< 400 KB 规则，未触发按卡型二分）。
+顺手统一了一处用户可见文案：复习器页头原先渲染成「9年级复习 / 9年级间隔复习」，与 `/fuxi` 入口卡和全站「九年级」写法不一致，现改取 `REVIEW_GRADE_COPY[grade].label`（取不到才回退数字写法，与 `ReviewEntry.astro` 同一条兜底规则）。
+> **九年级上线实测（2026-11-03，真 dist + 4321 静态服 + browser-use，随后部署到 libremath.cn）**
+> 页面 963 个（新增 `/fuxi/9/`），`ASTRO_EXIT=0`、四个后置步骤全跑通，构建 5 分 37 秒。
+> 卡包与入口双向闭合：分片计数 g7 187 / g8 311 / g9 328 = 826 张、slug 51 / 87 / 98 = 236 个；带入口的概念页 **236 个**（def 86 / model 64 / theorem 50 / formula 22 / application 6 / problem 8，idea 仍是 0——小学页不带年级或类型不在卡源内），与生成器「卡包范围 236 条」逐条对齐；**g7=51、g8=87 与 T4 实测一致，即七八年级的页面侧也没有回归**。反向 236 条 `#from-{slug}` 全部能在对应年级卡包取到卡（0 条取不到），正向 0 张孤立卡。
+> 交互实测：清库后 `/fuxi/9/` 开局 `1 / 20`、首卡「韦达定理的推导与适用条件（填空）」，翻转→答「想起来了」→`2 / 20`，IndexedDB 落 `wei-da-dingli#cloze-0` 盒 2；`/def/er-ci-han-shu/` 入口块计算样式仍是浅底 `rgb(248,250,252)` + 品牌蓝 CTA `rgb(29,78,216)`，点进 `/fuxi/9/#from-er-ci-han-shu` → 地址栏收成 `/fuxi/9/`、`#deck-note`「已把《二次函数》的 5 张卡片排在最前面，做完再接今天的常规队列。」、队列 `1 / 24`、首卡即该节填空卡；`/fuxi/` 三张年级卡（七/八/九年级）齐且无 `undefined`。控制台 0 条报错。
+> 搜索隔离改用**真检索**复核（pagefind 的 `.pf_fragment` 是压缩的，`grep` 索引文件得到的 0 命中不能算证据）：pagefind-ui 搜「复习这一节」0 条结果，搜「把这一节变成自测卡」只命中 1 条 `/story/`（中文分词的噪声，不是整句进了 236 页语料），搜「一元二次方程」20 条结果里 `/fuxi` 0 条；`sitemap-0.xml` 不含 `fuxi`。
+> 门禁：`validate` exit 0（仅历史告警）、`check:links` 963 页 35111 条内链**无死链**、`check:katex` 879 页 36445 条公式无缺陷、`check:size` 309 页 >80 KB 仅告警（`/fuxi/7` `/fuxi/8` `/fuxi/9` 各 52.8 KB）、`test` 73 passed。
+> 线上核验：`wrangler pages deploy` 上传 120 个新文件（deployment `44e55e5c`），`/fuxi/9/` `/fuxi/` `/fuxi/7/` `/def/er-ci-han-shu/` 与本地 dist **逐字节一致**（md5 相同），线上 `h1` 为「九年级复习」，`g9.json`/`g9-s.json` 200 且 295675 B，浏览器实测线上深链同样 `1 / 24` + 落位提示。
+> 构建踩坑（与代码无关，记下来省下次的时间）：这台 3.7 GB 机器上 `pnpm build` 曾在 `astro:build:done`（`@geofigure/astro` 产物核对钩子）处**无任何错误文本**地非 0 退出——页面已全部渲染完、`sitemap-index.xml` 已落盘，`/proc/vmstat` 与 cgroup 的 `oom_kill` 均为 0，单跑该钩子的全量 MDX 扫描 19 秒即可通过，所以是内存争用下进程被打掉，不是代码问题。把它从会话进程组里摘出来（`setsid nohup`）并避免与别的项目的构建并行后，同一份改动连续两次 `ASTRO_EXIT=0`，用时 5～6 分钟（争用时曾拖到 27 分钟）。
 
 **T5（可选，做完 T1–T4 再议）· 正文步骤卡 T-f。**
 
