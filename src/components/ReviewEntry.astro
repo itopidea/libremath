@@ -1,24 +1,30 @@
 ---
-// 复习入口组件：选择年级
+// 复习入口组件：选择年级。
+// 列表来自 REVIEW_PACK_GRADES（与构建期生成器同源），不是手写的两行链接——
+// 生成器扩到九年级时这里会自动多一张卡，而 /fuxi/9 也必须真的存在。
+import { REVIEW_GRADE_COPY, REVIEW_PACK_GRADES } from '~/utils/review-deck';
 ---
 
 <div id="review-entry" class="space-y-4">
   <div class="grid gap-4 sm:grid-cols-2">
-    <a
-      href="/fuxi/7"
-      class="group block rounded-lg border-2 border-gray-200 p-6 transition hover:border-blue-500 hover:shadow-md"
-    >
-      <h3 class="mb-2 text-xl font-semibold group-hover:text-blue-600">七年级</h3>
-      <p class="text-sm text-gray-600">有理数、整式、一元一次方程、几何图形初步</p>
-    </a>
-
-    <a
-      href="/fuxi/8"
-      class="group block rounded-lg border-2 border-gray-200 p-6 transition hover:border-blue-500 hover:shadow-md"
-    >
-      <h3 class="mb-2 text-xl font-semibold group-hover:text-blue-600">八年级</h3>
-      <p class="text-sm text-gray-600">二元一次方程组、一次函数、三角形、全等三角形</p>
-    </a>
+    {
+      REVIEW_PACK_GRADES.map((gradeNum) => {
+        const copy = REVIEW_GRADE_COPY[gradeNum];
+        return (
+          <a
+            href={`/fuxi/${gradeNum}`}
+            class="group block rounded-lg border-2 border-gray-200 p-6 transition hover:border-blue-500 hover:shadow-md"
+          >
+            <h3 class="mb-2 text-xl font-semibold group-hover:text-blue-600">
+              {copy?.label ?? `${gradeNum} 年级`}
+            </h3>
+            <p class="text-sm text-gray-600">
+              {copy?.note ?? '来自知识条目的自测卡'}
+            </p>
+          </a>
+        );
+      })
+    }
   </div>
 
   <div class="rounded-lg bg-yellow-50 p-4 text-sm text-yellow-900">

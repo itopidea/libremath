@@ -1,5 +1,6 @@
-import type { Card, Schedule, Review, Settings, ExportData } from './types';
+import type { Card, CustomCardRecord, Schedule, Review, Settings, ExportData } from './types';
 import { findOrphanKeys, packVersionChanged } from './reconcile';
+import { EXPORT_FORMAT, normalizeImport, type NormalizedImport } from './export';
 
 const DB_NAME = 'libremath-review';
 /**
@@ -187,15 +188,15 @@ export async function saveSettings(settings: Settings): Promise<void> {
 
 // ———— Custom Cards ————
 
-export async function getCustomCards(): Promise<Card[]> {
+export async function getCustomCards(): Promise<CustomCardRecord[]> {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_CUSTOM_CARDS, 'readonly');
-    settleRead<Card[]>(tx, tx.objectStore(STORE_CUSTOM_CARDS).getAll(), resolve, reject);
+    settleRead<CustomCardRecord[]>(tx, tx.objectStore(STORE_CUSTOM_CARDS).getAll(), resolve, reject);
   });
 }
 
-export async function putCustomCard(card: Card): Promise<void> {
+export async function putCustomCard(card: CustomCardRecord): Promise<void> {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_CUSTOM_CARDS, 'readwrite');
@@ -243,7 +244,7 @@ export async function exportData(): Promise<ExportData> {
   ]);
 
   return {
-    format: 'lm-review-export-v1',
+    format: EXPORT_FORMAT,
     exportedAt: new Date().toISOString(),
     packVersion: packVersion ?? '',
     schedules: Array.from(schedules.values()),
@@ -252,31 +253,38 @@ export async function exportData(): Promise<ExportData> {
   };
 }
 
-export async function importData(data: ExportData): Promise<void> {
-  if (data.format !== 'lm-review-export-v1') {
-    throw new Error('不支持的导出格式');
-  }
-
+/**
+ * 导入备份：先整体校验，再在**同一个事务**里清空并写回。
+ *
+ * 拆成「clear 一个事务 + 逐条 put 各一个事务」是危险的——中途失败会留下
+ * 一个被清空的库，用户进度直接没了。单事务里 IndexedDB 要么全成要么全废。
+ * schedules 是全年级共用一库，导出也是全量的，所以这里整库替换是自洽的。
+ */
+export async function importData(raw: unknown): Promise<NormalizedImport> {
+  const parsed = normalizeImport(raw);
   const db = await openDB();
 
-  // 清空现有数据
   await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction([STORE_SCHEDULES, STORE_CUSTOM_CARDS, STORE_SETTINGS, STORE_META], 'readwrite');
-    tx.objectStore(STORE_SCHEDULES).clear();
-    tx.objectStore(STORE_CUSTOM_CARDS).clear();
+    const tx = db.transaction(
+      [STORE_SCHEDULES, STORE_CUSTOM_CARDS, STORE_SETTINGS, STORE_META],
+      'readwrite',
+    );
+    const scheduleStore = tx.objectStore(STORE_SCHEDULES);
+    const cardStore = tx.objectStore(STORE_CUSTOM_CARDS);
+    scheduleStore.clear();
+    cardStore.clear();
     tx.objectStore(STORE_SETTINGS).clear();
     tx.objectStore(STORE_META).clear();
+    for (const s of parsed.schedules) scheduleStore.put(s);
+    for (const c of parsed.customCards) cardStore.put(c);
+    tx.objectStore(STORE_SETTINGS).put(parsed.settings, 'settings');
+    tx.objectStore(STORE_META).put(parsed.packVersion, 'packVersion');
     tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error || new Error('导入事务被中止'));
     tx.onerror = () => reject(tx.error);
   });
 
-  // 导入新数据
-  await Promise.all([
-    ...data.schedules.map(s => putSchedule(s)),
-    ...data.customCards.map(c => putCustomCard(c)),
-    saveSettings(data.settings),
-    setPackVersion(data.packVersion),
-  ]);
+  return parsed;
 }
 
 /**

@@ -1,5 +1,16 @@
-// 卡片类型
-export type CardType = 'cloze' | 'qa' | 'judge' | 'fixerror';
+// 卡片类型（custom = 学生自录的错题卡，只存在于浏览器本地）
+export type CardType = 'cloze' | 'qa' | 'judge' | 'fixerror' | 'custom';
+
+// 自录卡记录（customCards 表，keyPath 'id'）
+// front/back 是**纯文本**，渲染前必须过 escapeReviewText；
+// 存成 HTML 字符串会让「先转义再渲染」这条纪律失去意义。
+export interface CustomCardRecord {
+  id: string;
+  grade: number;
+  front: string;
+  back: string;
+  createdAt: number;
+}
 
 // 单张卡片
 export interface Card {
@@ -80,7 +91,7 @@ export interface ExportData {
   exportedAt: string;
   packVersion: string;
   schedules: Schedule[];
-  customCards: Card[];
+  customCards: CustomCardRecord[];
   settings: Settings;
 }
 

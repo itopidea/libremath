@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { REVIEW_PACK_PATHS } from '~/utils/review-deck';
 
 export const prerender = true;
 
+// 只建有卡包的年级——无数据年级不出页面，概念页入口也不会指向 404
 export async function getStaticPaths() {
-  return [
-    { params: { grade: '7' } },
-    { params: { grade: '8' } },
-  ];
+  return REVIEW_PACK_PATHS.map(grade => ({ params: { grade } }));
 }
 
 const { grade } = Astro.params;
@@ -24,6 +23,9 @@ const gradeNum = parseInt(grade!, 10);
         <span id="progress">0 / 0</span>
       </div>
     </div>
+
+    <!-- 深链落位说明：从概念页「复习这一节」进来时告诉用户队列被改过 -->
+    <div id="deck-note" class="hidden mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900"></div>
 
     <!-- 加载状态 -->
     <div id="loading" class="py-12 text-center">
@@ -105,6 +107,72 @@ const gradeNum = parseInt(grade!, 10);
             </a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- 自录卡与备份：复习进行中也能随时用，不只排在组末 -->
+    <div id="toolbox" class="mt-10 hidden">
+      <div class="rounded-lg border border-gray-200 bg-gray-50 p-5">
+        <h2 class="mb-1 text-lg font-semibold">我的自录卡（<span id="custom-count">0</span>）</h2>
+        <p class="mb-4 text-sm text-gray-600">
+          答错了又不想回教材重看的，随手记一张。自录卡排在今日队列最前面，也不占每日 20 张的额度。
+        </p>
+        <div class="space-y-3">
+          <textarea
+            id="custom-front"
+            rows="2"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            placeholder="题面：想记住的那句话或那道题（纯文本，公式暂不渲染）"
+          ></textarea>
+          <textarea
+            id="custom-back"
+            rows="3"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            placeholder="答案：卡片背面显示的内容"
+          ></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="btn-add-custom"
+              onclick="window.__review.addCustomCard()"
+              class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 disabled:opacity-50"
+            >
+              加入今日队列
+            </button>
+            <span class="text-xs text-gray-500">题面与答案各 500 字以内</span>
+          </div>
+          <div id="custom-error" class="hidden rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"></div>
+        </div>
+        <ul id="custom-list" class="mt-5 space-y-2"></ul>
+      </div>
+
+      <div class="mt-4 rounded-lg border border-gray-200 bg-white p-5">
+        <h2 class="mb-1 text-lg font-semibold">进度备份</h2>
+        <p class="mb-4 text-sm text-gray-600">
+          进度只存在这台浏览器的本地存储里，换设备、清缓存或用无痕窗口都会丢。
+          导出的是一个与站点无关的 JSON 文件，在任何设备上导入都能原样恢复盒位与到期时间。
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="btn-export-tool"
+            onclick="window.__exportProgress()"
+            class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900 transition hover:bg-gray-200"
+          >
+            导出进度备份
+          </button>
+          <label
+            class="cursor-pointer rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900 transition hover:bg-gray-200"
+          >
+            导入备份
+            <input
+              id="import-file"
+              type="file"
+              accept="application/json,.json"
+              class="hidden"
+              onchange="window.__importBackupFile(event)"
+            />
+          </label>
+        </div>
+        <div id="import-note" class="mt-2 text-sm"></div>
       </div>
     </div>
 
@@ -245,6 +313,31 @@ const gradeNum = parseInt(grade!, 10);
       return result;
     }
 
+    // 深链落位（#from-{slug}）：把「刚在知识页看完的那一节」的卡排到最前。
+    // 只看现有队列不够——这一节的卡若没到期、又赶上今日额度已被占满，
+    // 学生点「复习这一节」进来会看到别人的卡，等于这个入口白做。
+    // front 为空时调用方的队列形状与不调用完全一致，这就是「空队列回退」。
+    function seatLinkedCards(cards, schedules, queue, slug) {
+      if (!slug) return { front: [], rest: queue, matched: 0 };
+      const inQueue = new Map(queue.map(q => [q.card.id, q]));
+      const picked = new Set();
+      const front = [];
+      for (const card of cards) {
+        if (card.slug !== slug || picked.has(card.id)) continue;
+        picked.add(card.id);
+        front.push(inQueue.get(card.id) ?? { card, isNew: !schedules.get(card.id) });
+      }
+      const rest = queue.filter(q => !picked.has(q.card.id));
+      return { front, rest, matched: front.length };
+    }
+
+    function parseFromHash(hash) {
+      const raw = String(hash ?? '').replace(/^#/, '').trim();
+      if (!raw.startsWith('from-')) return null;
+      const slug = raw.slice('from-'.length).trim();
+      return slug ? decodeURIComponent(slug) : null;
+    }
+
     // ========== 对账逻辑 ==========
     // schedules 各年级共用一个库，绝不能用「全库 key − 本年级合法 key」判孤儿，
     // 否则从 /fuxi/7 进去会把另一个年级的进度全删掉。按 slug 收口：
@@ -268,6 +361,191 @@ const gradeNum = parseInt(grade!, 10);
 
     function packVersionChanged(stored, current) {
       return stored !== current;
+    }
+
+    // ========== 自录卡与备份逻辑 ==========
+    // 这一节与 src/scripts/review/custom.ts + export.ts + queue.ts 逐行对应，
+    // 由 __tests__/inline-parity.test.ts 对拍：浏览器跑的是这份内联副本，
+    // .ts 模块只被测试引用，只改一边就会红。
+
+    const CUSTOM_TEXT_LIMIT = 500;
+    const CUSTOM_CHAPTER_ORDER = -2;
+    const EXPORT_FORMAT = 'lm-review-export-v1';
+    const ESCAPE_MAP = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+
+    // 用户输入进 innerHTML 前唯一的防线：先转义，再把换行换成 <br>
+    // （顺序反了 <br> 自己会被转义掉）
+    function escapeReviewText(text) {
+      return String(text)
+        .replace(/[&<>"']/g, (ch) => ESCAPE_MAP[ch])
+        .replace(/\r\n|\r|\n/g, '<br>');
+    }
+
+    function createCustomCard(input) {
+      const front = String(input.front ?? '').trim();
+      const back = String(input.back ?? '').trim();
+      if (!front) throw new Error('题面不能为空');
+      if (!back) throw new Error('答案不能为空');
+      if (front.length > CUSTOM_TEXT_LIMIT) {
+        throw new Error(`题面最长 ${CUSTOM_TEXT_LIMIT} 字，当前 ${front.length} 字`);
+      }
+      if (back.length > CUSTOM_TEXT_LIMIT) {
+        throw new Error(`答案最长 ${CUSTOM_TEXT_LIMIT} 字，当前 ${back.length} 字`);
+      }
+      if (!Number.isInteger(input.grade)) throw new Error('自录卡必须挂在具体年级下');
+      return {
+        // 时间戳 + 随机尾巴：同一毫秒连点两次也要拿到不同 id，
+        // 否则第二条会静默覆盖第一条（customCards 的 keyPath 是 id）
+        id: `custom-${input.now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+        grade: input.grade,
+        front,
+        back,
+        createdAt: input.now,
+      };
+    }
+
+    // slug 用 id 自身：pack 的 slug 集合里没有它，
+    // 对账时会被 findOrphanKeys 直接跳过，自录卡的进度不会被版本更迭清掉。
+    function customToCard(record, index) {
+      return {
+        id: record.id,
+        cardKey: record.id,
+        slug: record.id,
+        type: 'custom',
+        grade: record.grade,
+        sourceUrl: '',
+        sourceTitle: '我的自录卡',
+        frontHtml: escapeReviewText(record.front),
+        backHtml: escapeReviewText(record.back),
+        sortKey: [record.grade, CUSTOM_CHAPTER_ORDER, index],
+        chapterLabel: '自录卡',
+        chapterHref: '',
+        term: '上',
+      };
+    }
+
+    // 自录卡（错题本）入队：不受 dailyTarget 挤压。
+    // isDue 对「无调度记录」返回 true，所以新录的卡当天必出现。
+    function buildCustomQueue(customCards, schedules, now) {
+      const result = [];
+      for (const card of customCards) {
+        const schedule = schedules.get(card.id);
+        const due = schedule ? schedule.dueAt <= now : true;
+        if (due) result.push({ card, isNew: !schedule });
+      }
+      return result;
+    }
+
+    function isExportRecord(value) {
+      return typeof value === 'object' && value !== null && !Array.isArray(value);
+    }
+
+    function normalizeSchedule(raw) {
+      if (!isExportRecord(raw)) return null;
+      const cardKey = raw.cardKey, box = raw.box, dueAt = raw.dueAt;
+      const lapses = raw.lapses, lastReview = raw.lastReview;
+      if (typeof cardKey !== 'string' || !cardKey) return null;
+      if (typeof box !== 'number' || [1, 2, 3, 4, 5].indexOf(box) === -1) return null;
+      if (typeof dueAt !== 'number' || !Number.isFinite(dueAt)) return null;
+      return {
+        cardKey: cardKey,
+        box: box,
+        dueAt: dueAt,
+        lapses: typeof lapses === 'number' && Number.isFinite(lapses) ? lapses : 0,
+        lastReview: typeof lastReview === 'number' && Number.isFinite(lastReview) ? lastReview : 0,
+      };
+    }
+
+    function normalizeCustomCard(raw) {
+      if (!isExportRecord(raw)) return null;
+      if (typeof raw.id !== 'string' || !raw.id) return null;
+      if (typeof raw.front !== 'string' || typeof raw.back !== 'string') return null;
+      if (!raw.front.trim() || !raw.back.trim()) return null;
+      if (typeof raw.grade !== 'number' || !Number.isInteger(raw.grade)) return null;
+      return {
+        id: raw.id,
+        grade: raw.grade,
+        front: raw.front.slice(0, CUSTOM_TEXT_LIMIT),
+        back: raw.back.slice(0, CUSTOM_TEXT_LIMIT),
+        createdAt: typeof raw.createdAt === 'number' && Number.isFinite(raw.createdAt) ? raw.createdAt : 0,
+      };
+    }
+
+    function normalizeSettings(raw) {
+      const fallback = { dailyTarget: 20, showPriorConcepts: true };
+      if (!isExportRecord(raw)) return fallback;
+      const target = raw.dailyTarget;
+      const dailyTarget =
+        typeof target === 'number' && Number.isFinite(target)
+          ? Math.min(100, Math.max(1, Math.round(target)))
+          : fallback.dailyTarget;
+      return {
+        dailyTarget: dailyTarget,
+        showPriorConcepts:
+          typeof raw.showPriorConcepts === 'boolean' ? raw.showPriorConcepts : fallback.showPriorConcepts,
+      };
+    }
+
+    // 导入只做类型校验，绝不重算 dueAt、绝不按当前 packVersion 调整盒位——
+    // 「导入后盒位与到期时间完全一致」是硬要求。
+    function normalizeImport(raw) {
+      if (!isExportRecord(raw)) throw new Error('备份文件不是有效的 JSON 对象');
+      if (raw.format !== EXPORT_FORMAT) {
+        throw new Error(`无法识别的备份格式（期望 ${EXPORT_FORMAT}，实际 "${String(raw.format ?? '')}"）`);
+      }
+      if (!Array.isArray(raw.schedules) || !Array.isArray(raw.customCards)) {
+        throw new Error('备份文件缺少 schedules 或 customCards 字段');
+      }
+      if (raw.schedules.length === 0 && raw.customCards.length === 0) {
+        throw new Error('这份备份里没有可恢复的进度或自录卡');
+      }
+
+      const schedules = [];
+      let droppedSchedules = 0;
+      for (const item of raw.schedules) {
+        const s = normalizeSchedule(item);
+        if (s) schedules.push(s);
+        else droppedSchedules++;
+      }
+
+      const customCards = [];
+      let droppedCards = 0;
+      const seenIds = new Set();
+      for (const item of raw.customCards) {
+        const c = normalizeCustomCard(item);
+        // 同 id 只保留第一条：备份文件被人手拼接时，静默覆盖比报错更难查
+        if (!c || seenIds.has(c.id)) {
+          droppedCards++;
+          continue;
+        }
+        seenIds.add(c.id);
+        customCards.push(c);
+      }
+
+      return {
+        schedules: schedules,
+        customCards: customCards,
+        settings: normalizeSettings(raw.settings),
+        packVersion: typeof raw.packVersion === 'string' ? raw.packVersion : '',
+        dropped: { schedules: droppedSchedules, customCards: droppedCards },
+      };
+    }
+
+    function buildExportPayload(parts) {
+      return {
+        format: EXPORT_FORMAT,
+        exportedAt: parts.exportedAt,
+        packVersion: parts.packVersion,
+        schedules: parts.schedules,
+        customCards: parts.customCards,
+        settings: parts.settings,
+      };
     }
 
     // ========== IndexedDB 封装 ==========
@@ -376,9 +654,64 @@ const gradeNum = parseInt(grade!, 10);
       return new Promise((resolve, reject) => {
         const tx = db.transaction('settings', 'readonly');
         const req = tx.objectStore('settings').get('settings');
-        req.onsuccess = () => resolve(req.result ?? { dailyTarget: 20, showPriorConcepts: true });
+        // 默认值只写 DAILY_TARGET 一处：改额度时忘了改这里，
+        // 首次进入的用户会和上面的初始 state 对不上。
+        req.onsuccess = () => resolve(req.result ?? { dailyTarget: DAILY_TARGET, showPriorConcepts: true });
         req.onerror = () => reject(req.error);
         tx.onabort = () => reject(tx.error || new Error('事务被中止'));
+      });
+    }
+
+    async function getCustomCards() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('customCards', 'readonly');
+        const req = tx.objectStore('customCards').getAll();
+        req.onsuccess = () => resolve(req.result ?? []);
+        req.onerror = () => reject(req.error);
+        tx.onabort = () => reject(tx.error || new Error('事务被中止'));
+      });
+    }
+
+    async function putCustomCard(card) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('customCards', 'readwrite');
+        const req = tx.objectStore('customCards').put(card);
+        txDone(tx, req, () => resolve(), reject);
+      });
+    }
+
+    async function deleteCustomCard(cardId) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('customCards', 'readwrite');
+        const req = tx.objectStore('customCards').delete(cardId);
+        txDone(tx, req, () => resolve(), reject);
+      });
+    }
+
+    // 导入备份：整库替换放在同一个事务里。
+    // 拆成「clear 一个事务 + 逐条 put 各一个事务」是危险的——中途失败会留下
+    // 一个被清空的库，用户进度直接没了；单事务要么全成要么全废。
+    // schedules 各年级共用一库，导出也是全量的，所以整库替换是自洽的。
+    async function importBackup(parsed) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(['schedules', 'customCards', 'settings', 'meta'], 'readwrite');
+        const scheduleStore = tx.objectStore('schedules');
+        const cardStore = tx.objectStore('customCards');
+        scheduleStore.clear();
+        cardStore.clear();
+        tx.objectStore('settings').clear();
+        tx.objectStore('meta').clear();
+        for (const s of parsed.schedules) scheduleStore.put(s);
+        for (const c of parsed.customCards) cardStore.put(c);
+        tx.objectStore('settings').put(parsed.settings, 'settings');
+        tx.objectStore('meta').put(parsed.packVersion, 'packVersion');
+        tx.oncomplete = () => resolve(parsed);
+        tx.onabort = () => reject(tx.error || new Error('导入事务被中止'));
+        tx.onerror = () => reject(tx.error);
       });
     }
 
@@ -421,6 +754,7 @@ const gradeNum = parseInt(grade!, 10);
     let queue = [];
     let currentIndex = 0;
     let sessionQueue = [];
+    // allCards 同时装教材卡与自录卡：会话内「忘了」重排要在里面找卡
     let allCards = [];
     let refillRound = 0;
     // 「忘了」的卡最多在会话内重排 3 轮，防止一张一直答错的卡把会话变成死循环
@@ -430,6 +764,9 @@ const gradeNum = parseInt(grade!, 10);
     let currentCard = null;
     let isFlipped = false;
     const sessionStats = { forgot: 0, remembered: 0, easy: 0 };
+    // 自录卡：records 是库里的原始记录（纯文本），customCards 是渲染用的卡片对象
+    let customRecords = [];
+    let customCards = [];
 
     async function init() {
       try {
@@ -457,11 +794,31 @@ const gradeNum = parseInt(grade!, 10);
 
         if (cards.length === 0) throw new Error('没有可用卡片');
 
-        allCards = cards;
-        queue = buildQueue(cards, schedules, settings.dailyTarget, Date.now(), sessionQueue);
+        // 自录卡与教材卡同库不同源：教材卡按 dailyTarget 排队，
+        // 自录卡（错题本）永远排在最前，不被额度挤掉。
+        customRecords = await getCustomCards();
+        customCards = customRecords.map((record, i) => customToCard(record, i));
+
+        allCards = cards.concat(customCards);
+        const now = Date.now();
+
+        // 队列顺序：深链命中的节 → 自录卡 → 今日常规队列。
+        // 深链放最前是入口的全部意义：从概念页点「复习这一节」进来却先做别人的卡，
+        // 这个入口就等于没做。自录卡仍排在常规队列前（错题本不被额度挤掉）。
+        const linkedSlug = parseFromHash(location.hash);
+        const baseQueue = buildQueue(cards, schedules, settings.dailyTarget, now, sessionQueue);
+        const linked = seatLinkedCards(cards, schedules, baseQueue, linkedSlug);
+        queue = linked.front.concat(buildCustomQueue(customCards, schedules, now), linked.rest);
 
         document.getElementById('loading').classList.add('hidden');
         document.getElementById('reviewer').classList.remove('hidden');
+        renderCustomList();
+        setToolboxVisible(true);
+        showDeckNote(linked.matched, linked.front[0]?.card.sourceTitle, linkedSlug);
+
+        // 哈希用完即清：队列已经落位，留着 #from- 只会让「刷新」看起来会重排一次，
+        // 用户也就说不清现在做的到底是哪一节。保留 ?query，别把它一起抹掉。
+        if (linkedSlug) history.replaceState(null, '', location.pathname + location.search);
 
         showNextCard();
       } catch (err) {
@@ -527,7 +884,7 @@ const gradeNum = parseInt(grade!, 10);
     }
 
     function getTypeName(type) {
-      const names = { cloze: '填空', qa: '问答', judge: '辨析', fixerror: '改错' };
+      const names = { cloze: '填空', qa: '问答', judge: '辨析', fixerror: '改错', custom: '自录卡' };
       return names[type] || type;
     }
 
@@ -616,24 +973,268 @@ const gradeNum = parseInt(grade!, 10);
       showNextCard();
     }
 
+    // ========== 自录卡与备份 UI ==========
+    // 这些 DOM 只负责「看得见」，判定逻辑全在上面那一节，由测试对拍。
+    function setToolboxVisible(visible) {
+      const box = document.getElementById('toolbox');
+      if (box) box.classList.toggle('hidden', !visible);
+    }
+
+    // 深链落位提示。三种情况分开写，因为学生看到的队列不一样：
+    //   命中 → 说明为什么今天先做这几张；
+    //   有 #from- 但这一节没卡 → 说明是正常队列，别让他以为页面坏了；
+    //   没有深链 → 整块不出现（普通复习页保持干净）。
+    // 文案一律 textContent：标题来自卡片数据，不能拼进 HTML。
+    function showDeckNote(matched, title, linkedSlug) {
+      const el = document.getElementById('deck-note');
+      if (!el) return;
+      el.textContent = '';
+      el.classList.add('hidden');
+      if (!linkedSlug) return;
+
+      if (matched > 0) {
+        const head = document.createElement('span');
+        head.textContent = '已把';
+        const name = document.createElement('span');
+        name.textContent = title ? `《${title}》的 ` : '这一节的 ';
+        const strong = document.createElement('strong');
+        strong.textContent = String(matched);
+        const tail = document.createElement('span');
+        tail.textContent = ' 张卡片排在最前面，做完再接今天的常规队列。';
+        el.appendChild(head);
+        el.appendChild(name);
+        el.appendChild(strong);
+        el.appendChild(tail);
+      } else {
+        const miss = document.createElement('span');
+        miss.textContent = '这一节还没有生成卡片，下面是今天的常规队列。';
+        el.appendChild(miss);
+      }
+      el.classList.remove('hidden');
+    }
+
+    function showCustomError(message) {
+      const el = document.getElementById('custom-error');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+
+    function clearCustomError() {
+      const el = document.getElementById('custom-error');
+      if (!el) return;
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+
+    // 列表一律用 textContent 渲染：自录卡是用户输入，绝不能走 innerHTML
+    function renderCustomList() {
+      const list = document.getElementById('custom-list');
+      const count = document.getElementById('custom-count');
+      if (!list) return;
+      list.textContent = '';
+      if (count) count.textContent = String(customRecords.length);
+
+      if (customRecords.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'text-sm text-gray-500';
+        empty.textContent = '还没有自录卡。做错的题记一张，它会排在今日队列最前面，也不占每日额度。';
+        list.appendChild(empty);
+        return;
+      }
+
+      for (const record of [...customRecords].sort((a, b) => b.createdAt - a.createdAt)) {
+        const li = document.createElement('li');
+        li.className = 'flex items-start justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2';
+
+        const body = document.createElement('div');
+        body.className = 'min-w-0 flex-1';
+
+        const front = document.createElement('div');
+        front.className = 'text-sm font-medium text-gray-900';
+        front.textContent = record.front;
+
+        const back = document.createElement('div');
+        back.className = 'mt-0.5 whitespace-pre-line break-words text-sm text-gray-600';
+        back.textContent = record.back;
+
+        body.appendChild(front);
+        body.appendChild(back);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'shrink-0 rounded px-2 py-1 text-xs text-red-700 transition hover:bg-red-50';
+        remove.textContent = '删除';
+        remove.addEventListener('click', () => removeCustomCard(record.id));
+
+        li.appendChild(body);
+        li.appendChild(remove);
+        list.appendChild(li);
+      }
+    }
+
+    function resumeFromFinished() {
+      document.getElementById('finished').classList.add('hidden');
+      document.getElementById('card-container').classList.remove('hidden');
+      showNextCard();
+    }
+
+    // 队列长度会被自录卡的增删改变，进度标签要跟着重算，
+    // 否则「1 / 20」会一直挂着，加完卡看着像没生效。
+    function updateProgressLabel() {
+      const el = document.getElementById('progress');
+      if (el) el.textContent = `${Math.min(currentIndex + 1, queue.length)} / ${queue.length}`;
+    }
+
+    async function addCustomCard() {
+      const frontEl = document.getElementById('custom-front');
+      const backEl = document.getElementById('custom-back');
+      const btn = document.getElementById('btn-add-custom');
+      if (!frontEl || !backEl) return;
+      clearCustomError();
+
+      let record;
+      try {
+        record = createCustomCard({
+          front: frontEl.value,
+          back: backEl.value,
+          grade: GRADE,
+          now: Date.now(),
+        });
+      } catch (err) {
+        showCustomError(err.message || '这张卡没能记下来');
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      try {
+        await putCustomCard(record);
+      } catch (err) {
+        showCustomError(`保存失败：${err.message || err.name || '未知错误'}`);
+        if (btn) btn.disabled = false;
+        return;
+      }
+
+      customRecords.push(record);
+      const card = customToCard(record, customCards.length);
+      customCards.push(card);
+      allCards.push(card);
+      // 插到「下一张」，不打断正在答的这张；已收尾时等价于追加到队尾
+      queue.splice(Math.min(currentIndex + 1, queue.length), 0, { card, isNew: true });
+      updateProgressLabel();
+
+      frontEl.value = '';
+      backEl.value = '';
+      renderCustomList();
+      if (btn) btn.disabled = false;
+      if (!document.getElementById('finished').classList.contains('hidden')) {
+        resumeFromFinished();
+      }
+    }
+
+    async function removeCustomCard(cardId) {
+      clearCustomError();
+      try {
+        await deleteCustomCard(cardId);
+        await deleteSchedule(cardId);
+      } catch (err) {
+        showCustomError(`删除失败：${err.message || err.name || '未知错误'}`);
+        return;
+      }
+
+      customRecords = customRecords.filter(r => r.id !== cardId);
+      customCards = customCards.filter(c => c.id !== cardId);
+      allCards = allCards.filter(c => c.id !== cardId);
+      schedules.delete(cardId);
+      sessionQueue = sessionQueue.filter(k => k !== cardId);
+
+      const removedAt = queue.findIndex(q => q.card.id === cardId);
+      queue = queue.filter(q => q.card.id !== cardId);
+      // 删的是已经答过的（在当前之前）→ 计数退一格；删的是手上这张 → 直接进下一张
+      if (removedAt !== -1 && removedAt < currentIndex) currentIndex--;
+      renderCustomList();
+      if (removedAt === currentIndex) showNextCard();
+      else updateProgressLabel();
+    }
+
+    function setImportNote(message, ok) {
+      const el = document.getElementById('import-note');
+      if (!el) return;
+      el.textContent = message;
+      el.className = ok
+        ? 'mt-2 text-sm text-green-800'
+        : 'mt-2 text-sm text-red-700';
+    }
+
+    async function handleImportFile(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      setImportNote('正在读取备份…', true);
+
+      let raw;
+      try {
+        raw = JSON.parse(await file.text());
+      } catch (err) {
+        setImportNote(`这个文件不是合法 JSON：${err.message}`, false);
+        input.value = '';
+        return;
+      }
+
+      let parsed;
+      try {
+        parsed = normalizeImport(raw);
+      } catch (err) {
+        setImportNote(`导入失败：${err.message}`, false);
+        input.value = '';
+        return;
+      }
+
+      try {
+        await importBackup(parsed);
+      } catch (err) {
+        setImportNote(`写入浏览器本地存储失败：${err.message || err.name || '未知错误'}`, false);
+        input.value = '';
+        return;
+      }
+
+      const dropped = parsed.dropped.schedules + parsed.dropped.customCards;
+      const tip = dropped > 0 ? `；忽略了 ${parsed.dropped.schedules} 条不完整进度、${parsed.dropped.customCards} 张不完整自录卡` : '';
+      setImportNote(
+        `已恢复 ${parsed.schedules.length} 条进度与 ${parsed.customCards.length} 张自录卡${tip}，正在重新载入…`,
+        true,
+      );
+      input.value = '';
+      // 整库替换后内存态（schedules / customCards / packVersion）都不再可信，
+      // 重新载入让一切从库里重读，比在页面里手工同步六份状态安全。
+      setTimeout(() => location.reload(), 900);
+    }
+
+    function setExportLabel(text) {
+      for (const id of ['btn-export', 'btn-export-tool']) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      }
+    }
+
     // 仅暴露按钮所需的方法；不要把 queue/currentIndex 挂到 window——
     // 那是值复制，外部读到的一直是初始快照，会把调试引向「currentCard 为 null」的错误结论。
-    window.__review = { handleRating, flipCard };
+    window.__review = { handleRating, flipCard, addCustomCard, removeCustomCard };
+    window.__importBackupFile = handleImportFile;
 
-    // 导出进度
+    // 导出进度（含自录卡）：格式与站点无关，换设备或将来搬站都能原样恢复
     window.__exportProgress = async () => {
-      const btn = document.getElementById('btn-export');
-      const label = btn ? btn.textContent : '';
+      const label = '导出进度备份';
       try {
         const allSchedules = await getAllSchedules();
-        const data = {
-          format: 'lm-review-export-v1',
-          exportedAt: new Date().toISOString(),
-          packVersion: (await getPackVersion()) ?? '',
+        const records = await getCustomCards();
+        const data = buildExportPayload({
           schedules: Array.from(allSchedules.values()),
-          customCards: [],
+          customCards: records,
           settings: await getSettings(),
-        };
+          packVersion: (await getPackVersion()) ?? '',
+          exportedAt: new Date().toISOString(),
+        });
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -643,12 +1244,12 @@ const gradeNum = parseInt(grade!, 10);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        if (btn) btn.textContent = `已导出 ${data.schedules.length} 条进度，可再次点击重新导出`;
+        setExportLabel(`已导出 ${data.schedules.length} 条进度、${data.customCards.length} 张自录卡`);
       } catch (err) {
         console.error('导出失败', err);
-        if (btn) btn.textContent = '导出失败，请重试';
+        setExportLabel('导出失败，请重试');
       }
-      if (btn) setTimeout(() => { btn.textContent = label; }, 4000);
+      setTimeout(() => setExportLabel(label), 5000);
     };
 
     init();

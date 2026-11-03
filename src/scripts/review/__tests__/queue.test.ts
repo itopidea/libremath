@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildQueue, removeFromQueue, addToSessionQueue } from '../queue';
+import { buildCustomQueue, buildQueue, removeFromQueue, addToSessionQueue } from '../queue';
 import type { Card, Schedule } from '../types';
 
 function makeCard(id: string, sortKey: number[]): Card {
@@ -88,6 +88,37 @@ describe('queue', () => {
       const queue = buildQueue(cards, schedules, 5, now);
 
       expect(queue).toHaveLength(5);
+    });
+  });
+
+  describe('buildCustomQueue', () => {
+    const now = 1_730_000_000_000;
+
+    it('新录的错题没有调度记录，当天必出现在队列里', () => {
+      const queue = buildCustomQueue([makeCard('custom-1', [7, -2, 0])], new Map(), now);
+      expect(queue.map(q => q.card.id)).toEqual(['custom-1']);
+      expect(queue[0].isNew).toBe(true);
+    });
+
+    it('已评过且到期的自录卡照常参与', () => {
+      const schedules = new Map<string, Schedule>([
+        ['custom-1', { cardKey: 'custom-1', box: 2, dueAt: now - 1, lapses: 1, lastReview: now - 86_400_000 }],
+      ]);
+      const queue = buildCustomQueue([makeCard('custom-1', [7, -2, 0])], schedules, now);
+      expect(queue).toHaveLength(1);
+      expect(queue[0].isNew).toBe(false);
+    });
+
+    it('评过但未到期的不打扰', () => {
+      const schedules = new Map<string, Schedule>([
+        ['custom-1', { cardKey: 'custom-1', box: 3, dueAt: now + 86_400_000, lapses: 0, lastReview: now }],
+      ]);
+      expect(buildCustomQueue([makeCard('custom-1', [7, -2, 0])], schedules, now)).toEqual([]);
+    });
+
+    it('不受 dailyTarget 限制——额度被教材卡占满时错题仍要出现', () => {
+      const custom = Array.from({ length: 30 }, (_, i) => makeCard(`custom-${i}`, [7, -2, i]));
+      expect(buildCustomQueue(custom, new Map(), now)).toHaveLength(30);
     });
   });
 
