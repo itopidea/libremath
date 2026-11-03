@@ -15,6 +15,7 @@ import FaqBlock from '~/components/FaqBlock.astro';
 import SourceList from '~/components/SourceList.astro';
 import RelatedList, { type RelatedLink } from '~/components/RelatedList.astro';
 import MetaBar from '~/components/MetaBar.astro';
+import KnowledgeReviewEntry from '~/components/KnowledgeReviewEntry.astro';
 import JsonLd from '~/components/JsonLd.astro';
 import { buildJsonLd } from '~/utils/jsonld';
 import { renderMath } from '~/utils/math-text.mjs';
@@ -284,6 +285,8 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
         </section>
       )
     }
+
+    <KnowledgeReviewEntry type={type} slug={selfId} grade={data.grade} />
 
     {
       (pagerPrev || pagerNext) && (

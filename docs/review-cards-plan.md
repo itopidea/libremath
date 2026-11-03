@@ -2,7 +2,7 @@
 
 读者：在 libremath 仓库内执行的实现方（未参与前期讨论，故本文自包含）。
 目标形态：**不新建仓库、不新建站点，作为 libremath 站内的一组静态页面实现**。
-状态：T1、T2 已实现并通过验收（见 §8），T3/T4 待开工。所有字段与数字均为 2026-11-03 对本仓库的实际读取结果，非推测。
+状态：T1–T4 已实现并通过验收（见 §8）；§7 的「前置概念软提示（priorConcepts）」刻意延后、尚未实现。所有字段与数字均为 2026-11-03 对本仓库的实际读取结果，非推测。
 
 > **数字口径统一（2026-11-03，T2 收尾复测）**：本文 §4 与旧版 §8 里的 **686 张 / judge 78 张 / fixerror 96 张** 是**闸门与 `MAX` 收紧过程中的中间态**，已按最后一次 `node scripts/build-review-packs.mjs` 报告订正为 **498 张（cloze 98 / qa 276 / judge 66 / fixerror 58）**，当前 `MAX = { cloze 1, qa 2, judge 2, fixerror 1 }`。以脚本实时输出为准，改规则后必须重跑报告再回写本文。
 
@@ -115,8 +115,8 @@
 
 | 路径 | 产出 | 说明 |
 |---|---|---|
-| `/fuxi/` | SSG 壳 | 入口：选学段（初一/初二/初三/高一/高二/高三）+ 说明"进度只存本机" |
-| `/fuxi/g7/` `…/g12/` | SSG 壳，每年级一页 | 复习器本体。HTML 内**不内联卡片数据**，运行时 fetch `/fuxi/data/g7.json` |
+| `/fuxi/` | SSG 壳 | 入口：选年级（M1 = 七年级/八年级，来自 `REVIEW_PACK_GRADES`）+ 说明"进度只存本机" |
+| `/fuxi/7/` `/fuxi/8/` | SSG 壳，每年级一页 | 复习器本体，`getStaticPaths` 只建有卡包的年级。HTML 内**不内联卡片数据**，运行时 fetch `/fuxi/data/g7.json` |
 | `/fuxi/data/g{N}.json` | 构建期生成到 `dist/` | **manifest**（版别、章节序、分片清单）。客户端先取它，再按 `shards` 取分片 |
 | `/fuxi/data/g{N}-{s\|x\|u}[-a\|b].json` | 构建期生成到 `dist/` | 卡片分片，按 `term`（上/下/未标）切，单片再超 400 KB 就按卡型二分。T1 实测最大 231.1 KB / gzip 25.8 KB，全部达标 |
 
@@ -128,11 +128,15 @@
 - pagefind：壳页根节点挂 `data-pagefind-ignore`（pagefind 官方排除属性），同时挡住头部导航与页脚文本。验收：preview 站内搜索 `/fuxi` 不返回复习页。
 - sitemap：已拍板放行（§2②）——`astro.config.mjs` 给 `sitemap()` 加一行 `filter: (url) => !new URL(url).pathname.startsWith("/fuxi/")`。除该选项外，已装版本没有别的逐页排除路径。验收见 §8 T2。
 
-**入口挂载（唯一确定要改的现有模板，T4 单独提交）**：在 `src/layouts/KnowledgePage.astro` 的 pager 区块之前插入一个纯静态组件 `src/components/ReviewEntry.astro`，约 6 行、零 JS，内容为"把这一节变成 8 张复习卡 →"并链到 `/fuxi/g{grade}/#from-{slug}`。这是全站 878 个页面共同的获客入口，也是本方案成立的分发理由，不要省掉。**条件渲染（v1.1）**：组件仅在 `grade` 属于"已生成 pack 的年级"（M1 = g7/g8）时渲染链接，无数据年级不出入口，不留"一点就 404"的死链；`[grade]` 路由的 `getStaticPaths` 同样只建有数据的年级。此挂载改动核心布局，必须做成**可独立回滚的单独 commit**。
+**入口挂载（唯一确定要改的现有模板，T4 单独提交）**：在 `src/layouts/KnowledgePage.astro` 的 pager 区块之前插入一个纯静态组件 `src/components/KnowledgeReviewEntry.astro`，约 10 行、零 JS，内容为"把这一节变成自测卡 / 复习这一节 →"并链到 `/fuxi/{grade}/#from-{slug}`。这是全站 800+ 知识页共同的获客入口，也是本方案成立的分发理由，不要省掉。**条件渲染（v1.1）**：组件仅在 `grade` 属于"已生成 pack 的年级"（M1 = g7/g8）且条目类型在 `REVIEW_CARD_SOURCE_TYPES` 里时渲染链接，无数据年级不出入口，不留"一点就 404"的死链；`[grade]` 路由的 `getStaticPaths` 同样只建有数据的年级。此挂载改动核心布局，必须做成**可独立回滚的单独 commit**。
+
+> 命名落地说明：`src/components/ReviewEntry.astro` 是 `/fuxi/` 首页的**年级选择块**，概念页入口是 `src/components/KnowledgeReviewEntry.astro`，两个组件都在 §5 的索引排除范围内。两者的共同事实来源是 `src/utils/review-deck.ts`（年级、卡源类型、深链形状、年级文案），构建期生成器 `scripts/build-review-packs.mjs` 的 `BUILD_GRADES`/`CONTENT_TYPES` 一旦与它漂移，由 `src/scripts/review/__tests__/review-deck.test.ts` 直接读生成器源码比对并报错红灯。
 
 主导航**不加** `/fuxi/` 入口（按站内既定偏好：导航区不放实验性或不可稳定访问的标签），等指标达标再议。
 
-深链 `#from-{slug}`：从概念页进来时把该条目的卡排到队列首位，其余按到期时间排。这个细节决定了"看完即练"能不能闭环，值得实现。**空队列回退（v1.1）**：该条目实际无卡时，回退为正常队列并在首屏加一行说明，不做"点进来看到空队列"的死路。过滤靠卡记录的 `slug` 字段（§6），稳定可依赖。
+深链 `#from-{slug}`：从概念页进来时把该条目的卡排到队列首位，其余按到期时间排。这个细节决定了"看完即练"能不能闭环，值得实现。**空队列回退（v1.1）**：该条目实际无卡时，回退为正常队列并在首屏加一行说明（`#deck-note`），不做"点进来看到空队列"的死路。过滤靠卡记录的 `slug` 字段（§6），稳定可依赖。
+
+实现口径（T4 落地后补）：落位函数 `seatLinkedCards(cards, schedules, queue, slug)` 不只看今日队列——该条目的卡若没到期、或今日额度已被占满，也会被拉进队首，**宁可当日张数略超 dailyTarget**，否则点"复习这一节"进来仍要做别人的卡。顺序是「深链节 → 自录卡 → 常规队列」；落位后 `history.replaceState` 抹掉哈希（保留 query），刷新不会重复抢排。另一处必要妥协：`#from-{slug}` 不是页面元素 id，而卡片数据在 `astro build` 之后才生成，复习页编译期拿不到 slug 列表，所以 `scripts/check-links.mjs` 加了一条只认「目标页 `/fuxi/{数字}/` + 锚点 `from-` 前缀」的豁免（目标页存在性照旧校验，其它锚点不受影响）。
 
 ---
 
@@ -216,14 +220,26 @@ settings (localStorage)          lm-review-graded, lm-review-target, lm-review-p
 > ③ 对账在分片循环里逐片调用，第一个分片会把其它分片的进度当孤儿删掉；
 > ④ **对账作用域漏了「各年级共用同一个 IndexedDB」这个事实**——按「全库 key − 本年级合法 key」判孤儿，等于进 `/fuxi/7` 就把八年级进度全删。改为按 slug 收口（新增 `src/scripts/review/reconcile.ts` 的 `findOrphanKeys()`）：只有 slug 出现在当前 pack 里的 key 才有资格被判孤儿，宁可让整条目消失的进度残留，也不跨年级误删。实测种 4 条（1 真孤儿 + 2 外年级 + 1 正常）后刷新：删 1 留 3，总数 54 → 53。
 > 另修：`/fuxi/index.astro` 壳页漏挂 `data-pagefind-ignore`（§5 早就写了这条，做漏了）；`public/_headers` 补上 §5 要求的 `/fuxi/data/*` → `max-age=3600`；§7 会话内重排队原先**根本没生效**（`showNextCard` 只在 `currentIndex >= queue.length` 时收工，忘了的卡再也不会出现），现补 `buildRefillQueue()` + 3 轮上限（`MAX_REFILL_ROUNDS`），并把「不拿 dailyTarget 补新卡」写进注释——否则今日 20 张会变成停不下来的会话。
-> 测试：新增 `src/scripts/review/__tests__/inline-parity.test.ts`——把 astro 内联脚本的「调度器 + 队列 + 对账」区间原样取出求值，与 `.ts` 模块逐一对拍。**这条必须有**：浏览器里跑的是内联副本，`.ts` 模块不上线，只改一边就会红。共 31 个断言（scheduler 10 / queue 7 / reconcile 6 / parity 8），全部 node 环境跑，不依赖 jsdom。
+> 测试：新增 `src/scripts/review/__tests__/inline-parity.test.ts`——把 astro 内联脚本的「调度器 + 队列 + 对账」区间原样取出求值，与 `.ts` 模块逐一对拍。**这条必须有**：浏览器里跑的是内联副本，`.ts` 模块不上线，只改一边就会红。T2 收尾时 31 个断言（scheduler 10 / queue 7 / reconcile 6 / parity 8），T3/T4 后合计 **73 passed**（parity 18 / queue 11 / custom 11 / export 10 / scheduler 10 / reconcile 6 / review-deck 7），全部 node 环境跑，不依赖 jsdom。
 > 调试用的临时外壳在 `/tmp/make-harness.mjs`：把 src 的骨架+内联脚本灌进已构建的 `dist/fuxi/7/index.html` 生成 `dist/_harness.html`，改一次逻辑只需秒级重跑，避开 12 分钟全量构建（`astro dev` 在这台机器上起不来：项目文件数超过 inotify watch 上限，报 ENOSPC）。
 
-**T3 · 错题自建卡 + 导出导入**
+**T3 · 错题自建卡 + 导出导入 —— ✅ 已完成 2026-11-03**
+新增 `src/scripts/review/custom.ts`（`escapeReviewText`/`createCustomCard`/`customToCard`）、`src/scripts/review/export.ts`（`normalizeImport`/`buildExportPayload`，格式 `lm-review-export-v1`）、`src/scripts/review/__tests__/{custom,export}.test.ts`；`[grade].astro` 尾部加 `#toolbox`（自录卡表单 + 列表 + 导出/导入）。IndexedDB 升到 v2 加 `customCards` store；导入改成**单事务** clear+put，避免「清完写失败」把进度删光。
+安全边界：自录卡是用户输入，列表一律 `textContent`，进卡片 `innerHTML` 前只经 `escapeReviewText`（先转义 `&<>"'` 再换行转 `<br>`，顺序反了 `<br>` 自己会被转义）；M1 自录卡不渲染公式，题面 placeholder 明写「纯文本」。
+自录卡进度不被 pack 更迭清掉的原理：`id`/`slug` 都是 `custom-<ts36>-<rand>`，`findOrphanKeys` 按 slug 收口时天然跳过它。
 验收：新增一条自录卡 → 参与今日队列 → 导出 JSON 含该卡 → 清空站点数据 → 导入 → 盒位与到期时间完全一致。
+> 实测（browser-use + `dist/_harness.html`）：录 `<img src=x onerror=alert(1)>` 与 `<script>alert(document.cookie)</script>` 两张危险样本 → 全文原样可见、DOM 里 0 个 `img`/`script` 节点；自录卡答「忘了」后库里盒 1 仍为 0 条（§7 不落盘对自录卡同样成立）；导出 10205 B / 62 条进度 + 1 张自录卡；`deleteDatabase` 清空后走真实 file input 导入，逐字段比对 `identicalSchedules`/`identicalCustom` 均为 true，settings 与 packVersion 一并恢复，导入后自录卡重新排到队首（`1 / 21`，题型徽标「自录卡」）。
 
-**T4 · 概念页入口挂载与深链**
+**T4 · 概念页入口挂载与深链 —— ✅ 已完成 2026-11-03**
+新增 `src/utils/review-deck.ts`（卡包年级/卡源类型/年级文案/深链形状的唯一事实来源）、`src/components/KnowledgeReviewEntry.astro`（概念页尾部入口，纯静态零 JS）并挂进 `src/layouts/KnowledgePage.astro` 的 pager 之前；`[grade].astro` 的 `getStaticPaths` 改由 `REVIEW_PACK_PATHS` 驱动，队列组装改走 `seatLinkedCards` + `parseFromHash`，新增 `#deck-note` 落位说明。`scripts/check-links.mjs` 为 `#from-{slug}` 加了一条窄豁免（见 §5）。
 验收：从任一 `def` 页点入口，队列首位是该条目卡片。无 pack 的年级不渲染入口（条件渲染，§5）；深链进入无卡条目走空队列回退（§5）。
+> **T4 实测结果（2026-11-03，真 dist + 4321 静态服 + browser-use）**
+> 全量 `pnpm build` exit 0，962 页 / 837 秒。带入口的页面 **138 个**（def 63 / model 26 / theorem 24 / formula 14 / problem 6 / application 5，idea 19 页全是小学或无年级所以 0 个），与生成器报告「M1 范围 138 条」逐条对齐；按目录统计「七/八年级卡源页 138 → 带入口 138，缺口 0」，反向也成立（卡包 138 个 slug 全部有入口页，无孤立卡）。
+> 反向死链为零：138 条 `#from-{slug}` 全部能在**对应年级**的卡包里取到 slug（g7=51、g8=87）；九年级及以上 def 页抽查 74 个、story 10 个七/八年级页、guide/textbook 全部 0 入口。
+> 真机点击闭环：`/def/you-li-shu/` 入口（计算样式 `rgb(248,250,252)` 底 + 品牌蓝 CTA，说明 scoped CSS 与 Tailwind 类都进了构建产物）→ `/fuxi/7/#from-you-li-shu` → 地址栏被 `replaceState` 收成 `/fuxi/7/`，`#deck-note` 显示「已把《有理数的概念与分类》的 5 张卡片排在最前面」，进度从 `1 / 20` 变 `1 / 25`（该节 5 张全被捞回队首，首位徽标「填空」）。
+> 空队列回退：`#from-ku-mi-ma`（不存在的 slug）→ 提示「这一节还没有生成卡片，下面是今天的常规队列」，队列仍是 20 张、正常开局，不是死路。
+> 体积与索引：`/fuxi/7` `/fuxi/8` 各 52.8 KB（< 80 KB 门禁），内联脚本 37.1 KB / **gzip 12.5 KB**（< 45 KB 上限）；`/fuxi/` 7.7 KB。pagefind 索引里 `把这一节变成自测卡`/`复习这一节`/`今日复习队列`/`Leitner`/`间隔复习` **全部 0 命中**（概念页入口块挂了 `data-pagefind-ignore`，没把这句话灌进 138 页语料）；`sitemap-0.xml` 不含 `fuxi`。
+> 门禁：`validate` exit 0、`check:links` 35001 条内链**无死链**（豁免生效后仍校验目标页存在性）、`check:katex` 879 页 36445 条公式无缺陷、`check:size` 仅告警、`test` 73 passed。
 
 **T5（可选，做完 T1–T4 再议）· 正文步骤卡 T-f。**
 

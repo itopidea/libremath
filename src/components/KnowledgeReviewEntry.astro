@@ -1,0 +1,71 @@
+---
+/**
+ * 知识页尾部的复习入口（docs/review-cards-plan.md §5 指定的挂载点）。
+ *
+ * 纯静态、零 JS：只有一个 <a>。它挂在 KnowledgePage 的 pager 之前，
+ * 是全站 800+ 知识页共同的入口，也是「看完即练」这条闭环的起点。
+ *
+ * 两条纪律：
+ * ① 只给「有卡包的年级 + 会出卡的条目类型」渲染，无数据年级不出入口，
+ *    不留「一点就 404 / 空队列」的死链；
+ * ② data-pagefind-ignore：这句话在每页都有，进搜索语料会淹掉真实结果。
+ */
+import { hasReviewDeck, reviewDeckHref } from '~/utils/review-deck';
+
+interface Props {
+  type: string;
+  slug: string;
+  grade?: number | null;
+}
+
+const { type, slug, grade } = Astro.props;
+const show = hasReviewDeck(type, grade);
+---
+
+{
+  show && (
+    <section class="review-entry no-print" data-pagefind-ignore aria-label="间隔复习">
+      <a class="review-entry-link" href={reviewDeckHref(grade as number, slug)}>
+        <span class="review-entry-title">把这一节变成自测卡</span>
+        <span class="review-entry-hint">
+          答对的间隔逐渐拉长，答错的明天再见。进度只存在这台浏览器里。
+        </span>
+        <span class="review-entry-cta">复习这一节 →</span>
+      </a>
+    </section>
+  )
+}
+
+<style>
+  .review-entry {
+    margin: 1.8rem 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-neutral-border);
+    border-radius: 8px;
+    background: var(--color-card-soft);
+  }
+  .review-entry-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-decoration: none;
+    color: var(--lm-text);
+  }
+  .review-entry-title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .review-entry-hint {
+    font-size: 0.85rem;
+    color: var(--lm-text-secondary);
+    line-height: 1.7;
+  }
+  .review-entry-cta {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .review-entry:hover {
+    border-color: var(--color-brand);
+  }
+</style>

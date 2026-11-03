@@ -46,6 +46,13 @@ for (const file of htmlFiles) {
     checked++;
 
     const [pathPart, hash] = href.split('#');
+    // /fuxi 复习器的深链 #from-{slug} 不是页面元素 id，而是客户端的队列落位指令：
+    // 卡片数据由 scripts/build-review-packs.mjs 在 astro build 之后生成，
+    // 复习页在编译期拿不到 slug 列表，不可能预先放一个同 id 的锚点。
+    // 豁免只认「目标页是 /fuxi/{年级}/ + 锚点以 from- 开头」，
+    // 目标页是否存在仍照常校验（点进去 404 比锚点缺失严重得多），其它锚点不受影响。
+    const isReviewDeepLink =
+      !!hash && hash.startsWith('from-') && /^\/fuxi\/\d+\/?$/.test(pathPart);
     if (pathPart && !pathPart.endsWith('.xml')) {
       const target = resolveInternal(pathPart);
       if (!target || !fs.existsSync(target)) {
@@ -53,7 +60,7 @@ for (const file of htmlFiles) {
         continue;
       }
       // 跨页锚点：目标页内 id 必须存在
-      if (hash) {
+      if (hash && !isReviewDeepLink) {
         const targetHtml = fs.readFileSync(target, 'utf8');
         const ids = new Set(
           [...targetHtml.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]),
