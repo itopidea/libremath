@@ -49,8 +49,17 @@ export const NAV_TYPES: CollectionType[] = [
 /**
  * 首页内容分类的分组，按使用场景与频率排列：
  * 学习主线（高频）→ 应用拓展（中频）→ 兴趣阅读（低频）→ 站点帮助。
+ *
+ * `extraLinks` 放不属于内容集合的站内工具入口：它不是某一类内容，
+ * 而是把这些内容「用起来」的方式，所以按组挂在同一个网格里，
+ * 不新增分类、也不进顶部导航。
  */
-export const CATEGORY_GROUPS: { label: string; hint: string; types: CollectionType[] }[] = [
+export const CATEGORY_GROUPS: {
+  label: string;
+  hint: string;
+  types: CollectionType[];
+  extraLinks?: { name: string; href: string; note: string }[];
+}[] = [
   {
     label: '学习主线',
     hint: '按教材进度系统学习，学生日常高频使用',
@@ -60,6 +69,13 @@ export const CATEGORY_GROUPS: { label: string; hint: string; types: CollectionTy
     label: '应用拓展',
     hint: '把数学用进真实问题，学以致用',
     types: ['problem', 'application'],
+    extraLinks: [
+      {
+        name: '间隔复习',
+        href: '/fuxi/',
+        note: '把学过的概念和公式变成自测卡，按遗忘曲线安排今日队列',
+      },
+    ],
   },
   {
     label: '兴趣阅读',

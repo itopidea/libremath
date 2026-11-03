@@ -18,7 +18,13 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   site: 'https://libremath.cn',
   output: 'static',
-  integrations: [mdx(), sitemap(), geoFigure({ injectRemark: false })],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/fuxi'),
+    }),
+    geoFigure({ injectRemark: false }),
+  ],
   markdown: {
     // 已有 remarkPlugins，故 injectRemark: false，geoFigureRemark 以插件本体挂入（见 @geofigure/astro 文档）
     remarkPlugins: [remarkMath, geoFigureRemark],

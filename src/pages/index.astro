@@ -78,6 +78,12 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
                 <span class="cat-count">{all[type].length} 篇</span>
               </a>
             ))}
+            {(group.extraLinks ?? []).map((link) => (
+              <a class="cat-card cat-card-tool" href={link.href}>
+                <span class="cat-name">{link.name}</span>
+                <span class="cat-count">{link.note}</span>
+              </a>
+            ))}
             {group.label === '站点帮助' && (
               <a
                 class="cat-card cat-card-external"
@@ -225,6 +231,16 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
   }
   .cat-card-external .cat-name {
     color: var(--color-brand);
+  }
+  /* 站内工具入口：与分类卡片同尺寸，靠底色与字色区分，不靠边框虚实 */
+  .cat-card-tool {
+    background: var(--color-card-soft);
+  }
+  .cat-card-tool .cat-name {
+    color: var(--color-brand);
+  }
+  .cat-card-tool .cat-count {
+    line-height: 1.5;
   }
   @media (max-width: 640px) {
     .cat-grid {

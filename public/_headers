@@ -9,3 +9,8 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# 复习卡数据文件名不带 hash，3600s 既是缓存时长也是内容修订的传达延迟上限
+# （packVersion 对账再兜一层），不要拉到天级。见 docs/review-cards-plan.md §5。
+/fuxi/data/*
+  Cache-Control: public, max-age=3600

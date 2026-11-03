@@ -1,0 +1,656 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return [
+    { params: { grade: '7' } },
+    { params: { grade: '8' } },
+  ];
+}
+
+const { grade } = Astro.params;
+const gradeNum = parseInt(grade!, 10);
+---
+
+<BaseLayout title={`${gradeNum}年级间隔复习`} description="复习器">
+  <main class="mx-auto max-w-3xl px-4 py-8" data-pagefind-ignore>
+    <!-- 顶部导航 -->
+    <div class="mb-6 flex items-center justify-between">
+      <a href="/fuxi" class="text-sm text-blue-600 hover:underline">← 返回</a>
+      <h1 class="text-2xl font-bold">{gradeNum}年级复习</h1>
+      <div class="text-sm text-gray-600">
+        <span id="progress">0 / 0</span>
+      </div>
+    </div>
+
+    <!-- 加载状态 -->
+    <div id="loading" class="py-12 text-center">
+      <div class="mb-4 text-gray-500">加载卡片数据...</div>
+    </div>
+
+    <!-- 复习器主体（初始隐藏） -->
+    <div id="reviewer" class="hidden">
+      <!-- 卡片容器 -->
+      <div id="card-container" class="min-h-[400px]">
+        <!-- 卡片将通过 JS 动态插入 -->
+      </div>
+
+      <!-- 控制按钮 -->
+      <div id="controls" class="mt-6 hidden">
+        <div class="mb-4 text-center text-sm text-gray-600">
+          这张卡片你记得吗？
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <button
+            onclick="window.__review.handleRating('forgot')"
+            class="rounded-lg bg-red-100 px-4 py-3 font-medium text-red-900 transition hover:bg-red-200"
+          >
+            忘了
+          </button>
+          <button
+            onclick="window.__review.handleRating('remembered')"
+            class="rounded-lg bg-green-100 px-4 py-3 font-medium text-green-900 transition hover:bg-green-200"
+          >
+            想起来了
+          </button>
+          <button
+            onclick="window.__review.handleRating('easy')"
+            class="rounded-lg bg-blue-100 px-4 py-3 font-medium text-blue-900 transition hover:bg-blue-200"
+          >
+            太简单
+          </button>
+        </div>
+      </div>
+
+      <!-- 组末小结 -->
+      <div id="finished" class="hidden py-8">
+        <div class="rounded-lg border border-gray-200 bg-white p-6 text-center shadow-sm">
+          <h2 class="mb-2 text-2xl font-bold">这一组复习完了</h2>
+          <p class="mb-6 text-gray-600">
+            共复习 <span id="finished-count" class="font-semibold text-blue-600">0</span> 张卡片
+          </p>
+          <div class="mb-6 grid grid-cols-3 gap-3 text-sm">
+            <div class="rounded-lg bg-red-50 px-2 py-3">
+              <div class="text-lg font-semibold text-red-900" id="stat-forgot">0</div>
+              <div class="text-red-800">忘了</div>
+            </div>
+            <div class="rounded-lg bg-green-50 px-2 py-3">
+              <div class="text-lg font-semibold text-green-900" id="stat-remembered">0</div>
+              <div class="text-green-800">想起来了</div>
+            </div>
+            <div class="rounded-lg bg-blue-50 px-2 py-3">
+              <div class="text-lg font-semibold text-blue-900" id="stat-easy">0</div>
+              <div class="text-blue-800">太简单</div>
+            </div>
+          </div>
+          <p class="mb-6 text-xs leading-relaxed text-gray-500">
+            标为「忘了」的卡片会在本次会话里再出现一次；其它进度已写入这台浏览器的本地存储。
+            换设备或清理浏览器数据会丢失进度，请定期导出备份。
+          </p>
+          <div class="space-y-3">
+            <button
+              id="btn-export"
+              onclick="window.__exportProgress()"
+              class="w-full rounded-lg bg-gray-100 px-4 py-3 font-medium text-gray-900 transition hover:bg-gray-200"
+            >
+              导出进度备份
+            </button>
+            <a
+              href="/fuxi"
+              class="block w-full rounded-lg bg-blue-600 px-4 py-3 text-center font-medium text-white transition hover:bg-blue-700"
+            >
+              返回首页
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 错误提示 -->
+    <div id="error" class="hidden rounded-lg bg-red-50 p-6 text-center">
+      <div class="mb-2 text-lg font-semibold text-red-900">加载失败</div>
+      <div id="error-message" class="text-sm text-red-700"></div>
+    </div>
+  </main>
+
+  <script define:vars={{ grade: gradeNum }}>
+    // ========== 类型定义 ==========
+    // Card, Schedule, Review 等类型在构建期已确定，运行时直接使用对象
+
+    // ========== 调度器逻辑 ==========
+    const INTERVALS = {
+      1: 10 * 60 * 1000,        // 10 分钟（会话内重排队，不落盘）
+      2: 24 * 60 * 60 * 1000,   // 1 天
+      3: 3 * 24 * 60 * 60 * 1000, // 3 天
+      4: 7 * 24 * 60 * 60 * 1000, // 7 天
+      5: 16 * 24 * 60 * 60 * 1000, // 16 天
+    };
+
+    function nextBox(current, rating) {
+      if (rating === 'forgot') return 1;
+      if (rating === 'remembered') return Math.min(5, current + 1);
+      return Math.min(5, current + 2);
+    }
+
+    function nextDueAt(box, now) {
+      if (box === 1) return null;
+      return now + INTERVALS[box];
+    }
+
+    function updateSchedule(schedule, rating, now) {
+      const currentBox = schedule?.box ?? 1;
+      const currentLapses = schedule?.lapses ?? 0;
+      const newBox = nextBox(currentBox, rating);
+      const newLapses = rating === 'forgot' ? currentLapses + 1 : currentLapses;
+      const newDueAt = nextDueAt(newBox, now);
+      if (newBox === 1 || newDueAt === null) return null;
+      return {
+        cardKey: schedule?.cardKey ?? '',
+        box: newBox,
+        dueAt: newDueAt,
+        lapses: newLapses,
+        lastReview: now,
+      };
+    }
+
+    // ========== 队列逻辑 ==========
+    function seededShuffle(arr, seed) {
+      const result = [...arr];
+      let s = seed;
+      for (let i = result.length - 1; i > 0; i--) {
+        s = (s * 1103515245 + 12345) & 0x7fffffff;
+        const j = s % (i + 1);
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function buildQueue(cards, schedules, dailyTarget, now, sessionQueue = []) {
+      const result = [];
+      const seen = new Set();
+
+      // 1. 会话内盒 1 队列
+      for (const cardKey of sessionQueue) {
+        const card = cards.find(c => c.id === cardKey);
+        if (card && !seen.has(cardKey)) {
+          result.push({ card, isNew: false });
+          seen.add(cardKey);
+        }
+      }
+
+      // 2. 到期卡片
+      const dueCards = cards.filter(c => {
+        if (seen.has(c.id)) return false;
+        const schedule = schedules.get(c.id);
+        return schedule && schedule.dueAt <= now;
+      });
+
+      dueCards.sort((a, b) => {
+        for (let i = 0; i < Math.max(a.sortKey.length, b.sortKey.length); i++) {
+          const diff = (a.sortKey[i] ?? 0) - (b.sortKey[i] ?? 0);
+          if (diff !== 0) return diff;
+        }
+        return 0;
+      });
+
+      const daySeed = Math.floor(now / (24 * 60 * 60 * 1000));
+      const shuffledDue = seededShuffle(dueCards, daySeed);
+
+      for (const card of shuffledDue) {
+        if (result.length >= dailyTarget) break;
+        result.push({ card, isNew: false });
+        seen.add(card.id);
+      }
+
+      // 3. 新卡补齐
+      if (result.length < dailyTarget) {
+        const newCards = cards.filter(c => {
+          if (seen.has(c.id)) return false;
+          return !schedules.has(c.id);
+        });
+
+        newCards.sort((a, b) => {
+          for (let i = 0; i < Math.max(a.sortKey.length, b.sortKey.length); i++) {
+            const diff = (a.sortKey[i] ?? 0) - (b.sortKey[i] ?? 0);
+            if (diff !== 0) return diff;
+          }
+          return 0;
+        });
+
+        for (const card of newCards) {
+          if (result.length >= dailyTarget) break;
+          result.push({ card, isNew: true });
+          seen.add(card.id);
+        }
+      }
+
+      return result;
+    }
+
+    // 会话内「忘了」重排队专用：只排待重排的卡，不按 dailyTarget 补新卡，
+    // 否则「今日 20 张」会变成停不下来的无限会话。
+    function buildRefillQueue(cards, pendingKeys) {
+      const result = [];
+      const seen = new Set();
+      for (const cardKey of pendingKeys) {
+        if (seen.has(cardKey)) continue;
+        const card = cards.find(c => c.id === cardKey);
+        if (card) {
+          result.push({ card, isNew: false });
+          seen.add(cardKey);
+        }
+      }
+      return result;
+    }
+
+    // ========== 对账逻辑 ==========
+    // schedules 各年级共用一个库，绝不能用「全库 key − 本年级合法 key」判孤儿，
+    // 否则从 /fuxi/7 进去会把另一个年级的进度全删掉。按 slug 收口：
+    // 只有该 cardKey 的 slug 出现在当前 pack 里，才有资格被判成孤儿。
+    function findOrphanKeys(scheduleKeys, cards) {
+      const valid = new Set();
+      const packSlugs = new Set();
+      for (const c of cards) {
+        valid.add(c.id);
+        packSlugs.add(c.slug);
+      }
+      const orphans = [];
+      for (const key of scheduleKeys) {
+        const hash = key.indexOf('#');
+        const slug = hash === -1 ? key : key.slice(0, hash);
+        if (!packSlugs.has(slug)) continue;
+        if (!valid.has(key)) orphans.push(key);
+      }
+      return orphans;
+    }
+
+    function packVersionChanged(stored, current) {
+      return stored !== current;
+    }
+
+    // ========== IndexedDB 封装 ==========
+    const DB_NAME = 'libremath-review';
+    // v2：reviews 改为 autoIncrement 追加流。v1 误用 keyPath:'cardKey'，
+    // 同一张卡第二次评分会抛 ConstraintError，导致 handleRating 在 await 处中断、页面停在原卡不动。
+    const DB_VERSION = 2;
+
+    let dbPromise = null;
+
+    // 写操作统一封装：request.onerror 之外还必须接 tx.onabort，
+    // 否则事务被中止时 promise 永不 settle，UI 会表现为「点了没反应」的假死。
+    function txDone(tx, req, resolve, reject) {
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+      tx.onabort = () => reject(tx.error || new Error('事务被中止'));
+      tx.onerror = () => reject(tx.error);
+    }
+
+    function openDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          // 结构检查/删除要在版本变更事务上做，objectStore() 比 getObjectStore() 兼容性更好
+          const upgradeTx = req.transaction;
+          if (!upgradeTx) {
+            throw new Error('IndexedDB 升级事务缺失，无法建立复习进度存储');
+          }
+          if (!db.objectStoreNames.contains('schedules')) {
+            db.createObjectStore('schedules', { keyPath: 'cardKey' });
+          }
+          // 旧版 reviews 结构直接重建（reviews 是历史流，不做迁移保留）
+          if (db.objectStoreNames.contains('reviews') && upgradeTx.objectStore('reviews').keyPath === 'cardKey') {
+            db.deleteObjectStore('reviews');
+          }
+          if (!db.objectStoreNames.contains('reviews')) {
+            const store = db.createObjectStore('reviews', { autoIncrement: true });
+            store.createIndex('cardKey', 'cardKey', { unique: false });
+            store.createIndex('timestamp', 'timestamp', { unique: false });
+          }
+          if (!db.objectStoreNames.contains('settings')) {
+            db.createObjectStore('settings');
+          }
+          if (!db.objectStoreNames.contains('customCards')) {
+            db.createObjectStore('customCards', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('meta')) {
+            db.createObjectStore('meta');
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => { dbPromise = null; reject(req.error); };
+        req.onabort = () => { dbPromise = null; reject(req.error || new Error('IndexedDB 升级被中止')); };
+        req.onblocked = () => { dbPromise = null; reject(new Error('IndexedDB 被其他标签页占用，请关闭其他复习页后刷新')); };
+      });
+      return dbPromise;
+    }
+
+    async function getAllSchedules() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('schedules', 'readonly');
+        const store = tx.objectStore('schedules');
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const map = new Map();
+          for (const s of req.result) map.set(s.cardKey, s);
+          resolve(map);
+        };
+        req.onerror = () => reject(req.error);
+        tx.onabort = () => reject(tx.error || new Error('事务被中止'));
+      });
+    }
+
+    async function putSchedule(schedule) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('schedules', 'readwrite');
+        const req = tx.objectStore('schedules').put(schedule);
+        txDone(tx, req, () => resolve(), reject);
+      });
+    }
+
+    async function deleteSchedule(cardKey) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('schedules', 'readwrite');
+        const req = tx.objectStore('schedules').delete(cardKey);
+        txDone(tx, req, () => resolve(), reject);
+      });
+    }
+
+    async function addReview(review) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('reviews', 'readwrite');
+        const req = tx.objectStore('reviews').add(review);
+        txDone(tx, req, () => resolve(), reject);
+      });
+    }
+
+    async function getSettings() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('settings', 'readonly');
+        const req = tx.objectStore('settings').get('settings');
+        req.onsuccess = () => resolve(req.result ?? { dailyTarget: 20, showPriorConcepts: true });
+        req.onerror = () => reject(req.error);
+        tx.onabort = () => reject(tx.error || new Error('事务被中止'));
+      });
+    }
+
+    async function getPackVersion() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('meta', 'readonly');
+        const req = tx.objectStore('meta').get('packVersion');
+        req.onsuccess = () => resolve(req.result ?? null);
+        req.onerror = () => reject(req.error);
+        tx.onabort = () => reject(tx.error || new Error('事务被中止'));
+      });
+    }
+
+    async function setPackVersion(version) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('meta', 'readwrite');
+        const req = tx.objectStore('meta').put(version, 'packVersion');
+        txDone(tx, req, () => resolve(), reject);
+      });
+    }
+
+    async function reconcilePackVersion(currentVersion, cards) {
+      const stored = await getAllSchedules();
+      const orphans = findOrphanKeys(stored.keys(), cards);
+      for (const cardKey of orphans) {
+        await deleteSchedule(cardKey);
+      }
+      if (packVersionChanged(await getPackVersion(), currentVersion)) {
+        await setPackVersion(currentVersion);
+      }
+      return orphans;
+    }
+
+    // ========== 主逻辑 ==========
+    const GRADE = grade;
+    const DAILY_TARGET = 20;
+
+    let queue = [];
+    let currentIndex = 0;
+    let sessionQueue = [];
+    let allCards = [];
+    let refillRound = 0;
+    // 「忘了」的卡最多在会话内重排 3 轮，防止一张一直答错的卡把会话变成死循环
+    const MAX_REFILL_ROUNDS = 3;
+    let schedules = new Map();
+    let settings = { dailyTarget: DAILY_TARGET, showPriorConcepts: true };
+    let currentCard = null;
+    let isFlipped = false;
+    const sessionStats = { forgot: 0, remembered: 0, easy: 0 };
+
+    async function init() {
+      try {
+        settings = await getSettings();
+        schedules = await getAllSchedules();
+
+        const packRes = await fetch(`/fuxi/data/g${GRADE}.json`);
+        if (!packRes.ok) throw new Error(`HTTP ${packRes.status}`);
+        const pack = await packRes.json();
+
+        // 分片只是体积切分，对账的作用域是整个年级的卡片全集。
+        // 旧写法把 reconcile 放在分片循环里，第一个分片会把其它分片的 schedules
+        // 全当孤儿删掉，等于每次版本更迭丢一大半进度。
+        const cards = [];
+        for (const shardInfo of pack.shards) {
+          const shardRes = await fetch(`/fuxi/data/${shardInfo.file}`);
+          if (!shardRes.ok) throw new Error(`加载分片 ${shardInfo.file} 失败`);
+          const shard = await shardRes.json();
+          for (const card of shard.cards) cards.push(card);
+        }
+
+        await reconcilePackVersion(pack.packVersion, cards);
+        // 对账可能删过孤儿记录，重新取一次，内存态与库里一致
+        schedules = await getAllSchedules();
+
+        if (cards.length === 0) throw new Error('没有可用卡片');
+
+        allCards = cards;
+        queue = buildQueue(cards, schedules, settings.dailyTarget, Date.now(), sessionQueue);
+
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('reviewer').classList.remove('hidden');
+
+        showNextCard();
+      } catch (err) {
+        console.error('初始化失败:', err);
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('error').classList.remove('hidden');
+        document.getElementById('error-message').textContent = err.message;
+      }
+    }
+
+    function showNextCard() {
+      if (currentIndex >= queue.length) {
+        // 主队列走完，先看会话内有没有「忘了」的卡要重排。
+        // 不要拿 queue 去过滤 pending：这些卡本来就是从 queue 里来的，
+        // 一过滤就全被剔掉，§7 的「会话内立即重排队」永远不会发生。
+        // sessionQueue 自身已经是「最近一次评分为忘了」的集合（评对时会被移出），
+        // 每轮重排后清空，配合 MAX_REFILL_ROUNDS 保证收敛。
+        const pending = [...new Set(sessionQueue)];
+        const more = refillRound < MAX_REFILL_ROUNDS ? buildRefillQueue(allCards, pending) : [];
+        if (more.length) {
+          refillRound++;
+          queue = queue.concat(more);
+          sessionQueue = [];
+        } else {
+          showFinished();
+          return;
+        }
+      }
+
+      const queueCard = queue[currentIndex];
+      currentCard = queueCard.card;
+      isFlipped = false;
+
+      document.getElementById('progress').textContent = `${currentIndex + 1} / ${queue.length}`;
+
+      const container = document.getElementById('card-container');
+      container.innerHTML = `
+        <div class="rounded-lg border-2 border-gray-200 bg-white p-6 shadow-sm">
+          <div class="mb-4 flex items-center justify-between text-xs text-gray-500">
+            <span>${currentCard.sourceTitle}</span>
+            <span class="rounded bg-gray-100 px-2 py-1">${getTypeName(currentCard.type)}</span>
+          </div>
+          <div id="card-front" class="mb-6 min-h-[200px] cursor-pointer" onclick="window.__review.flipCard()">
+            <div class="text-lg">${currentCard.frontHtml}</div>
+            <div class="mt-4 text-center text-sm text-gray-400">点击翻转查看背面</div>
+          </div>
+          <div id="card-back" class="hidden">
+            <div class="border-t pt-4">
+              ${currentCard.backHtml}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('controls').classList.remove('hidden');
+    }
+
+    function flipCard() {
+      if (isFlipped) return;
+      isFlipped = true;
+      document.getElementById('card-front').classList.add('hidden');
+      document.getElementById('card-back').classList.remove('hidden');
+    }
+
+    function getTypeName(type) {
+      const names = { cloze: '填空', qa: '问答', judge: '辨析', fixerror: '改错' };
+      return names[type] || type;
+    }
+
+    function showFinished() {
+      document.getElementById('card-container').classList.add('hidden');
+      document.getElementById('controls').classList.add('hidden');
+      document.getElementById('finished').classList.remove('hidden');
+      document.getElementById('finished-count').textContent = String(currentIndex);
+      document.getElementById('stat-forgot').textContent = String(sessionStats.forgot);
+      document.getElementById('stat-remembered').textContent = String(sessionStats.remembered);
+      document.getElementById('stat-easy').textContent = String(sessionStats.easy);
+      document.getElementById('progress').textContent = `${currentIndex} / ${queue.length}`;
+    }
+
+    let persistNoticeEl = null;
+    function showPersistNotice(err) {
+      if (!persistNoticeEl) {
+        persistNoticeEl = document.createElement('div');
+        persistNoticeEl.className = 'mt-3 rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900';
+        const controls = document.getElementById('controls');
+        controls.parentNode.insertBefore(persistNoticeEl, controls.nextSibling);
+      }
+      const msg = err && (err.message || err.name) ? (err.message || err.name) : '未知错误';
+      persistNoticeEl.textContent = `进度没能写入浏览器本地存储（${msg}）。本次评分在当前会话内仍然有效，但刷新后可能丢失，建议稍后点「导出进度备份」前重试一次。`;
+      persistNoticeEl.classList.remove('hidden');
+    }
+    function hidePersistNotice() {
+      if (persistNoticeEl) persistNoticeEl.classList.add('hidden');
+    }
+
+    let ratingLock = false;
+
+    async function handleRating(rating) {
+      if (!currentCard || ratingLock) return;
+      ratingLock = true;
+
+      const card = currentCard;
+      const now = Date.now();
+      sessionStats[rating]++;
+      const schedule = schedules.get(card.id) || null;
+      const boxBefore = schedule?.box || 1;
+
+      const newSchedule = updateSchedule(schedule, rating, now);
+      const boxAfter = newSchedule?.box || 1;
+
+      try {
+        await addReview({
+          cardKey: card.id,
+          timestamp: now,
+          rating,
+          boxBefore,
+          boxAfter,
+        });
+
+        if (newSchedule) {
+          newSchedule.cardKey = card.id;
+          await putSchedule(newSchedule);
+          schedules.set(card.id, newSchedule);
+        } else {
+          await deleteSchedule(card.id);
+          schedules.delete(card.id);
+        }
+        hidePersistNotice();
+      } catch (err) {
+        // 落盘失败不阻塞刷卡：内存状态照常更新，页内明示一次
+        console.error('复习进度保存失败', err);
+        if (newSchedule) {
+          newSchedule.cardKey = card.id;
+          schedules.set(card.id, newSchedule);
+        } else {
+          schedules.delete(card.id);
+        }
+        showPersistNotice(err);
+      }
+
+      if (boxAfter === 1) {
+        if (!sessionQueue.includes(card.id)) {
+          sessionQueue.push(card.id);
+        }
+      } else {
+        sessionQueue = sessionQueue.filter(k => k !== card.id);
+      }
+
+      currentIndex++;
+      ratingLock = false;
+      showNextCard();
+    }
+
+    // 仅暴露按钮所需的方法；不要把 queue/currentIndex 挂到 window——
+    // 那是值复制，外部读到的一直是初始快照，会把调试引向「currentCard 为 null」的错误结论。
+    window.__review = { handleRating, flipCard };
+
+    // 导出进度
+    window.__exportProgress = async () => {
+      const btn = document.getElementById('btn-export');
+      const label = btn ? btn.textContent : '';
+      try {
+        const allSchedules = await getAllSchedules();
+        const data = {
+          format: 'lm-review-export-v1',
+          exportedAt: new Date().toISOString(),
+          packVersion: (await getPackVersion()) ?? '',
+          schedules: Array.from(allSchedules.values()),
+          customCards: [],
+          settings: await getSettings(),
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `libremath-review-backup-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (btn) btn.textContent = `已导出 ${data.schedules.length} 条进度，可再次点击重新导出`;
+      } catch (err) {
+        console.error('导出失败', err);
+        if (btn) btn.textContent = '导出失败，请重试';
+      }
+      if (btn) setTimeout(() => { btn.textContent = label; }, 4000);
+    };
+
+    init();
+  </script>
+</BaseLayout>
