@@ -6139,7 +6139,7 @@
 
 - name: 加减法的验算
   aliases: []
-  slug: null
+  slug: jia-jian-fa-de-yan-suan
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6167,21 +6167,21 @@
 
 - name: 数一数
   aliases: []
-  slug: null
+  slug: shu-yi-shu
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 比多少
   aliases: []
-  slug: null
+  slug: bi-duo-shao
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 数学游戏
   aliases: []
-  slug: null
+  slug: shu-xue-you-xi
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -6237,35 +6237,35 @@
 
 - name: 6~10的认识
   aliases: []
-  slug: null
+  slug: liu-dao-shi-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 10以内数的组成
   aliases: []
-  slug: null
+  slug: shi-yi-nei-shu-de-zu-cheng
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 6~10的加减法
   aliases: []
-  slug: null
+  slug: liu-dao-shi-de-jia-jian-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 连加连减
   aliases: []
-  slug: null
+  slug: lian-jia-lian-jian
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 加减混合
   aliases: []
-  slug: null
+  slug: jia-jian-hun-he
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6308,21 +6308,21 @@
 
 - name: 11~20各数的认识
   aliases: []
-  slug: null
+  slug: shi-yi-dao-er-shi-ge-shu-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 十位和个位
   aliases: []
-  slug: null
+  slug: shi-wei-he-ge-wei
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 十加几和相应的减法
   aliases: []
-  slug: null
+  slug: shi-jia-ji-he-xiang-ying-de-jian-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6489,112 +6489,112 @@
 
 - name: 十几减9
   aliases: []
-  slug: null
+  slug: shi-ji-jian-9
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 十几减8、7、6
   aliases: []
-  slug: null
+  slug: shi-ji-jian-8-7-6
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 十几减5、4、3、2
   aliases: []
-  slug: null
+  slug: shi-ji-jian-5-4-3-2
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 破十法
   aliases: []
-  slug: null
+  slug: po-shi-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 数数和数的组成
   aliases: []
-  slug: null
+  slug: shu-shu-he-shu-de-zu-cheng
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 读数和写数
   aliases: []
-  slug: null
+  slug: du-shu-he-xie-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 数的顺序
   aliases: []
-  slug: null
+  slug: shu-de-shun-xu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 100以内数的大小比较
   aliases: []
-  slug: null
+  slug: yi-bai-yi-nei-shu-de-da-xiao-bi-jiao
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 整十数加一位数及相应的减法
   aliases: []
-  slug: null
+  slug: zheng-shi-shu-jia-yi-wei-shu-ji-xiang-ying-de-jian-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 两位数加一位数
   aliases: []
-  slug: null
+  slug: liang-wei-shu-jia-yi-wei-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 两位数加整十数
   aliases: []
-  slug: null
+  slug: liang-wei-shu-jia-zheng-shi-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 两位数减一位数
   aliases: []
-  slug: null
+  slug: liang-wei-shu-jian-yi-wei-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 两位数减整十数
   aliases: []
-  slug: null
+  slug: liang-wei-shu-jian-zheng-shi-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 两位数加两位数的笔算
   aliases: []
-  slug: null
+  slug: liang-wei-shu-jia-liang-wei-shu-de-bi-suan
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 两位数减两位数的笔算
   aliases: []
-  slug: null
+  slug: liang-wei-shu-jian-liang-wei-shu-de-bi-suan
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 竖式计算
   aliases: []
-  slug: null
+  slug: shu-shi-ji-suan
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
