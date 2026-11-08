@@ -53,12 +53,14 @@ export const NAV_TYPES: CollectionType[] = [
  * `extraLinks` 放不属于内容集合的站内工具入口：它不是某一类内容，
  * 而是把这些内容「用起来」的方式，所以按组挂在同一个网格里，
  * 不新增分类、也不进顶部导航。
+ * `externalLinks` 放跳出本站的合作资源（新窗口打开），与站内工具同网格展示。
  */
 export const CATEGORY_GROUPS: {
   label: string;
   hint: string;
   types: CollectionType[];
   extraLinks?: { name: string; href: string; note: string }[];
+  externalLinks?: { name: string; href: string; note: string; cta?: string }[];
 }[] = [
   {
     label: '学习主线',
@@ -86,6 +88,24 @@ export const CATEGORY_GROUPS: {
     label: '站点帮助',
     hint: '按角色查看本站使用方法',
     types: ['guide'],
+    externalLinks: [
+      {
+        name: '练习纸',
+        href: 'https://www.worksheets.cn/?subject=math',
+        note: '按知识点生成可打印的数学练习纸',
+      },
+      {
+        name: '家长锦囊',
+        href: 'https://www.61star.com/',
+        note: '给家长的陪伴与引导资源',
+      },
+      {
+        name: '建议反馈',
+        href: 'https://www.kwsx.cn/forums.htm',
+        note: '遇到问题或想参与内容共建',
+        cta: '前往论坛 ↗',
+      },
+    ],
   },
 ];
 

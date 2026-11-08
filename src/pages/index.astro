@@ -130,18 +130,18 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
                 <span class="cat-count">开始使用 →</span>
               </a>
             ))}
-            {group.label === '站点帮助' && (
+            {(group.externalLinks ?? []).map((link) => (
               <a
                 class="cat-card cat-card-external"
-                href="https://www.worksheets.cn/forums.htm"
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span class="cat-name">建议反馈</span>
-                <span class="cat-desc">遇到问题或想参与内容共建</span>
-                <span class="cat-count">前往论坛 ↗</span>
+                <span class="cat-name">{link.name}</span>
+                <span class="cat-desc">{link.note}</span>
+                <span class="cat-count">{link.cta ?? '前往 ↗'}</span>
               </a>
-            )}
+            ))}
           </div>
         </div>
       ))
