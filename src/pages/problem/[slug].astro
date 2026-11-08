@@ -170,33 +170,33 @@ const heads = [
     margin: 0 0 0.9rem;
   }
   .badge {
-    background: var(--color-brand);
+    background: var(--lm-link);
     color: #fff;
     border-radius: 6px;
     padding: 0.1rem 0.6rem;
     font-size: 0.85rem;
   }
   .badge-soft {
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 6px;
     padding: 0.1rem 0.6rem;
     font-size: 0.85rem;
-    color: #475569;
+    color: var(--lm-text-muted);
   }
   .problem-stem {
-    border: 1px solid var(--color-neutral-border);
-    border-left: 4px solid var(--color-brand);
+    border: 1px solid var(--lm-border);
+    border-left: 4px solid var(--lm-link);
     border-radius: 8px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
     padding: 0.9rem 1.2rem;
     margin: 0 0 0.8rem;
   }
   .problem-answer {
     margin: 0 0 1.2rem;
-    color: #1f2328;
+    color: var(--lm-text);
   }
   .solution-card {
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 10px;
     padding: 0.4rem 1.3rem 0.9rem;
     margin: 1.4rem 0;
@@ -205,10 +205,10 @@ const heads = [
   .solution-card h2 {
     border-bottom: none;
     margin: 0.8rem 0 0.4rem;
-    font-size: 1.3rem;
+    font-size: var(--lm-fs-h2);
   }
   .sol-num {
-    color: var(--color-brand);
+    color: var(--lm-link);
     margin-right: 0.4rem;
   }
   .stage-badge {
@@ -219,29 +219,29 @@ const heads = [
     vertical-align: 0.15em;
     font-weight: 400;
   }
-  .stage-小学 { background: #ecfdf5; color: #047857; }
-  .stage-初中 { background: #eff6ff; color: #1d4ed8; }
-  .stage-高中 { background: #fff7ed; color: #c2410c; }
-  .stage-大学 { background: #fdf2f8; color: #be185d; }
+  .stage-小学 { background: color-mix(in srgb, #10b981 12%, var(--lm-surface)); color: color-mix(in srgb, #047857 62%, var(--lm-text)); }
+  .stage-初中 { background: color-mix(in srgb, #3b82f6 12%, var(--lm-surface)); color: var(--lm-link); }
+  .stage-高中 { background: color-mix(in srgb, #f97316 12%, var(--lm-surface)); color: color-mix(in srgb, #c2410c 62%, var(--lm-text)); }
+  .stage-大学 { background: color-mix(in srgb, #ec4899 12%, var(--lm-surface)); color: color-mix(in srgb, #be185d 62%, var(--lm-text)); }
   .sol-tools {
     font-size: 0.9rem;
-    color: #64748b;
+    color: var(--lm-text-muted);
     margin: 0.2rem 0 0.6rem;
   }
   .sol-insight {
-    border-left: 3px solid var(--color-brand);
-    background: var(--color-card-soft);
+    border-left: 3px solid var(--lm-link);
+    background: var(--lm-surface-soft);
     padding: 0.4rem 0.9rem;
     border-radius: 0 6px 6px 0;
     margin: 0.9rem 0 0.4rem;
   }
   .sol-ideas {
     font-size: 0.9rem;
-    color: #64748b;
+    color: var(--lm-text-muted);
     margin: 0.2rem 0 0.3rem;
   }
   .variant-hint {
-    color: #64748b;
+    color: var(--lm-text-muted);
     font-size: 0.9rem;
   }
 </style>

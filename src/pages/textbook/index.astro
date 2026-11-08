@@ -232,19 +232,19 @@ function percentOf(stats: { total: number; published: number }) {
     margin: 0 0 0.35rem;
     font-size: 0.78rem;
     letter-spacing: 0.08em;
-    color: var(--color-brand);
-    background: var(--color-card-soft);
+    color: var(--lm-link);
+    background: var(--lm-surface-soft);
     border-radius: 999px;
     padding: 0.15rem 0.6rem;
   }
   .hub-head h1 {
-    font-size: 1.8rem;
+    font-size: var(--lm-fs-h1);
     line-height: 1.35;
     margin: 0 0 0.6rem;
   }
   .lead {
     margin: 0;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     line-height: 1.85;
     font-size: 1rem;
   }
@@ -255,22 +255,22 @@ function percentOf(stats: { total: number; published: number }) {
     gap: 0.55rem;
     margin: 0 0 1.2rem;
     padding: 0.7rem 1rem;
-    border: 1px solid var(--color-brand);
+    border: 1px solid var(--lm-link);
     border-radius: 9px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
   }
   .my-edition-label {
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .my-edition a {
     font-weight: 600;
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .text-button {
     font: inherit;
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     background: none;
     border: none;
     padding: 0;
@@ -280,7 +280,7 @@ function percentOf(stats: { total: number; published: number }) {
   .my-edition-hint {
     margin-left: auto;
     font-size: 0.74rem;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .edition-list {
     display: flex;
@@ -288,13 +288,13 @@ function percentOf(stats: { total: number; published: number }) {
     gap: 1rem;
   }
   .edition-card {
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 12px;
     padding: 1rem 1.2rem 1.1rem;
     background: var(--lm-surface);
   }
   .edition-card:hover {
-    border-color: var(--color-brand);
+    border-color: var(--lm-link);
   }
   .edition-head {
     display: flex;
@@ -304,7 +304,7 @@ function percentOf(stats: { total: number; published: number }) {
     margin-bottom: 0.7rem;
   }
   .edition-head h2 {
-    font-size: 1.18rem;
+    font-size: var(--lm-fs-h2);
     margin: 0 0 0.15rem;
   }
   .edition-head h2 a {
@@ -313,7 +313,7 @@ function percentOf(stats: { total: number; published: number }) {
   .edition-meta {
     margin: 0;
     font-size: 0.82rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .status-badge {
     flex: 0 0 auto;
@@ -324,20 +324,20 @@ function percentOf(stats: { total: number; published: number }) {
     white-space: nowrap;
   }
   .status-badge.is-live {
-    color: #246b43;
+    color: color-mix(in srgb, #2f9e5f 70%, var(--lm-text));
     background: color-mix(in srgb, #2f9e5f 14%, var(--lm-surface));
     border-color: color-mix(in srgb, #2f9e5f 35%, var(--lm-surface));
   }
   .status-badge.is-partial,
   .status-badge.is-progress {
-    color: #8a5a00;
+    color: color-mix(in srgb, #d99a1f 65%, var(--lm-text));
     background: color-mix(in srgb, #d99a1f 15%, var(--lm-surface));
     border-color: color-mix(in srgb, #d99a1f 38%, var(--lm-surface));
   }
   .status-badge.is-catalog {
-    color: #6b7280;
-    background: var(--color-card-soft);
-    border-color: var(--color-neutral-border);
+    color: var(--lm-text-muted);
+    background: var(--lm-surface-soft);
+    border-color: var(--lm-border);
   }
   .coverage {
     margin-bottom: 0.8rem;
@@ -345,19 +345,19 @@ function percentOf(stats: { total: number; published: number }) {
   .coverage-bar {
     height: 5px;
     border-radius: 999px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
     overflow: hidden;
   }
   .coverage-bar span {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--color-brand);
+    background: var(--lm-link);
   }
   .coverage-text {
     margin: 0.35rem 0 0;
     font-size: 0.78rem;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .revision-list {
     list-style: none;
@@ -377,20 +377,20 @@ function percentOf(stats: { total: number; published: number }) {
   .revision-label {
     flex: 0 0 auto;
     font-size: 0.76rem;
-    color: #6b7280;
-    background: var(--color-card-soft);
+    color: var(--lm-text-muted);
+    background: var(--lm-surface-soft);
     border-radius: 999px;
     padding: 0.1rem 0.55rem;
   }
   .stage-label {
     margin-left: 0.3rem;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .revision-volumes {
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .revision-volumes a {
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .edition-actions {
     display: flex;
@@ -403,7 +403,7 @@ function percentOf(stats: { total: number; published: number }) {
     font-size: 0.86rem;
     font-weight: 600;
     color: #fff;
-    background: var(--color-brand);
+    background: var(--lm-link);
     border-radius: 7px;
     padding: 0.4rem 0.8rem;
   }
@@ -414,25 +414,25 @@ function percentOf(stats: { total: number; published: number }) {
   .set-edition {
     font: inherit;
     font-size: 0.82rem;
-    color: var(--color-brand);
+    color: var(--lm-link);
     background: transparent;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 999px;
     padding: 0.3rem 0.75rem;
     cursor: pointer;
   }
   .set-edition[aria-pressed='true'] {
-    border-color: var(--color-brand);
-    background: var(--color-card-soft);
+    border-color: var(--lm-link);
+    background: var(--lm-surface-soft);
   }
   .other-editions {
     margin-top: 1.6rem;
     font-size: 0.88rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .other-editions summary {
     cursor: pointer;
-    color: #4b5563;
+    color: var(--lm-text-muted);
   }
   .other-editions p {
     margin: 0.6rem 0;
@@ -445,7 +445,7 @@ function percentOf(stats: { total: number; published: number }) {
   }
   @media (max-width: 560px) {
     .hub-head h1 {
-      font-size: 1.5rem;
+      font-size: var(--lm-fs-h1);
     }
     .my-edition-hint {
       margin-left: 0;

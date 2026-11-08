@@ -85,8 +85,13 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     <script is:inline>
       (function () {
         try {
-          var theme = localStorage.getItem('lm-theme');
-          if (theme === 'kindle' || theme === 'dark') {
+          var saved = localStorage.getItem('lm-theme');
+          var valid = saved === 'light' || saved === 'kindle' || saved === 'dark';
+          // 未手动选择过主题时跟随系统偏好；显式选过（含亮色）则始终尊重用户选择
+          var theme = valid
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          if (theme !== 'light') {
             document.documentElement.setAttribute('data-theme', theme);
           }
         } catch (e) {}
@@ -94,6 +99,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-pagefind-ignore>跳到主要内容</a>
     <header class="site-header no-print">
       <div class="site-header-inner">
         <a href="/" class="site-logo">LibreMath</a>
@@ -109,20 +115,49 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
           <span class="nav-toggle-bar"></span>
         </button>
         <nav id="site-nav" aria-label="站点分类">
-          {navTypes.map((type) => <a href={`/${type}/`}>{COLLECTION_LABELS[type]}</a>)}
+          {navTypes.map((type) => (
+            <a
+              href={`/${type}/`}
+              aria-current={pathname === `/${type}` || pathname.startsWith(`/${type}/`) ? 'page' : undefined}
+            >{COLLECTION_LABELS[type]}</a>
+          ))}
         </nav>
         {
           isProd ? (
-            <div id="pagefind-search" class="search-box no-print" role="search" aria-label="站内搜索" />
+            <div id="pagefind-search" class="search-box no-print" role="search" aria-label="站内搜索">
+              <div class="search-skeleton" aria-hidden="true" data-pagefind-ignore>
+                <span>站内搜索…</span>
+                <kbd>/ 或 Ctrl K</kbd>
+              </div>
+            </div>
           ) : (
             <div class="search-placeholder" aria-hidden="true">搜索（构建后可用）</div>
           )
         }
-        <button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="切换墨水屏阅读主题" title="切换墨水屏阅读主题">墨</button>
+        <button
+          id="theme-toggle"
+          class="theme-toggle no-print"
+          type="button"
+          aria-label="阅读主题：亮色，点击切换到墨水屏"
+          title="阅读主题：亮色，点击切换到墨水屏"
+        >
+          <svg class="theme-icon" data-icon="light" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.4" />
+            <path d="M10 1.6v2M10 16.4v2M1.6 10h2M16.4 10h2M4.1 4.1l1.4 1.4M14.5 14.5l1.4 1.4M15.9 4.1l-1.4 1.4M5.5 14.5l-1.4 1.4" />
+          </svg>
+          <svg class="theme-icon" data-icon="kindle" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="2.5" width="14" height="15" rx="2" />
+            <path d="M6.5 7h7M6.5 10h7M6.5 13h4" />
+          </svg>
+          <svg class="theme-icon" data-icon="dark" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M16.5 12.8A7 7 0 0 1 7.2 3.5 7 7 0 1 0 16.5 12.8Z" />
+          </svg>
+          <span class="theme-label" data-theme-label>亮色</span>
+        </button>
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
 
@@ -137,39 +172,74 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
         </span>
       </div>
     </footer>
+
+    <button id="back-to-top" class="back-to-top no-print" data-pagefind-ignore type="button" aria-label="返回顶部" title="返回顶部">↑</button>
   </body>
 </html>
 
 <script>
-  // 移动端分类菜单折叠：小屏点击汉堡按钮展开/收起导航
+  // 移动端分类菜单：支持 Esc / 点击外部关闭，并把焦点还给汉堡按钮
   const navToggle = document.getElementById('nav-toggle');
   const siteNav = document.getElementById('site-nav');
   if (navToggle && siteNav) {
+    const closeNav = () => {
+      siteNav.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', '展开分类菜单');
+    };
     navToggle.addEventListener('click', () => {
       const open = siteNav.classList.toggle('nav-open');
       navToggle.setAttribute('aria-expanded', String(open));
       navToggle.setAttribute('aria-label', open ? '收起分类菜单' : '展开分类菜单');
     });
-    // 点击导航项后自动收起（移动端）
     siteNav.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).tagName === 'A' && siteNav.classList.contains('nav-open')) {
-        siteNav.classList.remove('nav-open');
-        navToggle.setAttribute('aria-expanded', 'false');
+        closeNav();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && siteNav.classList.contains('nav-open')) {
+        closeNav();
+        navToggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node;
+      if (
+        siteNav.classList.contains('nav-open') &&
+        !siteNav.contains(target) &&
+        !navToggle.contains(target)
+      ) {
+        closeNav();
       }
     });
   }
 
-  // Pagefind UI 自动加载：首屏渲染完成后拉取 UI（索引分片仍按需加载），点击搜索区可提前触发
+  // Pagefind UI：空闲时加载（索引分片仍按需加载），加载前给骨架，支持 / 与 Ctrl/⌘+K
   const box = document.getElementById('pagefind-search');
   if (box) {
     let loaded = false;
+    let assetsInjected = false;
+    const showRetry = () => {
+      loaded = false;
+      box.innerHTML = '';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'search-retry';
+      retry.textContent = '搜索加载失败，点击重试';
+      retry.addEventListener('click', init);
+      box.appendChild(retry);
+    };
     const init = () => {
       if (loaded) return;
       loaded = true;
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = '/pagefind/pagefind-ui.css';
-      document.head.appendChild(link);
+      if (!assetsInjected) {
+        assetsInjected = true;
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/pagefind/pagefind-ui.css';
+        document.head.appendChild(link);
+      }
       // 用 script 元素注入而非动态 import，避免打包器解析构建后才存在的路径
       const script = document.createElement('script');
       script.src = '/pagefind/pagefind-ui.js';
@@ -177,21 +247,55 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
         const PF = (window as any).PagefindUI as
           | { new (opts: Record<string, unknown>): unknown }
           | undefined;
-        if (PF) {
-          new PF({
-            element: '#pagefind-search',
-            showSubResults: true,
-            showImages: false,
-            translations: { clear_search: '清除', filters_label: '筛选' },
-            filters: [{ key: '版本' }, { key: '册次' }, { key: '年级' }],
-          });
+        if (!PF) {
+          showRetry();
+          return;
         }
+        new PF({
+          element: '#pagefind-search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '搜索概念、定理…',
+            clear_search: '清除',
+            filters_label: '筛选',
+            zero_results: '没有找到相关内容，换个说法或试试按年级浏览',
+            search_suggestion: '试试更短的关键词，或从首页按年级进入',
+          },
+          filters: [{ key: '版本' }, { key: '册次' }, { key: '年级' }],
+        });
+        box.querySelector('.search-skeleton')?.remove();
       };
-      script.onerror = () => {
-        box.textContent = '搜索暂不可用';
-      };
+      script.onerror = showRetry;
       document.head.appendChild(script);
     };
+    const focusSearch = () => {
+      init();
+      let tries = 0;
+      const tryFocus = () => {
+        const input = box.querySelector<HTMLInputElement>('input');
+        if (input) {
+          input.focus();
+          return;
+        }
+        if (tries++ < 50) window.setTimeout(tryFocus, 100);
+      };
+      tryFocus();
+    };
+    // 首页搜索 CTA 通过自定义事件复用同一逻辑
+    document.addEventListener('lm:focus-search', focusSearch);
+    document.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement | null;
+      const typing = Boolean(
+        target && (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable),
+      );
+      const isShortcut =
+        ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') ||
+        (e.key === '/' && !typing);
+      if (!isShortcut) return;
+      e.preventDefault();
+      focusSearch();
+    });
     box.addEventListener('pointerdown', init, { once: true });
     box.addEventListener('focusin', init, { once: true });
     // 首屏空闲时自动加载，最迟 5 秒兜底，保证搜索框始终可见
@@ -202,15 +306,21 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     }
   }
 
-  // 阅读主题切换：亮色 → 墨水屏 → 夜间，偏好存 localStorage
+  // 阅读主题切换：亮色 → 墨水屏 → 夜间，按钮显示当前主题，偏好存 localStorage
   const themeRoot = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
+  const themeLabel = themeBtn?.querySelector<HTMLElement>('[data-theme-label]');
   const THEME_KEY = 'lm-theme';
   const THEME_ORDER = ['light', 'kindle', 'dark'];
-  const THEME_HINTS: Record<string, { label: string; text: string }> = {
-    light: { text: '墨', label: '切换到墨水屏阅读主题' },
-    kindle: { text: '夜', label: '切换到夜间主题' },
-    dark: { text: '亮', label: '切换到亮色主题' },
+  const THEME_NAMES: Record<string, string> = {
+    light: '亮色',
+    kindle: '墨水屏',
+    dark: '夜间',
+  };
+  const NEXT_NAMES: Record<string, string> = {
+    light: '墨水屏',
+    kindle: '夜间',
+    dark: '亮色',
   };
   function currentTheme() {
     const value = themeRoot.getAttribute('data-theme');
@@ -218,10 +328,11 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
   }
   function syncToggleBtn() {
     if (!themeBtn) return;
-    const hint = THEME_HINTS[currentTheme()];
-    themeBtn.textContent = hint.text;
-    themeBtn.setAttribute('aria-label', hint.label);
-    themeBtn.title = hint.label;
+    const cur = currentTheme();
+    if (themeLabel) themeLabel.textContent = THEME_NAMES[cur];
+    const hint = `阅读主题：${THEME_NAMES[cur]}，点击切换到${NEXT_NAMES[cur]}`;
+    themeBtn.setAttribute('aria-label', hint);
+    themeBtn.title = hint;
   }
   syncToggleBtn();
   themeBtn?.addEventListener('click', () => {
@@ -234,6 +345,45 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     }
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
     syncToggleBtn();
+  });
+  // 用户没手动选过主题时，系统切换到深色/浅色可实时跟随
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  systemDark.addEventListener('change', (e) => {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch {}
+    if (saved) return;
+    if (e.matches) themeRoot.setAttribute('data-theme', 'dark');
+    else themeRoot.removeAttribute('data-theme');
+    syncToggleBtn();
+  });
+
+  // 返回顶部：滚动超过一屏后出现，尊重「减少动态效果」偏好
+  const backToTop = document.getElementById('back-to-top');
+  if (backToTop) {
+    const sync = () => backToTop.classList.toggle('is-visible', window.scrollY > 600);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    backToTop.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
+  // 打印前展开带 data-print-open 的折叠区，纸质件不丢内容；打印后恢复
+  const printDetails = Array.from(
+    document.querySelectorAll<HTMLDetailsElement>('details[data-print-open]'),
+  );
+  const printState: boolean[] = [];
+  window.addEventListener('beforeprint', () => {
+    printDetails.forEach((details, index) => {
+      printState[index] = details.open;
+      details.open = true;
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    printDetails.forEach((details, index) => {
+      details.open = printState[index];
+    });
   });
 </script>
 
@@ -275,7 +425,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     height: 42px;
     padding: 9px;
     background: none;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 8px;
     cursor: pointer;
   }
@@ -289,8 +439,8 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
   .search-placeholder {
     margin-left: auto;
     font-size: 0.82rem;
-    color: #9aa1aa;
-    border: 1px dashed var(--color-neutral-border);
+    color: var(--lm-text-faint);
+    border: 1px dashed var(--lm-border);
     border-radius: 6px;
     padding: 0.15rem 0.6rem;
   }
@@ -299,17 +449,25 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     width: 210px;
     font-size: 0.85rem;
   }
-  /* 墨水屏/亮色阅读主题切换按钮：紧贴搜索框右侧，简洁方形 */
+  .site-header nav a[aria-current='page'] {
+    color: var(--lm-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* 阅读主题切换：图标 + 当前主题名，窄屏只留图标 */
   .theme-toggle {
     margin-left: 0.5rem;
     flex: none;
-    width: 32px;
+    min-width: 32px;
     height: 32px;
+    padding: 0 0.55rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.35rem;
     border: 1px solid var(--lm-border);
-    border-radius: 50%;
+    border-radius: 999px;
     background: var(--lm-surface);
     color: var(--lm-text);
     font-size: 0.85rem;
@@ -319,6 +477,30 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
   .theme-toggle:hover {
     border-color: var(--lm-link);
     color: var(--lm-link);
+  }
+  .theme-label {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .theme-icon {
+    display: none;
+    flex: none;
+  }
+  html:not([data-theme]) .theme-icon[data-icon='light'],
+  html[data-theme='kindle'] .theme-icon[data-icon='kindle'],
+  html[data-theme='dark'] .theme-icon[data-icon='dark'] {
+    display: block;
+  }
+  #pagefind-search :global(.search-retry) {
+    width: 100%;
+    height: 2.4rem;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--lm-text-muted);
+    background: var(--lm-surface);
+    border: 1px dashed var(--lm-border);
+    border-radius: var(--lm-radius-sm);
+    cursor: pointer;
   }
   /* Pagefind 覆盖样式用 ID 前缀压过其运行时动态注入的样式表；
      同时用 Pagefind 主题变量让搜索框随亮色/墨水屏/夜间主题变化 */
@@ -335,7 +517,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     margin: 0;
     height: 2.4rem; /* 覆盖 Pagefind 写死的 calc(64px*0.8)=51.2px */
     padding: 0 2.4rem 0 0.6rem; /* 右侧留出放大镜位置 */
-    border-color: var(--color-neutral-border);
+    border-color: var(--lm-border);
     border-radius: 6px;
     font-size: 0.9rem;
     background-color: var(--lm-surface);
@@ -423,9 +605,9 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     padding: 1.5rem 1.25rem 3rem;
   }
   .site-footer {
-    border-top: 1px solid var(--color-neutral-border);
+    border-top: 1px solid var(--lm-border);
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .site-footer-inner {
     max-width: 1080px;
@@ -483,7 +665,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     }
     .site-header nav a {
       padding: 0.85rem 1.1rem;
-      border-top: 1px solid #f1f3f5;
+      border-top: 1px solid var(--lm-border-soft);
       min-height: 44px;
       display: flex;
       align-items: center;
@@ -503,10 +685,13 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     }
     .theme-toggle {
       order: 1;
-      width: 26px;
-      height: 26px;
-      font-size: 0.74rem;
+      width: 32px;
+      height: 32px;
+      padding: 0;
       margin-left: 0.35rem;
+    }
+    .theme-label {
+      display: none;
     }
     main {
       padding: 1.1rem 0.9rem 2.4rem;

@@ -24,9 +24,9 @@ try {
 {svg && (
   <figure style={`max-width:${maxWidth}px;margin:1.25rem auto;text-align:center`}>
     <Fragment set:html={svg} />
-    <figcaption style="font-size:.85rem;color:#6b7280;margin-top:.375rem">
+    <figcaption style="font-size:.85rem;color: var(--lm-text-muted);margin-top:.375rem">
       {caption && <span style="display:block">{caption}</span>}
-      <span style="display:block;font-size:.75rem;color:#9ca3af;margin-top:.25rem">
+      <span style="display:block;font-size:.75rem;color: var(--lm-text-faint);margin-top:.25rem">
         绘图能力由 <a href="https://www.geofigure.cn" target="_blank" rel="noopener" style="color:inherit">GeoFigure（www.geofigure.cn）</a>提供
       </span>
     </figcaption>

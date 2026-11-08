@@ -87,31 +87,31 @@ const soft = resolveLinks(softNames, pageIndex, conceptIndex, selfHref).filter((
 
 <style>
   .learning-prereq {
-    border: 1px solid var(--color-neutral-border);
-    border-left: 4px solid var(--color-brand);
+    border: 1px solid var(--lm-border);
+    border-left: 4px solid var(--lm-link);
     border-radius: 8px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
     padding: 0.5rem 1.25rem 1rem;
     margin: 1.6rem 0;
   }
   .learning-prereq h2 {
-    font-size: 1.05rem;
+    font-size: var(--lm-fs-h2);
     margin: 0.6rem 0;
     border: none;
   }
   .lp-intro {
     font-size: 0.86rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     margin: 0.2rem 0 0.6rem;
   }
   .lp-group h3 {
-    font-size: 0.95rem;
+    font-size: var(--lm-fs-h3);
     margin: 0.7rem 0 0.25rem;
   }
   .lp-hint {
     font-size: 0.78rem;
     font-weight: 400;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .learning-prereq ul {
     margin: 0;
@@ -121,6 +121,6 @@ const soft = resolveLinks(softNames, pageIndex, conceptIndex, selfHref).filter((
     margin: 0.3em 0;
   }
   .learning-prereq a {
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
 </style>

@@ -16,174 +16,107 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
 ---
 
 <BaseLayout title={`${gradeLabel}间隔复习`} description="复习器">
-  <main class="mx-auto max-w-3xl px-4 py-8" data-pagefind-ignore>
-    <!-- 顶部导航 -->
-    <div class="mb-6 flex items-center justify-between">
-      <a href="/fuxi" class="text-sm text-blue-600 hover:underline">← 返回</a>
-      <h1 class="text-2xl font-bold">{gradeLabel}复习</h1>
-      <div class="text-sm text-gray-600">
-        <span id="progress">0 / 0</span>
-      </div>
+  <div class="rv-page" data-pagefind-ignore>
+    <div class="rv-head">
+      <a href="/fuxi" class="rv-link">← 返回</a>
+      <h1 class="rv-title">{gradeLabel}复习</h1>
+      <div class="rv-muted"><span id="progress">0 / 0</span></div>
     </div>
 
     <!-- 深链落位说明：从概念页「复习这一节」进来时告诉用户队列被改过 -->
-    <div id="deck-note" class="hidden mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900"></div>
+    <div id="deck-note" class="rv-note rv-note-info hidden"></div>
 
     <!-- 加载状态 -->
-    <div id="loading" class="py-12 text-center">
-      <div class="mb-4 text-gray-500">加载卡片数据...</div>
-    </div>
+    <div id="loading" class="rv-loading">加载卡片数据...</div>
 
     <!-- 复习器主体（初始隐藏） -->
     <div id="reviewer" class="hidden">
-      <!-- 卡片容器 -->
-      <div id="card-container" class="min-h-[400px]">
-        <!-- 卡片将通过 JS 动态插入 -->
-      </div>
+      <div id="card-container"></div>
 
-      <!-- 控制按钮 -->
-      <div id="controls" class="mt-6 hidden">
-        <div class="mb-4 text-center text-sm text-gray-600">
-          这张卡片你记得吗？
-        </div>
-        <div class="grid grid-cols-3 gap-3">
-          <button
-            onclick="window.__review.handleRating('forgot')"
-            class="rounded-lg bg-red-100 px-4 py-3 font-medium text-red-900 transition hover:bg-red-200"
-          >
-            忘了
-          </button>
-          <button
-            onclick="window.__review.handleRating('remembered')"
-            class="rounded-lg bg-green-100 px-4 py-3 font-medium text-green-900 transition hover:bg-green-200"
-          >
-            想起来了
-          </button>
-          <button
-            onclick="window.__review.handleRating('easy')"
-            class="rounded-lg bg-blue-100 px-4 py-3 font-medium text-blue-900 transition hover:bg-blue-200"
-          >
-            太简单
-          </button>
+      <!-- 控制按钮：data-* 委托，支持键盘 1/2/3 -->
+      <div id="controls" class="rv-mt hidden">
+        <p class="rv-center rv-muted">这张卡片你记得吗？</p>
+        <div class="rv-grid-3 rv-mt">
+          <button type="button" data-rating="forgot" class="rv-btn rv-btn-forgot">忘了<span class="rv-key">1</span></button>
+          <button type="button" data-rating="remembered" class="rv-btn rv-btn-remembered">想起来了<span class="rv-key">2</span></button>
+          <button type="button" data-rating="easy" class="rv-btn rv-btn-easy">太简单<span class="rv-key">3</span></button>
         </div>
       </div>
 
       <!-- 组末小结 -->
-      <div id="finished" class="hidden py-8">
-        <div class="rounded-lg border border-gray-200 bg-white p-6 text-center shadow-sm">
-          <h2 class="mb-2 text-2xl font-bold">这一组复习完了</h2>
-          <p class="mb-6 text-gray-600">
-            共复习 <span id="finished-count" class="font-semibold text-blue-600">0</span> 张卡片
-          </p>
-          <div class="mb-6 grid grid-cols-3 gap-3 text-sm">
-            <div class="rounded-lg bg-red-50 px-2 py-3">
-              <div class="text-lg font-semibold text-red-900" id="stat-forgot">0</div>
-              <div class="text-red-800">忘了</div>
-            </div>
-            <div class="rounded-lg bg-green-50 px-2 py-3">
-              <div class="text-lg font-semibold text-green-900" id="stat-remembered">0</div>
-              <div class="text-green-800">想起来了</div>
-            </div>
-            <div class="rounded-lg bg-blue-50 px-2 py-3">
-              <div class="text-lg font-semibold text-blue-900" id="stat-easy">0</div>
-              <div class="text-blue-800">太简单</div>
-            </div>
+      <div id="finished" class="rv-mt hidden">
+        <div class="rv-panel rv-center">
+          <h2 class="rv-subtitle">这一组复习完了</h2>
+          <p class="rv-muted">共复习 <strong id="finished-count" class="rv-link">0</strong> 张卡片</p>
+          <div class="rv-stats rv-mt">
+            <div class="rv-stat"><div class="rv-stat-num" id="stat-forgot">0</div><div>忘了</div></div>
+            <div class="rv-stat"><div class="rv-stat-num" id="stat-remembered">0</div><div>想起来了</div></div>
+            <div class="rv-stat"><div class="rv-stat-num" id="stat-easy">0</div><div>太简单</div></div>
           </div>
-          <p class="mb-6 text-xs leading-relaxed text-gray-500">
+          <p class="rv-faint rv-mt">
             标为「忘了」的卡片会在本次会话里再出现一次；其它进度已写入这台浏览器的本地存储。
             换设备或清理浏览器数据会丢失进度，请定期导出备份。
           </p>
-          <div class="space-y-3">
-            <button
-              id="btn-export"
-              onclick="window.__exportProgress()"
-              class="w-full rounded-lg bg-gray-100 px-4 py-3 font-medium text-gray-900 transition hover:bg-gray-200"
-            >
-              导出进度备份
-            </button>
-            <a
-              href="/fuxi"
-              class="block w-full rounded-lg bg-blue-600 px-4 py-3 text-center font-medium text-white transition hover:bg-blue-700"
-            >
-              返回首页
-            </a>
+          <div class="rv-stack rv-mt">
+            <button type="button" id="btn-export" data-action="export" class="rv-btn rv-btn-block">导出进度备份</button>
+            <a href="/fuxi" class="rv-btn rv-btn-primary rv-btn-block">返回首页</a>
           </div>
         </div>
       </div>
     </div>
 
     <!-- 自录卡与备份：复习进行中也能随时用，不只排在组末 -->
-    <div id="toolbox" class="mt-10 hidden">
-      <div class="rounded-lg border border-gray-200 bg-gray-50 p-5">
-        <h2 class="mb-1 text-lg font-semibold">我的自录卡（<span id="custom-count">0</span>）</h2>
-        <p class="mb-4 text-sm text-gray-600">
+    <div id="toolbox" class="rv-mt-lg hidden">
+      <div class="rv-panel rv-panel-soft">
+        <h2 class="rv-subtitle">我的自录卡（<span id="custom-count">0</span>）</h2>
+        <p class="rv-muted rv-mb">
           答错了又不想回教材重看的，随手记一张。自录卡排在今日队列最前面，也不占每日 20 张的额度。
         </p>
-        <div class="space-y-3">
+        <div class="rv-stack">
           <textarea
             id="custom-front"
             rows="2"
-            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="rv-input"
             placeholder="题面：想记住的那句话或那道题（纯文本，公式暂不渲染）"
           ></textarea>
           <textarea
             id="custom-back"
             rows="3"
-            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="rv-input"
             placeholder="答案：卡片背面显示的内容"
           ></textarea>
-          <div class="flex flex-wrap items-center gap-3">
-            <button
-              id="btn-add-custom"
-              onclick="window.__review.addCustomCard()"
-              class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 disabled:opacity-50"
-            >
-              加入今日队列
-            </button>
-            <span class="text-xs text-gray-500">题面与答案各 500 字以内</span>
+          <div class="rv-row">
+            <button type="button" id="btn-add-custom" data-action="add-custom" class="rv-btn rv-btn-primary">加入今日队列</button>
+            <span class="rv-faint">题面与答案各 500 字以内</span>
           </div>
-          <div id="custom-error" class="hidden rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"></div>
+          <div id="custom-error" class="rv-note rv-note-error hidden"></div>
         </div>
-        <ul id="custom-list" class="mt-5 space-y-2"></ul>
+        <ul id="custom-list" class="rv-list"></ul>
       </div>
 
-      <div class="mt-4 rounded-lg border border-gray-200 bg-white p-5">
-        <h2 class="mb-1 text-lg font-semibold">进度备份</h2>
-        <p class="mb-4 text-sm text-gray-600">
+      <div class="rv-panel rv-mt">
+        <h2 class="rv-subtitle">进度备份</h2>
+        <p class="rv-muted rv-mb">
           进度只存在这台浏览器的本地存储里，换设备、清缓存或用无痕窗口都会丢。
           导出的是一个与站点无关的 JSON 文件，在任何设备上导入都能原样恢复盒位与到期时间。
         </p>
-        <div class="flex flex-wrap items-center gap-3">
-          <button
-            id="btn-export-tool"
-            onclick="window.__exportProgress()"
-            class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900 transition hover:bg-gray-200"
-          >
-            导出进度备份
-          </button>
-          <label
-            class="cursor-pointer rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900 transition hover:bg-gray-200"
-          >
+        <div class="rv-row">
+          <button type="button" id="btn-export-tool" data-action="export" class="rv-btn">导出进度备份</button>
+          <label class="rv-btn rv-file-label">
             导入备份
-            <input
-              id="import-file"
-              type="file"
-              accept="application/json,.json"
-              class="hidden"
-              onchange="window.__importBackupFile(event)"
-            />
+            <input id="import-file" type="file" accept="application/json,.json" class="hidden" />
           </label>
         </div>
-        <div id="import-note" class="mt-2 text-sm"></div>
+        <div id="import-note" class="rv-mt rv-muted"></div>
       </div>
     </div>
 
     <!-- 错误提示 -->
-    <div id="error" class="hidden rounded-lg bg-red-50 p-6 text-center">
-      <div class="mb-2 text-lg font-semibold text-red-900">加载失败</div>
-      <div id="error-message" class="text-sm text-red-700"></div>
+    <div id="error" class="rv-note rv-note-error rv-center hidden">
+      <div class="rv-subtitle">加载失败</div>
+      <div id="error-message" class="rv-muted"></div>
     </div>
-  </main>
+  </div>
 
   <script define:vars={{ grade: gradeNum }}>
     // ========== 类型定义 ==========
@@ -858,19 +791,17 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
 
       const container = document.getElementById('card-container');
       container.innerHTML = `
-        <div class="rounded-lg border-2 border-gray-200 bg-white p-6 shadow-sm">
-          <div class="mb-4 flex items-center justify-between text-xs text-gray-500">
+        <div class="rv-card">
+          <div class="rv-card-meta">
             <span>${currentCard.sourceTitle}</span>
-            <span class="rounded bg-gray-100 px-2 py-1">${getTypeName(currentCard.type)}</span>
+            <span class="rv-card-badge">${getTypeName(currentCard.type)}</span>
           </div>
-          <div id="card-front" class="mb-6 min-h-[200px] cursor-pointer" onclick="window.__review.flipCard()">
-            <div class="text-lg">${currentCard.frontHtml}</div>
-            <div class="mt-4 text-center text-sm text-gray-400">点击翻转查看背面</div>
-          </div>
-          <div id="card-back" class="hidden">
-            <div class="border-t pt-4">
-              ${currentCard.backHtml}
-            </div>
+          <button type="button" id="card-front" class="rv-card-face" data-action="flip" aria-label="翻转卡片查看背面">
+            <div class="rv-card-front">${currentCard.frontHtml}</div>
+            <div class="rv-card-hint">点击或按空格翻转查看背面</div>
+          </button>
+          <div id="card-back" class="hidden" tabindex="-1">
+            <div class="rv-card-back">${currentCard.backHtml}</div>
           </div>
         </div>
       `;
@@ -882,7 +813,9 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
       if (isFlipped) return;
       isFlipped = true;
       document.getElementById('card-front').classList.add('hidden');
-      document.getElementById('card-back').classList.remove('hidden');
+      const back = document.getElementById('card-back');
+      back.classList.remove('hidden');
+      back.focus();
     }
 
     function getTypeName(type) {
@@ -905,7 +838,7 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
     function showPersistNotice(err) {
       if (!persistNoticeEl) {
         persistNoticeEl = document.createElement('div');
-        persistNoticeEl.className = 'mt-3 rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900';
+        persistNoticeEl.className = 'rv-note rv-note-warn rv-mt';
         const controls = document.getElementById('controls');
         controls.parentNode.insertBefore(persistNoticeEl, controls.nextSibling);
       }
@@ -1039,7 +972,7 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
 
       if (customRecords.length === 0) {
         const empty = document.createElement('li');
-        empty.className = 'text-sm text-gray-500';
+        empty.className = 'rv-muted';
         empty.textContent = '还没有自录卡。做错的题记一张，它会排在今日队列最前面，也不占每日额度。';
         list.appendChild(empty);
         return;
@@ -1047,17 +980,17 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
 
       for (const record of [...customRecords].sort((a, b) => b.createdAt - a.createdAt)) {
         const li = document.createElement('li');
-        li.className = 'flex items-start justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2';
+        li.className = 'rv-custom-item';
 
         const body = document.createElement('div');
-        body.className = 'min-w-0 flex-1';
+        body.className = 'rv-custom-body';
 
         const front = document.createElement('div');
-        front.className = 'text-sm font-medium text-gray-900';
+        front.className = 'rv-custom-title';
         front.textContent = record.front;
 
         const back = document.createElement('div');
-        back.className = 'mt-0.5 whitespace-pre-line break-words text-sm text-gray-600';
+        back.className = 'rv-custom-text';
         back.textContent = record.back;
 
         body.appendChild(front);
@@ -1065,7 +998,7 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
 
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.className = 'shrink-0 rounded px-2 py-1 text-xs text-red-700 transition hover:bg-red-50';
+        remove.className = 'rv-btn rv-btn-ghost-danger';
         remove.textContent = '删除';
         remove.addEventListener('click', () => removeCustomCard(record.id));
 
@@ -1164,8 +1097,8 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
       if (!el) return;
       el.textContent = message;
       el.className = ok
-        ? 'mt-2 text-sm text-green-800'
-        : 'mt-2 text-sm text-red-700';
+        ? 'rv-msg-success rv-mt'
+        : 'rv-msg-error rv-mt';
     }
 
     async function handleImportFile(event) {
@@ -1253,6 +1186,57 @@ const gradeLabel = REVIEW_GRADE_COPY[gradeNum]?.label ?? `${gradeNum}年级`;
       }
       setTimeout(() => setExportLabel(label), 5000);
     };
+
+    // 事件委托：静态与动态生成的按钮共用，去掉内联 onclick
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const rating = target && target.closest('[data-rating]');
+      if (rating) {
+        handleRating(rating.getAttribute('data-rating'));
+        return;
+      }
+      const action = target && target.closest('[data-action]');
+      if (!action) return;
+      switch (action.getAttribute('data-action')) {
+        case 'flip':
+          flipCard();
+          break;
+        case 'export':
+          window.__exportProgress();
+          break;
+        case 'add-custom':
+          addCustomCard();
+          break;
+      }
+    });
+
+    document.getElementById('import-file')?.addEventListener('change', (event) => {
+      window.__importBackupFile(event);
+    });
+
+    // 键盘：1/2/3 自评，空格翻卡；输入框内不拦截
+    document.addEventListener('keydown', (event) => {
+      const active = document.activeElement;
+      const typing =
+        active &&
+        (/^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) || active.isContentEditable);
+      if (typing) return;
+      const ratingKeys = { '1': 'forgot', '2': 'remembered', '3': 'easy' };
+      if (ratingKeys[event.key]) {
+        const controls = document.getElementById('controls');
+        if (!controls || controls.classList.contains('hidden')) return;
+        event.preventDefault();
+        handleRating(ratingKeys[event.key]);
+        return;
+      }
+      if (event.code === 'Space') {
+        const front = document.getElementById('card-front');
+        if (front && !front.classList.contains('hidden')) {
+          event.preventDefault();
+          flipCard();
+        }
+      }
+    });
 
     init();
   </script>

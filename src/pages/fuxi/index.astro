@@ -6,12 +6,12 @@ export const prerender = true;
 ---
 
 <BaseLayout title="间隔复习" description=" LibreMath 间隔复习自测卡">
-  <main class="mx-auto max-w-3xl px-4 py-8" data-pagefind-ignore>
-    <h1 class="mb-6 text-3xl font-bold">间隔复习</h1>
+  <div class="rv-page" data-pagefind-ignore>
+    <h1 class="rv-title">间隔复习</h1>
 
-    <div class="mb-8 rounded-lg bg-blue-50 p-4 text-sm text-blue-900">
-      <p class="mb-2"><strong>使用说明：</strong></p>
-      <ol class="ml-5 list-decimal space-y-1">
+    <div class="rv-note rv-note-info">
+      <p><strong>使用说明：</strong></p>
+      <ol>
         <li>选择年级，开始今日复习队列（默认 20 张）</li>
         <li>每张卡片自评：「忘了」「想起来了」「太简单」</li>
         <li>系统根据 Leitner 5 盒算法安排下次复习时间</li>
@@ -21,17 +21,17 @@ export const prerender = true;
 
     <ReviewEntry />
 
-    <div class="mt-12 text-sm text-gray-600">
-      <h2 class="mb-3 text-lg font-semibold">关于间隔复习</h2>
-      <p class="mb-2">
+    <div class="rv-about">
+      <h2 class="rv-subtitle">关于间隔复习</h2>
+      <p>
         间隔复习基于 <strong>Leitner 5 盒算法</strong>：答对的卡片间隔时间逐渐延长（10分钟 → 1天 → 3天 → 7天 → 16天），答错的卡片回到盒 1 重新开始。
       </p>
-      <p class="mb-2">
+      <p>
         卡片来自站内的定义、定理、公式、模型、思想与应用类条目，按教材章节顺序编排，涵盖填空、问答、辨析判断、改错四种题型。不是每个条目都能出题——题干必须能自成一个可判的问题，凑不出干净题面的条目会被生成器跳过。
       </p>
       <p>
-        <a href="/def" class="text-blue-600 hover:underline">浏览全部知识条目 →</a>
+        <a href="/def" class="rv-link">浏览全部知识条目 →</a>
       </p>
     </div>
-  </main>
+  </div>
 </BaseLayout>

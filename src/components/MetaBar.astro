@@ -44,9 +44,9 @@ const statusLabel: Record<string, string> = {
   .meta-bar {
     margin-top: 2.5rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--color-neutral-border);
+    border-top: 1px solid var(--lm-border);
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .meta-bar dl {
     display: flex;
@@ -63,10 +63,10 @@ const statusLabel: Record<string, string> = {
     margin: 0;
   }
   .status-draft {
-    color: #b45309;
+    color: color-mix(in srgb, #d99a1f 70%, var(--lm-text));
   }
   .status-review {
-    color: #1d4ed8;
+    color: var(--lm-link);
   }
   .print-btn {
     margin-top: 0.9rem;
@@ -74,12 +74,12 @@ const statusLabel: Record<string, string> = {
     font-size: 0.85rem;
     color: var(--lm-text-secondary);
     background: var(--lm-surface);
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 6px;
     cursor: pointer;
   }
   .print-btn:hover {
-    border-color: var(--color-brand);
-    color: var(--color-brand);
+    border-color: var(--lm-link);
+    color: var(--lm-link);
   }
 </style>

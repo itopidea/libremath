@@ -15,9 +15,10 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 {
   items.length > 0 && (
     <nav class="toc-anchor no-print" aria-labelledby="toc-title">
-      <details open>
+      <details data-toc data-print-open>
         <summary>
           <span id="toc-title">本页目录</span>
+          <span class="toc-count">{items.length} 节</span>
         </summary>
         <ol>
           {items.map((h) => (
@@ -37,9 +38,9 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
     font-size: 0.92rem;
   }
   .toc-anchor details {
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 8px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
     padding: 0.5rem 1rem;
   }
   .toc-anchor summary {
@@ -53,9 +54,91 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
   .toc-anchor li {
     margin: 0.25em 0;
   }
+  .toc-anchor summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .toc-count {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--lm-text-muted);
+  }
   .toc-level-3 {
     padding-left: 1.2em;
     font-size: 0.9em;
-    color: #4b5563;
+    color: var(--lm-text-muted);
+  }
+  .toc-anchor a {
+    border-left: 2px solid transparent;
+    padding-left: 0.4rem;
+  }
+  .toc-anchor a.is-current {
+    border-left-color: var(--lm-link);
+    color: var(--lm-link);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 720px) {
+    .toc-anchor {
+      margin: 0.8rem 0 0.9rem;
+    }
   }
 </style>
+
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('.toc-anchor details[data-toc]');
+  if (toc) {
+    // 桌面默认展开（含 ≥1280px 的左栏目录），窄屏保持折叠以腾出首屏
+    const wide = window.matchMedia('(min-width: 721px)');
+    const syncOpen = () => { toc.open = wide.matches; };
+    syncOpen();
+    wide.addEventListener('change', syncOpen);
+  }
+
+  // 目录高亮：按当前阅读位置标记所在小节，长章节里由 IntersectionObserver 兜底刷新
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.toc-anchor a[href^="#"]'),
+  );
+  const targets = links
+    .map((link) => ({
+      link,
+      target: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+    }))
+    .filter((item): item is { link: HTMLAnchorElement; target: HTMLElement } =>
+      Boolean(item.target),
+    );
+
+  if (targets.length > 0) {
+    let ticking = false;
+    const update = () => {
+      let active: HTMLElement | null = null;
+      for (const { target } of targets) {
+        if (target.getBoundingClientRect().top <= 96) active = target;
+      }
+      for (const { link, target } of targets) {
+        const on = target === active;
+        link.classList.toggle('is-current', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    const schedule = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(schedule, {
+        rootMargin: '-80px 0px -70% 0px',
+      });
+      targets.forEach(({ target }) => io.observe(target));
+    }
+    update();
+  }
+</script>

@@ -209,25 +209,25 @@ function pendingText(coverage: { key: string }) {
     margin: 0 0 0.35rem;
     font-size: 0.78rem;
     letter-spacing: 0.08em;
-    color: var(--color-brand);
-    background: var(--color-card-soft);
+    color: var(--lm-link);
+    background: var(--lm-surface-soft);
     border-radius: 999px;
     padding: 0.15rem 0.6rem;
   }
   .volume-head h1 {
-    font-size: 1.75rem;
+    font-size: var(--lm-fs-h1);
     margin: 0 0 0.3rem;
   }
   .volume-meta {
     margin: 0 0 0.7rem;
     font-size: 0.86rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .volume-summary {
     padding: 0.75rem 0.9rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 9px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
   }
   .coverage-bar {
     height: 6px;
@@ -239,18 +239,18 @@ function pendingText(coverage: { key: string }) {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--color-brand);
+    background: var(--lm-link);
   }
   .volume-summary p {
     margin: 0.45rem 0 0;
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .volume-source {
     margin: 0.55rem 0 0;
     font-size: 0.76rem;
     line-height: 1.7;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .chapter-list {
     list-style: none;
@@ -264,7 +264,7 @@ function pendingText(coverage: { key: string }) {
     display: flex;
     align-items: flex-start;
     gap: 0.8rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 9px;
     padding: 0.75rem 0.9rem;
     color: inherit;
@@ -272,17 +272,17 @@ function pendingText(coverage: { key: string }) {
   }
   a.chapter-link:hover {
     text-decoration: none;
-    border-color: var(--color-brand);
+    border-color: var(--lm-link);
   }
   .chapter-row.is-unbuilt .chapter-link,
   .chapter-row.is-pending .chapter-link {
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
     border-style: dashed;
   }
   .chapter-no {
     flex: 0 0 3.2rem;
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     padding-top: 0.1rem;
   }
   .chapter-main {
@@ -294,21 +294,21 @@ function pendingText(coverage: { key: string }) {
   }
   .chapter-title {
     font-weight: 600;
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .is-unbuilt .chapter-title,
   .is-pending .chapter-title {
-    color: #4b5563;
+    color: var(--lm-text-muted);
   }
   .chapter-summary {
     font-size: 0.85rem;
     line-height: 1.65;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .chapter-concepts {
     font-size: 0.75rem;
     line-height: 1.6;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .chapter-status {
     flex: 0 0 auto;
@@ -320,28 +320,28 @@ function pendingText(coverage: { key: string }) {
     margin-top: 0.1rem;
   }
   .chapter-status.is-live {
-    color: #246b43;
+    color: color-mix(in srgb, #2f9e5f 70%, var(--lm-text));
     background: color-mix(in srgb, #2f9e5f 14%, var(--lm-surface));
     border-color: color-mix(in srgb, #2f9e5f 35%, var(--lm-surface));
   }
   .chapter-status.is-progress {
-    color: #8a5a00;
+    color: color-mix(in srgb, #d99a1f 65%, var(--lm-text));
     background: color-mix(in srgb, #d99a1f 15%, var(--lm-surface));
     border-color: color-mix(in srgb, #d99a1f 38%, var(--lm-surface));
   }
   .chapter-status.is-catalog {
-    color: #6b7280;
-    background: var(--color-card-soft);
-    border-color: var(--color-neutral-border);
+    color: var(--lm-text-muted);
+    background: var(--lm-surface-soft);
+    border-color: var(--lm-border);
   }
   .empty-note {
     margin: 1rem 0;
     padding: 0.75rem 0.9rem;
     font-size: 0.85rem;
     line-height: 1.75;
-    color: #6b7280;
-    border-left: 3px solid var(--color-brand);
-    background: var(--color-card-soft);
+    color: var(--lm-text-muted);
+    border-left: 3px solid var(--lm-link);
+    background: var(--lm-surface-soft);
   }
   .volume-pager {
     display: flex;
@@ -349,7 +349,7 @@ function pendingText(coverage: { key: string }) {
     gap: 1rem;
     margin: 1.8rem 0 0.9rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--color-neutral-border);
+    border-top: 1px solid var(--lm-border);
     font-size: 0.9rem;
   }
   .pager-next {
@@ -360,7 +360,7 @@ function pendingText(coverage: { key: string }) {
     font-size: 0.88rem;
   }
   .back-link a {
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   @media (max-width: 560px) {
     .chapter-link {

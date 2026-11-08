@@ -265,18 +265,18 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
   .grade-stage {
     display: inline-block;
     font-size: 0.8rem;
-    color: var(--color-brand);
-    background: var(--color-card-soft);
+    color: var(--lm-link);
+    background: var(--lm-surface-soft);
     border-radius: 999px;
     padding: 0.15rem 0.6rem;
     margin: 0 0 0.4rem;
   }
   .grade-head h1 {
-    font-size: 1.7rem;
+    font-size: var(--lm-fs-h1);
     margin: 0 0 0.5rem;
   }
   .grade-summary {
-    color: #6b7280;
+    color: var(--lm-text-muted);
     line-height: 1.8;
     margin: 0;
   }
@@ -284,7 +284,7 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
     margin-bottom: 2rem;
   }
   .grade-section h2 {
-    font-size: 1.15rem;
+    font-size: var(--lm-fs-h2);
     margin: 0 0 0.8rem;
     display: flex;
     align-items: baseline;
@@ -293,7 +293,7 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
   .count {
     font-size: 0.82rem;
     font-weight: 400;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .edition-group {
     margin-bottom: 1.4rem;
@@ -306,12 +306,12 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
     margin: 1rem 0 0.3rem;
   }
   .edition-label a {
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .term-label {
     font-size: 0.92rem;
     font-weight: 600;
-    color: #4b5563;
+    color: var(--lm-text-muted);
     margin: 0.8rem 0 0.6rem;
   }
   .entry-list {
@@ -326,22 +326,22 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 8px;
     padding: 0.75rem 1.1rem;
     color: inherit;
   }
   .entry-list a:hover {
     text-decoration: none;
-    border-color: var(--color-brand);
+    border-color: var(--lm-link);
   }
   .entry-title {
     font-weight: 600;
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .entry-summary {
     font-size: 0.92rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     line-height: 1.7;
   }
   .grade-pager {

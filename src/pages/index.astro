@@ -3,12 +3,27 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getAllEntries, CATEGORY_GROUPS, COLLECTION_LABELS } from '~/utils/collections';
 import { GRADE_STAGES, gradeMeta } from '~/utils/grades';
 
+const isProd = import.meta.env.PROD;
 const all = await getAllEntries();
 // 每组只保留当前有内容的分类；整组为空则不渲染该组
 const groups = CATEGORY_GROUPS.map((g) => ({
   ...g,
   types: g.types.filter((t) => (all[t]?.length ?? 0) > 0),
 })).filter((g) => g.types.length > 0);
+
+// 卡片一句话说明：让分类名不必自己解释用途
+const TYPE_NOTES: Record<string, string> = {
+  textbook: '按版本、册次、章节同步课本',
+  def: '讲清概念的边界与易混点',
+  theorem: '从条件到结论的完整推导',
+  formula: '随时查、可复制的公式',
+  idea: '一类问题背后的通用思路',
+  model: '把题型抽象成可复用模型',
+  problem: '同一道题的多种解法',
+  application: '数学在真实场景里怎么用',
+  story: '数学史与人物故事',
+  guide: '按角色与学段的使用指南',
+};
 
 // 年级入口：只统计带 grade 的内容，空年级不渲染
 const gradeCounts = new Map<number, number>();
@@ -34,26 +49,55 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
   <section class="home-hero">
     <h1 data-pagefind-weight="8">LibreMath</h1>
     <p class="tagline">
-      K12 开源教辅——覆盖小学到高中的数学内容，按课标与教材组织。概念辨析、定理推导、
-      公式速查、思想方法，每页标明前提、正反例与易错点。内容 CC BY 4.0 开放授权，
-      可自由阅读、打印与二次开发。
+      覆盖小学到高中的开源数学教辅：按课标与教材组织，每页标明适用前提、正反例与易错点。
+      内容 CC BY 4.0 开放授权，可自由阅读、打印与二次开发。
     </p>
+    {
+      isProd ? (
+        <button type="button" class="home-search" data-search-cta data-pagefind-ignore>
+          搜索全站概念、定理与章节 <kbd>/</kbd>
+        </button>
+      ) : (
+        <a class="home-search" href="/def/" data-pagefind-ignore>浏览概念辨析 →</a>
+      )
+    }
+  </section>
+
+  <section class="home-tasks" aria-labelledby="tasks-title">
+    <h2 id="tasks-title" class="section-title">从这里开始</h2>
+    <div class="task-grid">
+      <a class="task-card" href="/textbook/">
+        <span class="task-name">按课本学</span>
+        <span class="task-desc">选教材版本 → 册次 → 章节</span>
+        <span class="task-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="task-card" href="/def/">
+        <span class="task-name">查概念</span>
+        <span class="task-desc">定义、边界、正反例与易错</span>
+        <span class="task-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="task-card" href="/fuxi/">
+        <span class="task-name">今日复习</span>
+        <span class="task-desc">把学过的知识变成自测卡</span>
+        <span class="task-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </section>
 
   <section class="home-grades" aria-labelledby="grades-title">
     <div class="grades-head">
-      <h2 id="grades-title">按年级进入</h2>
-      <p class="grades-hint">从教材进度出发：先看这一册学什么，再看概念、定理与模型</p>
+      <h2 id="grades-title" class="section-title">按年级进入</h2>
+      <p class="grades-hint">从教材进度出发，先看这一册学什么</p>
     </div>
     {
       gradeStages.map((stage) => (
-        <div class="grade-row">
-          <span class="grade-stage">{stage.label}</span>
-          <div class="grade-chips">
+        <div class="grade-stage-block">
+          <h3 class="grade-stage">{stage.label}</h3>
+          <div class="grade-grid">
             {stage.items.map((item) => (
               <a class="grade-chip" href={`/grade/${item.grade}/`}>
                 <span class="chip-label">{item.label}</span>
-                <span class="chip-count">{item.count} 篇</span>
+                <span class="chip-count">{item.count}</span>
               </a>
             ))}
           </div>
@@ -63,7 +107,7 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
   </section>
 
   <section class="home-cats">
-    <h2>内容分类</h2>
+    <h2 class="section-title">内容分类</h2>
     {
       groups.map((group) => (
         <div class="cat-group">
@@ -75,13 +119,15 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
             {group.types.map((type) => (
               <a class="cat-card" href={`/${type}/`}>
                 <span class="cat-name">{COLLECTION_LABELS[type]}</span>
-                <span class="cat-count">{all[type].length} 篇</span>
+                <span class="cat-desc">{TYPE_NOTES[type] ?? '按主题浏览'}</span>
+                <span class="cat-count">{all[type].length} 篇 →</span>
               </a>
             ))}
             {(group.extraLinks ?? []).map((link) => (
               <a class="cat-card cat-card-tool" href={link.href}>
                 <span class="cat-name">{link.name}</span>
-                <span class="cat-count">{link.note}</span>
+                <span class="cat-desc">{link.note}</span>
+                <span class="cat-count">开始使用 →</span>
               </a>
             ))}
             {group.label === '站点帮助' && (
@@ -92,6 +138,7 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
                 rel="noopener noreferrer"
               >
                 <span class="cat-name">建议反馈</span>
+                <span class="cat-desc">遇到问题或想参与内容共建</span>
                 <span class="cat-count">前往论坛 ↗</span>
               </a>
             )}
@@ -102,149 +149,262 @@ const gradeStages = GRADE_STAGES.map((stage) => ({
   </section>
 </BaseLayout>
 
+<script>
+  // 首页搜索 CTA 复用顶栏 Pagefind 输入框（生产构建才有索引）
+  const cta = document.querySelector<HTMLElement>('[data-search-cta]');
+  cta?.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('lm:focus-search'));
+    document.querySelector<HTMLInputElement>('#pagefind-search input')?.focus();
+  });
+</script>
+
 <style>
   .home-hero {
     max-width: 720px;
-    margin: 1.5rem auto 2.5rem;
+    margin: 0.8rem auto 1.6rem;
     text-align: center;
   }
   .home-hero h1 {
-    font-size: 2.1rem;
-    margin-bottom: 0.8rem;
+    font-size: var(--lm-fs-display);
+    margin: 0 0 0.5rem;
   }
   .tagline {
-    font-size: 1.05rem;
-    color: #4b5563;
+    max-width: 620px;
+    margin: 0 auto 0.9rem;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--lm-text-muted);
   }
-  .home-cats h2 {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
+  .home-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: inherit;
+    font-size: var(--lm-fs-sm);
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--lm-border);
+    border-radius: 999px;
+    background: var(--lm-surface-soft);
+    color: var(--lm-link);
+    cursor: pointer;
+    text-decoration: none;
   }
+  .home-search:hover {
+    border-color: var(--lm-link);
+    text-decoration: none;
+  }
+  .home-search kbd {
+    font: inherit;
+    font-size: var(--lm-fs-xs);
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--lm-border);
+    border-radius: 4px;
+    color: var(--lm-text-muted);
+  }
+  .section-title {
+    font-size: var(--lm-fs-h2);
+    font-weight: 600;
+    margin: 0 0 0.8rem;
+  }
+
+  .home-tasks {
+    max-width: 900px;
+    margin: 0 auto 1.6rem;
+  }
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .task-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-height: 84px;
+    padding: 0.8rem 2rem 0.8rem 1rem;
+    border: 1px solid var(--lm-border);
+    border-radius: var(--lm-radius);
+    background: var(--lm-surface-soft);
+    color: var(--lm-text) !important;
+    text-decoration: none !important;
+    transition: border-color var(--lm-motion);
+  }
+  .task-card:hover {
+    border-color: var(--lm-link);
+  }
+  .task-name {
+    font-size: var(--lm-fs-h3);
+    font-weight: 600;
+    color: var(--lm-link);
+  }
+  .task-desc {
+    font-size: var(--lm-fs-sm);
+    line-height: 1.55;
+    color: var(--lm-text-muted);
+  }
+  .task-arrow {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--lm-link);
+  }
+
   .home-grades {
-    max-width: 720px;
-    margin: 0 auto 2.5rem;
+    max-width: 900px;
+    margin: 0 auto 1.8rem;
   }
   .grades-head {
     display: flex;
     align-items: baseline;
     gap: 0.8rem;
     flex-wrap: wrap;
-    margin-bottom: 1rem;
+    margin-bottom: 0.7rem;
   }
   .grades-head h2 {
-    font-size: 1.2rem;
     margin: 0;
   }
   .grades-hint {
-    font-size: 0.85rem;
-    color: #9aa1aa;
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-text-faint);
     margin: 0;
   }
-  .grade-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    margin-bottom: 0.9rem;
+  .grade-stage-block {
+    margin-bottom: 0.7rem;
   }
   .grade-stage {
-    flex: 0 0 2.4rem;
-    font-size: 0.85rem;
-    color: #6b7280;
-    padding-top: 0.75rem;
+    font-size: var(--lm-fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--lm-text-muted);
+    margin: 0 0 0.35rem;
   }
-  .grade-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 0.45rem;
   }
   .grade-chip {
-    display: inline-flex;
+    display: flex;
     align-items: baseline;
-    gap: 0.35rem;
-    border: 1px solid var(--color-neutral-border);
-    border-radius: 8px;
-    padding: 0.55rem 0.9rem;
+    justify-content: space-between;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--lm-border);
+    border-radius: var(--lm-radius-sm);
     background: var(--lm-surface);
     color: var(--lm-text) !important;
     text-decoration: none !important;
-    transition: border-color .15s ease;
+    transition: border-color var(--lm-motion);
   }
   .grade-chip:hover {
-    border-color: var(--color-brand);
+    border-color: var(--lm-link);
   }
   .chip-label {
+    font-size: var(--lm-fs-sm);
     font-weight: 600;
-    font-size: 0.95rem;
+    white-space: nowrap;
   }
   .chip-count {
-    font-size: 0.78rem;
-    color: #9aa1aa;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
   }
+
   .cat-group {
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.4rem;
   }
   .group-label {
-    font-size: 1rem;
+    font-size: var(--lm-fs-h3);
     font-weight: 600;
-    margin-bottom: 0.7rem;
+    margin: 0 0 0.6rem;
     display: flex;
     align-items: baseline;
     gap: 0.7rem;
     flex-wrap: wrap;
   }
   .group-hint {
-    font-size: 0.82rem;
+    font-size: var(--lm-fs-xs);
     font-weight: 400;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .cat-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
   }
   .cat-card {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-    border: 1px solid var(--color-neutral-border);
-    border-radius: 10px;
-    padding: 1.1rem 1.3rem;
+    gap: 0.2rem;
+    min-height: 100px;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--lm-border);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface);
     color: var(--lm-text) !important;
     text-decoration: none !important;
-    transition: border-color .15s ease;
+    transition: border-color var(--lm-motion);
   }
   .cat-card:hover {
-    border-color: var(--color-brand);
+    border-color: var(--lm-link);
   }
   .cat-name {
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: var(--lm-fs-h3);
+  }
+  .cat-desc {
+    font-size: var(--lm-fs-sm);
+    line-height: 1.55;
+    color: var(--lm-text-muted);
   }
   .cat-count {
-    font-size: 0.85rem;
-    color: #9aa1aa;
+    margin-top: auto;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-link);
   }
   .cat-card-external {
     border-style: dashed;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
   }
-  .cat-card-external .cat-name {
-    color: var(--color-brand);
-  }
-  /* 站内工具入口：与分类卡片同尺寸，靠底色与字色区分，不靠边框虚实 */
   .cat-card-tool {
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
   }
-  .cat-card-tool .cat-name {
-    color: var(--color-brand);
+  .cat-card-tool .cat-name,
+  .cat-card-external .cat-name {
+    color: var(--lm-link);
   }
-  .cat-card-tool .cat-count {
-    line-height: 1.5;
-  }
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
+    .home-hero {
+      margin: 0.5rem auto 1.2rem;
+    }
+    .home-hero h1 {
+      font-size: var(--lm-fs-h1);
+    }
+    .task-grid {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .task-card {
+      min-height: 0;
+      padding: 0.6rem 2rem 0.6rem 0.9rem;
+    }
     .cat-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .cat-card {
+      min-height: 0;
+      padding: 0.75rem 0.85rem;
+    }
+    .cat-desc {
+      font-size: var(--lm-fs-xs);
+    }
+  }
+  @media (max-width: 380px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

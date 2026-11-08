@@ -183,6 +183,7 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
 >
   <article
     class="knowledge-page"
+    data-grade={data.grade}
     data-pagefind-filter={data.grade ? `年级:${data.grade}` : undefined}
   >
     {/* Pagefind 每个过滤器必须独立成元素，不能写成逗号分隔的 key:value */}
@@ -221,70 +222,92 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
       <TocAnchor headings={headings} />
     </div>
 
-    <LearningPrereq type={type} selfId={selfId} priorConcepts={data.priorConcepts ?? []} />
+    {/* 首屏减负：三块「读前须知」收进一个可折叠区，窄屏默认折叠，打印前自动展开 */}
+    <details class="preflight" data-preflight data-print-open>
+      <summary>
+        <span class="preflight-title">读这一页之前</span>
+        <span class="preflight-meta">
+          前置知识 · 适用前提 {data.prerequisites?.length ?? 0} 条
+          {textbookRefGroups.length > 0 && ' · 教材位置'}
+        </span>
+        <span class="preflight-hint" aria-hidden="true">展开 / 收起</span>
+      </summary>
+      <div class="preflight-body">
+        <LearningPrereq type={type} selfId={selfId} priorConcepts={data.priorConcepts ?? []} />
 
-    <PrerequisiteCard items={data.prerequisites} />
+        <PrerequisiteCard items={data.prerequisites} />
 
-    {
-      textbookRefGroups.length > 0 && (
-        <div class="textbook-ref no-print">
-          <span class="textbook-ref-label">教材位置</span>
-          {textbookRefGroups.map((group) => (
-            <span class="textbook-ref-group">
-              <span class="textbook-ref-edition">{group.editionLabel}</span>
-              {group.refs.map((ref, index) => (
-                <span>
-                  {index > 0 && '、'}
-                  <a href={ref.href}>{ref.label}</a>
+        {
+          textbookRefGroups.length > 0 && (
+            <div class="textbook-ref no-print">
+              <span class="textbook-ref-label">教材位置</span>
+              {textbookRefGroups.map((group) => (
+                <span class="textbook-ref-group">
+                  <span class="textbook-ref-edition">{group.editionLabel}</span>
+                  {group.refs.map((ref, index) => (
+                    <span>
+                      {index > 0 && '、'}
+                      <a href={ref.href}>{ref.label}</a>
+                    </span>
+                  ))}
                 </span>
               ))}
-            </span>
-          ))}
-        </div>
-      )
-    }
+            </div>
+          )
+        }
+      </div>
+    </details>
 
-    {/* 正文：## 定义（自动卡片）/ 对比真表 / 推导 */}
-    <div class="prose">
+    {/* 核心层：正文不加框，保留最大阅读权重 */}
+    <div class="prose" data-priority="core">
       <slot />
     </div>
 
-    <ExamplePair
-      positive={data.examples.positive}
-      negative={data.examples.negative}
-    />
+    {/* 辅助层：正反例、易错、故事、FAQ */}
+    <div data-priority="support">
+      <ExamplePair
+        positive={data.examples.positive}
+        negative={data.examples.negative}
+      />
 
-    <PitfallList items={data.pitfalls} />
+      <PitfallList items={data.pitfalls} />
 
-    {/* StoryBlock（可选）在 T5 的 theorem/def 页按需插入，位于此处 */}
-    <slot name="story" />
+      {/* StoryBlock（可选）在 T5 的 theorem/def 页按需插入，位于此处 */}
+      <slot name="story" />
 
-    <FaqBlock items={data.faq} />
+      <FaqBlock items={data.faq} />
+    </div>
 
-    <SourceList items={sources} title={sourceTitle} />
+    {/* 补充层：出处、相关、跨版本对照收进页尾折叠区 */}
+    <details class="more-info" data-priority="extra" data-print-open>
+      <summary>更多：依据、相关页面与版本对照</summary>
+      <div class="more-info-body">
+        <SourceList items={sources} title={sourceTitle} />
 
-    <RelatedList items={relatedLinks} />
+        <RelatedList items={relatedLinks} />
 
-    {
-      textbookContext && visibleCounterparts.length > 0 && (
-        <section class="counterparts no-print" aria-labelledby="counterparts-title">
-          <h2 id="counterparts-title">其他版本中的对应章节</h2>
-          <p class="counterparts-hint">
-            同一知识点在不同教材中的位置可能不同，对照学习可以补上版本间的顺序差异。
-          </p>
-          <ul>
-            {visibleCounterparts.map((item) => (
-              <li>
-                <span class="counterparts-edition">{item.editionLabel}</span>
-                <a href={item.href}>
-                  {item.volumeTitle} · {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+        {
+          textbookContext && visibleCounterparts.length > 0 && (
+            <section class="counterparts no-print" aria-labelledby="counterparts-title">
+              <h2 id="counterparts-title">其他版本中的对应章节</h2>
+              <p class="counterparts-hint">
+                同一知识点在不同教材中的位置可能不同，对照学习可以补上版本间的顺序差异。
+              </p>
+              <ul>
+                {visibleCounterparts.map((item) => (
+                  <li>
+                    <span class="counterparts-edition">{item.editionLabel}</span>
+                    <a href={item.href}>
+                      {item.volumeTitle} · {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </details>
 
     <KnowledgeReviewEntry type={type} slug={selfId} grade={data.grade} />
 
@@ -337,7 +360,7 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     margin: .5rem auto 0;
   }
   .knowledge-page h1 {
-    font-size: 1.85rem;
+    font-size: var(--lm-fs-h1);
     line-height: 1.35;
     margin: 0.2rem 0 1rem;
     letter-spacing: -0.01em;
@@ -346,8 +369,8 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     font-size: 1.08rem;
     line-height: 1.85;
     color: var(--lm-text);
-    background: var(--color-card-soft);
-    border-left: 4px solid var(--color-brand);
+    background: var(--lm-surface-soft);
+    border-left: 4px solid var(--lm-link);
     border-radius: 0 8px 8px 0;
     padding: 0.8rem 1.1rem;
     margin: 0 0 1.5rem;
@@ -389,16 +412,16 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     line-height: 1.7;
     margin: -0.6rem 0 1.4rem;
     padding: 0.55rem 0.9rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 8px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
   }
   .textbook-ref-label {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .textbook-ref a {
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .textbook-ref-group {
     display: flex;
@@ -406,12 +429,12 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     align-items: baseline;
     gap: 0.35rem;
     padding-left: 0.55rem;
-    border-left: 2px solid var(--color-neutral-border);
+    border-left: 2px solid var(--lm-border);
   }
   .textbook-ref-edition {
     font-size: 0.74rem;
     font-weight: 600;
-    color: #4b5563;
+    color: var(--lm-text-muted);
   }
   .textbook-context {
     display: flex;
@@ -419,37 +442,37 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     align-items: center;
     gap: 0.35rem;
     font-size: 0.82rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     margin: 0 0 0.55rem;
   }
   .textbook-context a {
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .context-sep {
-    color: #b6bcc4;
+    color: var(--lm-border);
   }
   .context-revision {
     font-size: 0.72rem;
-    color: #6b7280;
-    background: var(--color-card-soft);
-    border: 1px solid var(--color-neutral-border);
+    color: var(--lm-text-muted);
+    background: var(--lm-surface-soft);
+    border: 1px solid var(--lm-border);
     border-radius: 999px;
     padding: 0.05rem 0.45rem;
   }
   .counterparts {
     margin: 1.8rem 0;
     padding: 1rem 1.1rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 8px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
   }
   .counterparts h2 {
-    font-size: 1rem;
+    font-size: var(--lm-fs-h2);
     margin: 0 0 0.35rem;
   }
   .counterparts-hint {
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     line-height: 1.7;
     margin: 0 0 0.7rem;
   }
@@ -470,9 +493,9 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
   }
   .counterparts-edition {
     font-size: 0.72rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
     background: var(--lm-surface);
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 999px;
     padding: 0.05rem 0.45rem;
   }
@@ -482,7 +505,7 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     gap: 1rem;
     margin: 2rem 0 1.2rem;
     padding-top: 1.2rem;
-    border-top: 1px solid var(--color-neutral-border);
+    border-top: 1px solid var(--lm-border);
   }
   .pager-link {
     display: flex;
@@ -497,11 +520,75 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
   }
   .pager-dir {
     font-size: 0.78rem;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .pager-title {
     font-size: 0.92rem;
-    color: var(--color-brand);
+    color: var(--lm-link);
     line-height: 1.5;
   }
 </style>
+
+<script>
+  // 「读这一页之前」：桌面展开保持原有可读性，窄屏折叠把正文提到首屏
+  const preflight = document.querySelector<HTMLDetailsElement>('details[data-preflight]');
+  if (preflight) {
+    const wide = window.matchMedia('(min-width: 721px)');
+    const syncOpen = () => { preflight.open = wide.matches; };
+    syncOpen();
+    wide.addEventListener('change', syncOpen);
+  }
+
+  const article = document.querySelector<HTMLElement>('.knowledge-page');
+  const gradeAttr = Number(article?.getAttribute('data-grade'));
+  const prose = article?.querySelector<HTMLElement>('.prose');
+
+  // 低年级：教材位置挪到正文之后，减少开头的信息干扰
+  if (gradeAttr >= 1 && gradeAttr <= 4 && prose) {
+    const ref = document.querySelector<HTMLElement>('.preflight .textbook-ref');
+    if (ref) prose.after(ref);
+  }
+
+  // 高中长页：进阶/拓展段改为按需展开，保留锚点 id
+  const advancedDetails: HTMLDetailsElement[] = [];
+  if (gradeAttr >= 10 && prose && (prose.textContent ?? '').length > 3000) {
+    const advancedHeads = Array.from(prose.querySelectorAll('h2'))
+      .filter((heading) =>
+      /进阶|拓展|延伸|选读|补充|探究|自测|给家长的讲法|本册知识地图|复习框架/.test(heading.textContent ?? ''),
+      )
+      .slice(0, 2);
+    advancedHeads.forEach((heading) => {
+      const details = document.createElement('details');
+      details.className = 'advanced-section';
+      details.setAttribute('data-print-open', '');
+      if (heading.id) details.id = heading.id;
+      const summary = document.createElement('summary');
+      summary.textContent = `${heading.textContent ?? ''}（补充，按需展开）`;
+      details.appendChild(summary);
+      let node = heading.nextElementSibling;
+      while (node && node.tagName !== 'H2') {
+        const next = node.nextElementSibling;
+        details.appendChild(node);
+        node = next;
+      }
+      heading.replaceWith(details);
+      advancedDetails.push(details);
+    });
+  }
+
+  // 动态创建的折叠区不在全局 beforeprint 快照里，单独处理
+  if (advancedDetails.length > 0) {
+    const states: boolean[] = [];
+    window.addEventListener('beforeprint', () => {
+      advancedDetails.forEach((details, index) => {
+        states[index] = details.open;
+        details.open = true;
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      advancedDetails.forEach((details, index) => {
+        details.open = states[index];
+      });
+    });
+  }
+</script>

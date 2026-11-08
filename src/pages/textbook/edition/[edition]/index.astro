@@ -154,31 +154,31 @@ function percentOf(stats: { total: number; published: number }) {
     margin: 0 0 0.35rem;
     font-size: 0.78rem;
     letter-spacing: 0.08em;
-    color: var(--color-brand);
-    background: var(--color-card-soft);
+    color: var(--lm-link);
+    background: var(--lm-surface-soft);
     border-radius: 999px;
     padding: 0.15rem 0.6rem;
   }
   .edition-head h1 {
-    font-size: 1.8rem;
+    font-size: var(--lm-fs-h1);
     margin: 0 0 0.35rem;
   }
   .edition-meta {
     margin: 0 0 0.5rem;
     font-size: 0.86rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .edition-note {
     margin: 0 0 0.8rem;
     font-size: 0.88rem;
     line-height: 1.75;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .edition-summary {
     padding: 0.75rem 0.9rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 9px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
   }
   .coverage-bar {
     height: 6px;
@@ -190,12 +190,12 @@ function percentOf(stats: { total: number; published: number }) {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--color-brand);
+    background: var(--lm-link);
   }
   .edition-summary p {
     margin: 0.45rem 0 0;
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .revision-group {
     margin-bottom: 1.8rem;
@@ -204,14 +204,14 @@ function percentOf(stats: { total: number; published: number }) {
     display: flex;
     align-items: baseline;
     gap: 0.45rem;
-    font-size: 1.05rem;
+    font-size: var(--lm-fs-h2);
     margin: 0 0 0.75rem;
   }
   .stage-label {
     font-size: 0.74rem;
     font-weight: 400;
-    color: #6b7280;
-    background: var(--color-card-soft);
+    color: var(--lm-text-muted);
+    background: var(--lm-surface-soft);
     border-radius: 999px;
     padding: 0.1rem 0.5rem;
   }
@@ -224,7 +224,7 @@ function percentOf(stats: { total: number; published: number }) {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 10px;
     padding: 0.8rem 0.95rem;
     color: inherit;
@@ -232,7 +232,7 @@ function percentOf(stats: { total: number; published: number }) {
   }
   .volume-card:hover {
     text-decoration: none;
-    border-color: var(--color-brand);
+    border-color: var(--lm-link);
   }
   .volume-head {
     display: flex;
@@ -242,7 +242,7 @@ function percentOf(stats: { total: number; published: number }) {
   }
   .volume-grade {
     font-size: 0.76rem;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .status-badge {
     font-size: 0.7rem;
@@ -252,57 +252,57 @@ function percentOf(stats: { total: number; published: number }) {
     white-space: nowrap;
   }
   .status-badge.is-live {
-    color: #246b43;
+    color: color-mix(in srgb, #2f9e5f 70%, var(--lm-text));
     background: color-mix(in srgb, #2f9e5f 14%, var(--lm-surface));
     border-color: color-mix(in srgb, #2f9e5f 35%, var(--lm-surface));
   }
   .status-badge.is-partial,
   .status-badge.is-progress {
-    color: #8a5a00;
+    color: color-mix(in srgb, #d99a1f 65%, var(--lm-text));
     background: color-mix(in srgb, #d99a1f 15%, var(--lm-surface));
     border-color: color-mix(in srgb, #d99a1f 38%, var(--lm-surface));
   }
   .status-badge.is-catalog {
-    color: #6b7280;
-    background: var(--color-card-soft);
-    border-color: var(--color-neutral-border);
+    color: var(--lm-text-muted);
+    background: var(--lm-surface-soft);
+    border-color: var(--lm-border);
   }
   .volume-title {
     font-size: 1rem;
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
   .volume-meta {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .volume-bar {
     height: 4px;
     border-radius: 999px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
     overflow: hidden;
     margin-top: 0.15rem;
   }
   .volume-bar span {
     display: block;
     height: 100%;
-    background: var(--color-brand);
+    background: var(--lm-link);
   }
   .volume-inuse {
     font-size: 0.72rem;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .empty {
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .source-note {
     margin: 1.4rem 0 0.8rem;
     font-size: 0.8rem;
     line-height: 1.75;
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
   }
   .back-link {
     display: inline-block;
     font-size: 0.88rem;
-    color: var(--color-brand);
+    color: var(--lm-link);
   }
 </style>

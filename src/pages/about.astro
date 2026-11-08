@@ -220,12 +220,12 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     margin: 0.5rem auto;
   }
   .about-page h1 {
-    font-size: 1.7rem;
+    font-size: var(--lm-fs-h1);
     margin: 0.2rem 0 1rem;
   }
   .lead {
     font-size: 1.02rem;
-    color: #374151;
+    color: var(--lm-text-secondary);
   }
   .cat-groups {
     display: grid;
@@ -234,7 +234,7 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     margin: 1rem 0 1.4rem;
   }
   .cat-group-block {
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 8px;
     padding: 0.8rem 1rem;
     background: var(--lm-surface);
@@ -242,7 +242,7 @@ const groups = CATEGORY_GROUPS.map((g) => ({
   .cat-group-label {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--color-brand);
+    color: var(--lm-link);
     margin: 0 0 0.5rem;
   }
   .cat-list {
@@ -261,7 +261,7 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     font-size: 0.92rem;
   }
   .cat-n {
-    color: #9aa1aa;
+    color: var(--lm-text-faint);
     font-size: 0.82rem;
     white-space: nowrap;
   }
@@ -275,14 +275,14 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    border: 1px solid var(--color-neutral-border);
+    border: 1px solid var(--lm-border);
     border-radius: 8px;
     padding: 0.8rem 1rem;
     background: var(--lm-surface);
   }
   .seg-name {
     font-size: 0.88rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   .seg-n {
     font-weight: 600;
@@ -290,7 +290,7 @@ const groups = CATEGORY_GROUPS.map((g) => ({
   }
   .note {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: var(--lm-text-muted);
   }
   @media (max-width: 640px) {
     .seg-grid {

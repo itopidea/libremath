@@ -5,20 +5,17 @@
 import { REVIEW_GRADE_COPY, REVIEW_PACK_GRADES } from '~/utils/review-deck';
 ---
 
-<div id="review-entry" class="space-y-4">
-  <div class="grid gap-4 sm:grid-cols-2">
+<div id="review-entry" class="rv-entry">
+  <div class="rv-grid-2">
     {
       REVIEW_PACK_GRADES.map((gradeNum) => {
         const copy = REVIEW_GRADE_COPY[gradeNum];
         return (
-          <a
-            href={`/fuxi/${gradeNum}`}
-            class="group block rounded-lg border-2 border-gray-200 p-6 transition hover:border-blue-500 hover:shadow-md"
-          >
-            <h3 class="mb-2 text-xl font-semibold group-hover:text-blue-600">
+          <a href={`/fuxi/${gradeNum}`} class="rv-entry-card">
+            <h3 class="rv-entry-card-title">
               {copy?.label ?? `${gradeNum} 年级`}
             </h3>
-            <p class="text-sm text-gray-600">
+            <p class="rv-entry-card-desc">
               {copy?.note ?? '来自知识条目的自测卡'}
             </p>
           </a>
@@ -27,7 +24,7 @@ import { REVIEW_GRADE_COPY, REVIEW_PACK_GRADES } from '~/utils/review-deck';
     }
   </div>
 
-  <div class="rounded-lg bg-yellow-50 p-4 text-sm text-yellow-900">
+  <div class="rv-note rv-note-warn">
     <p>
       <strong>提示：</strong>复习进度保存在当前浏览器。换设备或清理浏览器数据会丢失进度，建议定期在复习页面导出备份。
     </p>

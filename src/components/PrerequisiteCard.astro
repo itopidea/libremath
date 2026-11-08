@@ -20,15 +20,15 @@ const { items } = Astro.props;
 
 <style>
   .prereq-card {
-    border: 1px solid var(--color-neutral-border);
-    border-left: 4px solid #64748b;
+    border: 1px solid var(--lm-border);
+    border-left: 4px solid var(--lm-text-muted);
     border-radius: 8px;
-    background: var(--color-card-soft);
+    background: var(--lm-surface-soft);
     padding: 0.5rem 1.25rem 1rem;
     margin: 1.6rem 0;
   }
   .prereq-card h2 {
-    font-size: 1.05rem;
+    font-size: var(--lm-fs-h2);
     margin: 0.6rem 0;
     border: none;
   }

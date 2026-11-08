@@ -129,7 +129,7 @@ const anchorIdx = new Map(
     display: block;
   }
   .node-problem {
-    fill: var(--color-brand);
+    fill: var(--lm-link);
   }
   .pmap-fo {
     display: flex;
@@ -145,45 +145,45 @@ const anchorIdx = new Map(
     font-size: 1em;
   }
   .edge {
-    stroke: #cbd5e1;
+    stroke: var(--lm-border);
     stroke-width: 1.4;
   }
   .edge-soft {
-    stroke: #e2e8f0;
+    stroke: var(--lm-border-soft);
     stroke-width: 1.2;
   }
   .stage-label {
     font-size: 17px;
     font-weight: 600;
-    fill: #475569;
+    fill: var(--lm-text-muted);
   }
   .node-sol {
-    fill: var(--color-card-soft);
-    stroke: var(--color-neutral-border);
+    fill: var(--lm-surface-soft);
+    stroke: var(--lm-border);
   }
   a:hover .node-sol {
-    stroke: var(--color-brand);
+    stroke: var(--lm-link);
   }
   .sol-name {
     font-size: 16px;
     font-weight: 600;
-    fill: #1f2328;
+    fill: var(--lm-text);
   }
   .sol-tools {
     font-size: 13.5px;
-    fill: #64748b;
+    fill: var(--lm-text-muted);
   }
   .idea-title {
     font-size: 17px;
     font-weight: 600;
-    fill: #475569;
+    fill: var(--lm-text-muted);
   }
   .node-idea {
-    fill: #eef2ff;
-    stroke: #c7d2fe;
+    fill: color-mix(in srgb, var(--lm-link) 10%, var(--lm-surface));
+    stroke: color-mix(in srgb, var(--lm-link) 30%, var(--lm-surface));
   }
   .idea-name {
     font-size: 15px;
-    fill: #3730a3;
+    fill: var(--lm-link);
   }
 </style>

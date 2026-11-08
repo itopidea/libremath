@@ -21,19 +21,20 @@ const { type } = Astro.props;
     vertical-align: 0.12em;
     white-space: nowrap;
   }
+  /* 用 color-mix 与主题表面混合，亮色/墨水屏/夜间都能保持可读对比 */
   .claim-史实 {
-    background: #e7f6ec;
-    color: #15803d;
-    border: 1px solid #b7e0c4;
+    background: color-mix(in srgb, #2f9e5f 12%, var(--lm-surface));
+    color: color-mix(in srgb, #15803d 72%, var(--lm-text));
+    border: 1px solid color-mix(in srgb, #2f9e5f 32%, var(--lm-surface));
   }
   .claim-传说 {
-    background: #fff7e6;
-    color: #b45309;
-    border: 1px solid #f3d9a4;
+    background: color-mix(in srgb, #d99a1f 14%, var(--lm-surface));
+    color: color-mix(in srgb, #b45309 68%, var(--lm-text));
+    border: 1px solid color-mix(in srgb, #d99a1f 38%, var(--lm-surface));
   }
   .claim-有争议 {
-    background: #f1ecfe;
-    color: #6d28d9;
-    border: 1px solid #d8ccf7;
+    background: color-mix(in srgb, #7c3aed 12%, var(--lm-surface));
+    color: color-mix(in srgb, #6d28d9 65%, var(--lm-text));
+    border: 1px solid color-mix(in srgb, #7c3aed 32%, var(--lm-surface));
   }
 </style>
