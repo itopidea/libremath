@@ -578,6 +578,17 @@ MAPPING = {
         {"hour": 8, "minute": 5, "second": 0, "show_second": "off",
          "digital": "on", "format": "12"},
     ),
+    # —— 2026-11-08 一上《5以内数加与减》概念页补页 ——
+    "bar-model-2-3-total-5": (
+        "bar_model",
+        {"segments": [2, 3], "labels": ["一部分", "另一部分"],
+         "show_total": "on", "total_label": "5", "unit": "个"},
+    ),
+    "number-line-5-2": (
+        "number_line",
+        {"min": 0, "max": 5, "tick_step": 1,
+         "jumps": [{"from": 5, "to": 3, "label": "-2"}]},
+    ),
 }
 
 

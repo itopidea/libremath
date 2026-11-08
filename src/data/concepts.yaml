@@ -6209,21 +6209,21 @@
 
 - name: 分与合
   aliases: []
-  slug: null
+  slug: fen-yu-he
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 5以内的加法
   aliases: []
-  slug: null
+  slug: wu-yi-nei-de-jia-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 5以内的减法
   aliases: []
-  slug: null
+  slug: wu-yi-nei-de-jian-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
