@@ -1370,7 +1370,7 @@
 
 - name: 函数的应用
   aliases: [函数模型及其应用, 不同函数增长的差异]
-  slug: null
+  slug: han-shu-de-ying-yong
   type: def
   prereq: [函数的概念]
   prereq_strength: {函数的概念: hard}
