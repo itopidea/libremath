@@ -5845,21 +5845,21 @@
 
 - name: 数字编码
   aliases: []
-  slug: null
+  slug: shu-zi-bian-ma
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 邮政编码
   aliases: []
-  slug: null
+  slug: you-zheng-bian-ma
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 身份证号码
   aliases: []
-  slug: null
+  slug: shen-fen-zheng-hao-ma
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -7176,14 +7176,14 @@
 
 - name: 除数是一位数的除法
   aliases: [两、三位数除以一位数]
-  slug: null
+  slug: chu-shi-shi-yi-wei-shu-de-chu-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 整数除法
   aliases: [整数除法计算]
-  slug: null
+  slug: zheng-shu-chu-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]

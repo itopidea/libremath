@@ -589,6 +589,37 @@ MAPPING = {
         {"min": 0, "max": 5, "tick_step": 1,
          "jumps": [{"from": 5, "to": 3, "label": "-2"}]},
     ),
+    # —— 2026-11-08 三上《数字编码》+ 三下《整数除法（一）》概念页补页 ——
+    "bar-model-student-id-9": (
+        "bar_model",
+        {"segments": [4, 2, 2, 1],
+         "labels": ["入学年份", "班级", "序号", "性别"],
+         "show_total": "on", "total_label": "9", "unit": "位"},
+    ),
+    "bar-model-postal-6": (
+        "bar_model",
+        {"segments": [2, 1, 1, 2],
+         "labels": ["省", "邮区", "县", "投递局"],
+         "show_total": "on", "total_label": "6", "unit": "位"},
+    ),
+    "bar-model-id-18": (
+        "bar_model",
+        {"segments": [6, 8, 3, 1],
+         "labels": ["地址码", "出生日期", "顺序码", "校验码"],
+         "show_total": "on", "total_label": "18", "unit": "位"},
+    ),
+    "bar-model-52-div-4": (
+        "bar_model",
+        {"segments": [13, 13, 13, 13],
+         "labels": ["第1份", "第2份", "第3份", "第4份"],
+         "show_total": "on", "total_label": "52", "unit": "根"},
+    ),
+    "bar-model-13-div-4": (
+        "bar_model",
+        {"segments": [3, 3, 3, 3, 1],
+         "labels": ["第1份", "第2份", "第3份", "第4份", "余下"],
+         "show_total": "on", "total_label": "13", "unit": "个"},
+    ),
 }
 
 
