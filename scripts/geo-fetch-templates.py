@@ -509,6 +509,75 @@ MAPPING = {
                     {"x": 6, "y": 2, "label": "书店"}],
          "connect": "line", "connect_arrow": "on", "grid": "on"},
     ),
+    # —— 2026-11-08 低年级概念页补页（数量关系 / 人民币 / 表内乘法）——
+    "bar-model-9-14": (
+        "bar_model",
+        {"segments": [14, 9], "labels": ["小明", "小红"],
+         "compare": "on", "unit": "枚"},
+    ),
+    "bar-model-15-9-trees": (
+        "bar_model",
+        {"segments": [15, 9], "labels": ["苹果树", "梨树"],
+         "compare": "on", "unit": "棵"},
+    ),
+    "rmb-denominations": (
+        "money_model",
+        {"denominations": [100, 50, 20, 10, 5, 1, 0.5, 0.1],
+         "counts": [1, 1, 1, 1, 1, 1, 1, 1], "mode": "count"},
+    ),
+    "number-line-kou-jue-5": (
+        "number_line",
+        {"min": 0, "max": 30, "tick_step": 5,
+         "marks": [5, 10, 15, 20, 25],
+         "mark_labels": ["一五得五", "二五一十", "三五十五", "四五二十", "五五二十五"]},
+    ),
+    "number-line-kou-jue-7": (
+        "number_line",
+        {"min": 0, "max": 50, "tick_step": 7,
+         "marks": [7, 14, 21, 28, 35, 42, 49],
+         "mark_labels": ["一七得七", "二七十四", "三七二十一", "四七二十八",
+                          "五七三十五", "六七四十二", "七七四十九"]},
+    ),
+    "number-line-kou-jue-9": (
+        "number_line",
+        {"min": 0, "max": 50, "tick_step": 9,
+         "marks": [9, 18, 27, 36, 45],
+         "mark_labels": ["一九得九", "二九十八", "三九二十七", "四九三十六",
+                          "五九四十五"]},
+    ),
+    # —— 2026-11-08 三上混合运算概念页补页 ——
+    "bar-model-8x3-plus-5": (
+        "bar_model",
+        {"segments": [8, 8, 8, 5],
+         "labels": ["彩笔", "彩笔", "彩笔", "本子"], "unit": "元"},
+    ),
+    "number-line-20-8-3": (
+        "number_line",
+        {"min": 0, "max": 25, "tick_step": 5, "marks": [12, 15, 20],
+         "jumps": [{"from": 20, "to": 12, "label": "-8"},
+                   {"from": 12, "to": 15, "label": "+3"}]},
+    ),
+    "bar-model-two-sets-30": (
+        "bar_model",
+        {"segments": [24, 6, 24, 6],
+         "labels": ["本子", "笔", "本子", "笔"], "unit": "元"},
+    ),
+    "bar-model-24-div-4": (
+        "bar_model",
+        {"segments": [4, 4, 4, 4, 4, 4],
+         "labels": ["桌1", "桌2", "桌3", "桌4", "桌5", "桌6"], "unit": "人"},
+    ),
+    # —— 2026-11-08 二下《时间在哪里》概念页补页 ——
+    "clock-8-15": (
+        "clock_face",
+        {"hour": 8, "minute": 15, "second": 0, "show_second": "off",
+         "digital": "on", "format": "12"},
+    ),
+    "clock-8-05": (
+        "clock_face",
+        {"hour": 8, "minute": 5, "second": 0, "show_second": "off",
+         "digital": "on", "format": "12"},
+    ),
 }
 
 

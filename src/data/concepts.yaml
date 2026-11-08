@@ -5725,21 +5725,21 @@
 
 - name: 混合运算
   aliases: []
-  slug: null
+  slug: hun-he-yun-suan
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 运算顺序
   aliases: []
-  slug: null
+  slug: yun-suan-shun-xu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 小括号
   aliases: []
-  slug: null
+  slug: xiao-kuo-hao
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -5929,21 +5929,21 @@
 
 - name: 乘法的初步认识
   aliases: []
-  slug: null
+  slug: cheng-fa-de-chu-bu-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 乘法算式
   aliases: []
-  slug: null
+  slug: cheng-fa-suan-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 2~6的乘法口诀
   aliases: []
-  slug: null
+  slug: 2-6-de-cheng-fa-kou-jue
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -5985,28 +5985,28 @@
 
 - name: 7的乘法口诀
   aliases: []
-  slug: null
+  slug: 7-de-cheng-fa-kou-jue
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 8的乘法口诀
   aliases: []
-  slug: null
+  slug: 8-de-cheng-fa-kou-jue
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 9的乘法口诀
   aliases: []
-  slug: null
+  slug: 9-de-cheng-fa-kou-jue
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 用7~9的乘法口诀求商
   aliases: []
-  slug: null
+  slug: yong-7-9-de-cheng-fa-kou-jue-qiu-shang
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6027,21 +6027,21 @@
 
 - name: 认识时间
   aliases: []
-  slug: null
+  slug: ren-shi-shi-jian
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 时、分
   aliases: []
-  slug: null
+  slug: shi-fen
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 时间的记录
   aliases: []
-  slug: null
+  slug: shi-jian-de-ji-lu
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -6601,42 +6601,42 @@
 
 - name: 求两数相差多少
   aliases: []
-  slug: null
+  slug: qiu-liang-shu-xiang-cha-duo-shao
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
 
 - name: 求比一个数多几的数
   aliases: []
-  slug: null
+  slug: qiu-bi-yi-ge-shu-duo-ji-de-shu
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
 
 - name: 求比一个数少几的数
   aliases: []
-  slug: null
+  slug: qiu-bi-yi-ge-shu-shao-ji-de-shu
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
 
 - name: 认识人民币
   aliases: []
-  slug: null
+  slug: ren-shi-ren-min-bi
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 人民币的单位
   aliases: []
-  slug: null
+  slug: ren-min-bi-de-dan-wei
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 人民币的简单计算
   aliases: []
-  slug: null
+  slug: ren-min-bi-de-jian-dan-ji-suan
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -7148,7 +7148,7 @@
 # 这些术语在人教版小学页未单独建档，先登记供总账与页面引用；独立页待后续按需创建
 - name: 有小括号的混合运算
   aliases: [含括号的混合运算]
-  slug: null
+  slug: you-xiao-kuo-hao-de-hun-he-yun-suan
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
