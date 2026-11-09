@@ -189,7 +189,7 @@
 - 人教A 5 册补 `source`/`verified_at`（2026-11-09 网络多源核对，章节清单全部确认）。
 - 门禁：astro check 0 错；validate 936 页 0 错 83 存量警告；KaTeX 936 页 38141 式无缺陷；build 1020 页；check:links 38352 内链 0 死链；entropy 0 新增。复测：小学 79.1%、初中 99.7%、高中 100%、零命中章 4、未落页 83、slug:null 111（def95+pattern16）。
 
-**三大主干应用层补页完成（2026-11-09，已构建验收，待 commit/部署）**：按「每块 2–3 页」写完 **6 页**，导数、圆锥曲线、统计推断三块高考主干**首次各有专属 model/problem**（此前 2.2 复核块 item 2 记录的「三大主干仍无专属 model/problem」已闭合）。高中应用层：model **3 → 7**、problem **2 → 4**（全站 model 103、problem 12、application 14）；6 页全部 `grade: 11`、A 级 E0W0、curriculum 只取 s5 合法值（数与代数·函数 / 图形与几何·几何与代数 / 统计与概率·概率与统计），`reviewer: 待人工复核` + reviewWaiver（规则 29），故高中 waiver 由 1 页增至 7 页。
+**三大主干应用层补页完成（2026-11-09，已 commit c3e4d2a 并部署上线）**：按「每块 2–3 页」写完 **6 页**，导数、圆锥曲线、统计推断三块高考主干**首次各有专属 model/problem**（此前 2.2 复核块 item 2 记录的「三大主干仍无专属 model/problem」已闭合）。高中应用层：model **3 → 7**、problem **2 → 4**（全站 model 103、problem 12、application 14）；6 页全部 `grade: 11`、A 级 E0W0、curriculum 只取 s5 合法值（数与代数·函数 / 图形与几何·几何与代数 / 统计与概率·概率与统计），`reviewer: 待人工复核` + reviewWaiver（规则 29），故高中 waiver 由 1 页增至 7 页。
 
 | 主干 | 页面 | 内容要点（均已逐题验算） |
 |---|---|---|
@@ -202,6 +202,7 @@
 
 - 门禁：astro check 0 错；validate **942 页 0 错 83 存量警告**（构建前那条 llms.txt 收录数不一致的 ✗ 随重建自动消除）；KaTeX 942 页 38686 式无缺陷；build 产出 1026 个 HTML；check:links 38584 内链 **0 死链**（1644 外链未校验）；entropy 0 新增。
 - 复测：小学 79.1%、初中 99.7%、高中 100%、零命中章 4、未落页 83、slug:null 111——本批只补 model/problem，不动 def 概念层，命中率与未落页数字与上一批持平（符合预期）。
+- 上线实测（commit c3e4d2a 后部署，增量上传 160 文件）：6 个 URL 在 libremath.cn 全部 200、`katex-error` 计数 0；高二年级页页头「共 52 篇内容」且 6 页各出现 1 次；6 条 URL 均已进 `sitemap-0.xml`；`llms.txt` 收录 941 条与已发布页数吻合。
 - 本批**未覆盖**、可作为高中应用层下一段：圆锥曲线的「定点定值」与「面积最值」目前只在设而不求模型里作为工具出现，尚无专属母题；统计推断缺 problem 页（可考虑回归/独立性检验各配一道多解法母题）；导数的「零点问题」单独成页仍未建。
 
 ### 2.3 16 个小学奥数题型挂在不存在的 `pattern` 集合下
@@ -268,7 +269,7 @@
 
 **第三批（需要决策，不是需要工时）**
 
-7. 高中应用层：导数/圆锥曲线/统计推断的 model 与 problem 页（2.2）。**2026-11-09 低成本三件事已完成并上线**（`函数的应用` 1 页 → 高中命中率 100%、4 页应用层补 grade:11 → problem 0→2、人教A 5 册补 source/verified_at；commit cf0368b）。**同日三大主干主体 6 页已完成**（导数 model+problem、圆锥曲线 model+problem、统计推断 2 model；高中 model 3→7、problem 2→4，全站 942 页 0 错 0 死链，已构建验收、**待 commit/部署**，详见 2.2 完成块）。**剩余为长尾**：圆锥曲线定点定值/面积专属母题、统计推断 problem 页、导数零点问题专页，以及 theorem 层与 16 页高中 def 配图。
+7. 高中应用层：导数/圆锥曲线/统计推断的 model 与 problem 页（2.2）。**2026-11-09 低成本三件事已完成并上线**（`函数的应用` 1 页 → 高中命中率 100%、4 页应用层补 grade:11 → problem 0→2、人教A 5 册补 source/verified_at；commit cf0368b）。**同日三大主干主体 6 页已完成并上线**（导数 model+problem、圆锥曲线 model+problem、统计推断 2 model；高中 model 3→7、problem 2→4，全站 942 页 0 错 0 死链；commit c3e4d2a + Cloudflare Pages 部署，线上 6 URL 全 200，详见 2.2 完成块）。**剩余为长尾**：圆锥曲线定点定值/面积专属母题、统计推断 problem 页、导数零点问题专页，以及 theorem 层与 16 页高中 def 配图。
 8. 审校扩容与 45 页 waiver 清零（3.1/3.2）。
 9. 核心素养层要不要进 schema 与浏览入口（3.6），以及新版本是否继续开（2.5）。
 
