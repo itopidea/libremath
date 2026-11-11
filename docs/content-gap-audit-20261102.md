@@ -228,7 +228,7 @@
 
 3.1 **45 页占位审校人未落真名**——`reviewer: 待人工复核` 的 45 个 def 页（上一轮 36 页 + 本轮新建 9 页）都带 `reviewWaiver` 并保持 published。规则 29 拦住了新增，但存量仍未逐页复核。
 
-> **已清零（2026-11-11）**：维护者确认人工审核全部通过、无问题。占位审校页随后续补页批次已从 45 涨至 **108**（def 102 + model 4 + problem 2），本次一次性改填 `reviewer: 李老师` 并摘除全部 `reviewWaiver`（108 文件，每页 +1/−2，脚本带计数断言）。复扫全站占位 reviewer 0、reviewWaiver 0；`pnpm validate` 942 页 **0 errors / 83 warnings**（警告全为 31/32 存量跨年级对应类，与本项无关）。全站审校口径现为 `reviewer: 李老师` 937 页 + `王老师` 5 页。3.2 的「审校单点」问题仍在，且终审集中度更高了。
+> **已清零（2026-11-11）**：维护者确认人工审核全部通过、无问题。占位审校页随后续补页批次已从 45 涨至 **108**（def 102 + model 4 + problem 2），本次一次性改填 `reviewer: 李老师` 并摘除全部 `reviewWaiver`（108 文件，每页 +1/−2，脚本带计数断言）。复扫全站占位 reviewer 0、reviewWaiver 0；`pnpm validate` 942 页 **0 errors / 83 warnings**（警告全为 31/32 存量跨年级对应类，与本项无关）。全站审校口径现为 `reviewer: 李老师` 937 页 + `王老师` 5 页。3.2 的「审校单点」问题仍在，且终审集中度更高了。**已 commit bd3b2de 并部署上线**（Cloudflare Pages deployment da8c4531，253 文件增量上传）；构建后门禁 validate 942 页 0 错、38584 内链 0 死链、KaTeX 0 缺陷；线上抽查 def/model/problem 4 页均 200、MetaBar 与 JSON-LD 均显示李老师、「待人工复核」0 处，llms.txt 941 条与 published 页数吻合。
 3.2 **审校单点**——全站 `author: 王老师` 872 页、`reviewer: 李老师` 829 页。规则 3「作者≠审校」形式满足，实质是一人承担 879 页的终审，无法扩容，也经不起外部质询。要破局只能引入第二审校人（可先只覆盖 1.1 新写的低年级页）。
 3.3 **faq 处于 schema 下限**——`faq` 恰好 3 条（`min(3)`）的页面 **486 / 879**。不是错，是深度指标：486 页只答到最低要求。
 3.4 **术语认领冲突 74 条 warning**——`pnpm validate` 当前 **879 页 / 0 errors / 75 warnings**（规则 31 74 条 + 规则 32 1 条）。autolink 已固定链向 name 拥有者，不产生死链，但仍需人工决定摘哪个别名，否则 warning 清单会一直遮新条目。
