@@ -95,13 +95,18 @@ export const CATEGORY_GROUPS: {
         note: '按知识点生成可打印的数学练习纸',
       },
       {
+        name: '在线题库',
+        href: 'https://club.libremath.cn/qbank.htm',
+        note: '按年级、题型、知识点筛选，在线浏览 K12 数学题目',
+      },
+      {
         name: '家长锦囊',
         href: 'https://www.61star.com/',
         note: '给家长的陪伴与引导资源',
       },
       {
         name: '建议反馈',
-        href: 'https://www.kwsx.cn/forums.htm',
+        href: 'https://club.libremath.cn/forums.htm',
         note: '遇到问题或想参与内容共建',
         cta: '前往论坛 ↗',
       },
