@@ -171,22 +171,22 @@ const heads = [
   }
   .badge {
     background: var(--lm-link);
-    color: #fff;
-    border-radius: 6px;
+    color: var(--lm-on-brand);
+    border-radius: var(--lm-radius-sm);
     padding: 0.1rem 0.6rem;
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
   }
   .badge-soft {
-    border: 1px solid var(--lm-border);
-    border-radius: 6px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
     padding: 0.1rem 0.6rem;
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
   }
   .problem-stem {
-    border: 1px solid var(--lm-border);
+    border: 1px solid var(--lm-border-soft);
     border-left: 4px solid var(--lm-link);
-    border-radius: 8px;
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
     padding: 0.9rem 1.2rem;
     margin: 0 0 0.8rem;
@@ -196,8 +196,8 @@ const heads = [
     color: var(--lm-text);
   }
   .solution-card {
-    border: 1px solid var(--lm-border);
-    border-radius: 10px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.4rem 1.3rem 0.9rem;
     margin: 1.4rem 0;
     scroll-margin-top: 5rem;
@@ -212,8 +212,8 @@ const heads = [
     margin-right: 0.4rem;
   }
   .stage-badge {
-    font-size: 0.75rem;
-    border-radius: 10px;
+    font-size: var(--lm-fs-xs);
+    border-radius: var(--lm-radius);
     padding: 0.05rem 0.55rem;
     margin-left: 0.6rem;
     vertical-align: 0.15em;
@@ -224,7 +224,7 @@ const heads = [
   .stage-高中 { background: color-mix(in srgb, #f97316 12%, var(--lm-surface)); color: color-mix(in srgb, #c2410c 62%, var(--lm-text)); }
   .stage-大学 { background: color-mix(in srgb, #ec4899 12%, var(--lm-surface)); color: color-mix(in srgb, #be185d 62%, var(--lm-text)); }
   .sol-tools {
-    font-size: 0.9rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
     margin: 0.2rem 0 0.6rem;
   }
@@ -236,12 +236,12 @@ const heads = [
     margin: 0.9rem 0 0.4rem;
   }
   .sol-ideas {
-    font-size: 0.9rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
     margin: 0.2rem 0 0.3rem;
   }
   .variant-hint {
     color: var(--lm-text-muted);
-    font-size: 0.9rem;
+    font-size: var(--lm-fs-sm);
   }
 </style>

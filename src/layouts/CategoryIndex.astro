@@ -322,8 +322,8 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
     color: var(--lm-text-muted);
   }
   .filter-bar {
-    border: 1px solid var(--lm-border);
-    border-radius: 10px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
     padding: 0.9rem 1.1rem;
     margin-bottom: 1.8rem;
@@ -336,7 +336,7 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
   }
   .filter-label {
     flex: 0 0 2.2rem;
-    font-size: 0.82rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
   }
   .chips {
@@ -346,10 +346,10 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
   }
   .chip {
     font: inherit;
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     padding: 0.25rem 0.7rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 999px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-pill);
     background: var(--lm-surface);
     color: var(--lm-text);
     cursor: pointer;
@@ -360,11 +360,11 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
   .chip.is-active {
     border-color: var(--lm-link);
     background: var(--lm-link);
-    color: #fff;
+    color: var(--lm-on-brand);
   }
   .filter-result {
     margin: 0.2rem 0 0;
-    font-size: 0.8rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-faint);
   }
   .grade-group {
@@ -378,7 +378,7 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
     gap: 0.5rem;
   }
   .group-count {
-    font-size: 0.8rem;
+    font-size: var(--lm-fs-xs);
     font-weight: 400;
     color: var(--lm-text-faint);
   }
@@ -394,21 +394,25 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.75rem 1.1rem;
     color: inherit;
   }
   .entry-list a:hover {
     text-decoration: none;
     border-color: var(--lm-link);
+    background: var(--lm-surface-soft);
   }
   .entry-title {
     font-weight: 600;
+    color: var(--lm-text);
+  }
+  .entry-list a:hover .entry-title {
     color: var(--lm-link);
   }
   .entry-summary {
-    font-size: 0.92rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
     line-height: 1.7;
   }
@@ -425,7 +429,7 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
     font: inherit;
     font-size: var(--lm-fs-sm);
     padding: 0.35rem 0.6rem;
-    border: 1px solid var(--lm-border);
+    border: 1px solid var(--lm-border-soft);
     border-radius: var(--lm-radius-sm);
     background: var(--lm-surface);
     color: var(--lm-text);
@@ -441,7 +445,7 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
     font: inherit;
     font-size: var(--lm-fs-sm);
     padding: 0.3rem 0.5rem;
-    border: 1px solid var(--lm-border);
+    border: 1px solid var(--lm-border-soft);
     border-radius: var(--lm-radius-sm);
     background: var(--lm-surface);
     color: var(--lm-text);
@@ -462,8 +466,8 @@ const ungraded = entries.filter((entry) => !entry.data.grade);
     font: inherit;
     font-size: var(--lm-fs-xs);
     padding: 0.2rem 0.55rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 999px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-pill);
     background: var(--lm-surface);
     color: var(--lm-text-muted);
     cursor: pointer;

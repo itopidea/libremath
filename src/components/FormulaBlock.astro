@@ -44,8 +44,8 @@ const html = katex.renderToString(latex, {
 <style>
   .formula-block {
     margin: 1.6rem 0;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 1rem 1.2rem 0.6rem;
     background: var(--lm-surface);
   }
@@ -58,10 +58,10 @@ const html = katex.renderToString(latex, {
     justify-content: flex-end;
   }
   .formula-actions button {
-    font-size: 0.8rem;
-    border: 1px solid var(--lm-border);
+    font-size: var(--lm-fs-xs);
+    border: 1px solid var(--lm-border-soft);
     background: var(--lm-surface);
-    border-radius: 6px;
+    border-radius: var(--lm-radius-sm);
     padding: 0.15rem 0.7rem;
     cursor: pointer;
     color: var(--lm-text-muted);

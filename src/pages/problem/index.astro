@@ -73,8 +73,8 @@ const entries = await getCollection('problem', ({ data }) =>
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 10px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.9rem 1.2rem;
     color: inherit;
   }
@@ -91,7 +91,7 @@ const entries = await getCollection('problem', ({ data }) =>
     color: var(--lm-text);
   }
   .entry-meta {
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-faint);
   }
 </style>

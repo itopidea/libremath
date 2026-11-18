@@ -35,11 +35,11 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 <style>
   .toc-anchor {
     margin: 1.2rem 0 1.8rem;
-    font-size: 0.92rem;
+    font-size: var(--lm-fs-sm);
   }
   .toc-anchor details {
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
     padding: 0.5rem 1rem;
   }
@@ -60,7 +60,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
     gap: 0.5rem;
   }
   .toc-count {
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     font-weight: 400;
     color: var(--lm-text-muted);
   }
@@ -72,6 +72,10 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
   .toc-anchor a {
     border-left: 2px solid transparent;
     padding-left: 0.4rem;
+    color: var(--lm-text-muted);
+  }
+  .toc-anchor a:hover {
+    color: var(--lm-link);
   }
   .toc-anchor a.is-current {
     border-left-color: var(--lm-link);
@@ -112,7 +116,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
   if (targets.length > 0) {
     let ticking = false;
     const update = () => {
-      let active: HTMLElement | null = null;
+      let active: HTMLElement | null = targets[0]?.target ?? null;
       for (const { target } of targets) {
         if (target.getBoundingClientRect().top <= 96) active = target;
       }

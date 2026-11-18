@@ -113,9 +113,9 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     </div>
     <p class="note">
       初中主体已成体系（七至九年级），小学与高中主干概念持续加厚。
-      教材同步栏目现有 {all['textbook']?.length ?? 0} 个章节页，覆盖 5 个教材版本：
+      教材同步栏目现有 {all['textbook']?.length ?? 0} 个章节页，覆盖 7 个教材版本：
       人教版（小学、初中）、人教A版（高中）、北师大版（小学 9 册 + 初中 6 册）、
-      苏科版（初中 6 册）、浙教版（初中 6 册），按学期与审定年份标注。
+      苏科版（初中 6 册）、浙教版（初中 6 册）、青岛版（初中 6 册）、华师大版（初中 6 册），按学期与审定年份标注。
       内容依据课标「领域·主题」归类，引用教材均注明版本。
     </p>
 
@@ -181,8 +181,8 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     <ol>
       <li>
         <strong>初中数学（主体已成体系）</strong>——七、八、九年级共 {inRange(7, 9)}{' '}
-        篇覆盖全部核心知识块；教材同步已上线人教版、北师大版、苏科版、浙教版的初中全部册次，
-        以及人教版小学 12 册、北师大版小学 9 册（共 5 个版本 50 册 315 章）
+        篇覆盖全部核心知识块；教材同步已上线人教版、北师大版、苏科版、浙教版、青岛版、华师大版的初中全部册次，
+        以及人教版小学 12 册、北师大版小学 9 册（共 7 个版本 62 册 375 章）
       </li>
       <li>
         <strong>小学与高中（持续加厚）</strong>——小学已有 {inRange(1, 6)} 篇、高中已有{' '}
@@ -234,13 +234,13 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     margin: 1rem 0 1.4rem;
   }
   .cat-group-block {
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.8rem 1rem;
     background: var(--lm-surface);
   }
   .cat-group-label {
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     font-weight: 600;
     color: var(--lm-link);
     margin: 0 0 0.5rem;
@@ -258,11 +258,11 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     justify-content: space-between;
     align-items: baseline;
     gap: 0.6rem;
-    font-size: 0.92rem;
+    font-size: var(--lm-fs-sm);
   }
   .cat-n {
     color: var(--lm-text-faint);
-    font-size: 0.82rem;
+    font-size: var(--lm-fs-xs);
     white-space: nowrap;
   }
   .seg-grid {
@@ -275,13 +275,13 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.8rem 1rem;
     background: var(--lm-surface);
   }
   .seg-name {
-    font-size: 0.88rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
   }
   .seg-n {
@@ -289,7 +289,7 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     font-size: 1.15rem;
   }
   .note {
-    font-size: 0.9rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
   }
   @media (max-width: 640px) {

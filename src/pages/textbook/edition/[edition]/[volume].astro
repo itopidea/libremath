@@ -207,11 +207,11 @@ function pendingText(coverage: { key: string }) {
   .eyebrow {
     display: inline-block;
     margin: 0 0 0.35rem;
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     letter-spacing: 0.08em;
     color: var(--lm-link);
     background: var(--lm-surface-soft);
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     padding: 0.15rem 0.6rem;
   }
   .volume-head h1 {
@@ -220,18 +220,18 @@ function pendingText(coverage: { key: string }) {
   }
   .volume-meta {
     margin: 0 0 0.7rem;
-    font-size: 0.86rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
   }
   .volume-summary {
     padding: 0.75rem 0.9rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 9px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
   }
   .coverage-bar {
     height: 6px;
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     background: var(--lm-surface);
     overflow: hidden;
   }
@@ -243,12 +243,12 @@ function pendingText(coverage: { key: string }) {
   }
   .volume-summary p {
     margin: 0.45rem 0 0;
-    font-size: 0.8rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
   }
   .volume-source {
     margin: 0.55rem 0 0;
-    font-size: 0.76rem;
+    font-size: var(--lm-fs-xs);
     line-height: 1.7;
     color: var(--lm-text-faint);
   }
@@ -264,8 +264,8 @@ function pendingText(coverage: { key: string }) {
     display: flex;
     align-items: flex-start;
     gap: 0.8rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 9px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.75rem 0.9rem;
     color: inherit;
     background: var(--lm-surface);
@@ -281,7 +281,7 @@ function pendingText(coverage: { key: string }) {
   }
   .chapter-no {
     flex: 0 0 3.2rem;
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
     padding-top: 0.1rem;
   }
@@ -301,20 +301,20 @@ function pendingText(coverage: { key: string }) {
     color: var(--lm-text-muted);
   }
   .chapter-summary {
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     line-height: 1.65;
     color: var(--lm-text-muted);
   }
   .chapter-concepts {
-    font-size: 0.75rem;
+    font-size: var(--lm-fs-xs);
     line-height: 1.6;
     color: var(--lm-text-faint);
   }
   .chapter-status {
     flex: 0 0 auto;
-    font-size: 0.7rem;
+    font-size: var(--lm-fs-2xs);
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     padding: 0.1rem 0.5rem;
     white-space: nowrap;
     margin-top: 0.1rem;
@@ -337,7 +337,7 @@ function pendingText(coverage: { key: string }) {
   .empty-note {
     margin: 1rem 0;
     padding: 0.75rem 0.9rem;
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     line-height: 1.75;
     color: var(--lm-text-muted);
     border-left: 3px solid var(--lm-link);
@@ -350,14 +350,14 @@ function pendingText(coverage: { key: string }) {
     margin: 1.8rem 0 0.9rem;
     padding-top: 1rem;
     border-top: 1px solid var(--lm-border);
-    font-size: 0.9rem;
+    font-size: var(--lm-fs-sm);
   }
   .pager-next {
     margin-left: auto;
     text-align: right;
   }
   .back-link {
-    font-size: 0.88rem;
+    font-size: var(--lm-fs-sm);
   }
   .back-link a {
     color: var(--lm-link);

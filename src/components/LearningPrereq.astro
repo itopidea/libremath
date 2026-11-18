@@ -87,9 +87,9 @@ const soft = resolveLinks(softNames, pageIndex, conceptIndex, selfHref).filter((
 
 <style>
   .learning-prereq {
-    border: 1px solid var(--lm-border);
+    border: 1px solid var(--lm-border-soft);
     border-left: 4px solid var(--lm-link);
-    border-radius: 8px;
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
     padding: 0.5rem 1.25rem 1rem;
     margin: 1.6rem 0;
@@ -100,7 +100,7 @@ const soft = resolveLinks(softNames, pageIndex, conceptIndex, selfHref).filter((
     border: none;
   }
   .lp-intro {
-    font-size: 0.86rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
     margin: 0.2rem 0 0.6rem;
   }
@@ -109,7 +109,7 @@ const soft = resolveLinks(softNames, pageIndex, conceptIndex, selfHref).filter((
     margin: 0.7rem 0 0.25rem;
   }
   .lp-hint {
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     font-weight: 400;
     color: var(--lm-text-faint);
   }

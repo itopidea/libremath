@@ -45,7 +45,7 @@ const statusLabel: Record<string, string> = {
     margin-top: 2.5rem;
     padding-top: 1rem;
     border-top: 1px solid var(--lm-border);
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
   }
   .meta-bar dl {
@@ -71,11 +71,11 @@ const statusLabel: Record<string, string> = {
   .print-btn {
     margin-top: 0.9rem;
     padding: 0.35rem 0.9rem;
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-secondary);
     background: var(--lm-surface);
-    border: 1px solid var(--lm-border);
-    border-radius: 6px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
     cursor: pointer;
   }
   .print-btn:hover {

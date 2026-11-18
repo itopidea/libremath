@@ -152,11 +152,11 @@ function percentOf(stats: { total: number; published: number }) {
   .eyebrow {
     display: inline-block;
     margin: 0 0 0.35rem;
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     letter-spacing: 0.08em;
     color: var(--lm-link);
     background: var(--lm-surface-soft);
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     padding: 0.15rem 0.6rem;
   }
   .edition-head h1 {
@@ -165,24 +165,24 @@ function percentOf(stats: { total: number; published: number }) {
   }
   .edition-meta {
     margin: 0 0 0.5rem;
-    font-size: 0.86rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
   }
   .edition-note {
     margin: 0 0 0.8rem;
-    font-size: 0.88rem;
+    font-size: var(--lm-fs-sm);
     line-height: 1.75;
     color: var(--lm-text-muted);
   }
   .edition-summary {
     padding: 0.75rem 0.9rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 9px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
   }
   .coverage-bar {
     height: 6px;
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     background: var(--lm-surface);
     overflow: hidden;
   }
@@ -194,7 +194,7 @@ function percentOf(stats: { total: number; published: number }) {
   }
   .edition-summary p {
     margin: 0.45rem 0 0;
-    font-size: 0.8rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
   }
   .revision-group {
@@ -208,11 +208,11 @@ function percentOf(stats: { total: number; published: number }) {
     margin: 0 0 0.75rem;
   }
   .stage-label {
-    font-size: 0.74rem;
+    font-size: var(--lm-fs-2xs);
     font-weight: 400;
     color: var(--lm-text-muted);
     background: var(--lm-surface-soft);
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     padding: 0.1rem 0.5rem;
   }
   .volume-grid {
@@ -224,8 +224,8 @@ function percentOf(stats: { total: number; published: number }) {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 10px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.8rem 0.95rem;
     color: inherit;
     background: var(--lm-surface);
@@ -241,13 +241,13 @@ function percentOf(stats: { total: number; published: number }) {
     gap: 0.5rem;
   }
   .volume-grade {
-    font-size: 0.76rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-faint);
   }
   .status-badge {
-    font-size: 0.7rem;
+    font-size: var(--lm-fs-2xs);
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     padding: 0.1rem 0.45rem;
     white-space: nowrap;
   }
@@ -272,12 +272,12 @@ function percentOf(stats: { total: number; published: number }) {
     color: var(--lm-link);
   }
   .volume-meta {
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
   }
   .volume-bar {
     height: 4px;
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     background: var(--lm-surface-soft);
     overflow: hidden;
     margin-top: 0.15rem;
@@ -288,7 +288,7 @@ function percentOf(stats: { total: number; published: number }) {
     background: var(--lm-link);
   }
   .volume-inuse {
-    font-size: 0.72rem;
+    font-size: var(--lm-fs-2xs);
     color: var(--lm-text-faint);
   }
   .empty {
@@ -296,13 +296,13 @@ function percentOf(stats: { total: number; published: number }) {
   }
   .source-note {
     margin: 1.4rem 0 0.8rem;
-    font-size: 0.8rem;
+    font-size: var(--lm-fs-xs);
     line-height: 1.75;
     color: var(--lm-text-faint);
   }
   .back-link {
     display: inline-block;
-    font-size: 0.88rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-link);
   }
 </style>

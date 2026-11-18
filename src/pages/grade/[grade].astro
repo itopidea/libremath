@@ -264,10 +264,10 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
   }
   .grade-stage {
     display: inline-block;
-    font-size: 0.8rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-link);
     background: var(--lm-surface-soft);
-    border-radius: 999px;
+    border-radius: var(--lm-radius-pill);
     padding: 0.15rem 0.6rem;
     margin: 0 0 0.4rem;
   }
@@ -291,7 +291,7 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
     gap: 0.5rem;
   }
   .count {
-    font-size: 0.82rem;
+    font-size: var(--lm-fs-xs);
     font-weight: 400;
     color: var(--lm-text-faint);
   }
@@ -309,7 +309,7 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
     color: var(--lm-link);
   }
   .term-label {
-    font-size: 0.92rem;
+    font-size: var(--lm-fs-sm);
     font-weight: 600;
     color: var(--lm-text-muted);
     margin: 0.8rem 0 0.6rem;
@@ -326,8 +326,8 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.75rem 1.1rem;
     color: inherit;
   }
@@ -337,10 +337,10 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
   }
   .entry-title {
     font-weight: 600;
-    color: var(--lm-link);
+    color: var(--lm-text);
   }
   .entry-summary {
-    font-size: 0.92rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
     line-height: 1.7;
   }
@@ -349,6 +349,6 @@ const next = currentIndex >= 0 && currentIndex < available.length - 1 ? availabl
     justify-content: space-between;
     gap: 1rem;
     margin: 2rem 0 1rem;
-    font-size: 0.95rem;
+    font-size: var(--lm-fs-sm);
   }
 </style>

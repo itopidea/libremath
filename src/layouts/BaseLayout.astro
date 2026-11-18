@@ -391,6 +391,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
   .site-header {
     border-bottom: 1px solid var(--lm-border);
     background: var(--lm-surface);
+    box-shadow: var(--lm-shadow-header);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -407,14 +408,23 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
   .site-logo {
     font-weight: 700;
     font-size: 1.1rem;
+    letter-spacing: -0.02em;
     color: var(--lm-text) !important;
     text-decoration: none !important;
+  }
+  .site-header nav a {
+    color: var(--lm-text-muted);
+    text-decoration: none;
+    transition: color var(--lm-motion);
+  }
+  .site-header nav a:hover {
+    color: var(--lm-link);
   }
   .site-header nav {
     display: flex;
     gap: 0.9rem;
     flex-wrap: wrap;
-    font-size: 0.92rem;
+    font-size: var(--lm-fs-sm);
   }
   .nav-toggle {
     display: none;
@@ -425,8 +435,8 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     height: 42px;
     padding: 9px;
     background: none;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     cursor: pointer;
   }
   .nav-toggle-bar {
@@ -434,20 +444,20 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     height: 2px;
     width: 100%;
     background: var(--lm-text-secondary);
-    border-radius: 2px;
+    border-radius: var(--lm-radius-xs);
   }
   .search-placeholder {
     margin-left: auto;
-    font-size: 0.82rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-faint);
     border: 1px dashed var(--lm-border);
-    border-radius: 6px;
+    border-radius: var(--lm-radius-sm);
     padding: 0.15rem 0.6rem;
   }
   .search-box {
     margin-left: auto;
     width: 210px;
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
   }
   .site-header nav a[aria-current='page'] {
     color: var(--lm-link);
@@ -466,20 +476,20 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 999px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-pill);
     background: var(--lm-surface);
     color: var(--lm-text);
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     cursor: pointer;
-    transition: border-color .15s ease, color .15s ease;
+    transition: border-color var(--lm-motion), color var(--lm-motion);
   }
   .theme-toggle:hover {
     border-color: var(--lm-link);
     color: var(--lm-link);
   }
   .theme-label {
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     white-space: nowrap;
   }
   .theme-icon {
@@ -495,7 +505,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     width: 100%;
     height: 2.4rem;
     font: inherit;
-    font-size: 0.82rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
     background: var(--lm-surface);
     border: 1px dashed var(--lm-border);
@@ -518,8 +528,8 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     height: 2.4rem; /* 覆盖 Pagefind 写死的 calc(64px*0.8)=51.2px */
     padding: 0 2.4rem 0 0.6rem; /* 右侧留出放大镜位置 */
     border-color: var(--lm-border);
-    border-radius: 6px;
-    font-size: 0.9rem;
+    border-radius: var(--lm-radius-sm);
+    font-size: var(--lm-fs-sm);
     background-color: var(--lm-surface);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M12.75 11.25H11.96L11.68 10.98C12.66 9.84 13.25 8.36 13.25 6.75C13.25 3.16 10.34 0.25 6.75 0.25C3.16 0.25 0.25 3.16 0.25 6.75C0.25 10.34 3.16 13.25 6.75 13.25C8.36 13.25 9.84 12.66 10.98 11.68L11.25 11.96V12.75L16.25 17.75L17.74 16.25L12.75 11.25ZM6.75 11.25C4.26 11.25 2.25 9.24 2.25 6.75C2.25 4.26 4.26 2.25 6.75 2.25C9.24 2.25 11.25 4.26 11.25 6.75C11.25 9.24 9.24 11.25 6.75 11.25Z' fill='%236b7280'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -537,7 +547,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     height: auto;
     transform: translateY(-50%);
     padding: 0.1rem 0.35rem;
-    font-size: 0.75rem;
+    font-size: var(--lm-fs-xs);
     background-color: var(--lm-surface);
   }
   /* 结果与筛选统一放在浮层抽屉里，避免撑高顶栏 */
@@ -550,8 +560,8 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     max-height: 70vh;
     overflow-y: auto;
     background: var(--lm-surface);
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     padding: 0.5rem 0.8rem;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   }
@@ -577,10 +587,10 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
     border: none;
     border-radius: 0;
     box-shadow: none;
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
   }
   #pagefind-search :global(.pagefind-ui__filter-panel-label) {
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-secondary);
   }
   #pagefind-search :global(.pagefind-ui__filter-name) {
@@ -606,7 +616,7 @@ const ogImage = new URL('/img/og-default.png', Astro.site).href;
   }
   .site-footer {
     border-top: 1px solid var(--lm-border);
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
   }
   .site-footer-inner {

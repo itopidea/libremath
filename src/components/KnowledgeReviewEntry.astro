@@ -40,8 +40,8 @@ const show = hasReviewDeck(type, grade);
   .review-entry {
     margin: 1.8rem 0;
     padding: 1rem 1.1rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
   }
   .review-entry-link {
@@ -56,12 +56,12 @@ const show = hasReviewDeck(type, grade);
     font-weight: 600;
   }
   .review-entry-hint {
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-secondary);
     line-height: 1.7;
   }
   .review-entry-cta {
-    font-size: 0.88rem;
+    font-size: var(--lm-fs-sm);
     font-weight: 600;
     color: var(--lm-link);
   }
