@@ -9,7 +9,8 @@
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "dev": "astro dev",
-    "build": "NODE_OPTIONS=--max-old-space-size=3072 astro build && node scripts/geo-files.mjs && node scripts/export-data.mjs && node scripts/build-review-packs.mjs && pagefind --site dist --exclude-selectors '[data-pagefind-ignore], #review-entry, #reviewer, #finished, #error'",
+    "build": "node scripts/sync-qbank.mjs && NODE_OPTIONS=--max-old-space-size=3072 astro build && node scripts/geo-files.mjs && node scripts/export-data.mjs && node scripts/build-review-packs.mjs && pagefind --site dist --exclude-selectors '[data-pagefind-ignore], #review-entry, #reviewer, #finished, #error'",
+    "sync:qbank": "node scripts/sync-qbank.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node scripts/validate-content.mjs",

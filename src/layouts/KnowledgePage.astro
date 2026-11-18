@@ -11,6 +11,7 @@ import LearningPrereq from '~/components/LearningPrereq.astro';
 import PrerequisiteCard from '~/components/PrerequisiteCard.astro';
 import ExamplePair from '~/components/ExamplePair.astro';
 import PitfallList from '~/components/PitfallList.astro';
+import PracticeRelated from '~/components/PracticeRelated.astro';
 import FaqBlock from '~/components/FaqBlock.astro';
 import SourceList from '~/components/SourceList.astro';
 import RelatedList, { type RelatedLink } from '~/components/RelatedList.astro';
@@ -272,6 +273,8 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
 
       <PitfallList items={data.pitfalls} />
 
+      {['def', 'theorem', 'model', 'formula', 'idea'].includes(type) && <PracticeRelated slug={selfId} />}
+
       {/* StoryBlock（可选）在 T5 的 theorem/def 页按需插入，位于此处 */}
       <slot name="story" />
 
@@ -384,8 +387,8 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
       position: absolute;
       top: 0;
       bottom: 0;
-      left: -240px;
-      width: 200px;
+      left: -220px;
+      width: 190px;
     }
     .toc-col :global(.toc-anchor) {
       position: sticky;
@@ -408,16 +411,16 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.4rem;
-    font-size: 0.88rem;
+    font-size: var(--lm-fs-sm);
     line-height: 1.7;
     margin: -0.6rem 0 1.4rem;
     padding: 0.55rem 0.9rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
   }
   .textbook-ref-label {
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
   }
   .textbook-ref a {
@@ -432,7 +435,7 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     border-left: 2px solid var(--lm-border);
   }
   .textbook-ref-edition {
-    font-size: 0.74rem;
+    font-size: var(--lm-fs-2xs);
     font-weight: 600;
     color: var(--lm-text-muted);
   }
@@ -441,7 +444,7 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.82rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-muted);
     margin: 0 0 0.55rem;
   }
@@ -452,18 +455,18 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     color: var(--lm-border);
   }
   .context-revision {
-    font-size: 0.72rem;
+    font-size: var(--lm-fs-2xs);
     color: var(--lm-text-muted);
     background: var(--lm-surface-soft);
-    border: 1px solid var(--lm-border);
-    border-radius: 999px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-pill);
     padding: 0.05rem 0.45rem;
   }
   .counterparts {
     margin: 1.8rem 0;
     padding: 1rem 1.1rem;
-    border: 1px solid var(--lm-border);
-    border-radius: 8px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
     background: var(--lm-surface-soft);
   }
   .counterparts h2 {
@@ -471,7 +474,7 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     margin: 0 0 0.35rem;
   }
   .counterparts-hint {
-    font-size: 0.85rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-text-muted);
     line-height: 1.7;
     margin: 0 0 0.7rem;
@@ -489,14 +492,14 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.45rem;
-    font-size: 0.9rem;
+    font-size: var(--lm-fs-sm);
   }
   .counterparts-edition {
-    font-size: 0.72rem;
+    font-size: var(--lm-fs-2xs);
     color: var(--lm-text-muted);
     background: var(--lm-surface);
-    border: 1px solid var(--lm-border);
-    border-radius: 999px;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-pill);
     padding: 0.05rem 0.45rem;
   }
   .page-pager {
@@ -519,11 +522,11 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
     margin-left: auto;
   }
   .pager-dir {
-    font-size: 0.78rem;
+    font-size: var(--lm-fs-xs);
     color: var(--lm-text-faint);
   }
   .pager-title {
-    font-size: 0.92rem;
+    font-size: var(--lm-fs-sm);
     color: var(--lm-link);
     line-height: 1.5;
   }

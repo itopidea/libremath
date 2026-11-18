@@ -1,0 +1,201 @@
+---
+/**
+ * 相关练习：读取构建期由 scripts/sync-qbank.mjs 同步的 club 题库题卡。
+ * 只展示题干与选项，答案/解析回 club 站点，避免重复内容与答案外流。
+ */
+import practiceData from '~/data/qbank-practice.json';
+import { renderMath } from '~/utils/math-text.mjs';
+
+interface PracticeItem {
+  id: number;
+  type: string;
+  grade: number;
+  difficulty: number;
+  knowledge: string[];
+  stem: string;
+  options: string[];
+  source_url: string;
+}
+
+interface PracticeConcept {
+  total: number;
+  items: PracticeItem[];
+}
+
+interface Props {
+  slug: string;
+  limit?: number;
+}
+
+const { slug, limit = 5 } = Astro.props;
+const concepts = (practiceData as { concepts?: Record<string, PracticeConcept> }).concepts ?? {};
+const concept = concepts[slug];
+const items = concept?.items?.slice(0, limit) ?? [];
+const difficultyLabel = ['', '基础', '中等', '提高'];
+---
+
+{
+  items.length > 0 && (
+    <section class="practice-related no-print" data-pagefind-ignore aria-labelledby="practice-title">
+      <div class="practice-head">
+        <div>
+          <h2 id="practice-title">相关练习</h2>
+          <p class="practice-sub">取自 club.libremath.cn 题库，共 {concept.total} 道可练</p>
+        </div>
+        <a class="practice-more" href={items[0].source_url} rel="noopener">
+          查看全部 →
+        </a>
+      </div>
+
+      <ol class="practice-list">
+        {items.map((item, index) => (
+          <li class="practice-item">
+            <div class="practice-meta">
+              <span class="practice-index">第 {index + 1} 题</span>
+              {item.difficulty > 0 && (
+                <span class={`practice-level level-${item.difficulty}`}>
+                  {difficultyLabel[item.difficulty] ?? '中等'}
+                </span>
+              )}
+            </div>
+            <div class="practice-stem" set:html={renderMath(item.stem)} />
+            {item.options.length > 0 && (
+              <ul class="practice-options">
+                {item.options.map((option, optionIndex) => (
+                  <li>
+                    <span class="practice-option-label" aria-hidden="true">
+                      {String.fromCharCode(65 + optionIndex)}
+                    </span>
+                    <span set:html={renderMath(option)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a class="practice-answer" href={item.source_url} rel="noopener">
+              在 club 作答并查看解析 →
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <p class="practice-note">
+        题目由 club.libremath.cn 同步；答案与解析在 club 站点查看，便于记录练习进度。
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .practice-related {
+    margin: 2rem 0;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
+    background: var(--lm-surface);
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .practice-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .practice-head h2 {
+    margin: 0.25rem 0 0;
+    font-size: var(--lm-fs-h2);
+    border: none;
+  }
+  .practice-sub {
+    margin: 0.25rem 0 0;
+    color: var(--lm-text-muted);
+    font-size: var(--lm-fs-sm);
+  }
+  .practice-more {
+    flex: none;
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-link);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .practice-list {
+    list-style: none;
+    counter-reset: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .practice-item {
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-surface-soft);
+    padding: 0.75rem 0.9rem;
+  }
+  .practice-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .practice-index {
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-muted);
+  }
+  .practice-level {
+    font-size: var(--lm-fs-2xs);
+    padding: 0.05rem 0.4rem;
+    border-radius: var(--lm-radius-pill);
+    border: 1px solid var(--lm-border-soft);
+    color: var(--lm-text-secondary);
+  }
+  .practice-level.level-3 {
+    color: var(--lm-caution);
+  }
+  .practice-stem {
+    line-height: 1.7;
+  }
+  .practice-options {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
+  .practice-options li {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .practice-option-label {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    border: 1px solid var(--lm-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--lm-fs-2xs);
+    color: var(--lm-text-muted);
+  }
+  .practice-answer {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-link);
+    text-decoration: none;
+  }
+  .practice-note {
+    margin: 0.9rem 0 0;
+    color: var(--lm-text-faint);
+    font-size: var(--lm-fs-xs);
+  }
+  @media (max-width: 640px) {
+    .practice-head {
+      flex-direction: column;
+    }
+    .practice-related {
+      padding: 0.9rem 1rem 1rem;
+    }
+  }
+</style>
