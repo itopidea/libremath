@@ -401,7 +401,7 @@
   curriculum: [数与代数·数与式]
 
 - name: 因式分解
-  aliases: [分解因式, 因式分解方法, 公式法]
+  aliases: [分解因式, 因式分解方法]
   slug: yin-shi-fen-jie
   type: def
   prereq: [整式的乘法]
@@ -2968,7 +2968,7 @@
 
 - name: 有理数的混合运算
   aliases: [有理数四则混合运算]
-  slug: null
+  slug: you-li-shu-de-hun-he-yun-suan
   type: def
   prereq: [有理数的乘方, 有理数的除法]
   prereq_strength: {有理数的乘方: hard, 有理数的除法: hard}
@@ -3638,6 +3638,14 @@
   prereq_strength: {完全平方公式: hard, 因式分解: hard}
   curriculum: [数与代数·数与式]
 
+- name: 公式法因式分解
+  aliases: [因式分解的公式法, 公式法分解因式]
+  slug: yin-shi-fen-jie
+  type: def
+  prereq: [因式分解, 平方差公式, 完全平方公式]
+  prereq_strength: {因式分解: hard, 平方差公式: hard, 完全平方公式: hard}
+  curriculum: [数与代数·数与式]
+
 # 第 18 章 分式（挂已有页）
 - name: 分式的约分
   aliases: [约分, 最简分式]
@@ -3967,16 +3975,16 @@
 
 - name: 四分位数
   aliases: [四分位距, 上四分位数, 下四分位数]
-  slug: suke-jiushang-shu-ju-de-ji-zhong-qu-shi-he-li-san-cheng-du
-  type: textbook
+  slug: si-fen-wei-shu
+  type: def
   prereq: [中位数]
   prereq_strength: {中位数: hard}
   curriculum: [统计与概率·抽样与数据分析]
 
 - name: 箱线图
   aliases: [箱须图, 箱形图]
-  slug: suke-jiushang-shu-ju-de-ji-zhong-qu-shi-he-li-san-cheng-du
-  type: textbook
+  slug: xiang-xian-tu
+  type: def
   prereq: [四分位数, 中位数]
   prereq_strength: {四分位数: hard, 中位数: hard}
   curriculum: [统计与概率·抽样与数据分析]
@@ -4213,8 +4221,8 @@
   prereq_strength: {一元二次方程: hard}
   curriculum: [数与代数·方程与不等式]
 
-- name: 公式法
-  aliases: [公式法解一元二次方程]
+- name: 公式法解一元二次方程
+  aliases: [公式法解方程]
   slug: qiu-gen-gong-shi
   type: formula
   prereq: [一元二次方程]

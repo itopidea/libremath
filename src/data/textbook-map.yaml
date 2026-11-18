@@ -24,7 +24,7 @@
 #       「同一知识点」判据：章名语义 + concepts 交集 + curriculum 领域三条同时成立；
 #       只登记主知识点一致的对应，仅局部重合的不登记。规则 27 要求存在、非自指、双向对称、跨版本。
 #       对应关系由两张分组表生成，勿手工逐条编辑（小学 10 对概念零交集的原因见 primary 表头）：
-#         scripts/data/counterparts-junior.mjs  初中四版本（人教/北师大/苏科/浙教）
+#         scripts/data/counterparts-junior.mjs  初中四版本（人教/北师大/苏科/浙教）；青岛版、华师大版暂未登记对应关系
 #         scripts/data/counterparts-primary.mjs 小学（人教/北师大）
 #         → node scripts/apply-counterparts.mjs [--write]
 #       脚本只改 counterparts 行、双向登记天然对称、同版本成员自动排除、重复运行幂等。
@@ -150,7 +150,7 @@
     - no: 17
       title: 因式分解
       slug: renjiao-bashang-yin-shi-fen-jie
-      concepts: [因式分解, 提公因式法, 公式法, 平方差公式因式分解, 完全平方公式因式分解]
+      concepts: [因式分解, 提公因式法, 公式法因式分解, 平方差公式因式分解, 完全平方公式因式分解]
       curriculum: [数与代数·数与式]
       counterparts: [beishida-baxia-yin-shi-fen-jie, suke-baxia-yin-shi-fen-jie, zhejiao-qixia-yin-shi-fen-jie]
     - no: 18
@@ -212,7 +212,7 @@
     - no: 25
       title: 一元二次方程
       slug: renjiao-jiushang-yi-yuan-er-ci-fang-cheng
-      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
+      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法解一元二次方程, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
       curriculum: [数与代数·方程与不等式]
       counterparts: [beishida-jiushang-yi-yuan-er-ci-fang-cheng, suke-jiushang-yi-yuan-er-ci-fang-cheng, zhejiao-baxia-yi-yuan-er-ci-fang-cheng]
     - no: 26
@@ -1206,7 +1206,7 @@
     - no: 4
       title: 因式分解
       slug: beishida-baxia-yin-shi-fen-jie
-      concepts: [因式分解, 提公因式法, 公式法, 平方差公式因式分解, 完全平方公式因式分解]
+      concepts: [因式分解, 提公因式法, 公式法因式分解, 平方差公式因式分解, 完全平方公式因式分解]
       curriculum: [数与代数·数与式]
       counterparts: [renjiao-bashang-yin-shi-fen-jie, suke-baxia-yin-shi-fen-jie, zhejiao-qixia-yin-shi-fen-jie]
     - no: 5
@@ -1240,7 +1240,7 @@
     - no: 2
       title: 一元二次方程
       slug: beishida-jiushang-yi-yuan-er-ci-fang-cheng
-      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
+      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法解一元二次方程, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
       curriculum: [数与代数·方程与不等式]
       counterparts: [renjiao-jiushang-yi-yuan-er-ci-fang-cheng, suke-jiushang-yi-yuan-er-ci-fang-cheng, zhejiao-baxia-yi-yuan-er-ci-fang-cheng]
     - no: 3
@@ -2001,7 +2001,7 @@
     - no: 9
       title: 因式分解
       slug: suke-baxia-yin-shi-fen-jie
-      concepts: [因式分解, 提公因式法, 公式法, 平方差公式因式分解, 完全平方公式因式分解]
+      concepts: [因式分解, 提公因式法, 公式法因式分解, 平方差公式因式分解, 完全平方公式因式分解]
       curriculum: [数与代数·数与式]
       counterparts: [beishida-baxia-yin-shi-fen-jie, renjiao-bashang-yin-shi-fen-jie, zhejiao-qixia-yin-shi-fen-jie]
     - no: 10
@@ -2029,7 +2029,7 @@
     - no: 1
       title: 一元二次方程
       slug: suke-jiushang-yi-yuan-er-ci-fang-cheng
-      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
+      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法解一元二次方程, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
       curriculum: [数与代数·方程与不等式]
       counterparts: [beishida-jiushang-yi-yuan-er-ci-fang-cheng, renjiao-jiushang-yi-yuan-er-ci-fang-cheng, zhejiao-baxia-yi-yuan-er-ci-fang-cheng]
     - no: 2
@@ -2169,7 +2169,7 @@
     - no: 4
       title: 因式分解
       slug: zhejiao-qixia-yin-shi-fen-jie
-      concepts: [因式分解, 提公因式法, 公式法, 平方差公式因式分解, 完全平方公式因式分解]
+      concepts: [因式分解, 提公因式法, 公式法因式分解, 平方差公式因式分解, 完全平方公式因式分解]
       curriculum: [数与代数·数与式]
       counterparts: [beishida-baxia-yin-shi-fen-jie, renjiao-bashang-yin-shi-fen-jie, suke-baxia-yin-shi-fen-jie]
     - no: 5
@@ -2243,7 +2243,7 @@
     - no: 2
       title: 一元二次方程
       slug: zhejiao-baxia-yi-yuan-er-ci-fang-cheng
-      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
+      concepts: [一元二次方程, 一元二次方程的一般形式, 配方法, 公式法解一元二次方程, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
       curriculum: [数与代数·方程与不等式]
       counterparts: [beishida-jiushang-yi-yuan-er-ci-fang-cheng, renjiao-jiushang-yi-yuan-er-ci-fang-cheng, suke-jiushang-yi-yuan-er-ci-fang-cheng]
     - no: 3
@@ -2332,3 +2332,417 @@
       concepts: [投影与视图, 投影, 平行投影, 中心投影, 正投影, 视图, 三视图]
       curriculum: [图形与几何·图形的变化]
       counterparts: [beishida-jiushang-tou-ying-yu-shi-tu, renjiao-jiuxia-tou-ying-yu-shi-tu, suke-jiuxia-tou-ying-yu-shi-tu]
+
+# ============ 初中（青岛版 2024 审定）============
+
+- volume: qishang
+  grade: 7
+  term: 上
+  edition: 青岛版（2024 审定）
+  edition_id: 青岛版
+  in_use: 2024 秋起
+  source: 青岛版（2024 审定）7年级上册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 1
+      title: 有理数
+      slug: qingdao-qishang-you-li-shu
+      concepts: [正数和负数, 有理数, 数轴, 相反数, 绝对值, 有理数的大小比较]
+      curriculum: [数与代数·数与式]
+    - no: 2
+      title: 有理数的运算
+      slug: qingdao-qishang-you-li-shu-de-yun-suan
+      concepts: [有理数的加法, 有理数的减法, 有理数的乘法, 有理数的除法, 有理数的乘方, 有理数的混合运算]
+      curriculum: [数与代数·数与式]
+    - no: 3
+      title: 代数式
+      slug: qingdao-qishang-dai-shu-shi
+      concepts: [用字母表示数, 代数式, 列代数式, 代数式的值, 变量]
+      curriculum: [数与代数·数与式]
+    - no: 4
+      title: 整式的加法与减法
+      slug: qingdao-qishang-zheng-shi-de-jia-fa-yu-jian-fa
+      concepts: [整式, 单项式, 多项式, 同类项, 合并同类项, 去括号, 整式的加减]
+      curriculum: [数与代数·数与式]
+    - no: 5
+      title: 一元一次方程
+      slug: qingdao-qishang-yi-yuan-yi-ci-fang-cheng
+      concepts: [方程, 一元一次方程, 等式的性质, 解一元一次方程, 实际问题与一元一次方程]
+      curriculum: [数与代数·方程与不等式]
+    - no: 6
+      title: 基本的几何图形
+      slug: qingdao-qishang-ji-ben-de-ji-he-tu-xing
+      concepts: [立体图形, 平面图形, 直线, 射线, 线段, 线段的中点, 角, 角的比较与运算, 余角, 补角]
+      curriculum: [图形与几何·图形的性质]
+- volume: qixia
+  grade: 7
+  term: 下
+  edition: 青岛版（2024 审定）
+  edition_id: 青岛版
+  in_use: 2025 春起
+  source: 青岛版（2024 审定）7年级下册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 7
+      title: 数据的收集、整理与描述
+      slug: qingdao-qixia-shu-ju-de-shou-ji-zheng-li-yu-miao-shu
+      concepts: [数据的收集与整理, 条形统计图, 折线图, 扇形统计图]
+      curriculum: [统计与概率·抽样与数据分析]
+    - no: 8
+      title: 相交线与平行线
+      slug: qingdao-qixia-xiang-jiao-xian-yu-ping-xing-xian
+      concepts: [相交线, 对顶角相等, 邻补角, 垂线, 三线八角, 平行线, 平行线的判定, 平行线的性质]
+      curriculum: [图形与几何·图形的性质]
+    - no: 9
+      title: 二元一次方程组
+      slug: qingdao-qixia-er-yuan-yi-ci-fang-cheng-zu
+      concepts: [二元一次方程组, 代入消元法, 加减消元法, 二元一次方程组的应用, 三元一次方程组]
+      curriculum: [数与代数·方程与不等式]
+    - no: 10
+      title: 整式的乘法与除法
+      slug: qingdao-qixia-zheng-shi-de-cheng-fa-yu-chu-fa
+      concepts: [同底数幂的乘法, 幂的乘方, 积的乘方, 单项式与单项式相乘, 单项式与多项式相乘, 多项式与多项式相乘, 平方差公式, 完全平方公式, 同底数幂的除法, 整式的除法]
+      curriculum: [数与代数·数与式]
+    - no: 11
+      title: 因式分解
+      slug: qingdao-qixia-yin-shi-fen-jie
+      concepts: [因式分解, 提公因式法, 公式法因式分解, 平方差公式因式分解, 完全平方公式因式分解]
+      curriculum: [数与代数·数与式]
+    - no: 12
+      title: 平面图形的认识
+      slug: qingdao-qixia-ping-mian-tu-xing-de-ren-shi
+      concepts: [三角形, 三角形的内角和, 多边形, 多边形的内角和, 圆, 弧, 弦]
+      curriculum: [图形与几何·图形的性质]
+- volume: bashang
+  grade: 8
+  term: 上
+  edition: 青岛版（2024 审定）
+  edition_id: 青岛版
+  in_use: 2025 秋起
+  source: 青岛版（2024 审定）8年级上册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 1
+      title: 推理与证明
+      slug: qingdao-bashang-tui-li-yu-zheng-ming
+      concepts: [命题, 证明, 命题、定理与证明]
+      curriculum: [图形与几何·图形的性质]
+    - no: 2
+      title: 全等三角形
+      slug: qingdao-bashang-quan-deng-san-jiao-xing
+      concepts: [全等三角形, 全等三角形的性质, 全等三角形的判定, 尺规作图]
+      curriculum: [图形与几何·图形的性质]
+    - no: 3
+      title: 分式
+      slug: qingdao-bashang-fen-shi
+      concepts: [分式, 分式的基本性质, 分式的乘除, 分式的加减, 分式方程]
+      curriculum: [数与代数·数与式]
+    - no: 4
+      title: 图形的轴对称
+      slug: qingdao-bashang-tu-xing-de-zhou-dui-chen
+      concepts: [轴对称, 轴对称的性质, 线段的垂直平分线, 角平分线的性质, 等腰三角形的性质与判定]
+      curriculum: [图形与几何·图形的变化]
+    - no: 5
+      title: 勾股定理与实数
+      slug: qingdao-bashang-gou-gu-ding-li-yu-shi-shu
+      concepts: [勾股定理, 勾股定理的逆定理, 算术平方根, 无理数, 平方根, 立方根, 实数]
+      curriculum: [图形与几何·图形的性质]
+    - no: 6
+      title: 一元一次不等式
+      slug: qingdao-bashang-yi-yuan-yi-ci-bu-deng-shi
+      concepts: [不等式, 不等式的性质, 一元一次不等式, 一元一次不等式组]
+      curriculum: [数与代数·方程与不等式]
+    - no: 7
+      title: 图形与坐标
+      slug: qingdao-bashang-tu-xing-yu-zuo-biao
+      concepts: [平面直角坐标系, 用坐标表示地理位置, 用坐标表示轴对称, 平移的性质]
+      curriculum: [图形与几何·图形与坐标]
+- volume: baxia
+  grade: 8
+  term: 下
+  edition: 青岛版（2024 审定）
+  edition_id: 青岛版
+  in_use: 2026 春起
+  source: 青岛版（2024 审定）8年级下册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 8
+      title: 四边形
+      slug: qingdao-baxia-si-bian-xing
+      concepts: [四边形, 平行四边形, 平行四边形的性质, 平行四边形的判定, 三角形的中位线, 三角形中位线定理, 矩形, 矩形的性质与判定, 菱形, 菱形的性质与判定, 正方形, 正方形的性质与判定]
+      curriculum: [图形与几何·图形的性质]
+    - no: 9
+      title: 二次根式
+      slug: qingdao-baxia-er-ci-gen-shi
+      concepts: [二次根式, 二次根式的性质, 最简二次根式, 二次根式的乘法, 二次根式的除法, 二次根式的加减, 二次根式的混合运算]
+      curriculum: [数与代数·数与式]
+    - no: 10
+      title: 函数
+      slug: qingdao-baxia-han-shu
+      concepts: [函数, 函数的表示法, 函数的图象, 变量]
+      curriculum: [数与代数·函数]
+    - no: 11
+      title: 一次函数
+      slug: qingdao-baxia-yi-ci-han-shu
+      concepts: [一次函数, 正比例函数, 一次函数的图象, 一次函数的性质, 待定系数法, 一次函数的应用]
+      curriculum: [数与代数·函数]
+    - no: 12
+      title: 图形的平移与旋转
+      slug: qingdao-baxia-tu-xing-de-ping-yi-yu-xuan-zhuan
+      concepts: [平移, 平移的性质, 旋转, 旋转的性质, 中心对称, 中心对称图形]
+      curriculum: [图形与几何·图形的变化]
+    - no: 13
+      title: 数据的分析
+      slug: qingdao-baxia-shu-ju-de-fen-xi
+      concepts: [平均数, 加权平均数, 中位数, 众数, 四分位数, 箱线图, 方差, 数据的波动程度]
+      curriculum: [统计与概率·抽样与数据分析]
+- volume: jiushang
+  grade: 9
+  term: 上
+  edition: 青岛版（2024 审定）
+  edition_id: 青岛版
+  in_use: 2026 秋起
+  source: 青岛版（2024 审定）9年级上册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 1
+      title: 一元二次方程
+      slug: qingdao-jiushang-yi-yuan-er-ci-fang-cheng
+      concepts: [一元二次方程, 配方法, 公式法解一元二次方程, 因式分解法, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
+      curriculum: [数与代数·方程与不等式]
+    - no: 2
+      title: 图形的相似
+      slug: qingdao-jiushang-tu-xing-de-xiang-si
+      concepts: [图形的相似, 比例的基本性质, 平行线分线段成比例定理, 相似三角形, 相似三角形的判定, 相似三角形的性质, 相似多边形, 位似图形, 位似图形的性质]
+      curriculum: [图形与几何·图形的变化]
+    - no: 3
+      title: 锐角三角函数
+      slug: qingdao-jiushang-rui-jiao-san-jiao-han-shu
+      concepts: [锐角三角函数, 正切, 正弦, 余弦, 特殊角的三角函数值, 解直角三角形, 解直角三角形的应用]
+      curriculum: [图形与几何·图形的变化]
+    - no: 4
+      title: 圆的再认识
+      slug: qingdao-jiushang-yuan-de-zai-ren-shi
+      concepts: [圆, 垂径定理, 确定圆的条件, 圆心角、弧、弦的关系, 圆周角, 圆周角定理, 圆内接四边形, 直线与圆的位置关系, 切线的判定与性质, 切线长定理, 三角形的内切圆, 弧长与扇形面积公式, 正多边形与圆]
+      curriculum: [图形与几何·图形的性质]
+- volume: jiuxia
+  grade: 9
+  term: 下
+  edition: 青岛版（2024 审定）
+  edition_id: 青岛版
+  in_use: 2027 春起
+  source: 青岛版（2024 审定）9年级下册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 5
+      title: 二次函数
+      slug: qingdao-jiuxia-er-ci-han-shu
+      concepts: [二次函数, 二次函数的图象, 二次函数的性质, 待定系数法, 二次函数与一元二次方程, 实际问题与二次函数]
+      curriculum: [数与代数·函数]
+    - no: 6
+      title: 反比例函数
+      slug: qingdao-jiuxia-fan-bi-li-han-shu
+      concepts: [反比例函数, 反比例函数的图象, 反比例函数的性质, 实际问题与反比例函数]
+      curriculum: [数与代数·函数]
+    - no: 7
+      title: 随机事件的概率
+      slug: qingdao-jiuxia-sui-ji-shi-jian-de-gai-lv
+      concepts: [随机事件, 必然事件, 不可能事件, 概率, 用列举法求概率, 用频率估计概率]
+      curriculum: [统计与概率·随机事件的概率]
+    - no: 8
+      title: 图形与投影
+      slug: qingdao-jiuxia-tu-xing-yu-tou-ying
+      concepts: [投影, 中心投影, 平行投影, 正投影, 视图, 三视图, 投影与视图]
+      curriculum: [图形与几何·图形的变化]
+
+# ============ 初中（华师大版 2024 审定）============
+
+- volume: qishang
+  grade: 7
+  term: 上
+  edition: 华师大版（2024 审定）
+  edition_id: 华师大版
+  in_use: 2024 秋起
+  source: 华师大版（2024 审定）7年级上册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 1
+      title: 有理数
+      slug: huashida-qishang-you-li-shu
+      concepts: [正数和负数, 有理数, 数轴, 相反数, 绝对值, 有理数的大小比较, 有理数的加法, 有理数的减法, 有理数的乘法, 有理数的除法, 有理数的乘方, 有理数的混合运算, 近似数]
+      curriculum: [数与代数·数与式]
+    - no: 2
+      title: 整式及其加减
+      slug: huashida-qishang-zheng-shi-ji-qi-jia-jian
+      concepts: [用字母表示数, 代数式, 列代数式, 代数式的值, 整式, 单项式, 多项式, 同类项, 合并同类项, 去括号, 整式的加减]
+      curriculum: [数与代数·数与式]
+    - no: 3
+      title: 图形的初步认识
+      slug: huashida-qishang-tu-xing-de-chu-bu-ren-shi
+      concepts: [立体图形, 平面图形, 视图, 三视图, 点线面体, 直线, 射线, 线段, 线段的中点, 角, 角的比较与运算, 余角, 补角]
+      curriculum: [图形与几何·图形的性质]
+    - no: 4
+      title: 相交线和平行线
+      slug: huashida-qishang-xiang-jiao-xian-he-ping-xing-xian
+      concepts: [相交线, 对顶角相等, 垂线, 三线八角, 平行线, 平行线的判定, 平行线的性质]
+      curriculum: [图形与几何·图形的性质]
+- volume: qixia
+  grade: 7
+  term: 下
+  edition: 华师大版（2024 审定）
+  edition_id: 华师大版
+  in_use: 2025 春起
+  source: 华师大版（2024 审定）7年级下册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 5
+      title: 一元一次方程
+      slug: huashida-qixia-yi-yuan-yi-ci-fang-cheng
+      concepts: [方程, 一元一次方程, 等式的性质, 解一元一次方程, 实际问题与一元一次方程]
+      curriculum: [数与代数·方程与不等式]
+    - no: 6
+      title: 一次方程组
+      slug: huashida-qixia-yi-ci-fang-cheng-zu
+      concepts: [二元一次方程组, 代入消元法, 加减消元法, 三元一次方程组, 二元一次方程组的应用]
+      curriculum: [数与代数·方程与不等式]
+    - no: 7
+      title: 一元一次不等式
+      slug: huashida-qixia-yi-yuan-yi-ci-bu-deng-shi
+      concepts: [不等式, 不等式的性质, 一元一次不等式, 一元一次不等式组]
+      curriculum: [数与代数·方程与不等式]
+    - no: 8
+      title: 三角形
+      slug: huashida-qixia-san-jiao-xing
+      concepts: [三角形, 三角形的内角和, 三角形三边关系, 多边形, 多边形的内角和, 多边形的外角和]
+      curriculum: [图形与几何·图形的性质]
+    - no: 9
+      title: 轴对称、平移与旋转
+      slug: huashida-qixia-zhou-dui-chen-ping-yi-yu-xuan-zhuan
+      concepts: [轴对称, 轴对称的性质, 平移, 平移的性质, 旋转, 旋转的性质, 中心对称, 中心对称图形, 全等图形]
+      curriculum: [图形与几何·图形的变化]
+- volume: bashang
+  grade: 8
+  term: 上
+  edition: 华师大版（2024 审定）
+  edition_id: 华师大版
+  in_use: 2025 秋起
+  source: 华师大版（2024 审定）8年级上册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 10
+      title: 数的开方
+      slug: huashida-bashang-shu-de-kai-fang
+      concepts: [平方根, 立方根, 算术平方根, 实数, 无理数]
+      curriculum: [数与代数·数与式]
+    - no: 11
+      title: 整式的乘除
+      slug: huashida-bashang-zheng-shi-de-cheng-chu
+      concepts: [同底数幂的乘法, 幂的乘方, 积的乘方, 同底数幂的除法, 单项式与单项式相乘, 单项式与多项式相乘, 多项式与多项式相乘, 平方差公式, 完全平方公式, 整式的除法, 因式分解]
+      curriculum: [数与代数·数与式]
+    - no: 12
+      title: 全等三角形
+      slug: huashida-bashang-quan-deng-san-jiao-xing
+      concepts: [命题, 定理, 证明, 全等三角形, 全等三角形的判定, 等腰三角形的性质与判定, 线段的垂直平分线, 角平分线的性质]
+      curriculum: [图形与几何·图形的性质]
+    - no: 13
+      title: 勾股定理
+      slug: huashida-bashang-gou-gu-ding-li
+      concepts: [勾股定理, 勾股定理的逆定理, 反证法]
+      curriculum: [图形与几何·图形的性质]
+    - no: 14
+      title: 数据的收集与表示
+      slug: huashida-bashang-shu-ju-de-shou-ji-yu-biao-shi
+      concepts: [数据的收集与整理, 频数分布直方图, 扇形统计图]
+      curriculum: [统计与概率·抽样与数据分析]
+- volume: baxia
+  grade: 8
+  term: 下
+  edition: 华师大版（2024 审定）
+  edition_id: 华师大版
+  in_use: 2026 春起
+  source: 华师大版（2024 审定）8年级下册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 15
+      title: 分式
+      slug: huashida-baxia-fen-shi
+      concepts: [分式, 分式的基本性质, 分式的乘除, 分式的加减, 分式方程, 科学记数法]
+      curriculum: [数与代数·数与式]
+    - no: 16
+      title: 函数及其图象
+      slug: huashida-baxia-han-shu-ji-qi-tu-xiang
+      concepts: [函数, 平面直角坐标系, 函数的图象, 一次函数, 一次函数的图象, 一次函数的性质, 待定系数法, 反比例函数, 反比例函数的图象]
+      curriculum: [数与代数·函数]
+    - no: 17
+      title: 平行四边形
+      slug: huashida-baxia-ping-xing-si-bian-xing
+      concepts: [平行四边形, 平行四边形的性质, 平行四边形的判定]
+      curriculum: [图形与几何·图形的性质]
+    - no: 18
+      title: 矩形、菱形与正方形
+      slug: huashida-baxia-ju-xing-ling-xing-yu-zheng-fang-xing
+      concepts: [矩形, 矩形的性质与判定, 菱形, 菱形的性质与判定, 正方形]
+      curriculum: [图形与几何·图形的性质]
+    - no: 19
+      title: 数据的分析
+      slug: huashida-baxia-shu-ju-de-fen-xi
+      concepts: [平均数, 加权平均数, 中位数, 众数, 方差, 箱线图]
+      curriculum: [统计与概率·抽样与数据分析]
+- volume: jiushang
+  grade: 9
+  term: 上
+  edition: 华师大版（2024 审定）
+  edition_id: 华师大版
+  in_use: 2026 秋起
+  source: 华师大版（2024 审定）9年级上册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 20
+      title: 二次根式
+      slug: huashida-jiushang-er-ci-gen-shi
+      concepts: [二次根式, 二次根式的乘法, 二次根式的除法, 二次根式的加减]
+      curriculum: [数与代数·数与式]
+    - no: 21
+      title: 一元二次方程
+      slug: huashida-jiushang-yi-yuan-er-ci-fang-cheng
+      concepts: [一元二次方程, 因式分解法, 配方法, 公式法解一元二次方程, 一元二次方程根的判别式, 一元二次方程根与系数的关系, 实际问题与一元二次方程]
+      curriculum: [数与代数·方程与不等式]
+    - no: 22
+      title: 图形的相似
+      slug: huashida-jiushang-tu-xing-de-xiang-si
+      concepts: [图形的相似, 比例的基本性质, 平行线分线段成比例定理, 相似三角形, 相似三角形的判定, 相似三角形的性质, 位似图形]
+      curriculum: [图形与几何·图形的变化]
+    - no: 23
+      title: 解直角三角形
+      slug: huashida-jiushang-jie-zhi-jiao-san-jiao-xing
+      concepts: [直角三角形斜边中线定理, 含30°角的直角三角形, 锐角三角函数, 特殊角的三角函数值, 解直角三角形, 解直角三角形的应用]
+      curriculum: [图形与几何·图形的变化]
+    - no: 24
+      title: 随机事件及其概率
+      slug: huashida-jiushang-sui-ji-shi-jian-ji-qi-gai-lv
+      concepts: [随机事件, 必然事件, 不可能事件, 概率, 用频率估计概率, 用列举法求概率]
+      curriculum: [统计与概率·随机事件的概率]
+- volume: jiuxia
+  grade: 9
+  term: 下
+  edition: 华师大版（2024 审定）
+  edition_id: 华师大版
+  in_use: 2027 春起
+  source: 华师大版（2024 审定）9年级下册目录；2026-11 学科网新教材专辑与师梦圆电子课本逐节核对，待纸质课本复核
+  verified_at: 2026-11-18
+  chapters:
+    - no: 25
+      title: 二次函数
+      slug: huashida-jiuxia-er-ci-han-shu
+      concepts: [二次函数, 二次函数的图象, 二次函数的性质, 待定系数法, 二次函数与一元二次方程, 实际问题与二次函数]
+      curriculum: [数与代数·函数]
+    - no: 26
+      title: 圆
+      slug: huashida-jiuxia-yuan
+      concepts: [圆, 垂径定理, 圆周角, 直线与圆的位置关系, 切线的判定与性质, 切线长定理, 弧长与扇形面积公式, 正多边形与圆]
+      curriculum: [图形与几何·图形的性质]
+    - no: 27
+      title: 基于数据解决问题
+      slug: huashida-jiuxia-ji-yu-shu-ju-jie-jue-wen-ti
+      concepts: [随机抽样, 样本, 总体, 用样本估计总体]
+      curriculum: [统计与概率·抽样与数据分析]
