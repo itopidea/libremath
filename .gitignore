@@ -21,6 +21,9 @@ pnpm-debug.log*
 .vscode/
 *.swp
 
+# local AI tooling state
+.codebuddy/
+
 # python cache
 __pycache__/
 
