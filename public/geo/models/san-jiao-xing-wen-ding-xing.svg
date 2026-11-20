@@ -1,0 +1,16 @@
+<svg viewBox="0 0 460 200" width="460" height="200" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="三角形边长确定后形状唯一；四边形边长不变仍可变形；加对角线后稳定">
+  <title>三角形的稳定性与四边形的不稳定性</title>
+  <g fill="none" stroke="#374151" stroke-width="2">
+    <polygon points="45,40 20,150 160,150" fill="#eff6ff" stroke="#2563eb"/>
+    <polygon points="205,45 315,52 300,150 190,142"/>
+    <polygon points="335,45 445,52 430,150 320,142"/>
+  </g>
+  <polygon points="205,45 300,78 292,150 190,142" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <line x1="320" y1="142" x2="445" y2="52" stroke="#dc2626" stroke-width="2"/>
+  <g fill="#374151" font-size="12" text-anchor="middle">
+    <text x="90" y="178" fill="#111827" font-weight="600">三角形：三边定，形状唯一</text>
+    <text x="255" y="185" fill="#111827" font-weight="600">四边形：边长不变，角可改变</text>
+    <text x="383" y="178" fill="#dc2626" font-weight="600">加斜撑后稳定</text>
+    <text x="255" y="30" fill="#6b7280" font-size="11">实线 / 虚线是同一四边形的两种位置</text>
+  </g>
+</svg>

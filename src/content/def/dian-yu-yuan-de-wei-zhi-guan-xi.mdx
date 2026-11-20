@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 设 $\odot O$ 半径为 $r$，点 $P$ 到圆心的距离 $OP=d$，则点与圆有三种位置关系：
@@ -47,6 +49,8 @@ updated: 2026-10-10
 | 点在圆内 | $d<r$ | 圆内是到圆心距离小于 $r$ 的点的集合 |
 | 点在圆上 | $d=r$ | 圆（圆周）是距离等于 $r$ 的点的集合 |
 | 点在圆外 | $d>r$ | 圆外是距离大于 $r$ 的点的集合 |
+
+<GeoFigure slug="dian-yu-yuan-wei-zhi-guan-xi" caption="比较点到圆心的距离 d 与半径 r：d 小于 r 在圆内、d 等于 r 在圆上、d 大于 r 在圆外" maxWidth={400} />
 
 ## 判定时只比两个数
 

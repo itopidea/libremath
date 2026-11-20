@@ -39,6 +39,8 @@ status: published
 updated: 2026-09-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 设 $\triangle ABC$，从顶点 $A$ 出发有三条重要线段（都针对**对边 $BC$**）：
@@ -50,6 +52,8 @@ updated: 2026-09-22
 | 角平分线 | 内角平分线与对边交点之间的线段 | $\angle BAD=\angle DAC$，$D$ 在 $BC$ 上 |
 
 三条高、三条中线、三条角平分线都分别交于一点：高所在直线交于**垂心**，中线交于**重心**，角平分线交于**内心**。
+
+<GeoFigure slug="san-zhong-xian" caption="三条中线交于重心，每条中线被重心分成顶点到重心与重心到中点两段，长度比为 2:1；中线把三角形分成面积相等的两部分" maxWidth={320} />
 
 ## 推导
 

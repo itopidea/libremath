@@ -38,6 +38,8 @@ status: published
 updated: 2026-09-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **角（静态定义）**：有公共端点的两条射线组成的图形。公共端点叫**顶点**，两条射线叫角的**两边**。
@@ -49,6 +51,8 @@ updated: 2026-09-22
 **角度制**：把周角等分 360 份，每份为 $1^\circ$；$1$ 个周角为 $360^\circ$，$1$ 个平角为 $180^\circ$。度、分、秒之间的换算为
 
 $$1^\circ=60',\qquad 1'=60''$$
+
+<GeoFigure slug="protractor-60" caption="量角器读数：起始边对准内圈 0° 时读内圈 60°，对准外圈 0° 时同一条射线应读外圈 120°" />
 
 ## 推导（换算规则）
 

@@ -1,0 +1,22 @@
+<svg viewBox="0 0 400 230" width="400" height="230" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="两点确定一条直线；两点之间线段最短">
+  <title>直线与线段的两个基本事实</title>
+  <g fill="#374151" font-size="13" text-anchor="middle">
+    <text x="200" y="22" font-size="14" font-weight="600" fill="#111827">① 两点确定一条直线</text>
+    <line x1="30" y1="62" x2="370" y2="62" stroke="#2563eb" stroke-width="2"/>
+    <path d="M30 62 l12 -5 M30 62 l12 5 M370 62 l-12 -5 M370 62 l-12 5" stroke="#2563eb" stroke-width="2" fill="none"/>
+    <circle cx="140" cy="62" r="4.5" fill="#111827"/>
+    <circle cx="260" cy="62" r="4.5" fill="#111827"/>
+    <text x="140" y="50">A</text><text x="260" y="50">B</text>
+    <text x="200" y="90" font-size="12" fill="#6b7280">经过 A、B 的直线有且只有一条</text>
+
+    <text x="200" y="122" font-size="14" font-weight="600" fill="#111827">② 两点之间，线段最短</text>
+    <path d="M140 180 Q200 124 260 180" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <polyline points="140,180 172,148 226,148 260,180" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <line x1="140" y1="180" x2="260" y2="180" stroke="#dc2626" stroke-width="2.8"/>
+    <circle cx="140" cy="180" r="4.5" fill="#111827"/>
+    <circle cx="260" cy="180" r="4.5" fill="#111827"/>
+    <text x="140" y="198">A</text><text x="260" y="198">B</text>
+    <text x="200" y="170" font-size="12" fill="#dc2626">线段 AB</text>
+    <text x="200" y="220" font-size="12" fill="#6b7280">红线是线段，灰虚线是曲线和折线</text>
+  </g>
+</svg>

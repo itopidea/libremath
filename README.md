@@ -3,23 +3,24 @@
 **定位**：K12 开源教辅——覆盖小学到高中、按课标与教材组织、内容以 CC BY 4.0 开放授权的数学教辅内容库。
 人可读、可打印，AI 可引用，第三方可自由二次开发。
 
-- 内容类型：概念辨析、定理推导、公式速查、思想方法、教材同步、术语中英对照、数学故事
+- 内容类型：概念辨析、定理推导、公式速查、教材同步、解题模型、经典题与一题多解、思想方法、应用场景、数学故事、家长 / 学生 / 教师导读
 - 开放授权：内容 CC BY 4.0，代码 MIT
-- 技术栈：Astro 5 纯静态构建，KaTeX 构建期预渲染，frontmatter Zod 强校验，部署于 Cloudflare Pages
+- 技术栈：Astro 5 纯静态构建，KaTeX 构建期预渲染，frontmatter Zod 强校验；命中题库的知识页挂最多 5 道相关练习，部署于 Cloudflare Pages（Direct Upload）
 
 ## 当前覆盖情况（K12 缺口看这里）
 
-全站 864 页内容，863 页 `status: published`（生产构建只发布 published）、1 页 review。按学段实测：
+全站 1,017 页内容，1,016 页 `status: published`（生产构建只发布 published）、1 页 review。按学段实测（2026-11-18）：
 
 | 学段 | 已发布 | 其中教材同步页 | 状态 |
 | --- | --- | --- | --- |
-| 小学（1–6 年级） | 342 | 166 | 人教版 12 册 + 北师大版 9 册整册上线（该学段共 167 章，1 章仍在 review）；缺口在概念层——章节页引用的概念约半数还没有知识页（见审查报告 2.1） |
-| 初中（7–9 年级） | 381 | 130 | 主力，可用；人教 / 北师大 / 苏科 / 浙教 四版本初中 6/6 册齐 |
-| 高中（10–12 年级） | 140 | 18 | 人教 A 版必修 2 册 + 选择性必修 3 册共 18 页齐；model（0 页于 10/12 年级）与 problem 层最薄 |
+| 小学（1–6 年级） | 416 | 166 | 人教版 12 册 + 北师大版 9 册整册上线（该学段共 167 章，1 章仍在 review）；教材页 `concepts` 能链到已发布页面的占 73.2%，1–2 年级断档最明显（见审查报告 1.1） |
+| 初中（7–9 年级） | 449 | 190 | 主力，可用；人教 / 北师大 / 苏科 / 浙教 / 青岛 / 华师大 六版本初中 6/6 册齐（36 册 190 章） |
+| 高中（10–12 年级） | 125 | 18 | 人教 A 版必修 2 册 + 选择性必修 3 册共 18 页齐；model 7 页、problem 4 页且全在 11 年级，10 / 12 年级仍为 0；北师大版高中 0 册 |
+| 未标年级（guide / idea） | 26 | 0 | 家长 / 学生 / 教师导读与思想方法 |
 
-教材同步共 315 个章节页（5 个版本 50 册），与 `src/data/textbook-map.yaml` 总账逐条对账（校验规则 21/22）。
+教材同步共 375 个章节页（7 个版本 62 册），已发布 374 页（1 页 review），与 `src/data/textbook-map.yaml` 总账逐条对账（校验规则 21/22）。
 
-当前价值最高的三块空白（按 ROI，详见 [`docs/content-audit-20261024.md`](docs/content-audit-20261024.md) 2.1/2.3/2.4）：**小学概念页**（先补 entropy 判 major 的 7 条）、**北师大版高中整学段**、**高中建模与一题多解**。
+当前价值最高的三块空白（按 ROI，详见 [`docs/content-gap-audit-20261102.md`](docs/content-gap-audit-20261102.md) 1.1/2.2/2.5；该报告是 879 页时的快照，现状以本表为准）：**小学低年级概念页**（1–2 年级仍有 31 个术语未解析到页面）、**北师大版高中整学段**（0 册）、**高中应用层**（model 7 + problem 4，10 / 12 年级为 0）。
 
 - 小学教材同步已按 [`docs/primary-roadmap.md`](docs/primary-roadmap.md) 的三批目录执行完毕，该文档现留作历史依据与选题原则。
 - 沿用提醒：小学目录当初是**按人教版实际章节重列**的，不沿用历史素材的 `grade` 值——旧素材里
@@ -30,13 +31,23 @@
 
 - Node ≥ 22（见 `.nvmrc`）
 - pnpm 9（`corepack enable` 后自动可用）
+- 同级目录 `../geofigure-astro`（`@geofigure/astro` 是 `file:` 本地依赖，缺了装不上）
+
+构建**不需要任何密钥**：题库读 `src/data/qbank-practice.json` 缓存，配图读 `public/geo/models/*.svg` 缓存。需要刷新时再在构建环境注入（均可选；题库脚本不自动读 `.env`，需 shell 导出）：
+
+| 变量 | 用途 |
+| --- | --- |
+| `QBANK_APP_ID` / `QBANK_APP_SECRET` | 从 `club.libremath.cn` 拉取最新题目缓存 |
+| `GEOFIGURE_API_KEY` / `GEOFIGURE_BASE_URL` | 按需生成新配图 |
+| `PUBLIC_CF_BEACON_TOKEN` / `PUBLIC_51LA_ID` | 访问统计（不配则不启用 / 用内置默认值） |
 
 ## 常用命令
 
 ```bash
 pnpm install        # 安装依赖
 pnpm dev            # 本地开发（draft/review 页面可见）
-pnpm build          # astro build → GEO 文件 → pagefind 索引
+pnpm build          # 同步题库 → astro build → GEO 文件 → 导出数据 → 审校包 → pagefind 索引
+pnpm sync:qbank     # 单独刷新题库缓存（缺 QBANK_APP_ID / QBANK_APP_SECRET 时跳过）
 pnpm preview        # 预览构建产物
 pnpm check          # astro check：TypeScript + 模板类型
 pnpm validate       # 内容校验（33 条规则，C 级页面阻断）
@@ -49,7 +60,7 @@ pnpm test           # vitest
 
 ## 如何新增一个知识页（5 步）
 
-1. 在 `src/content/{def|theorem|formula|textbook|story}/` 下新建 `<slug>.mdx`，
+1. 在 `src/content/{def|theorem|formula|textbook|story|model|idea|application|problem}/` 下新建 `<slug>.mdx`，
    slug 用小写拼音加连字符（如 `er-ci-gen-shi.mdx`），且与 frontmatter 的 `slug` 完全一致。
 2. 复制任一同类样例页的 frontmatter，**必填**：title / summary / prerequisites(≥1) /
    pitfalls(≥1) / examples.positive+negative(各≥1) / faq(3–5) / author / reviewer / updated；
@@ -63,25 +74,28 @@ pnpm test           # vitest
 
 ## 内容类型与路由
 
-`src/content.config.ts` 定义 10 个集合（页数按 2026-10-24 实测）：
+`src/content.config.ts` 定义 10 个集合（页数按 2026-11-18 实测）：
 
 | 集合 | 路由 | 页数 | 说明 |
 | --- | --- | --- | --- |
-| def | `/def/{slug}` | 252 | 概念辨析 |
+| def | `/def/{slug}` | 327 | 概念辨析 |
 | theorem | `/theorem/{slug}` | 56 | 定理推导 |
 | formula | `/formula/{slug}` | 54 | 公式速查（FormulaBlock） |
-| textbook | `/textbook/{slug}` | 315 | 教材同步（textbook + curriculum 必填） |
-| story | `/story/{slug}` | 38 | 数学故事（sources + claim_type 必填） |
-| model | `/model/{slug}` | 99 | 解题模型 |
+| textbook | `/textbook/{slug}` | 375 | 教材同步（textbook + curriculum 必填） |
+| story | `/story/{slug}` | 50 | 数学故事（sources + claim_type 必填） |
+| model | `/model/{slug}` | 103 | 解题模型 |
 | idea | `/idea/{slug}` | 19 | 思想方法 |
 | application | `/application/{slug}` | 14 | 应用场景 |
-| problem | `/problem/{slug}` | 10 | 经典题与一题多解 |
+| problem | `/problem/{slug}` | 12 | 经典题与一题多解 |
 | guide | `/guide/{slug}` | 7 | 家长 / 学生 / 教师 / 学段导读 |
+
+命中题库的知识页（def / theorem / formula / model / idea）正文底部自动附最多 5 道相关练习；答案与解析保留在 club 站点。
 
 ## 部署（Cloudflare Pages）
 
-- Framework preset：Astro；Build command：`pnpm build`；Output：`dist`
-- 环境变量 `NODE_VERSION=22`；无需其他密钥，不安装 `@astrojs/cloudflare`
+- 当前走 **Direct Upload**：本地 `pnpm build` 后 `wrangler pages deploy dist --project-name=libremath`
+- 不走 Git 集成：`@geofigure/astro` 是 `file:../geofigure-astro` 本地依赖，云端只拉本站仓库会在 `pnpm install` 失败；要切换 Git 集成需先把该插件发包或 vendor 进仓库
+- 环境变量 `NODE_VERSION=22`；无需其他密钥（题库与配图均有缓存，见上）
 - `public/_headers` 提供安全头与缓存策略；`dist/_redirects` 由构建生成
 - 构建产物含 robots.txt / llms.txt / llms-full.txt / sitemap-index.xml
 

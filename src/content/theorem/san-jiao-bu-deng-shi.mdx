@@ -40,6 +40,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 对任意两个向量 $\vec a,\vec b$，
@@ -65,6 +67,8 @@ $$\lvert\vec a+\vec b\rvert^2\le\lvert\vec a\rvert^2+\lvert\vec b\rvert^2+2\lver
 两边开方（均非负）得 $\lvert\vec a+\vec b\rvert\le\lvert\vec a\rvert+\lvert\vec b\rvert$，等号当 $\vec a\cdot\vec b=\lvert\vec a\rvert\lvert\vec b\rvert$，即两向量同向。
 
 把 $\vec b$ 换成 $-\vec b$ 得差的形态；两式相减整理得下界 $\bigl|\lvert\vec a\rvert-\lvert\vec b\rvert\bigr|\le\lvert\vec a\pm\vec b\rvert$。$\blacksquare$
+
+<GeoFigure slug="xiang-liang-jia-fa-san-jiao-xing" caption="向量 a、b 首尾相接时，和向量 a+b 是连接起点与终点的第三边；两边长度之和不小于第三边，两向量同向共线时才取等号" maxWidth={320} />
 
 ## 典例精析
 

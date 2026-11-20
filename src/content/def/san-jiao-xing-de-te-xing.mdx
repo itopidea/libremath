@@ -37,6 +37,8 @@ status: published
 updated: 2026-10-18
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 由**三条线段首尾相接**围成的封闭图形叫做**三角形**。它有三条边、三个角、三个顶点。三角形有两个基本特性：
@@ -57,6 +59,8 @@ updated: 2026-10-18
 $$a+b>c,\quad b+c>a,\quad a+c>b$$
 
 **判断技巧**：只需验「两短边之和 > 最长边」。其余两条自动成立。
+
+<GeoFigure slug="san-jiao-xing-san-bian-guan-xi" caption="三条线段能否围成三角形只看最长边：两短边之和大于最长边就能围成，等于或小于时只能排成一条直线或够不到" maxWidth={320} />
 
 ## 典例精析
 

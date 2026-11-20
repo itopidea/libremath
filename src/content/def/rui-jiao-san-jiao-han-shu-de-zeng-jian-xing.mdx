@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 在 $0^\circ<A<90^\circ$ 的锐角范围内：
@@ -55,6 +57,8 @@ updated: 2026-10-10
 - $\sin A=\frac{\text{对边}}{c}$：$A$ 增大，对边在斜边方向上的投影变长，比值增大；$A$ 从 $0^\circ$ 到 $90^\circ$，对边从 $0$ 增到 $c$，故 $\sin A$ 从 $0$ 增到 $1$；
 - $\cos A=\frac{\text{邻边}}{c}$：$A$ 增大时邻边缩短，从 $c$ 减到 $0$，故 $\cos A$ 从 $1$ 减到 $0$；
 - $\tan A=\frac{\text{对边}}{\text{邻边}}$：$A$ 增大时分子增长、分母缩短，比值增大，且邻边趋近 $0$ 时比值无限增大。
+
+<GeoFigure slug="dan-wei-yuan-san-jiao-han-shu-xian" caption="单位圆中 θ 增大：正弦线变长、余弦线缩短，正切线迅速增长，直观对应 sin 增、cos 减、tan 增" />
 
 从特殊角也可验证单调性方向：
 

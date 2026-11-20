@@ -39,6 +39,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 当待测物体的高度或两点间距离无法直接测量（大树、高楼、河宽）时，构造与被测图形相似的可测图形，利用相似三角形**对应边成比例**，由可测线段算出未知量。三种基本模型：
@@ -54,6 +56,8 @@ updated: 2026-10-10
 $$\triangle ABC\backsim\triangle A'B'C' \implies \frac{AB}{A'B'}=\frac{BC}{B'C'}$$
 
 即「物高之比 = 影长之比」。测出标杆高、两个影长，未知物高即可求。$\blacksquare$
+
+<GeoFigure slug="shadow-measure" caption="同一时刻太阳光线平行，人与楼及各自影子构成相似直角三角形：楼高 ÷ 楼影 = 人高 ÷ 人影" />
 
 **镜面模型**：在地面点 $O$ 放平面镜，人退到 $D$ 处恰在镜中看到树顶 $A$，眼高 $CD$。由反射定律 $\angle AOB=\angle COD$（入射角等于反射角），又 $\angle B=\angle D=90^\circ$，故 $\triangle ABO\backsim\triangle CDO$：
 

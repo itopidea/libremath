@@ -38,6 +38,8 @@ status: published
 updated: 2026-10-10
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 **四边形**：同一平面内，由不在同一条直线上的四条线段首尾顺次相接组成的封闭图形。记作四边形 $ABCD$，顶点字母沿边界顺时针或逆时针顺次书写。
@@ -53,6 +55,8 @@ updated: 2026-10-10
 $$\angle A+\angle B+\angle C+\angle D=180°+180°=360°$$
 
 这与多边形内角和定理 $(n-2)\times180°$ 在 $n=4$ 时的结果一致。$\blacksquare$
+
+<GeoFigure slug="duo-bian-xing-nei-jiao-he" caption="连接一条对角线就把 n 边形分成 n−2 个三角形，因此四边形内角和为 2×180°=360°，五边形为 3×180°=540°" maxWidth={340} />
 
 **外角和**：四边形每个顶点处内角与外角互补，四个平角共 $4\times180°$，减去内角和 $360°$：
 
