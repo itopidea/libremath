@@ -1,0 +1,20 @@
+<svg viewBox="0 0 400 320" width="400" height="320" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="二次函数y等于x方减2x减3的图象，开口向上，顶点为1和负4，与x轴交于负1和3">
+  <title>二次函数的图象</title>
+  <line x1="30" y1="180" x2="390" y2="180" stroke="#374151" stroke-width="2"/>
+  <line x1="180" y1="30" x2="180" y2="310" stroke="#374151" stroke-width="2"/>
+  <text x="376" y="174" font-size="12" fill="#374151">x</text>
+  <text x="186" y="46" font-size="12" fill="#374151">y</text>
+  <text x="184" y="196" font-size="12" fill="#374151">O</text>
+  <polyline points="100,55 140,180 180,255 220,280 260,255 300,180 340,55" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="220" y1="30" x2="220" y2="310" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="220" cy="280" r="4" fill="#dc2626"/>
+  <circle cx="140" cy="180" r="4" fill="#16a34a"/>
+  <circle cx="300" cy="180" r="4" fill="#16a34a"/>
+  <g fill="#111827" font-size="12">
+    <text x="228" y="294" fill="#dc2626">(1, -4)</text>
+    <text x="112" y="174" fill="#16a34a">-1</text>
+    <text x="306" y="174" fill="#16a34a">3</text>
+    <text x="232" y="50" fill="#dc2626">y = x² - 2x - 3</text>
+  </g>
+  <text x="200" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">a = 1 &gt; 0，开口向上，对称轴 x = 1</text>
+</svg>

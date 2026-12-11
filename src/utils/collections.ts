@@ -90,6 +90,12 @@ export const CATEGORY_GROUPS: {
     types: ['guide'],
     externalLinks: [
       {
+        name: '好老师工作台',
+        href: 'https://hls.cc/',
+        note: '教师备课与班级管理工作台，注册时填写邀请码 V9NNVJM8',
+        cta: '前往 ↗',
+      },
+      {
         name: '练习纸',
         href: 'https://www.worksheets.cn/?subject=math',
         note: '按知识点生成可打印的数学练习纸',

@@ -18,7 +18,7 @@
 | 高中（10–12 年级） | 125 | 18 | 人教 A 版必修 2 册 + 选择性必修 3 册共 18 页齐；model 7 页、problem 4 页且全在 11 年级，10 / 12 年级仍为 0；北师大版高中 0 册 |
 | 未标年级（guide / idea） | 26 | 0 | 家长 / 学生 / 教师导读与思想方法 |
 
-教材同步共 375 个章节页（7 个版本 62 册），已发布 374 页（1 页 review），与 `src/data/textbook-map.yaml` 总账逐条对账（校验规则 21/22）。
+教材同步共 507 个章节页（12 个版本 90 册），已发布 506 页（1 页 review），与 `src/data/textbook-map.yaml` 总账逐条对账（校验规则 21/22）。
 
 当前价值最高的三块空白（按 ROI，详见 [`docs/content-gap-audit-20261102.md`](docs/content-gap-audit-20261102.md) 1.1/2.2/2.5；该报告是 879 页时的快照，现状以本表为准）：**小学低年级概念页**（1–2 年级仍有 31 个术语未解析到页面）、**北师大版高中整学段**（0 册）、**高中应用层**（model 7 + problem 4，10 / 12 年级为 0）。
 
@@ -90,6 +90,27 @@ pnpm test           # vitest
 | guide | `/guide/{slug}` | 7 | 家长 / 学生 / 教师 / 学段导读 |
 
 命中题库的知识页（def / theorem / formula / model / idea）正文底部自动附最多 5 道相关练习；答案与解析保留在 club 站点。
+
+## 开放数据文件（第三方接入契约）
+
+`pnpm build` 在 `dist/` 根目录生成以下文件，均可用 `https://libremath.cn/<文件名>` 直接取用：
+
+| 文件 | 内容 | 用途 |
+| --- | --- | --- |
+| `manifest.json` | `schemaVersion` / `contentVersion` / 各文件 sha256 与字节数 | 判断结构是否变化、是否需要重新拉取、校验下载完整性 |
+| `libremath.json` | 全量：entries + concept_index + textbook_map + redirects + changelog | 一次拉全 |
+| `concept_index.json` | 930 个规范概念（slug / 别名 / 先修 / 依赖） | 概念词典、薄弱点诊断 |
+| `textbook-map.json` | 78 册 → 449 章，含 `concept_slugs` 与跨版本 `counterparts` | 按教材章节组织内容 |
+| `gaps.json` | 已登记但未建页的概念清单，按被章节引用数排序 | 决定下一篇补什么 |
+| `search-index.json` | 轻量前端搜索索引（title / url / summary / grade / type / concepts / aliases / tags） | 站外即时搜索 |
+| `libremath.csv` | type / grade / title / url / summary 清单 | 表格类工具快速浏览 |
+| `llms.txt` / `llms-full.txt` | 面向 AI 的目录与全文 | RAG 与引用 |
+
+字段约定（接入方最容易踩的两点）：
+
+- **`volume` 不是全局唯一**：`qishang` 等 15 个册次 id 在不同版本重复，请以 `volume_key`（形如 `renjiao/qishang`）作主键，或使用 `edition_slug` + `volume` 复合键。
+- **`chapters[].concepts` 是概念名，`concept_slugs` 才是主键**：名 → slug 已由本站完成映射（含别名）。尚未建页的概念只出现在 `concepts` 里、不会出现在 `concept_slugs` 中，可在 `gaps.json` 查看缺口与优先级。
+- 所有结构化文件都带 `schemaVersion`（当前 `1.3`）与 `contentVersion`（内容日期）；`schemaVersion` 递增表示字段有不兼容变更。
 
 ## 部署（Cloudflare Pages）
 

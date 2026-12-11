@@ -623,6 +623,17 @@ MAPPING = {
     # —— 2026-11-09 高中《函数的应用》概念页补页 ——
     # growth-exp-poly-log 已改为手绘静态 SVG：接口在 y_max>5 时横轴范围失控
     # （请求 x∈[0,4] 却渲染 -14..18，曲线挤成窄带；y_max≤5 又装不下 2^4=16），勿重新渲染覆盖。
+    # —— 2026-12-09 人教版七上《有理数》教材同步页配图 ——
+    "shu-zhou-san-yao-su": (
+        "number_line",
+        {"min": -4, "max": 4, "tick_step": 1,
+         "marks": [-3, -1.5, 2]},
+    ),
+    "fu-shu-bi-jiao-da-xiao": (
+        "number_line",
+        {"min": -5, "max": 3, "tick_step": 1,
+         "marks": [-4, -2, 1]},
+    ),
 }
 
 

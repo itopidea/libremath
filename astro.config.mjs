@@ -38,6 +38,50 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // 避免 dev 模式下首个 SSR 请求才发现 Markdown/GeoFigure 运行时依赖，
+    // 触发 Vite 重优化与模块运行器重载，造成 "transport was disconnected"。
+    optimizeDeps: {
+      include: [
+        '@geofigure/astro',
+        'fast-glob',
+        'gray-matter',
+        'js-yaml',
+        'katex',
+        'rehype-slug',
+        'remark-math',
+        'remark-mdx',
+        'remark-parse',
+        'unified',
+        'unist-util-visit',
+      ],
+    },
+    ssr: {
+      optimizeDeps: {
+        include: [
+          '@geofigure/astro',
+          'fast-glob',
+          'gray-matter',
+          'js-yaml',
+          'katex',
+          'rehype-slug',
+          'remark-math',
+          'remark-mdx',
+          'remark-parse',
+          'unified',
+          'unist-util-visit',
+        ],
+      },
+    },
+    server: {
+      watch: {
+        ignored: [
+          '**/.astro/**',
+          '**/node_modules/.vite/**',
+          '**/dist/**',
+          '**/public/geo/**',
+        ],
+      },
+    },
     resolve: {
       alias: {
         '~': fileURLToPath(new URL('./src', import.meta.url)),

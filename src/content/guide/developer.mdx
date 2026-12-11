@@ -49,7 +49,7 @@ updated: 2026-11-18
 | `/llms.txt` | 约 0.3 MB | 按栏目分组的页面索引（标题 + 链接 + 摘要） | AI 检索入口 |
 | `/llms-full.txt` | 约 6.3 MB | 全部页面正文纯文本（保留 LaTeX 源码） | AI 训练 / RAG 语料 |
 | `/concept_index.json` | 约 0.4 MB | 概念词典与前置 / 下游图谱（`prereq`、`prereq_strength`、`dependents`） | 薄弱点诊断、学习路径 |
-| `/textbook-map.json` | 约 0.3 MB | 7 个版本 62 册的册次—章节总账（含 `counterparts` 跨版本对应） | 教材进度同步 |
+| `/textbook-map.json` | 约 0.3 MB | 10 个版本 78 册的册次—章节总账（含 `counterparts` 跨版本对应） | 教材进度同步 |
 
 更新机制：`libremath.json` 顶层有 `generatedAt` 字段（构建日期），内容随教材审定修订，建议每学期同步一次。
 

@@ -1,0 +1,155 @@
+---
+/**
+ * 章节页「配套自测」：题目来自 HLS 构建期快照，CC BY 4.0。
+ * 无快照或无 ready 章节时不渲染，避免空块。
+ */
+import { getChapterPractice } from '~/utils/hls-practice.mjs';
+import { renderMathWithBlanks } from '~/utils/math-text.mjs';
+import GeoFigure from '~/components/GeoFigure.astro';
+
+const { slug } = Astro.props;
+const practice = getChapterPractice(slug);
+
+interface PracticeItem {
+  stem_latex?: string;
+  question?: string;
+  answer_latex?: string;
+  answer?: string;
+  solution_latex?: string;
+  solution?: string;
+  figure?: string | { svg?: string; url?: string; image?: string } | null;
+  template_id?: string;
+}
+
+const PRACTICE_GEOFIGURES: Record<string, { slug: string; caption: string; maxWidth?: number }> = {
+  'cn-j8-congr-median-double-range-001': {
+    slug: 'zhong-dian-si-da-moxing',
+    caption: '倍长 AD 至 E，连接 BE：△ADC ≌ △EDB，所以 BE=AC=8、AE=2AD；再在 △ABE 中用三边关系求范围。',
+    maxWidth: 360,
+  },
+};
+
+const items = ((practice?.items ?? []) as PracticeItem[]).slice(0, 5);
+
+function figureUrl(q: PracticeItem): string | null {
+  if (!q.figure) return null;
+  if (typeof q.figure === 'string') return q.figure;
+  return q.figure.svg ?? q.figure.url ?? q.figure.image ?? null;
+}
+
+// renderMath 会转义 HTML；再把 HLS 解析里的 **粗体** 还原成 strong
+function rich(text?: string): string {
+  return renderMathWithBlanks(text ?? '').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+---
+
+{
+  items.length > 0 && (
+    <section class="chapter-practice" aria-labelledby="chapter-practice-title">
+      <h2 id="chapter-practice-title">配套自测</h2>
+      <p class="practice-hint">先独立完成，再展开答案与解析；题目由 HLS 生成并复核。</p>
+      <ol class="practice-list">
+        {items.map((q) => {
+          const geo = q.template_id ? PRACTICE_GEOFIGURES[q.template_id] : undefined;
+          return (
+            <li>
+              <div class="practice-stem" set:html={rich(q.stem_latex || q.question)} />
+              {geo ? (
+                <GeoFigure slug={geo.slug} caption={geo.caption} maxWidth={geo.maxWidth} />
+              ) : (
+                figureUrl(q) && (
+                  <img
+                    class="practice-figure"
+                    src={figureUrl(q)}
+                    alt="题目配图"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )
+              )}
+              <details class="practice-answer">
+                <summary>查看答案与解析</summary>
+                <div class="practice-answer-body">
+                  <p>
+                    <strong>答案：</strong>
+                    <span set:html={rich(q.answer_latex || q.answer)} />
+                  </p>
+                  <p>
+                    <strong>解析：</strong>
+                    <span set:html={rich(q.solution_latex || q.solution)} />
+                  </p>
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="practice-source">
+        题目来源：<a href="https://hls.cc" target="_blank" rel="noopener noreferrer">
+          HLS（hls.cc）
+        </a>，依据 CC BY 4.0 授权提供。
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .chapter-practice {
+    margin-top: 2.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--lm-border-soft);
+  }
+  .practice-hint {
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-text-muted);
+    margin: 0 0 0.8rem;
+  }
+  .practice-list {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: practice;
+  }
+  .practice-list > li {
+    counter-increment: practice;
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-surface-soft);
+  }
+  .practice-stem::before {
+    content: counter(practice) '. ';
+    font-weight: 600;
+  }
+  .practice-stem,
+  .practice-answer-body {
+    white-space: pre-line;
+  }
+  .practice-figure {
+    display: block;
+    max-width: 100%;
+    margin: 0.6rem 0;
+  }
+  .practice-answer {
+    margin-top: 0.6rem;
+  }
+  .practice-answer summary {
+    cursor: pointer;
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-link);
+  }
+  .practice-answer-body {
+    margin-top: 0.5rem;
+    font-size: var(--lm-fs-sm);
+    line-height: 1.75;
+  }
+  .practice-answer-body p {
+    margin: 0.3rem 0;
+  }
+  .practice-source {
+    margin-top: 0.9rem;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+  }
+</style>

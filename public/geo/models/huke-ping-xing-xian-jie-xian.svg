@@ -1,0 +1,19 @@
+<svg viewBox="0 0 400 250" width="400" height="250" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="两条平行线被第三条直线所截，形成同位角、内错角和同旁内角">
+  <title>平行线的性质</title>
+  <g stroke="#2563eb" stroke-width="2">
+    <line x1="45" y1="80" x2="355" y2="80"/>
+    <line x1="45" y1="180" x2="355" y2="180"/>
+  </g>
+  <line x1="120" y1="40" x2="280" y2="220" stroke="#dc2626" stroke-width="2"/>
+  <g fill="#374151" font-size="12">
+    <text x="360" y="84">l₁</text>
+    <text x="360" y="184">l₂</text>
+    <text x="286" y="228" fill="#dc2626">a</text>
+    <text x="116" y="72">∠1</text><text x="184" y="72">∠2</text>
+    <text x="116" y="100">∠3</text><text x="184" y="100">∠4</text>
+    <text x="206" y="172">∠5</text><text x="274" y="172">∠6</text>
+    <text x="206" y="200">∠7</text><text x="274" y="200">∠8</text>
+  </g>
+  <text x="200" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">同位角相等 · 内错角相等 · 同旁内角互补</text>
+  <text x="200" y="242" text-anchor="middle" font-size="12" fill="#6b7280">前提：l₁∥l₂</text>
+</svg>

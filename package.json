@@ -11,6 +11,7 @@
     "dev": "astro dev",
     "build": "node scripts/sync-qbank.mjs && NODE_OPTIONS=--max-old-space-size=3072 astro build && node scripts/geo-files.mjs && node scripts/export-data.mjs && node scripts/build-review-packs.mjs && pagefind --site dist --exclude-selectors '[data-pagefind-ignore], #review-entry, #reviewer, #finished, #error'",
     "sync:qbank": "node scripts/sync-qbank.mjs",
+    "hls:fetch": "node scripts/fetch-hls-practice.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node scripts/validate-content.mjs",

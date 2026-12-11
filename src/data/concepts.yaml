@@ -5276,7 +5276,7 @@
 
 - name: 常见的数量关系
   aliases: [速度时间路程, 单价数量总价, 工效时间总量, 加法模型, 乘法模型, 总量和分量, 分量与总量, 单价、数量和总价, 速度、时间和路程]
-  slug: null
+  slug: chang-jian-de-shu-liang-guan-xi
   type: def
   prereq: [三位数乘两位数]
   prereq_strength: {三位数乘两位数: hard}
@@ -5420,15 +5420,15 @@
 
 - name: 沏茶问题
   aliases: [合理安排时间]
-  slug: null
-  type: def
+  slug: qi-cha-wen-ti-mo-xing
+  type: model
   prereq: []
   curriculum: [综合与实践·主题活动]
 
 - name: 烙饼问题
   aliases: [烙饼策略]
-  slug: null
-  type: def
+  slug: lao-bing-wen-ti-mo-xing
+  type: model
   prereq: []
   curriculum: [综合与实践·主题活动]
 
@@ -5825,14 +5825,14 @@
 
 - name: 几分之一
   aliases: []
-  slug: null
+  slug: fen-shu-de-chu-bu-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
 
 - name: 几分之几
   aliases: []
-  slug: null
+  slug: fen-shu-de-chu-bu-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6154,7 +6154,7 @@
 
 - name: 数学连环画
   aliases: []
-  slug: null
+  slug: shu-xue-lian-huan-hua
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -6803,8 +6803,8 @@
 
 - name: 相遇问题
   aliases: [相向而行]
-  slug: null
-  type: pattern
+  slug: xiang-yu-mo-xing
+  type: model
   prereq: []
   curriculum: [数与代数·数量关系]
 
@@ -7219,8 +7219,8 @@
 
 - name: 周期问题
   aliases: [周期性规律]
-  slug: null
-  type: def
+  slug: zhou-qi-wen-ti-mo-xing
+  type: model
   prereq: []
   curriculum: [数与代数·数量关系]
 
@@ -7305,3 +7305,107 @@
   type: story
   prereq: []
   curriculum: [图形与几何·图形的性质]
+
+# 冀教版教材同步补登（2026-12-04）
+
+- name: 极差
+  aliases: [全距]
+  slug: fang-cha
+  type: def
+  prereq: []
+  curriculum: [统计与概率·抽样与数据分析]
+
+- name: 分母有理化
+  aliases: [有理化分母]
+  slug: er-ci-gen-shi-de-yun-suan
+  type: def
+  prereq: [二次根式的除法, 平方差公式]
+  prereq_strength: {二次根式的除法: hard, 平方差公式: hard}
+  curriculum: [数与代数·数与式]
+
+# 沪科版（2024 审定）教材同步补登（2026-12-11）
+# 均为「教材节标题 → 已有承载页」的挂靠，只补名不加空页。
+
+- name: 一元一次方程的应用
+  slug: yi-yuan-yi-ci-fang-cheng
+  type: def
+  prereq: []
+  curriculum: [数与代数·方程与不等式]
+
+- name: 点、线、面、体
+  slug: ji-he-tu-xing-yu-zhan-kai-tu
+  type: def
+  prereq: []
+  curriculum: [图形与几何·图形的性质]
+
+- name: 线段的长短比较
+  slug: zhi-xian-yu-xian-duan-de-ji-ben-shi-shi
+  type: def
+  prereq: []
+  curriculum: [图形与几何·图形的性质]
+
+- name: 余角和补角
+  slug: yu-jiao-he-bu-jiao
+  type: def
+  prereq: []
+  curriculum: [图形与几何·图形的性质]
+
+- name: 实数的运算
+  slug: shi-shu
+  type: def
+  prereq: []
+  curriculum: [数与代数·数与式]
+
+- name: 实数的大小比较
+  slug: shi-shu
+  type: def
+  prereq: []
+  curriculum: [数与代数·数与式]
+
+- name: 分式方程的增根
+  slug: fen-shi-fang-cheng
+  type: def
+  prereq: []
+  curriculum: [数与代数·方程与不等式]
+
+- name: 函数的表示方法
+  slug: han-shu
+  type: def
+  prereq: []
+  curriculum: [数与代数·函数]
+
+- name: 一次函数与二元一次方程
+  slug: yi-ci-han-shu-yu-fang-cheng-bu-deng-shi
+  type: def
+  prereq: []
+  curriculum: [数与代数·函数]
+
+- name: 二次根式的乘除
+  slug: er-ci-gen-shi-de-yun-suan
+  type: def
+  prereq: []
+  curriculum: [数与代数·数与式]
+
+- name: 两点之间距离公式
+  slug: ping-mian-zuo-biao-xi-ju-li-gong-shi
+  type: formula
+  prereq: []
+  curriculum: [图形与几何·图形与坐标]
+
+- name: 数据的频数分布
+  slug: pin-shu-fen-bu-zhi-fang-tu
+  type: def
+  prereq: []
+  curriculum: [统计与概率·抽样与数据分析]
+
+- name: 比例线段
+  slug: bi-li-de-ji-ben-xing-zhi
+  type: formula
+  prereq: []
+  curriculum: [图形与几何·图形的变化]
+
+- name: 等可能情形下的概率计算
+  slug: gai-lv
+  type: def
+  prereq: []
+  curriculum: [统计与概率·随机事件的概率]

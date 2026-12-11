@@ -1,0 +1,20 @@
+<svg viewBox="0 0 400 300" width="400" height="300" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="圆周角等于同弧所对圆心角的一半">
+  <title>圆周角定理</title>
+  <circle cx="200" cy="150" r="100" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <line x1="200" y1="150" x2="200" y2="50" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="200" y1="150" x2="300" y2="150" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="100" y1="150" x2="200" y2="50" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="100" y1="150" x2="300" y2="150" stroke="#16a34a" stroke-width="1.8"/>
+  <g fill="#111827" font-size="13">
+    <text x="205" y="146">O</text>
+    <text x="196" y="44">A</text>
+    <text x="306" y="156">B</text>
+    <text x="86" y="156">C</text>
+  </g>
+  <path d="M 200 130 A 20 20 0 0 1 220 150" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <path d="M 116 150 A 16 16 0 0 0 111 139" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="228" y="132" font-size="12" fill="#dc2626">∠AOB = 90°</text>
+  <text x="110" y="172" font-size="12" fill="#16a34a">∠ACB = 45°</text>
+  <text x="200" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">∠ACB = ½∠AOB</text>
+  <text x="200" y="292" text-anchor="middle" font-size="12" fill="#6b7280">同弧所对的圆周角等于它所对圆心角的一半</text>
+</svg>

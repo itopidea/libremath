@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 240" width="400" height="240" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="直角三角形中的锐角三角函数：正弦等于对边比斜边，余弦等于邻边比斜边，正切等于对边比邻边">
+  <title>锐角三角函数</title>
+  <polygon points="80,195 340,195 80,55" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="80" y="183" width="12" height="12" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <g fill="#111827" font-size="13">
+    <text x="344" y="200">A</text>
+    <text x="70" y="50">B</text>
+    <text x="68" y="212">C</text>
+    <text x="298" y="190" fill="#dc2626">α</text>
+  </g>
+  <text x="200" y="218" font-size="12" fill="#374151">邻边 AC</text>
+  <text x="60" y="130" font-size="12" fill="#374151" transform="rotate(-90 60 130)">对边 BC</text>
+  <text x="220" y="112" font-size="12" fill="#374151">斜边 AB</text>
+  <text x="200" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">sin A = 对边/斜边　cos A = 邻边/斜边　tan A = 对边/邻边</text>
+</svg>

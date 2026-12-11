@@ -599,10 +599,19 @@ for (const vol of textbookMap) {
 
 // 规则 27：跨版本对应章必须存在、非自指、双向对称、跨版本
 for (const { vol, ch, volName } of chapterIndex.values()) {
-  const counterparts = (ch.counterparts ?? [])
+  const rawCounterparts = ch.counterparts ?? [];
+  const counterparts = rawCounterparts
     .map((item) => (typeof item === 'string' ? item : item?.slug))
     .filter(Boolean);
   if (counterparts.length === 0) continue;
+  // 人工复核过的跨年级对应：写成对象 { slug, grade_gap_ok, note } 即视为已确认，
+  // 用于记录「该内容在另一版本确实早/晚两个年级」这种编排差异，不再告警。
+  const gradeGapReviewed = new Set(
+    rawCounterparts
+      .filter((item) => item && typeof item === 'object' && item.grade_gap_ok)
+      .map((item) => item.slug)
+      .filter(Boolean),
+  );
   const seen = new Set();
   for (const slug of counterparts) {
     if (slug === ch.slug) {
@@ -630,7 +639,7 @@ for (const { vol, ch, volName } of chapterIndex.values()) {
     // 册次差异本来就是跨版本对应要呈现的信息（同一知识点人教 7 下、北师大 8 上是常态），
     // 年级差 1 不告警；差 ≥2 才可能是挂错，留给人工复核
     const gradeGap = Math.abs((target.vol.grade ?? 0) - (vol.grade ?? 0));
-    if (gradeGap >= 2) {
+    if (gradeGap >= 2 && !gradeGapReviewed.has(slug)) {
       addWarn('textbook-map.yaml', `${volName}《${ch.title}》的对应章「${slug}」跨 ${gradeGap} 个年级（${vol.grade} → ${target.vol.grade}），请人工复核`);
     }
   }

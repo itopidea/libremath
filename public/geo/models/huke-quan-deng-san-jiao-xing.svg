@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 220" width="400" height="220" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="两个全等三角形，对应边相等，对应角相等">
+  <title>全等三角形</title>
+  <polygon points="50,160 120,160 85,80" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="230,160 300,160 265,80" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g fill="#111827" font-size="13">
+    <text x="42" y="176">A</text><text x="118" y="176">B</text><text x="78" y="72">C</text>
+    <text x="222" y="176">D</text><text x="304" y="176">E</text><text x="258" y="72">F</text>
+  </g>
+  <g stroke="#dc2626" stroke-width="2">
+    <line x1="60" y1="163" x2="70" y2="163"/>
+    <line x1="240" y1="163" x2="250" y2="163"/>
+    <line x1="82" y1="92" x2="88" y2="100"/>
+    <line x1="262" y1="92" x2="268" y2="100"/>
+  </g>
+  <text x="200" y="205" text-anchor="middle" font-size="13" fill="#111827">△ABC ≌ △DEF：对应边相等，对应角相等</text>
+  <text x="200" y="40" text-anchor="middle" font-size="12" fill="#6b7280">平移、翻折、旋转后能完全重合</text>
+</svg>

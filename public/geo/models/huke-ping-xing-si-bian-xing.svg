@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 240" width="400" height="240" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="平行四边形对边平行且相等，对角相等，对角线互相平分">
+  <title>平行四边形的性质</title>
+  <polygon points="70,60 240,60 310,180 140,180" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <line x1="70" y1="60" x2="310" y2="180" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="240" y1="60" x2="140" y2="180" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <g fill="#111827" font-size="13">
+    <text x="58" y="54">A</text><text x="242" y="54">B</text>
+    <text x="314" y="196">C</text><text x="128" y="196">D</text>
+    <text x="186" y="136" fill="#dc2626">O</text>
+  </g>
+  <g stroke="#16a34a" stroke-width="2">
+    <line x1="140" y1="54" x2="150" y2="54"/><line x1="220" y1="54" x2="230" y2="54"/>
+    <line x1="200" y1="120" x2="206" y2="130"/><line x1="206" y1="112" x2="212" y2="122"/>
+  </g>
+  <text x="200" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">AB∥CD，AD∥BC；AB=CD，AD=BC</text>
+  <text x="200" y="226" text-anchor="middle" font-size="12" fill="#6b7280">对角线 AC 与 BD 互相平分，∠A=∠C，∠B=∠D</text>
+</svg>

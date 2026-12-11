@@ -1,0 +1,21 @@
+<svg viewBox="0 0 400 300" width="400" height="300" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="平面直角坐标系分成四个象限，点P的坐标为2和3">
+  <title>平面直角坐标系</title>
+  <line x1="40" y1="160" x2="370" y2="160" stroke="#374151" stroke-width="2"/>
+  <line x1="200" y1="25" x2="200" y2="280" stroke="#374151" stroke-width="2"/>
+  <text x="356" y="154" font-size="12" fill="#374151">x</text>
+  <text x="205" y="34" font-size="12" fill="#374151">y</text>
+  <text x="204" y="176" font-size="12" fill="#374151">O</text>
+  <g fill="#9ca3af" font-size="16" font-weight="600">
+    <text x="300" y="55">Ⅰ</text>
+    <text x="90" y="55">Ⅱ</text>
+    <text x="90" y="280">Ⅲ</text>
+    <text x="300" y="280">Ⅳ</text>
+  </g>
+  <line x1="280" y1="160" x2="280" y2="40" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="200" y1="40" x2="280" y2="40" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="280" cy="40" r="4" fill="#dc2626"/>
+  <text x="290" y="36" font-size="13" fill="#dc2626">P(2, 3)</text>
+  <text x="265" y="176" font-size="12" fill="#2563eb">2</text>
+  <text x="188" y="46" font-size="12" fill="#2563eb">3</text>
+  <text x="200" y="292" text-anchor="middle" font-size="12" fill="#6b7280">横坐标在前，纵坐标在后；四个象限按逆时针编号</text>
+</svg>

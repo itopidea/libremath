@@ -1,0 +1,16 @@
+<svg viewBox="0 0 400 280" width="400" height="280" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="勾股定理：直角三角形两条直角边的平方和等于斜边的平方，以3、4、5为例">
+  <title>勾股定理</title>
+  <polygon points="120,220 320,220 120,70" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="120" y="208" width="12" height="12" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <g fill="#111827" font-size="14">
+    <text x="108" y="238">C</text>
+    <text x="324" y="228">A</text>
+    <text x="110" y="64">B</text>
+    <text x="222" y="236">4</text>
+    <text x="102" y="150">3</text>
+    <text x="222" y="136" fill="#dc2626">5</text>
+  </g>
+  <text x="200" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">a² + b² = c²</text>
+  <text x="200" y="46" text-anchor="middle" font-size="13" fill="#dc2626">3² + 4² = 9 + 16 = 25 = 5²</text>
+  <text x="200" y="270" text-anchor="middle" font-size="12" fill="#6b7280">两条直角边的平方和等于斜边的平方</text>
+</svg>

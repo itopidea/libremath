@@ -1,0 +1,13 @@
+<svg viewBox="0 0 400 280" width="400" height="280" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="反比例函数y等于x分之6的图象，是位于第一、第三象限的双曲线">
+  <title>反比例函数的图象</title>
+  <line x1="40" y1="150" x2="370" y2="150" stroke="#374151" stroke-width="2"/>
+  <line x1="200" y1="30" x2="200" y2="262" stroke="#374151" stroke-width="2"/>
+  <text x="356" y="170" font-size="12" fill="#374151">x</text>
+  <text x="205" y="34" font-size="12" fill="#374151">y</text>
+  <text x="204" y="166" font-size="12" fill="#374151">O</text>
+  <path d="M 222,42 C 232,80 250,100 290,118 C 320,130 350,136 370,138" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <path d="M 178,258 C 168,220 150,200 110,182 C 80,170 50,164 30,162" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="290" y="100" font-size="13" fill="#dc2626">y = 6/x</text>
+  <text x="200" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">k = 6 &gt; 0，图象在第一、第三象限</text>
+  <text x="200" y="274" text-anchor="middle" font-size="12" fill="#6b7280">每一支上 y 随 x 增大而减小；图象与坐标轴不相交</text>
+</svg>

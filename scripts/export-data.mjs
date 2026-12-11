@@ -8,6 +8,7 @@
  *  - dist/libremath.csv       轻量清单（type/grade/title/url/summary）
  * 只导出 status === 'published' 的页面，与线上可见内容严格一致。
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -25,6 +26,19 @@ import {
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://libremath.cn';
+/** 数据契约版本：字段增删改（不兼容）时递增；下游据此判断是否需要迁移解析逻辑 */
+const SCHEMA_VERSION = '1.3';
+/** 参与 manifest 校验的产物（按写入顺序，manifest 自身不在其中） */
+const MANIFEST_FILES = [
+  'libremath.json',
+  'concept_index.json',
+  'textbook-map.json',
+  'gaps.json',
+  'search-index.json',
+  'libremath.csv',
+  'llms.txt',
+  'llms-full.txt',
+];
 
 const TYPES = [
   'problem',
@@ -71,6 +85,7 @@ function loadEntries() {
         url: `${SITE}/${type}/${slug}`,
         title: d.title,
         summary: d.summary,
+        aliases: d.aliases ?? [],
         grade: d.grade ?? null,
         term: d.term ?? null,
         tags: d.tags ?? [],
@@ -268,17 +283,30 @@ function loadRedirects() {
   return { redirects, tombstones: [] };
 }
 
+/** 概念名/别名 → concept_index 条目；供章节 concept_slugs 与缺口统计共用 */
+function buildConceptResolver(conceptIndex) {
+  const byName = new Map();
+  for (const c of conceptIndex) {
+    if (!byName.has(c.name)) byName.set(c.name, c);
+    for (const a of c.aliases) if (!byName.has(a)) byName.set(a, c);
+  }
+  return byName;
+}
+
 /* ---------------- 教材章节总账 textbook-map（对接方反馈 第二轮#一） ---------------- */
 
 /**
  * 从教材总账导出「版本→册→章」结构化数据。
  * 下游可按 edition_slug+grade+term+unit_no 对齐，并拿到章关联概念、
  * 跨版本对应章（counterparts）与覆盖状态（unbuilt/draft/review/published）。
+ *  - volume_key  版次内全局唯一（edition_slug/volume），volume 本身跨版本重复，不可单独当主键
+ *  - concept_slugs  章节概念名 → 规范概念 slug；未建页的概念跳过（见 gaps.json）
  */
-function buildTextbookMap() {
+function buildTextbookMap(conceptByName) {
   const status = pageStatusBySlug;
   return getVolumes().map((volume) => ({
     volume: volume.volume,
+    volume_key: `${volume.editionSlug}/${volume.volume}`,
     volume_title: volumeTitle(volume),
     order: volume.order,
     grade: volume.grade,
@@ -306,6 +334,16 @@ function buildTextbookMap() {
         href: chapterStatus === 'published' ? chapter.href : null,
         status: chapterStatus,
         concepts: chapter.concepts,
+        // 概念名 → 规范 slug（含别名胜任）；未建页的概念在此跳过，不伪造主键。
+        // 一章常列多个概念名而它们共用同一个承载页（如「方差/标准差」→ fang-cha），
+        // 按首次出现顺序去重，保证 slug 在章内唯一且顺序稳定。
+        concept_slugs: [
+          ...new Set(
+            chapter.concepts
+              .map((name) => conceptByName.get(name)?.slug ?? null)
+              .filter(Boolean),
+          ),
+        ],
         curriculum: chapter.curriculum,
         counterparts: chapter.counterparts,
         source: chapter.source,
@@ -317,6 +355,8 @@ function buildTextbookMap() {
 
 function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
   const payload = {
+    schemaVersion: SCHEMA_VERSION,
+    contentVersion: generatedAt,
     site: SITE,
     name: 'K12开源数学教辅',
     description: 'K12 开源教辅（数学）：覆盖小学到高中、按课标与教材组织的开放数学教辅内容库',
@@ -349,7 +389,14 @@ function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
   fs.writeFileSync(
     path.join(DIST, 'concept_index.json'),
     JSON.stringify(
-      { site: SITE, generatedAt, counts: { concepts: conceptIndex.length }, concept_index: conceptIndex },
+      {
+        schemaVersion: SCHEMA_VERSION,
+        contentVersion: generatedAt,
+        site: SITE,
+        generatedAt,
+        counts: { concepts: conceptIndex.length },
+        concept_index: conceptIndex,
+      },
       null,
       2,
     ),
@@ -358,9 +405,132 @@ function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
   // 独立分文件：教材章节总账
   fs.writeFileSync(
     path.join(DIST, 'textbook-map.json'),
-    JSON.stringify({ site: SITE, generatedAt, volumes: textbookMap }, null, 2),
+    JSON.stringify(
+      { schemaVersion: SCHEMA_VERSION, contentVersion: generatedAt, site: SITE, generatedAt, volumes: textbookMap },
+      null,
+      2,
+    ),
     'utf8',
   );
+}
+
+function writeGaps(gaps, generatedAt) {
+  fs.writeFileSync(
+    path.join(DIST, 'gaps.json'),
+    JSON.stringify({ schemaVersion: SCHEMA_VERSION, contentVersion: generatedAt, ...gaps, generatedAt }, null, 2),
+    'utf8',
+  );
+}
+
+function writeSearchIndex(index, generatedAt) {
+  // 紧凑输出：前端索引不需要可读排版，体积优先
+  fs.writeFileSync(
+    path.join(DIST, 'search-index.json'),
+    JSON.stringify({ schemaVersion: SCHEMA_VERSION, contentVersion: generatedAt, count: index.length, entries: index }),
+    'utf8',
+  );
+}
+
+/* ---------------- 概念缺口清单 gaps ---------------- */
+
+/**
+ * 以 concept_index 为主体，统计每个「已登记但未建页」（planned）的概念被多少章、
+ * 多少篇内容、多少模型引用，给出可排序的补页优先级。
+ * 章节里的概念名可能写的是别名，故按别名归并到规范名。
+ */
+function buildGaps(entries, conceptIndex, textbookMap, conceptByName) {
+  const refChapters = new Map();
+  for (const volume of textbookMap) {
+    for (const chapter of volume.chapters) {
+      const seen = new Set();
+      for (const name of chapter.concepts) {
+        const canonical = conceptByName.get(name)?.name;
+        if (!canonical || seen.has(canonical)) continue;
+        seen.add(canonical);
+        refChapters.set(canonical, (refChapters.get(canonical) ?? 0) + 1);
+      }
+    }
+  }
+
+  const refEntries = new Map();
+  for (const e of entries) {
+    for (const name of new Set(e.concepts)) {
+      const canonical = conceptByName.get(name)?.name ?? name;
+      refEntries.set(canonical, (refEntries.get(canonical) ?? 0) + 1);
+    }
+  }
+
+  const gaps = conceptIndex
+    .filter((c) => c.planned)
+    .map((c) => {
+      const chapters = refChapters.get(c.name) ?? 0;
+      const pages = refEntries.get(c.name) ?? 0;
+      const models = c.models.length;
+      const priority = chapters >= 3 ? 'high' : chapters >= 1 || models > 0 ? 'medium' : 'low';
+      return {
+        concept: c.name,
+        slug: c.slug,
+        type: c.type,
+        grade: c.grade,
+        curriculum: c.curriculum,
+        referenced_by_chapters: chapters,
+        referenced_by_entries: pages,
+        models,
+        priority,
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.referenced_by_chapters - a.referenced_by_chapters ||
+        b.models - a.models ||
+        b.referenced_by_entries - a.referenced_by_entries ||
+        a.concept.localeCompare(b.concept, 'zh'),
+    );
+
+  return {
+    generatedAt: null, // 由调用方回填，保持与主数据同一时间戳
+    counts: {
+      total: gaps.length,
+      high: gaps.filter((g) => g.priority === 'high').length,
+      medium: gaps.filter((g) => g.priority === 'medium').length,
+      low: gaps.filter((g) => g.priority === 'low').length,
+    },
+    gaps,
+  };
+}
+
+/* ---------------- 前端轻量搜索索引 search-index ---------------- */
+
+/** 只保留前端即时搜索需要的字段，压缩输出；title/概念名/别名/标签均可命中 */
+function buildSearchIndex(entries) {
+  return entries.map((e) => ({
+    title: e.title,
+    url: e.url,
+    summary: e.summary,
+    grade: e.grade,
+    type: e.type,
+    concepts: e.concepts,
+    aliases: e.aliases,
+    tags: e.tags,
+  }));
+}
+
+/* ---------------- manifest：校验与增量拉取 ---------------- */
+
+function sha256(file) {
+  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+}
+
+function writeManifest(schemaVersion, contentVersion, generatedAt, files) {
+  const entries = {};
+  for (const name of files) {
+    const file = path.join(DIST, name);
+    if (!fs.existsSync(file)) continue;
+    entries[name] = { sha256: sha256(file), bytes: fs.statSync(file).size };
+  }
+  const payload = { schemaVersion, contentVersion, generatedAt, files: entries };
+  fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(payload, null, 2), 'utf8');
+  return entries;
 }
 
 function writeCsv(entries) {
@@ -382,10 +552,22 @@ if (!fs.existsSync(DIST)) {
 const entries = loadEntries();
 const generatedAt = new Date().toISOString().slice(0, 10);
 const conceptIndex = buildConceptIndex(entries);
-const textbookMap = buildTextbookMap();
+const conceptByName = buildConceptResolver(conceptIndex);
+const textbookMap = buildTextbookMap(conceptByName);
 const redirects = loadRedirects();
 writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt);
 writeCsv(entries);
+const gaps = buildGaps(entries, conceptIndex, textbookMap, conceptByName);
+writeGaps(gaps, generatedAt);
+const searchIndex = buildSearchIndex(entries);
+writeSearchIndex(searchIndex, generatedAt);
+const manifest = writeManifest(SCHEMA_VERSION, generatedAt, generatedAt, MANIFEST_FILES);
+const missingSlug = textbookMap
+  .flatMap((v) => v.chapters)
+  .filter((c) => c.concept_slugs.length === 0).length;
 console.log(
-  `[export] ${entries.length} 篇 + ${conceptIndex.length} 概念 + ${textbookMap.length} 册 → libremath.json / concept_index.json / textbook-map.json / libremath.csv`,
+  `[export] ${entries.length} 篇 + ${conceptIndex.length} 概念 + ${textbookMap.length} 册 → libremath.json / concept_index.json / textbook-map.json / gaps.json / search-index.json / manifest.json / libremath.csv`,
+);
+console.log(
+  `[export] schema ${SCHEMA_VERSION}；缺口 ${gaps.counts.total}（high ${gaps.counts.high}）；manifest ${Object.keys(manifest).length} 个文件；无 slug 章 ${missingSlug}`,
 );

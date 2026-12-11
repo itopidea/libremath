@@ -46,6 +46,8 @@ status: published
 updated: 2026-10-22
 ---
 
+import GeoFigure from '~/components/GeoFigure.astro';
+
 ## 定义
 
 四条线段 $a$、$b$、$c$、$d$ 中，如果
@@ -135,6 +137,8 @@ $$\frac{BC}{EF}=\frac23,\qquad EF=5\times\frac32=7.5.$$
 - 对应高、对应中线、对应角平分线的比都等于相似比；
 - 周长比等于相似比；
 - 面积比等于相似比的平方。
+
+<GeoFigure slug="xiang-si-san-jiao-xing" caption="图中 DE∥BC，所以 △ADE∽△ABC；相似三角形的对应角相等、对应边成比例，周长比等于相似比，面积比等于相似比的平方。" maxWidth={360} />
 
 例：两个相似三角形的相似比为 $3:4$，较小三角形的面积为 18，求较大三角形的面积。
 

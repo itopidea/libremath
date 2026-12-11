@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import KnowledgePage from '~/layouts/KnowledgePage.astro';
+import ChapterPractice from '~/components/ChapterPractice.astro';
 import { getAllEntries, COLLECTION_LABELS } from '~/utils/collections';
 import {
   buildPageIndex,
@@ -38,4 +39,5 @@ const context = chapterContext(getChapterBySlug(entry.id));
   textbookContext={context}
 >
   <Content />
+  <ChapterPractice slug={entry.id} />
 </KnowledgePage>

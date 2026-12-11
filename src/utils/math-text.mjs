@@ -37,6 +37,21 @@ export function renderMath(text) {
   return result;
 }
 
+/** HLS 题干中的填空命令可能位于 $...$ 外，先补定界符再交给 KaTeX。 */
+export function renderMathWithBlanks(text) {
+  if (!text) return '';
+  const normalized = text
+    .split(/(\$[^$]+\$)/g)
+    .map((part, index) => {
+      if (index % 2 === 1) return part;
+      return part
+        .replace(/\\underline\{\\hspace\{[^{}]+\}\}/g, (match) => `$${match}$`)
+        .replace(/\\blank\b/g, () => String.raw`$\underline{\hspace{2.5em}}$`);
+    })
+    .join('');
+  return renderMath(normalized);
+}
+
 /** 渲染含 $$...$$ 的文本：块级公式 displayMode，其余走行内 renderMath */
 function renderDisplayMath(s) {
   let result = '';

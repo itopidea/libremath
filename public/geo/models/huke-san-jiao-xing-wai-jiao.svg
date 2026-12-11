@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 240" width="400" height="240" xmlns="http://www.w3.org/2000/svg" class="gf-figure w-full h-auto" font-family="&quot;Noto Sans SC&quot;,&quot;Source Han Sans SC&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" role="img" aria-label="三角形的外角等于与它不相邻的两个内角之和">
+  <title>三角形的外角</title>
+  <polygon points="120,50 80,190 240,190" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <line x1="240" y1="190" x2="330" y2="190" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M 260 190 A 20 20 0 0 0 227 175" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <g fill="#111827" font-size="13">
+    <text x="114" y="44">A</text>
+    <text x="68" y="204">B</text>
+    <text x="244" y="208">C</text>
+    <text x="334" y="194">D</text>
+  </g>
+  <text x="270" y="172" font-size="12" fill="#dc2626">外角</text>
+  <text x="200" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">∠ACD = ∠A + ∠B</text>
+  <text x="200" y="232" text-anchor="middle" font-size="12" fill="#6b7280">把 BC 延长到 D，∠ACD 就是三角形的一个外角</text>
+</svg>
