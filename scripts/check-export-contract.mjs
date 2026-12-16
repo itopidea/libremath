@@ -90,6 +90,48 @@ const checkMethods = (owner, methods) => {
   }
 };
 for (const c of concepts) checkMethods(`概念「${c.name}」`, c.methods);
+const methodMapping = full.contract?.methodVocabulary?.siteIdeaToArinbe ?? {};
+for (const [idea, method] of Object.entries(methodMapping)) {
+  if (!vocab.has(method)) {
+    err(`contract.methodVocabulary.siteIdeaToArinbe 的「${idea}」映射到词表外取值「${method}」`);
+  }
+}
+
+/* ---------- 概念元数据来源与示例/易错点结构 ---------- */
+const METHOD_SOURCES = new Set(['explicit', 'derived', 'curriculum']);
+const RELATED_SOURCES = new Set(['explicit', 'derived']);
+const EXAMPLE_TYPES = new Set(['worked', 'counterexample', 'problem']);
+for (const c of concepts) {
+  if (c.methods?.length && !METHOD_SOURCES.has(c.methods_source)) {
+    err(`概念「${c.name}」methods 非空但 methods_source 非法：${JSON.stringify(c.methods_source)}`);
+  }
+  if (!c.methods?.length && c.methods_source != null) {
+    err(`概念「${c.name}」methods 为空但 methods_source=${JSON.stringify(c.methods_source)}`);
+  }
+  if (c.related?.length && !RELATED_SOURCES.has(c.related_source)) {
+    err(`概念「${c.name}」related 非空但 related_source 非法：${JSON.stringify(c.related_source)}`);
+  }
+  if (!c.related?.length && c.related_source != null) {
+    err(`概念「${c.name}」related 为空但 related_source=${JSON.stringify(c.related_source)}`);
+  }
+  const exIds = new Set();
+  for (const ex of c.examples ?? []) {
+    if (!ex.id || exIds.has(ex.id)) err(`概念「${c.name}」example id 缺失或重复：${JSON.stringify(ex.id)}`);
+    exIds.add(ex.id);
+    if (!ex.text || !ex.href || !EXAMPLE_TYPES.has(ex.type)) {
+      err(`概念「${c.name}」example 结构不完整（需 text/href/type）：${JSON.stringify(ex.id)}`);
+    }
+    if (ex.source && (!ex.source.type || !ex.source.slug)) {
+      err(`概念「${c.name}」example source 缺少 type/slug：${JSON.stringify(ex.id)}`);
+    }
+  }
+  const misIds = new Set();
+  for (const mis of c.misconceptions ?? []) {
+    if (!mis.id || misIds.has(mis.id)) err(`概念「${c.name}」misconception id 缺失或重复：${JSON.stringify(mis.id)}`);
+    misIds.add(mis.id);
+    if (!mis.text) err(`概念「${c.name}」misconception 缺少 text：${JSON.stringify(mis.id)}`);
+  }
+}
 
 /* ---------- 教材章节：concept_ids / anchors / methods ---------- */
 const missingHtml = [];

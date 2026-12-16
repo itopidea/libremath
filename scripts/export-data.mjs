@@ -27,7 +27,7 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://libremath.cn';
 /** 数据契约版本：字段增删改（不兼容）时递增；下游据此判断是否需要迁移解析逻辑 */
-const SCHEMA_VERSION = '1.4';
+const SCHEMA_VERSION = '1.5';
 /** 参与 manifest 校验的产物（按写入顺序，manifest 自身不在其中） */
 const MANIFEST_FILES = [
   'libremath.json',
@@ -261,7 +261,29 @@ const IDEA_TO_METHOD = {
   猜想与验证: '归纳类比',
   统计思想: '统计随机',
   概率统计思想: '统计随机',
+  函数与方程思想: '函数思想',
 };
+
+/** 概念无显式/推导方法时，按课标领域给粗粒度兜底（见 methods_source: curriculum） */
+function fallbackMethodsByCurriculum(curriculum) {
+  const out = new Set();
+  for (const c of curriculum ?? []) {
+    if (c.startsWith('统计与概率')) out.add('统计随机');
+    else if (c.startsWith('图形与几何·图形与坐标')) out.add('数形结合');
+    else if (c.startsWith('图形与几何')) {
+      out.add('数形结合');
+      out.add('化归转化');
+    } else if (c.startsWith('数与代数·方程与不等式')) {
+      out.add('方程思想');
+      out.add('化归转化');
+    } else if (c.startsWith('数与代数·函数')) {
+      out.add('函数思想');
+      out.add('数形结合');
+    } else if (c.startsWith('数与代数')) out.add('化归转化');
+    else if (c.startsWith('综合与实践')) out.add('模型思想');
+  }
+  return [...out];
+}
 
 function loadConceptList() {
   const raw = yaml.load(
@@ -282,7 +304,7 @@ function buildConceptNameResolver(list) {
 
 /**
  * 汇总「概念 → arinbe 思想方法」：
- * 1) 页面 concepts[] 里同时挂了知识点与站内思想方法名；
+ * 1) 页面 concepts[]、related[]、tags[] 里挂了站内思想方法名；
  * 2) 经典例题 solutions[] 的 tools（知识点）与 idea（思想方法名）。
  */
 function buildConceptMethods(entries, list) {
@@ -301,7 +323,11 @@ function buildConceptMethods(entries, list) {
     const canonical = [
       ...new Set((e.concepts ?? []).map((n) => byName.get(n)).filter(Boolean)),
     ];
-    const ideas = canonical.filter((n) => IDEA_TO_METHOD[n]);
+    const ideas = new Set([
+      ...canonical.filter((n) => IDEA_TO_METHOD[n]),
+      ...(e.related ?? []).map((n) => byName.get(n)).filter((n) => n && IDEA_TO_METHOD[n]),
+      ...(e.tags ?? []).map((n) => byName.get(n) ?? n).filter((n) => IDEA_TO_METHOD[n]),
+    ]);
     for (const c of canonical) {
       if (IDEA_TO_METHOD[c]) add(c, c);
       for (const i of ideas) if (i !== c) add(c, i);
@@ -324,13 +350,13 @@ function buildConceptMethods(entries, list) {
 /**
  * 从 src/data/concepts.yaml 导出规范概念名清单：slug+type 即唯一主条目，
  * 下游可直接当标准考点词典，无需自行「择主」。
- *  - id        稳定全局唯一 ID（concept_ + 规范名 hash）
+ *  - id        稳定全局唯一 ID（concepts.yaml 落盘）
  *  - grade     主条目已发布时的学段（slug 为 null 或未发布则为 null）
  *  - href      概念承载页 canonical URL；未建页为 null
  *  - prerequisites [{ id, name, strength }]：概念级前置关系
- *  - related   相关概念 ID（源自承载页 frontmatter 的 related）
- *  - methods   对齐 arinbe 8 类词表的思想方法
- *  - examples / misconceptions  承载页的正例反例与易错点
+ *  - related   相关概念 ID（承载页 related 优先；缺失时按同章/前置/后续推导）
+ *  - methods   对齐 arinbe 8 类词表的思想方法（显式 > 推导 > 课标兜底）
+ *  - examples / misconceptions  承载页优先并聚合经典例题与相关页面的正反例/易错点
  *  - models    反向索引：哪些已发布 model 条目在 concepts[] 里挂了该概念
  *  - prereq_strength 前置强度 hard|soft：薄弱知识点诊断据此给上游排序
  *  - dependents      反向前置：哪些概念把本概念列为前置（从薄弱点向下推影响面）
@@ -376,6 +402,74 @@ function buildConceptIndex(entries, methodsByConcept) {
     }
   }
 
+  // 同章概念（related 兜底）
+  const chapterSiblings = new Map();
+  for (const volume of getVolumes()) {
+    for (const ch of volume.chapters ?? []) {
+      const resolved = [
+        ...new Set((ch.concepts ?? []).map((n) => byName.get(n)).filter(Boolean)),
+      ];
+      for (const a of resolved) {
+        if (!chapterSiblings.has(a)) chapterSiblings.set(a, []);
+        for (const b of resolved) {
+          if (b !== a && !chapterSiblings.get(a).includes(b)) chapterSiblings.get(a).push(b);
+        }
+      }
+    }
+  }
+
+  // 概念 → 引用它的已发布内容页（聚合 examples / misconceptions）
+  const pagesByConcept = new Map();
+  for (const e of entries) {
+    const canonical = [
+      ...new Set((e.concepts ?? []).map((n) => byName.get(n)).filter(Boolean)),
+    ];
+    for (const name of canonical) {
+      if (!pagesByConcept.has(name)) pagesByConcept.set(name, []);
+      pagesByConcept.get(name).push(e);
+    }
+  }
+
+  // 经典例题页 → 以 solutions.tools 关联到具体概念
+  const problemsByConcept = new Map();
+  for (const file of fg.sync('src/content/problem/*.mdx', { cwd: ROOT, absolute: true })) {
+    const { data: d } = matter.read(file);
+    if (d.status !== 'published' || !d.problem) continue;
+    const slug = path.basename(file, '.mdx');
+    const ref = {
+      type: 'problem',
+      slug,
+      title: d.mapLabel || d.title,
+      text: d.problem,
+      url: `${SITE}/problem/${slug}`,
+    };
+    const tools = new Set(
+      (d.solutions ?? [])
+        .flatMap((s) => s.tools ?? [])
+        .map((n) => byName.get(n))
+        .filter(Boolean),
+    );
+    for (const tool of tools) {
+      if (!problemsByConcept.has(tool)) problemsByConcept.set(tool, []);
+      const arr = problemsByConcept.get(tool);
+      if (!arr.some((x) => x.slug === slug)) arr.push(ref);
+    }
+  }
+
+  /** concepts.yaml 可选手写 methods：支持直接写 arinbe 8 类或站内思想名 */
+  const normalizeExplicitMethods = (raw) => {
+    const out = new Set();
+    for (const m of raw ?? []) {
+      if (ARINBE_METHODS.includes(m)) out.add(m);
+      else if (IDEA_TO_METHOD[m]) out.add(IDEA_TO_METHOD[m]);
+      else {
+        const canonical = byName.get(m);
+        if (canonical && IDEA_TO_METHOD[canonical]) out.add(IDEA_TO_METHOD[canonical]);
+      }
+    }
+    return [...out];
+  };
+
   return list.map((c) => {
     const id = idOfName(c.name);
     const entry = c.slug ? entryByKey.get(`${c.type}/${c.slug}`) ?? null : null;
@@ -384,7 +478,8 @@ function buildConceptIndex(entries, methodsByConcept) {
       name,
       strength: c.prereq_strength?.[name] ?? null,
     }));
-    const related = [
+
+    const explicitRelated = [
       ...new Set(
         (entry?.related ?? [])
           .map((n) => byName.get(n))
@@ -393,27 +488,97 @@ function buildConceptIndex(entries, methodsByConcept) {
           .filter((rid) => rid !== id),
       ),
     ];
-    const examples = [];
-    if (entry?.examples) {
-      for (const [type, arr] of [
-        ['worked', entry.examples.positive ?? []],
-        ['counterexample', entry.examples.negative ?? []],
-      ]) {
-        arr.forEach((text, i) => {
-          examples.push({
-            id: `${id}:ex:${type}:${i + 1}`,
-            title: text.length > 40 ? `${text.slice(0, 40)}…` : text,
-            text,
-            href: `${entry.url}#example-title`,
-            type,
-          });
-        });
-      }
+    let related = explicitRelated;
+    let relatedSource = explicitRelated.length ? 'explicit' : null;
+    if (!related.length) {
+      const derivedNames = [
+        ...new Set([
+          ...(chapterSiblings.get(c.name) ?? []),
+          ...(c.prereq ?? []),
+          ...(dependentsByConcept.get(c.name) ?? []),
+        ]),
+      ].filter((n) => n !== c.name);
+      related = derivedNames
+        .map(idOfName)
+        .filter((rid) => rid !== id)
+        .slice(0, 8);
+      if (related.length) relatedSource = 'derived';
     }
-    const misconceptions = (entry?.pitfalls ?? []).map((text, i) => ({
-      id: `${id}:mis:${i + 1}`,
-      text,
-    }));
+
+    const explicitMethods = normalizeExplicitMethods(c.methods);
+    const derivedMethods = [...(methodsByConcept.get(c.name) ?? [])];
+    let methods;
+    let methodsSource = null;
+    if (explicitMethods.length) {
+      methods = explicitMethods;
+      methodsSource = 'explicit';
+    } else if (derivedMethods.length) {
+      methods = derivedMethods;
+      methodsSource = 'derived';
+    } else {
+      methods = fallbackMethodsByCurriculum(c.curriculum);
+      methodsSource = methods.length ? 'curriculum' : null;
+    }
+
+    // 承载页优先 → 经典例题页 → 其它引用页面
+    const orderedPages = [];
+    const pushPage = (page) => {
+      if (!page) return;
+      if (orderedPages.some((p) => p.type === page.type && p.slug === page.slug)) return;
+      orderedPages.push(page);
+    };
+    pushPage(entry);
+    for (const p of pagesByConcept.get(c.name) ?? []) if (p.type === 'problem') pushPage(p);
+    for (const p of pagesByConcept.get(c.name) ?? []) if (p.type !== 'problem') pushPage(p);
+
+    const examples = [];
+    const seenExample = new Set();
+    const addExample = (text, type, href, source) => {
+      if (!text || examples.length >= 8) return;
+      const key = `${source ? `${source.type}/${source.slug}` : 'x'}:${text}`;
+      if (seenExample.has(key)) return;
+      seenExample.add(key);
+      const stem = source ? `${source.type}-${source.slug}` : 'src';
+      examples.push({
+        id: `${id}:ex:${stem}-${type}-${examples.length + 1}`,
+        title: text.length > 40 ? `${text.slice(0, 40)}…` : text,
+        text,
+        href,
+        type,
+        ...(source ? { source } : {}),
+      });
+    };
+    for (const p of orderedPages) {
+      const ex = p.examples;
+      if (!ex) continue;
+      const source = { type: p.type, slug: p.slug, title: p.title };
+      for (const text of ex.positive ?? []) addExample(text, 'worked', `${p.url}#example-title`, source);
+      for (const text of ex.negative ?? []) addExample(text, 'counterexample', `${p.url}#example-title`, source);
+    }
+    for (const p of problemsByConcept.get(c.name) ?? []) {
+      addExample(p.text, 'problem', p.url, { type: p.type, slug: p.slug, title: p.title });
+    }
+
+    const misconceptions = [];
+    const seenMisconception = new Set();
+    const addMisconception = (text, href, source) => {
+      if (!text || misconceptions.length >= 8) return;
+      const key = `${source ? `${source.type}/${source.slug}` : 'x'}:${text}`;
+      if (seenMisconception.has(key)) return;
+      seenMisconception.add(key);
+      const stem = source ? `${source.type}-${source.slug}` : 'src';
+      misconceptions.push({
+        id: `${id}:mis:${stem}-${misconceptions.length + 1}`,
+        text,
+        href,
+        ...(source ? { source } : {}),
+      });
+    };
+    for (const p of orderedPages) {
+      const source = { type: p.type, slug: p.slug, title: p.title };
+      for (const text of p.pitfalls ?? []) addMisconception(text, `${p.url}#pitfall-title`, source);
+    }
+
     const dependents = dependentsByConcept.get(c.name) ?? [];
     return {
       id,
@@ -429,12 +594,14 @@ function buildConceptIndex(entries, methodsByConcept) {
       reviewedAt: entry?.reviewedAt ?? null,
       prerequisites,
       related,
+      related_source: relatedSource,
       prereq: c.prereq ?? [],
       prereq_strength: c.prereq_strength ?? {},
       dependents,
       dependents_ids: dependents.map(idOfName),
       curriculum: c.curriculum ?? [],
-      methods: [...(methodsByConcept.get(c.name) ?? [])],
+      methods,
+      methods_source: methodsSource,
       examples,
       misconceptions,
       models: modelsByConcept.get(c.name) ?? [],
@@ -659,6 +826,15 @@ function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
         arinbe: ARINBE_METHODS,
         siteIdeaToArinbe: IDEA_TO_METHOD,
       },
+      methodSourcePriority: [
+        'explicit：concepts.yaml 手写 methods',
+        'derived：页面 concepts/related/tags 与经典例题 solutions 推导',
+        'curriculum：无显式/推导时按课标领域粗粒度兜底',
+      ],
+      relatedFallbackRule:
+        '承载页 related 优先；缺失时依次取同章概念、prereq、dependents，最多 8 个',
+      examplesAggregationRule:
+        '承载页优先，其次经典例题页（solutions.tools 关联），再其它引用页面；每概念最多 8 条例题、8 条易错点',
     },
     counts: {
       total: entries.length,
@@ -692,6 +868,11 @@ function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
           arinbe: ARINBE_METHODS,
           siteIdeaToArinbe: IDEA_TO_METHOD,
         },
+        methodSourcePriority: [
+          'explicit：concepts.yaml 手写 methods',
+          'derived：页面 concepts/related/tags 与经典例题 solutions 推导',
+          'curriculum：无显式/推导时按课标领域粗粒度兜底',
+        ],
         concept_index: conceptIndex,
       },
       null,

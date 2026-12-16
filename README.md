@@ -99,8 +99,8 @@ pnpm test           # vitest
 | --- | --- | --- |
 | `manifest.json` | `schemaVersion` / `contentVersion` / 各文件 sha256 与字节数 | 判断结构是否变化、是否需要重新拉取、校验下载完整性 |
 | `libremath.json` | 全量：entries + concept_index + textbook_map + redirects + changelog | 一次拉全 |
-| `concept_index.json` | 930 个规范概念（slug / 别名 / 先修 / 依赖） | 概念词典、薄弱点诊断 |
-| `textbook-map.json` | 78 册 → 449 章，含 `concept_slugs` 与跨版本 `counterparts` | 按教材章节组织内容 |
+| `concept_index.json` | 956 个规范概念（稳定 id / slug / 别名 / prerequisites / related / methods / examples / misconceptions） | 概念词典、薄弱点诊断 |
+| `textbook-map.json` | 90 册 → 507 章，含 `concept_slugs`、`concept_ids`、`anchors`、章节 `methods` 与跨版本 `counterparts` | 按教材章节组织内容 |
 | `gaps.json` | 已登记但未建页的概念清单，按被章节引用数排序 | 决定下一篇补什么 |
 | `search-index.json` | 轻量前端搜索索引（title / url / summary / grade / type / concepts / aliases / tags） | 站外即时搜索 |
 | `libremath.csv` | type / grade / title / url / summary 清单 | 表格类工具快速浏览 |
@@ -110,7 +110,7 @@ pnpm test           # vitest
 
 - **`volume` 不是全局唯一**：`qishang` 等 15 个册次 id 在不同版本重复，请以 `volume_key`（形如 `renjiao/qishang`）作主键，或使用 `edition_slug` + `volume` 复合键。
 - **`chapters[].concepts` 是概念名，`concept_slugs` 才是主键**：名 → slug 已由本站完成映射（含别名）。尚未建页的概念只出现在 `concepts` 里、不会出现在 `concept_slugs` 中，可在 `gaps.json` 查看缺口与优先级。
-- 所有结构化文件都带 `schemaVersion`（当前 `1.3`）与 `contentVersion`（内容日期）；`schemaVersion` 递增表示字段有不兼容变更。
+- 所有结构化文件都带 `schemaVersion`（当前 `1.5`）与 `contentVersion`（内容日期）；`schemaVersion` 递增表示字段有不兼容变更。概念主键用 `concept_index[].id`（落盘在 `concepts.yaml`，改名不变）；`examples` / `misconceptions` 的 `source` 标明聚合来源页面。
 
 ## 部署（Cloudflare Pages）
 
