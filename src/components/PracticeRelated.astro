@@ -15,6 +15,7 @@ interface PracticeItem {
   stem: string;
   options: string[];
   source_url: string;
+  detail_url?: string;
 }
 
 interface PracticeConcept {
@@ -32,6 +33,8 @@ const concepts = (practiceData as { concepts?: Record<string, PracticeConcept> }
 const concept = concepts[slug];
 const items = concept?.items?.slice(0, limit) ?? [];
 const difficultyLabel = ['', '基础', '中等', '提高'];
+// 每题在 club 有独立单页 /q-{id}.htm；旧缓存没有 detail_url 时按同一规则回退。
+const detailUrl = (item: PracticeItem) => item.detail_url || `https://club.libremath.cn/q-${item.id}.htm`;
 ---
 
 {
@@ -71,7 +74,7 @@ const difficultyLabel = ['', '基础', '中等', '提高'];
                 ))}
               </ul>
             )}
-            <a class="practice-answer" href={item.source_url} rel="noopener">
+            <a class="practice-answer" href={detailUrl(item)} rel="noopener">
               在 club 作答并查看解析 →
             </a>
           </li>
@@ -79,7 +82,7 @@ const difficultyLabel = ['', '基础', '中等', '提高'];
       </ol>
 
       <p class="practice-note">
-        题目由 club.libremath.cn 同步；答案与解析在 club 站点查看，便于记录练习进度。
+        题目由 club.libremath.cn 同步；点击题卡进入该题单页作答，答案与解析在 club 站点查看，便于记录练习进度。
       </p>
     </section>
   )

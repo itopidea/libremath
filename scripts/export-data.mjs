@@ -27,7 +27,7 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://libremath.cn';
 /** 数据契约版本：字段增删改（不兼容）时递增；下游据此判断是否需要迁移解析逻辑 */
-const SCHEMA_VERSION = '1.3';
+const SCHEMA_VERSION = '1.4';
 /** 参与 manifest 校验的产物（按写入顺序，manifest 自身不在其中） */
 const MANIFEST_FILES = [
   'libremath.json',
@@ -98,9 +98,17 @@ function loadEntries() {
         faq: d.faq ?? [],
         related: d.related ?? [],
         evidence: d.evidence ?? [],
+        status: d.status ?? 'published',
+        author: d.author ?? null,
+        reviewer: d.reviewer ?? null,
         updated: d.updated instanceof Date
           ? d.updated.toISOString().slice(0, 10)
           : (d.updated ?? null),
+        updatedAt: d.updated instanceof Date
+          ? d.updated.toISOString().slice(0, 10)
+          : (d.updated ?? null),
+        // 站内暂无独立的复核日期字段，显式留空由下游按 updatedAt 兜底
+        reviewedAt: null,
       };
       // textbook 条目额外导出结构化教材对齐字段（对接方反馈 #2）
       if (type === 'textbook' && d.textbook?.[0]) {
@@ -199,19 +207,153 @@ function parseTextbook(tb, d, slug) {
 
 /* ---------------- 概念词典 concept_index（对接方反馈 #1/#3/#4） ---------------- */
 
+/* ---------------- 概念稳定标识与思想方法词表（arinbe 对接 schema 1.4） ---------------- */
+
 /**
- * 从 src/data/concepts.yaml 导出规范概念名清单：slug+type 即唯一主条目，
- * 下游可直接当标准考点词典，无需自行「择主」。
- *  - grade   主条目已发布时的学段（slug 为 null 或未发布则为 null）
- *  - models  反向索引：哪些已发布 model 条目在 concepts[] 里挂了该概念
- *  - prereq_strength 前置强度 hard|soft：薄弱知识点诊断据此给上游排序
- *  - dependents      反向前置：哪些概念把本概念列为前置（从薄弱点向下推影响面）
+ * 稳定全局唯一概念 ID：由规范名（concepts.yaml 的 name）做 SHA-1 取前 12 位。
+ * 与数组顺序、页面 slug 变化无关；只要规范名不改，跨版本保持不变。
  */
-function buildConceptIndex(entries) {
+function conceptIdOf(name) {
+  return `concept_${crypto.createHash('sha1').update(String(name), 'utf8').digest('hex').slice(0, 12)}`;
+}
+
+/** arinbe 固定的 8 类思想方法词表 */
+const ARINBE_METHODS = [
+  '数形结合',
+  '化归转化',
+  '分类讨论',
+  '方程思想',
+  '函数思想',
+  '模型思想',
+  '归纳类比',
+  '统计随机',
+];
+
+/** LibreMath 站内思想方法概念名 → arinbe 8 类词表；未收录的站内思想不输出 */
+const IDEA_TO_METHOD = {
+  数形结合: '数形结合',
+  几何直观: '数形结合',
+  坐标旋转变换: '数形结合',
+  化归思想: '化归转化',
+  换元思想: '化归转化',
+  整体思想: '化归转化',
+  构造思想: '化归转化',
+  配方法: '化归转化',
+  齐次化思想: '化归转化',
+  三角换元: '化归转化',
+  辅助问题: '化归转化',
+  倒推思想: '化归转化',
+  变更问题思想: '化归转化',
+  分解与组合思想: '化归转化',
+  解题四步法: '化归转化',
+  分类讨论思想: '分类讨论',
+  方程思想: '方程思想',
+  待定系数法: '方程思想',
+  函数思想: '函数思想',
+  极限思想: '函数思想',
+  不等式思想: '函数思想',
+  模型思想: '模型思想',
+  归纳思想: '归纳类比',
+  类比思想: '归纳类比',
+  合情推理: '归纳类比',
+  特殊化思想: '归纳类比',
+  一般化思想: '归纳类比',
+  猜想与验证: '归纳类比',
+  统计思想: '统计随机',
+  概率统计思想: '统计随机',
+};
+
+function loadConceptList() {
   const raw = yaml.load(
     fs.readFileSync(path.join(ROOT, 'src/data/concepts.yaml'), 'utf8'),
   );
-  const list = Array.isArray(raw) ? raw : (raw?.concepts ?? []);
+  return Array.isArray(raw) ? raw : (raw?.concepts ?? []);
+}
+
+/** 概念名/别名 → 规范名（大小写敏感、先到先得） */
+function buildConceptNameResolver(list) {
+  const byName = new Map();
+  for (const c of list) {
+    if (!byName.has(c.name)) byName.set(c.name, c.name);
+    for (const a of c.aliases ?? []) if (!byName.has(a)) byName.set(a, c.name);
+  }
+  return byName;
+}
+
+/**
+ * 汇总「概念 → arinbe 思想方法」：
+ * 1) 页面 concepts[] 里同时挂了知识点与站内思想方法名；
+ * 2) 经典例题 solutions[] 的 tools（知识点）与 idea（思想方法名）。
+ */
+function buildConceptMethods(entries, list) {
+  const byName = buildConceptNameResolver(list);
+  const methods = new Map();
+  const add = (conceptName, ideaName) => {
+    const canonical = byName.get(conceptName) ?? conceptName;
+    const ideaCanonical = byName.get(ideaName) ?? ideaName;
+    const method = IDEA_TO_METHOD[ideaCanonical];
+    if (!method) return;
+    if (!methods.has(canonical)) methods.set(canonical, new Set());
+    methods.get(canonical).add(method);
+  };
+
+  for (const e of entries) {
+    const canonical = [
+      ...new Set((e.concepts ?? []).map((n) => byName.get(n)).filter(Boolean)),
+    ];
+    const ideas = canonical.filter((n) => IDEA_TO_METHOD[n]);
+    for (const c of canonical) {
+      if (IDEA_TO_METHOD[c]) add(c, c);
+      for (const i of ideas) if (i !== c) add(c, i);
+    }
+  }
+
+  for (const file of fg.sync('src/content/problem/*.mdx', { cwd: ROOT, absolute: true })) {
+    const { data: d } = matter.read(file);
+    if (d.status !== 'published') continue;
+    for (const s of d.solutions ?? []) {
+      for (const tool of s.tools ?? []) {
+        if (!byName.has(tool)) continue;
+        for (const idea of s.idea ?? []) add(tool, idea);
+      }
+    }
+  }
+  return methods;
+}
+
+/**
+ * 从 src/data/concepts.yaml 导出规范概念名清单：slug+type 即唯一主条目，
+ * 下游可直接当标准考点词典，无需自行「择主」。
+ *  - id        稳定全局唯一 ID（concept_ + 规范名 hash）
+ *  - grade     主条目已发布时的学段（slug 为 null 或未发布则为 null）
+ *  - href      概念承载页 canonical URL；未建页为 null
+ *  - prerequisites [{ id, name, strength }]：概念级前置关系
+ *  - related   相关概念 ID（源自承载页 frontmatter 的 related）
+ *  - methods   对齐 arinbe 8 类词表的思想方法
+ *  - examples / misconceptions  承载页的正例反例与易错点
+ *  - models    反向索引：哪些已发布 model 条目在 concepts[] 里挂了该概念
+ *  - prereq_strength 前置强度 hard|soft：薄弱知识点诊断据此给上游排序
+ *  - dependents      反向前置：哪些概念把本概念列为前置（从薄弱点向下推影响面）
+ */
+function buildConceptIndex(entries, methodsByConcept) {
+  const list = loadConceptList();
+  const byName = buildConceptNameResolver(list);
+  const entryByKey = new Map(entries.map((e) => [`${e.type}/${e.slug}`, e]));
+
+  // 稳定 ID 唯一性防御
+  const idByName = new Map();
+  const usedIds = new Set();
+  for (const c of list) {
+    let id = conceptIdOf(c.name);
+    let n = 0;
+    while (usedIds.has(id)) {
+      n += 1;
+      id = `${conceptIdOf(c.name)}_${n}`;
+    }
+    usedIds.add(id);
+    idByName.set(c.name, id);
+  }
+  const idOfName = (name) => idByName.get(name) ?? conceptIdOf(name);
 
   const gradeByKey = new Map(entries.map((e) => [`${e.type}/${e.slug}`, e.grade ?? null]));
   const modelsByConcept = new Map();
@@ -232,19 +374,70 @@ function buildConceptIndex(entries) {
     }
   }
 
-  return list.map((c) => ({
-    name: c.name,
-    aliases: c.aliases ?? [],
-    slug: c.slug ?? null,
-    planned: !c.slug, // 显式标记：slug 为 null 即词条已登记但页面未创建
-    type: c.type ?? null,
-    grade: c.slug ? (gradeByKey.get(`${c.type}/${c.slug}`) ?? null) : null,
-    prereq: c.prereq ?? [],
-    prereq_strength: c.prereq_strength ?? {},
-    dependents: dependentsByConcept.get(c.name) ?? [],
-    curriculum: c.curriculum ?? [],
-    models: modelsByConcept.get(c.name) ?? [],
-  }));
+  return list.map((c) => {
+    const id = idOfName(c.name);
+    const entry = c.slug ? entryByKey.get(`${c.type}/${c.slug}`) ?? null : null;
+    const prerequisites = (c.prereq ?? []).map((name) => ({
+      id: idOfName(name),
+      name,
+      strength: c.prereq_strength?.[name] ?? null,
+    }));
+    const related = [
+      ...new Set(
+        (entry?.related ?? [])
+          .map((n) => byName.get(n))
+          .filter(Boolean)
+          .map((n) => idOfName(n))
+          .filter((rid) => rid !== id),
+      ),
+    ];
+    const examples = [];
+    if (entry?.examples) {
+      for (const [type, arr] of [
+        ['worked', entry.examples.positive ?? []],
+        ['counterexample', entry.examples.negative ?? []],
+      ]) {
+        arr.forEach((text, i) => {
+          examples.push({
+            id: `${id}:ex:${type}:${i + 1}`,
+            title: text.length > 40 ? `${text.slice(0, 40)}…` : text,
+            text,
+            href: `${entry.url}#example-title`,
+            type,
+          });
+        });
+      }
+    }
+    const misconceptions = (entry?.pitfalls ?? []).map((text, i) => ({
+      id: `${id}:mis:${i + 1}`,
+      text,
+    }));
+    const dependents = dependentsByConcept.get(c.name) ?? [];
+    return {
+      id,
+      name: c.name,
+      aliases: c.aliases ?? [],
+      slug: c.slug ?? null,
+      planned: !c.slug, // 显式标记：slug 为 null 即词条已登记但页面未创建
+      type: c.type ?? null,
+      grade: c.slug ? (gradeByKey.get(`${c.type}/${c.slug}`) ?? null) : null,
+      href: c.slug ? (entry?.url ?? `${SITE}/${c.type}/${c.slug}`) : null,
+      status: !c.slug ? 'planned' : (entry ? 'published' : 'unpublished'),
+      updatedAt: entry?.updatedAt ?? null,
+      reviewedAt: entry?.reviewedAt ?? null,
+      prerequisites,
+      related,
+      prereq: c.prereq ?? [],
+      prereq_strength: c.prereq_strength ?? {},
+      dependents,
+      dependents_ids: dependents.map(idOfName),
+      curriculum: c.curriculum ?? [],
+      methods: [...(methodsByConcept.get(c.name) ?? [])],
+      examples,
+      misconceptions,
+      models: modelsByConcept.get(c.name) ?? [],
+    };
+  });
 }
 
 /* ---------------- 增量更新 changelog（对接方反馈 #6） ---------------- */
@@ -293,14 +486,63 @@ function buildConceptResolver(conceptIndex) {
   return byName;
 }
 
+/* ---------------- 章节内锚点（概念 → 小节 heading id） ---------------- */
+
+/** 与 Astro rehype-slug 一致的标题 slug：小写、去标点、空白逐个换连字符（不合并） */
+function slugifyHeading(text) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{Nd}_\- ]/gu, '')
+    .replace(/ /g, '-');
+}
+
+const chapterSectionCache = new Map();
+
+/** 解析教材页 MDX 正文，按二/三级标题切成小节（含 heading id 与正文） */
+function loadChapterSections(slug) {
+  if (chapterSectionCache.has(slug)) return chapterSectionCache.get(slug);
+  const file = path.join(ROOT, 'src/content/textbook', `${slug}.mdx`);
+  if (!fs.existsSync(file)) {
+    chapterSectionCache.set(slug, []);
+    return [];
+  }
+  const { content } = matter.read(file);
+  const sections = [];
+  let current = null;
+  for (const line of content.split(/\r?\n/)) {
+    const m = line.match(/^(#{2,3})\s+(.+?)\s*#*\s*$/);
+    if (m) {
+      const heading = m[2]
+        .replace(/`([^`]*)`/g, '$1')
+        .replace(/\*\*?([^*]*)\*\*?/g, '$1');
+      current = {
+        level: m[1].length,
+        anchor: `#${slugifyHeading(heading)}`,
+        heading,
+        body: '',
+      };
+      sections.push(current);
+    } else if (current) {
+      current.body += `${line}\n`;
+    }
+  }
+  chapterSectionCache.set(slug, sections);
+  return sections;
+}
+
 /* ---------------- 教材章节总账 textbook-map（对接方反馈 第二轮#一） ---------------- */
 
 /**
  * 从教材总账导出「版本→册→章」结构化数据。
  * 下游可按 edition_slug+grade+term+unit_no 对齐，并拿到章关联概念、
  * 跨版本对应章（counterparts）与覆盖状态（unbuilt/draft/review/published）。
- *  - volume_key  版次内全局唯一（edition_slug/volume），volume 本身跨版本重复，不可单独当主键
- *  - concept_slugs  章节概念名 → 规范概念 slug；未建页的概念跳过（见 gaps.json）
+ *  - volume_key   版次内全局唯一（edition_slug/volume），volume 本身跨版本重复，不可单独当主键
+ *  - concept_slugs 章节概念名 → 规范概念 slug；未建页的概念跳过（见 gaps.json）
+ *  - concept_ids  章节概念名 → 稳定概念 ID（与 concept_index.id 同一套）
+ *  - anchors      [{ conceptId, anchor }]：概念落到已发布章节页的具体小节锚点
+ *  - methods      章节概念对齐到 arinbe 8 类词表的思想方法并集
+ *  - page         教材起止页（当前数据源未录页码，输出 null）
  */
 function buildTextbookMap(conceptByName) {
   const status = pageStatusBySlug;
@@ -325,6 +567,31 @@ function buildTextbookMap(conceptByName) {
     coverage: summarizeCoverage(volume.chapters, status),
     chapters: volume.chapters.map((chapter) => {
       const chapterStatus = coverageOf(chapter, status).key;
+      const published = chapterStatus === 'published' && Boolean(chapter.slug);
+      const resolvedConcepts = chapter.concepts
+        .map((name) => conceptByName.get(name))
+        .filter(Boolean);
+      const conceptIds = [...new Set(resolvedConcepts.map((c) => c.id))];
+      const anchors = [];
+      if (published) {
+        const sections = loadChapterSections(chapter.slug);
+        const seen = new Set();
+        for (const c of resolvedConcepts) {
+          if (seen.has(c.id)) continue;
+          seen.add(c.id);
+          const names = [c.name, ...(c.aliases ?? [])].filter(Boolean);
+          // 优先匹配三级小节标题，其次匹配三级小节正文；再退到二级标题/正文
+          const hit =
+            sections.find((s) => s.level === 3 && names.some((n) => s.heading.includes(n))) ??
+            sections.find((s) => s.level === 3 && names.some((n) => s.body.includes(n))) ??
+            sections.find((s) => s.level === 2 && names.some((n) => s.heading.includes(n))) ??
+            sections.find((s) => s.level === 2 && names.some((n) => s.body.includes(n)));
+          if (hit) anchors.push({ conceptId: c.id, anchor: hit.anchor });
+        }
+      }
+      const methods = [
+        ...new Set(resolvedConcepts.flatMap((c) => c.methods ?? [])),
+      ].filter((m) => ARINBE_METHODS.includes(m));
       return {
         no: chapter.no,
         title: chapter.title,
@@ -333,7 +600,9 @@ function buildTextbookMap(conceptByName) {
         // 线上未发布的章不产出页面，导出链接同步置空，避免下游拿到 404
         href: chapterStatus === 'published' ? chapter.href : null,
         status: chapterStatus,
+        page: null,
         concepts: chapter.concepts,
+        concept_ids: conceptIds,
         // 概念名 → 规范 slug（含别名胜任）；未建页的概念在此跳过，不伪造主键。
         // 一章常列多个概念名而它们共用同一个承载页（如「方差/标准差」→ fang-cha），
         // 按首次出现顺序去重，保证 slug 在章内唯一且顺序稳定。
@@ -344,6 +613,8 @@ function buildTextbookMap(conceptByName) {
               .filter(Boolean),
           ),
         ],
+        anchors,
+        methods,
         curriculum: chapter.curriculum,
         counterparts: chapter.counterparts,
         source: chapter.source,
@@ -367,6 +638,26 @@ function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
         '转载、改编或用于 AI 训练语料须注明出处并链接回原页面 URL。',
     },
     generatedAt,
+    contract: {
+      schemaVersion: SCHEMA_VERSION,
+      conceptIdRule:
+        'concept_ + SHA-1(规范名) 前 12 位十六进制；与数组顺序、slug 无关，规范名不变则跨版本稳定',
+      urlPatterns: {
+        concept: `${SITE}/{type}/{slug}`,
+        chapter: `${SITE}/textbook/{slug}`,
+        chapterAnchor: `${SITE}/textbook/{slug}#{heading-id}`,
+        data: {
+          full: `${SITE}/libremath.json`,
+          conceptIndex: `${SITE}/concept_index.json`,
+          textbookMap: `${SITE}/textbook-map.json`,
+          manifest: `${SITE}/manifest.json`,
+        },
+      },
+      methodVocabulary: {
+        arinbe: ARINBE_METHODS,
+        siteIdeaToArinbe: IDEA_TO_METHOD,
+      },
+    },
     counts: {
       total: entries.length,
       concepts: conceptIndex.length,
@@ -395,6 +686,10 @@ function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
         site: SITE,
         generatedAt,
         counts: { concepts: conceptIndex.length },
+        methodVocabulary: {
+          arinbe: ARINBE_METHODS,
+          siteIdeaToArinbe: IDEA_TO_METHOD,
+        },
         concept_index: conceptIndex,
       },
       null,
@@ -551,7 +846,9 @@ if (!fs.existsSync(DIST)) {
 
 const entries = loadEntries();
 const generatedAt = new Date().toISOString().slice(0, 10);
-const conceptIndex = buildConceptIndex(entries);
+const conceptList = loadConceptList();
+const methodsByConcept = buildConceptMethods(entries, conceptList);
+const conceptIndex = buildConceptIndex(entries, methodsByConcept);
 const conceptByName = buildConceptResolver(conceptIndex);
 const textbookMap = buildTextbookMap(conceptByName);
 const redirects = loadRedirects();

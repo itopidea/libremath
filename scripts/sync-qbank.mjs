@@ -104,6 +104,7 @@ async function main() {
         stem,
         options: Array.isArray(item.options) ? item.options.map((o) => cleanStem(o)) : [],
         source_url: item.source_url,
+        detail_url: item.detail_url || `https://club.libremath.cn/q-${item.id}.htm`,
         is_featured: item.is_featured,
         quality_score: item.quality_score,
         content_hash: item.content_hash,

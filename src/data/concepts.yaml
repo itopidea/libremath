@@ -7409,3 +7409,73 @@
   type: def
   prereq: []
   curriculum: [统计与概率·随机事件的概率]
+
+- name: 合情推理
+  aliases: [合情推理模式]
+  slug: he-qing-tui-li
+  type: idea
+  prereq: []
+  curriculum: [数与代数·数与式]
+
+- name: 类比思想
+  aliases: [类比推理, 类比法]
+  slug: lei-bi-si-xiang
+  type: idea
+  prereq: []
+  curriculum: [图形与几何·图形的性质]
+
+- name: 特殊化思想
+  aliases: [特殊化, 特殊值法]
+  slug: te-shu-hua-si-xiang
+  type: idea
+  prereq: []
+  curriculum: [数与代数·函数]
+
+- name: 一般化思想
+  aliases: [一般化]
+  slug: yi-ban-hua-si-xiang
+  type: idea
+  prereq: []
+  curriculum: [数与代数·函数]
+
+- name: 分解与组合思想
+  aliases: [分解与组合, 拆分与重组]
+  slug: fen-jie-yu-zu-he-si-xiang
+  type: idea
+  prereq: []
+  curriculum: [图形与几何·图形的性质]
+
+- name: 辅助问题
+  aliases: [辅助题, 辅助命题]
+  slug: fu-zhu-wen-ti
+  type: idea
+  prereq: []
+  curriculum: [数与代数·方程与不等式]
+
+- name: 倒推思想
+  aliases: [倒推法, 执果索因]
+  slug: dao-tui-si-xiang
+  type: idea
+  prereq: []
+  curriculum: [数与代数·方程与不等式]
+
+- name: 变更问题思想
+  aliases: [变更问题, 问题变换]
+  slug: bian-geng-wen-ti-si-xiang
+  type: idea
+  prereq: []
+  curriculum: [图形与几何·图形的变化]
+
+- name: 猜想与验证
+  aliases: [猜想与证明]
+  slug: cai-xiang-yu-yan-zheng
+  type: idea
+  prereq: []
+  curriculum: [数与代数·数与式]
+
+- name: 解题四步法
+  aliases: [波利亚解题四步, 四步解题法]
+  slug: jie-ti-si-bu-fa
+  type: idea
+  prereq: []
+  curriculum: [数与代数·方程与不等式]
