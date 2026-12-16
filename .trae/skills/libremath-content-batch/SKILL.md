@@ -37,6 +37,7 @@ libremath 是 Astro 5 + Tailwind 4 + KaTeX 的数学知识站。内容由 Zod sc
 
 ```yaml
 - name: 概念规范名（正文/frontmatter 命中即内链）
+  id: concept_xxxxxxxxxxxx
   aliases: [同义词1, 同义词2]
   slug: 与页面 slug 完全一致
   type: def | theorem | formula | glossary | story
@@ -47,6 +48,7 @@ libremath 是 Astro 5 + Tailwind 4 + KaTeX 的数学知识站。内容由 Zod sc
 硬约束：
 
 - `curriculum` 必须在 `taxonomy.yaml` 的 domains 里存在，且学段 s4（7-9 年级）合法主题只有：数与代数下的「数与式/方程与不等式/函数」、图形与几何下的「图形的性质/图形的变化/图形与坐标」、统计与概率下的「抽样与数据分析/随机事件的概率」。高中 s5 用「函数/几何与代数/概率与统计」。缺主题时先改 taxonomy.yaml。
+- 每条必须写 `id: concept_` + 12 位小写十六进制：新概念按 `sha1(规范名)` 前 12 位生成并落盘，落盘后**改名不改 id**；规则 34 校验格式与唯一性，缺 id 会报警告。
 - `prereq` 引用的名字必须已登记，否则 validate-content 报警告。
 - slug 规范：小写拼音逐字 + 连字符（`zheng-fang-xing`），辨析页用 `vs-slug.mjs` 的 `slugFromTitle()` 生成，不要手写编号 slug。
 - 别名若是纯数字样式（如 `0.618`、`3.14`）必须加引号 `'0.618'`，否则 YAML 解析成 number 导致 Zod 报错。

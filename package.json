@@ -19,7 +19,8 @@
     "content:ci": "node scripts/entropy-ci.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:size": "node scripts/size-report.mjs",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "check:export": "node scripts/check-export-contract.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

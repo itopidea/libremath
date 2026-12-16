@@ -210,8 +210,8 @@ function parseTextbook(tb, d, slug) {
 /* ---------------- 概念稳定标识与思想方法词表（arinbe 对接 schema 1.4） ---------------- */
 
 /**
- * 稳定全局唯一概念 ID：由规范名（concepts.yaml 的 name）做 SHA-1 取前 12 位。
- * 与数组顺序、页面 slug 变化无关；只要规范名不改，跨版本保持不变。
+ * 概念 ID 兜底生成：仅当 concepts.yaml 条目漏写 id 时，由规范名做 SHA-1 取前 12 位。
+ * 正常条目以 concepts.yaml 落盘的 id 为准（改名不改 id）。
  */
 function conceptIdOf(name) {
   return `concept_${crypto.createHash('sha1').update(String(name), 'utf8').digest('hex').slice(0, 12)}`;
@@ -344,11 +344,13 @@ function buildConceptIndex(entries, methodsByConcept) {
   const idByName = new Map();
   const usedIds = new Set();
   for (const c of list) {
-    let id = conceptIdOf(c.name);
+    // 优先读取 concepts.yaml 落盘的稳定 id；仅在新增条目漏写时按规范名兜底生成
+    const stored = typeof c.id === 'string' ? c.id.trim() : '';
+    let id = stored || conceptIdOf(c.name);
     let n = 0;
     while (usedIds.has(id)) {
       n += 1;
-      id = `${conceptIdOf(c.name)}_${n}`;
+      id = `${stored || conceptIdOf(c.name)}_${n}`;
     }
     usedIds.add(id);
     idByName.set(c.name, id);
@@ -641,7 +643,7 @@ function writeJson(entries, conceptIndex, textbookMap, redirects, generatedAt) {
     contract: {
       schemaVersion: SCHEMA_VERSION,
       conceptIdRule:
-        'concept_ + SHA-1(规范名) 前 12 位十六进制；与数组顺序、slug 无关，规范名不变则跨版本稳定',
+        'concepts.yaml 中 id 字段落盘固定（concept_ + 12 位十六进制）；改名不改 id，新条目缺省时由规范名 SHA-1 兜底生成',
       urlPatterns: {
         concept: `${SITE}/{type}/{slug}`,
         chapter: `${SITE}/textbook/{slug}`,

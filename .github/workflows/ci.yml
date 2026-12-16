@@ -32,7 +32,10 @@ jobs:
       - name: 构建（astro build → GEO 文件 → pagefind 索引）
         run: pnpm build
 
-      - name: 内容校验（16 条规则，C 级阻断）
+      - name: 导出契约校验（概念 id / 锚点 / manifest）
+        run: pnpm check:export
+
+      - name: 内容校验
         run: pnpm validate
 
       - name: 死链检查

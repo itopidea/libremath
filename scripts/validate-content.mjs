@@ -474,6 +474,36 @@ for (const c of conceptsList) {
   }
 }
 
+/* ---------- 规则 34：concepts.yaml 的稳定 id（外部对接主键） ----------
+   导出 schema 1.4 起 concept_index.id 取自本表 id 字段；重复会导致下游引用错乱。 */
+{
+  const ID_PATTERN = /^concept_[0-9a-f]{12}$/;
+  const seenId = new Map();
+  for (const c of conceptsList) {
+    if (!c.id) {
+      addWarn(
+        'concepts.yaml',
+        `概念「${c.name}」缺少稳定 id（应为 concept_ + 12 位十六进制）；导出时只能按规范名临时生成（规则 34）`,
+      );
+      continue;
+    }
+    if (!ID_PATTERN.test(c.id)) {
+      addErr(
+        'concepts.yaml',
+        `概念「${c.name}」的 id「${c.id}」格式非法，应为 concept_ + 12 位小写十六进制（规则 34）`,
+      );
+    }
+    if (seenId.has(c.id)) {
+      addErr(
+        'concepts.yaml',
+        `概念「${c.name}」与「${seenId.get(c.id)}」共用同一个 id「${c.id}」；请拆分为唯一 id（规则 34）`,
+      );
+    } else {
+      seenId.set(c.id, c.name);
+    }
+  }
+}
+
 /* ---------- 规则 21（反向）：总账登记的 slug 必须有对应 textbook 页 ---------- */
 /* ---------- 规则 22：总账缺口清单（slug=null 的章 + 未登记概念） ---------- */
 const textbookSlugs = new Set(pages.filter((p) => p.type === 'textbook').map((p) => p.d.slug));
