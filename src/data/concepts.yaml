@@ -605,7 +605,7 @@
 - name: 等可能性
   id: concept_bdb5360811e9
   aliases: [等可能事件, 等可能条件下的概率]
-  slug: null
+  slug: deng-ke-neng-xing
   type: def
   prereq: [概率]
   prereq_strength: {概率: soft}
@@ -1243,7 +1243,7 @@
 
 - name: 角的概念与度分秒
   id: concept_b7e9f136773e
-  aliases: [角, 角的表示, 度分秒, 角度制, 平角, 周角]
+  aliases: [角, 角的表示, 度分秒, 角度制]
   slug: jiao-de-gai-nian-yu-du-fen-miao
   type: def
   prereq: []
@@ -1297,7 +1297,7 @@
 # --- 初中数与代数：方程与函数应用建模（第七批）---
 - name: 行程与工程问题
   id: concept_532dda1ef007
-  aliases: [行程问题, 工程问题, 相遇追及, 顺流逆流, 一元一次方程行程问题]
+  aliases: [相遇追及, 顺流逆流, 一元一次方程行程问题]
   slug: xing-cheng-gong-cheng-wen-ti
   type: def
   prereq: [一元一次方程]
@@ -1306,7 +1306,7 @@
 
 - name: 销售利润与配套积分问题
   id: concept_7337613d5b2c
-  aliases: [销售问题, 利润问题, 打折销售, 配套问题, 积分问题, 储蓄问题]
+  aliases: [销售问题, 打折销售, 配套问题, 积分问题, 储蓄问题]
   slug: xiao-shou-li-run-yu-pei-tao-ji-fen-wen-ti
   type: def
   prereq: [一元一次方程]
@@ -1907,7 +1907,7 @@
 - name: 统计案例
   id: concept_c29a2d530fc1
   aliases: [统计案例分析]
-  slug: null
+  slug: tong-ji-an-li
   type: def
   prereq: [用样本估计总体]
   prereq_strength: {用样本估计总体: hard}
@@ -2729,7 +2729,7 @@
 
 - name: 平均分
   id: concept_7cd049a49f6b
-  aliases: [平均分的两种含义, 除法的两种含义, 有余数的除法, 余数小于除数, 米和厘米, 角的初步认识, 万以内数的读写]
+  aliases: [平均分的两种含义, 除法的两种含义, 有余数的除法, 余数小于除数, 米和厘米, 万以内数的读写]
   slug: er-nian-ji-yi-cuo-qing-dan
   type: def
   prereq: []
@@ -3544,7 +3544,7 @@
 
 - name: 角
   id: concept_198631ac546e
-  aliases: [角的定义, 角的表示方法, 角的认识, 角的符号]
+  aliases: [角的定义, 角的表示方法, 角的符号]
   slug: jiao-de-gai-nian-yu-du-fen-miao
   type: def
   prereq: [射线]
@@ -5209,31 +5209,31 @@
 - name: 数与代数
   id: concept_78ac0363b915
   aliases: [小学数与代数总复习]
-  slug: null
+  slug: shu-yu-dai-shu
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [数与代数·数与运算]
 
 - name: 图形与几何
   id: concept_3fccd54ebc33
   aliases: [小学图形与几何总复习]
-  slug: null
+  slug: tu-xing-yu-ji-he
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [图形与几何·图形的认识与测量]
 
 - name: 统计与概率
   id: concept_bc8afba3b6b7
   aliases: [小学统计与概率总复习]
-  slug: null
+  slug: tong-ji-yu-gai-lv
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [统计与概率·数据的收集、整理与表达]
 
 - name: 数学思考
   id: concept_12e07e6b4b53
   aliases: [小学数学思想方法]
-  slug: null
+  slug: shu-xue-si-kao
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -5241,7 +5241,7 @@
 - name: 综合与实践
   id: concept_a23db663d381
   aliases: [小学综合实践活动]
-  slug: null
+  slug: zong-he-yu-shi-jian
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -5784,7 +5784,7 @@
 
 - name: 亿以内数的认识
   id: concept_d3fd0a0ca5b9
-  aliases: [数位顺序表]
+  aliases: []
   slug: yi-yi-nei-shu-de-ren-shi
   type: def
   prereq: [万以内数的认识]
@@ -5794,7 +5794,7 @@
 - name: 亿以内数的读法
   id: concept_d6f36c013e26
   aliases: [亿以内数读法]
-  slug: null
+  slug: yi-yi-nei-shu-de-du-fa
   type: def
   prereq: [亿以内数的认识]
   prereq_strength: {亿以内数的认识: hard}
@@ -5803,7 +5803,7 @@
 - name: 亿以内数的写法
   id: concept_4d892ec8f338
   aliases: [亿以内数写法]
-  slug: null
+  slug: yi-yi-nei-shu-de-xie-fa
   type: def
   prereq: [亿以内数的认识]
   prereq_strength: {亿以内数的认识: hard}
@@ -5812,7 +5812,7 @@
 - name: 亿以内数的大小比较
   id: concept_90c26fbcf473
   aliases: [大数比较]
-  slug: null
+  slug: yi-yi-nei-shu-de-da-xiao-bi-jiao
   type: def
   prereq: [亿以内数的认识]
   prereq_strength: {亿以内数的认识: hard}
@@ -5839,7 +5839,7 @@
 - name: 亿以上数的认识
   id: concept_ccc8790081e6
   aliases: [亿以上数读写]
-  slug: null
+  slug: yi-yi-shang-shu-de-ren-shi
   type: def
   prereq: [亿以内数的认识]
   prereq_strength: {亿以内数的认识: hard}
@@ -5891,7 +5891,7 @@
 - name: 角的分类
   id: concept_ba3a101bdf9e
   aliases: [锐角, 直角, 钝角, 平角, 周角]
-  slug: null
+  slug: jiao-de-fen-lei
   type: def
   prereq: [角的度量]
   prereq_strength: {角的度量: hard}
@@ -5900,7 +5900,7 @@
 - name: 画角
   id: concept_d6656cd651e2
   aliases: [用量角器画角]
-  slug: null
+  slug: hua-jiao
   type: def
   prereq: [角的度量]
   prereq_strength: {角的度量: hard}
@@ -5918,7 +5918,7 @@
 - name: 因数中间或末尾有0的乘法
   id: concept_432517b0b2b7
   aliases: [末尾有0的乘法]
-  slug: null
+  slug: yin-shu-zhong-jian-huo-mo-wei-you-0-de-cheng-fa
   type: def
   prereq: [三位数乘两位数]
   prereq_strength: {三位数乘两位数: hard}
@@ -5927,7 +5927,7 @@
 - name: 积的变化规律
   id: concept_b221b61ef227
   aliases: [因数变化与积变化]
-  slug: null
+  slug: ji-de-bian-hua-gui-lv
   type: def
   prereq: [三位数乘两位数]
   prereq_strength: {三位数乘两位数: hard}
@@ -5972,7 +5972,7 @@
 - name: 画长方形
   id: concept_151e1edeaeca
   aliases: [用直尺和三角尺画长方形]
-  slug: null
+  slug: hua-chang-fang-xing
   type: def
   prereq: [画垂线]
   prereq_strength: {画垂线: hard}
@@ -5990,7 +5990,7 @@
 - name: 四边形之间的关系
   id: concept_63d79784bfbe
   aliases: [四边形分类]
-  slug: null
+  slug: si-bian-xing-zhi-jian-de-guan-xi
   type: def
   prereq: [梯形]
   prereq_strength: {梯形: hard}
@@ -6053,7 +6053,7 @@
 - name: 用商的变化规律简便计算
   id: concept_37ea1189879e
   aliases: [商不变简便计算]
-  slug: null
+  slug: yong-shang-de-bian-hua-gui-lv-jian-bian-ji-suan
   type: def
   prereq: [商的变化规律]
   prereq_strength: {商的变化规律: hard}
@@ -6089,7 +6089,7 @@
 - name: 分析条形统计图
   id: concept_25b555d817e5
   aliases: [读条形统计图]
-  slug: null
+  slug: fen-xi-tiao-xing-tong-ji-tu
   type: def
   prereq: [绘制条形统计图]
   prereq_strength: {绘制条形统计图: hard}
@@ -6114,7 +6114,7 @@
 - name: 田忌赛马
   id: concept_150d6b32b7cd
   aliases: [对策问题]
-  slug: null
+  slug: tian-ji-sai-ma
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -6124,7 +6124,7 @@
 - name: 加、减法的意义和各部分间的关系
   id: concept_50eeb0812b18
   aliases: [加减法的意义, 加减法各部分关系]
-  slug: null
+  slug: jia-jian-fa-de-yi-yi-he-ge-bu-fen-jian-de-guan-xi
   type: def
   prereq: [整数加减法]
   prereq_strength: {整数加减法: hard}
@@ -6133,7 +6133,7 @@
 - name: 乘、除法的意义和各部分间的关系
   id: concept_a21a3a273fc3
   aliases: [乘除法的意义, 乘除法各部分关系]
-  slug: null
+  slug: cheng-chu-fa-de-yi-yi-he-ge-bu-fen-jian-de-guan-xi
   type: def
   prereq: [整数乘除法]
   prereq_strength: {整数乘除法: hard}
@@ -6141,8 +6141,8 @@
 
 - name: 括号
   id: concept_93f8838c23e6
-  aliases: [小括号, 中括号, 运算顺序]
-  slug: null
+  aliases: [中括号]
+  slug: kuo-hao
   type: def
   prereq: [四则运算]
   prereq_strength: {四则运算: hard}
@@ -6160,7 +6160,7 @@
 - name: 从同一位置观察不同物体
   id: concept_89a8136acda2
   aliases: [观察不同物体]
-  slug: null
+  slug: cong-tong-yi-wei-zhi-guan-cha-bu-tong-wu-ti
   type: def
   prereq: [从不同位置观察同一物体]
   prereq_strength: {从不同位置观察同一物体: hard}
@@ -6196,7 +6196,7 @@
 - name: 解决问题策略多样化
   id: concept_124377f64ea3
   aliases: [一题多解]
-  slug: null
+  slug: jie-jue-wen-ti-ce-lve-duo-yang-hua
   type: def
   prereq: [简便计算]
   prereq_strength: {简便计算: hard}
@@ -6214,7 +6214,7 @@
 - name: 小数的读法和写法
   id: concept_27408ca8c18d
   aliases: [小数读写]
-  slug: null
+  slug: xiao-shu-de-du-fa-he-xie-fa
   type: def
   prereq: [小数的意义]
   prereq_strength: {小数的意义: hard}
@@ -6250,7 +6250,7 @@
 - name: 小数与单位换算
   id: concept_0feb4da0b47d
   aliases: [单位换算]
-  slug: null
+  slug: xiao-shu-yu-dan-wei-huan-suan
   type: def
   prereq: [小数点移动引起小数大小的变化]
   prereq_strength: {小数点移动引起小数大小的变化: hard}
@@ -6322,7 +6322,7 @@
 - name: 整数加法运算定律推广到小数
   id: concept_2078f9b3890e
   aliases: [小数加法简便计算]
-  slug: null
+  slug: zheng-shu-jia-fa-yun-suan-ding-lv-tui-guang-dao-xiao-shu
   type: def
   prereq: [小数加减混合运算]
   prereq_strength: {小数加减混合运算: hard}
@@ -6340,7 +6340,7 @@
 - name: 平移的应用
   id: concept_0b62843ba2ce
   aliases: [平移作图]
-  slug: null
+  slug: ping-yi-de-ying-yong
   type: def
   prereq: [平移]
   prereq_strength: {平移: hard}
@@ -6349,7 +6349,7 @@
 - name: 复式条形统计图
   id: concept_f96f7f39c15b
   aliases: [复式条形图]
-  slug: null
+  slug: fu-shi-tiao-xing-tong-ji-tu
   type: def
   prereq: [条形统计图]
   prereq_strength: {条形统计图: hard}
@@ -6384,7 +6384,7 @@
 - name: 图形的运动
   id: concept_abffab742269
   aliases: [平移旋转轴对称]
-  slug: null
+  slug: tu-xing-de-yun-dong
   type: def
   prereq: []
   curriculum: [图形与几何·图形的位置与运动]
@@ -6392,7 +6392,7 @@
 - name: 平均数与条形统计图
   id: concept_bb40c02801c3
   aliases: [平均数与统计图]
-  slug: null
+  slug: ping-jun-shu-yu-tiao-xing-tong-ji-tu
   type: def
   prereq: []
   curriculum: [统计与概率·数据的收集、整理与表达]
@@ -6400,7 +6400,7 @@
 - name: 小数的意义和性质
   id: concept_20a177908c52
   aliases: [小数性质]
-  slug: null
+  slug: xiao-shu-de-yi-yi-he-xing-zhi
   type: def
   prereq: [小数的意义]
   prereq_strength: {小数的意义: hard}
@@ -6435,7 +6435,7 @@
 - name: 从不同方向观察物体
   id: concept_a19247ef35a1
   aliases: []
-  slug: null
+  slug: cong-bu-tong-fang-xiang-guan-cha-wu-ti
   type: def
   prereq: []
   curriculum: [图形与几何·图形的位置与运动]
@@ -6443,7 +6443,7 @@
 - name: 立体图形的视图
   id: concept_98951ab8be6e
   aliases: []
-  slug: null
+  slug: li-ti-tu-xing-de-shi-tu
   type: def
   prereq: []
   curriculum: [图形与几何·图形的位置与运动]
@@ -6475,7 +6475,7 @@
 - name: 毫米
   id: concept_5b9738ac6c94
   aliases: []
-  slug: null
+  slug: hao-mi
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -6483,7 +6483,7 @@
 - name: 分米
   id: concept_fe1c26a2c3c8
   aliases: []
-  slug: null
+  slug: fen-mi
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -6491,7 +6491,7 @@
 - name: 千米
   id: concept_37cdb08da99c
   aliases: []
-  slug: null
+  slug: qian-mi
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -6507,7 +6507,7 @@
 - name: 多位数乘一位数
   id: concept_8257c25624c9
   aliases: []
-  slug: null
+  slug: duo-wei-shu-cheng-yi-wei-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6515,7 +6515,7 @@
 - name: 口算乘法
   id: concept_12d445ef2587
   aliases: []
-  slug: null
+  slug: kou-suan-cheng-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6523,7 +6523,7 @@
 - name: 笔算乘法
   id: concept_e153ea3901e0
   aliases: []
-  slug: null
+  slug: bi-suan-cheng-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6540,7 +6540,7 @@
 - name: 角的认识
   id: concept_6957739a8727
   aliases: []
-  slug: null
+  slug: jiao-de-ren-shi
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -6548,7 +6548,7 @@
 - name: 角的比较
   id: concept_3fb858905747
   aliases: []
-  slug: null
+  slug: jiao-de-bi-jiao
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -6572,7 +6572,7 @@
 - name: 分数的简单计算
   id: concept_c6b352afc3ca
   aliases: []
-  slug: null
+  slug: fen-shu-de-jian-dan-ji-suan
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6580,7 +6580,7 @@
 - name: 分数的简单应用
   id: concept_0f30924e79e3
   aliases: []
-  slug: null
+  slug: fen-shu-de-jian-dan-ying-yong
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6620,47 +6620,47 @@
 - name: 质量单位
   id: concept_848c366de4f0
   aliases: []
-  slug: null
+  slug: zhi-liang-dan-wei
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [图形与几何·图形的认识与测量]
 
 - name: 吨的认识
   id: concept_f15f76e927d4
   aliases: []
-  slug: null
+  slug: dun-de-ren-shi
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [图形与几何·图形的认识与测量]
 
 - name: 数与运算
   id: concept_c976518f1f7f
   aliases: []
-  slug: null
+  slug: shu-yu-yun-suan
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [数与代数·数与运算]
 
 - name: 图形的认识
   id: concept_10579332a920
   aliases: []
-  slug: null
+  slug: tu-xing-de-ren-shi
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [图形与几何·图形的认识与测量]
 
 - name: 量的计量
   id: concept_96f52ff1b1cc
   aliases: []
-  slug: null
+  slug: liang-de-ji-liang
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [图形与几何·图形的认识与测量]
 
 - name: 分类
   id: concept_435c5259e4df
   aliases: []
-  slug: null
+  slug: fen-lei
   type: def
   prereq: []
   curriculum: [统计与概率·数据分类]
@@ -6668,7 +6668,7 @@
 - name: 分类的标准
   id: concept_471fa8907553
   aliases: []
-  slug: null
+  slug: fen-lei-de-biao-zhun
   type: def
   prereq: []
   curriculum: [统计与概率·数据分类]
@@ -6716,7 +6716,7 @@
 - name: 用2~6的乘法口诀求商
   id: concept_5d27578c8d01
   aliases: []
-  slug: null
+  slug: yong-2-6-de-cheng-fa-kou-jue-qiu-shang
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6780,10 +6780,10 @@
 - name: 表内乘法
   id: concept_ddb7d795bab5
   aliases: []
-  slug: null
+  slug: biao-nei-cheng-fa
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [数与代数·数与运算]
 
 - name: 表内除法
   id: concept_9913d44269d9
@@ -6828,7 +6828,7 @@
 - name: 余数
   id: concept_edf2d7b21ac2
   aliases: []
-  slug: null
+  slug: yu-shu
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6836,7 +6836,7 @@
 - name: 除法竖式
   id: concept_f9d8a3a2c7e8
   aliases: []
-  slug: null
+  slug: chu-fa-shu-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6844,7 +6844,7 @@
 - name: 试商
   id: concept_3dc14863a3d5
   aliases: []
-  slug: null
+  slug: shi-shang
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6852,7 +6852,7 @@
 - name: 求一个数是另一个数的几倍
   id: concept_4e55926b41e1
   aliases: []
-  slug: null
+  slug: qiu-yi-ge-shu-shi-ling-yi-ge-shu-de-ji-bei
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -6860,7 +6860,7 @@
 - name: 求一个数的几倍是多少
   id: concept_7b4f2018ad4a
   aliases: []
-  slug: null
+  slug: qiu-yi-ge-shu-de-ji-bei-shi-duo-shao
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -6868,7 +6868,7 @@
 - name: 1000以内数的认识
   id: concept_c9d319e54230
   aliases: []
-  slug: null
+  slug: yi-qian-yi-nei-shu-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6876,7 +6876,7 @@
 - name: 10000以内数的认识
   id: concept_2d664e873000
   aliases: []
-  slug: null
+  slug: yi-wan-yi-nei-shu-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6884,7 +6884,7 @@
 - name: 数位顺序表
   id: concept_eb1675bc8aee
   aliases: []
-  slug: null
+  slug: shu-wei-shun-xu-biao
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6892,7 +6892,7 @@
 - name: 万以内数的大小比较
   id: concept_149ecf31a353
   aliases: []
-  slug: null
+  slug: wan-yi-nei-shu-de-da-xiao-bi-jiao
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6900,7 +6900,7 @@
 - name: 万以内的加法
   id: concept_836c1c8597b5
   aliases: []
-  slug: null
+  slug: wan-yi-nei-de-jia-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6908,7 +6908,7 @@
 - name: 万以内的减法
   id: concept_601764b38b99
   aliases: []
-  slug: null
+  slug: wan-yi-nei-de-jian-fa
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6916,7 +6916,7 @@
 - name: 加减法各部分间的关系
   id: concept_1e4979b60f17
   aliases: []
-  slug: null
+  slug: jia-jian-fa-ge-bu-fen-jian-de-guan-xi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6940,7 +6940,7 @@
 - name: 数学故事
   id: concept_39f874b64b79
   aliases: []
-  slug: null
+  slug: shu-xue-gu-shi
   type: def
   prereq: []
   curriculum: [综合与实践·主题活动]
@@ -6980,7 +6980,7 @@
 - name: 1~5的认识
   id: concept_7899c5c772ff
   aliases: []
-  slug: null
+  slug: 1-5-de-ren-shi
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -6988,7 +6988,7 @@
 - name: 比大小
   id: concept_657f90241690
   aliases: []
-  slug: null
+  slug: bi-da-xiao
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -7076,7 +7076,7 @@
 - name: 长方体
   id: concept_3da5aa4b783d
   aliases: []
-  slug: null
+  slug: chang-fang-ti
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -7084,7 +7084,7 @@
 - name: 正方体
   id: concept_71bcd1b0df5e
   aliases: []
-  slug: null
+  slug: zheng-fang-ti
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -7109,7 +7109,7 @@
 - name: 立体图形的拼组
   id: concept_aec1646f931f
   aliases: []
-  slug: null
+  slug: li-ti-tu-xing-de-pin-zu
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -7141,7 +7141,7 @@
 - name: 9加几
   id: concept_520edc85dae5
   aliases: []
-  slug: null
+  slug: jiu-jia-ji
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -7149,7 +7149,7 @@
 - name: 8、7、6加几
   id: concept_e69786b0b6f7
   aliases: []
-  slug: null
+  slug: ba-qi-liu-jia-ji
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -7157,7 +7157,7 @@
 - name: 5、4、3、2加几
   id: concept_2c2e6b4ae41b
   aliases: []
-  slug: null
+  slug: wu-si-san-er-jia-ji
   type: def
   prereq: []
   curriculum: [数与代数·数与运算]
@@ -7173,18 +7173,18 @@
 - name: 20以内数的认识
   id: concept_d2e113bcd899
   aliases: []
-  slug: null
+  slug: er-shi-yi-nei-shu-de-ren-shi
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [数与代数·数与运算]
 
 - name: 20以内的加减法
   id: concept_b763767613de
   aliases: []
-  slug: null
+  slug: er-shi-yi-nei-de-jia-jian-fa
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [数与代数·数与运算]
 
 - name: 长方形
   id: concept_13e746cde9f1
@@ -7197,7 +7197,7 @@
 - name: 平面图形的拼组
   id: concept_fbc08e1c61e2
   aliases: []
-  slug: null
+  slug: ping-mian-tu-xing-de-pin-zu
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -7498,18 +7498,18 @@
 - name: 100以内数的认识
   id: concept_e4d550964333
   aliases: []
-  slug: null
+  slug: yi-bai-yi-nei-shu-de-ren-shi
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [数与代数·数与运算]
 
 - name: 100以内的加减法
   id: concept_83d479b6303b
   aliases: []
-  slug: null
+  slug: yi-bai-yi-nei-de-jia-jian-fa
   type: def
   prereq: []
-  curriculum: [综合与实践·主题活动]
+  curriculum: [数与代数·数与运算]
 
 # --- warning 清理批次：补齐 prereq / textbook-map 引用的概念名 ---
 # 暂无独立页面的先登记 slug: null，建页后回填；实数与数轴挂靠实数页
@@ -7596,7 +7596,7 @@
 - name: 和差问题
   id: concept_b0a4cc0dc7b6
   aliases: [和差应用题]
-  slug: null
+  slug: he-cha-bei-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7604,7 +7604,7 @@
 - name: 和倍问题
   id: concept_e0aae1a717d3
   aliases: [和倍应用题]
-  slug: null
+  slug: he-cha-bei-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7612,7 +7612,7 @@
 - name: 差倍问题
   id: concept_f4c95c013009
   aliases: [差倍应用题]
-  slug: null
+  slug: he-cha-bei-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7620,7 +7620,7 @@
 - name: 归一问题
   id: concept_e0b3f16c106a
   aliases: [归一应用题]
-  slug: null
+  slug: gui-yi-gui-zong-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7628,7 +7628,7 @@
 - name: 归总问题
   id: concept_7d332f5c230a
   aliases: [归总应用题]
-  slug: null
+  slug: gui-yi-gui-zong-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7636,7 +7636,7 @@
 - name: 年龄问题
   id: concept_9a876e3c43c3
   aliases: [年龄应用题]
-  slug: null
+  slug: nian-ling-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7646,7 +7646,7 @@
 - name: 盈亏问题
   id: concept_bc36c32d5007
   aliases: [盈亏应用题]
-  slug: null
+  slug: ying-kui-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7654,7 +7654,7 @@
 - name: 工程问题
   id: concept_c1aff98ff2ed
   aliases: [工程应用题]
-  slug: null
+  slug: gong-cheng-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7662,7 +7662,7 @@
 - name: 行程问题
   id: concept_3f4a1f47c763
   aliases: [行程应用题]
-  slug: null
+  slug: xing-cheng-wen-ti-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7678,7 +7678,7 @@
 - name: 追及问题
   id: concept_c23beed5b448
   aliases: [同向追及]
-  slug: null
+  slug: zhui-ji-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7686,7 +7686,7 @@
 - name: 流水行船
   id: concept_8a1384fd5384
   aliases: [流水问题]
-  slug: null
+  slug: liu-shui-xing-chuan-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7694,7 +7694,7 @@
 - name: 列车过桥
   id: concept_d37c95f2efb5
   aliases: [火车过桥]
-  slug: null
+  slug: huo-che-guo-qiao-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7702,7 +7702,7 @@
 - name: 浓度问题
   id: concept_1b92bc97cc0d
   aliases: [浓度配比]
-  slug: null
+  slug: nong-du-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7710,7 +7710,7 @@
 - name: 利润问题
   id: concept_b3b428dabc02
   aliases: [利润率问题]
-  slug: null
+  slug: xiao-shou-ying-kui-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7718,7 +7718,7 @@
 - name: 容斥问题
   id: concept_0facec465ebf
   aliases: [包含与排除]
-  slug: null
+  slug: rong-chi-yuan-li-mo-xing
   type: model
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -7808,7 +7808,7 @@
 
 - name: 常用单位换算表
   id: concept_3bd061762898
-  aliases: [单位换算, 单位进率]
+  aliases: [单位进率]
   slug: chang-yong-dan-wei-huan-suan-biao
   type: formula
   prereq: [长度单位的换算]
@@ -8075,7 +8075,7 @@
 - name: 角的初步认识
   id: concept_7dd6104d4def
   aliases: [认识角]
-  slug: null
+  slug: jiao-de-chu-bu-ren-shi
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -8083,7 +8083,7 @@
 - name: 单价、数量、总价
   id: concept_3755bc11d2aa
   aliases: [单价×数量=总价]
-  slug: null
+  slug: dan-jia-shu-liang-zong-jia
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -8123,7 +8123,7 @@
 - name: 面积单位
   id: concept_70923d7106a5
   aliases: [平方厘米、平方分米、平方米]
-  slug: null
+  slug: mian-ji-dan-wei
   type: def
   prereq: []
   curriculum: [图形与几何·图形的认识与测量]
@@ -8131,7 +8131,7 @@
 - name: 探索规律
   id: concept_7a6c45ed2c3a
   aliases: [找规律]
-  slug: null
+  slug: tan-suo-gui-lv
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -8147,7 +8147,7 @@
 - name: 总量与分量
   id: concept_e473c67b1609
   aliases: [总量与部分量]
-  slug: null
+  slug: zong-liang-yu-fen-liang
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -8155,7 +8155,7 @@
 - name: 速度、时间、路程
   id: concept_a693ac8d9d21
   aliases: [速度×时间=路程]
-  slug: null
+  slug: su-du-shi-jian-lu-cheng
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]
@@ -8163,7 +8163,7 @@
 - name: 已知一个数的几分之几是多少，求这个数
   id: concept_8b6667c95ca5
   aliases: [已知部分求整体]
-  slug: null
+  slug: yi-zhi-yi-ge-shu-de-ji-fen-zhi-ji-shi-duo-shao-qiu-zhe-ge-shu
   type: def
   prereq: []
   curriculum: [数与代数·数量关系]

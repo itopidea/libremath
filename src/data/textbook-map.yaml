@@ -17,6 +17,7 @@
 #     no       章号（支持阿拉伯数字、中文数字；☆ 表示过渡章）
 #     title    章名（以纸质教材目录为准）
 #     slug     textbook 页 slug（null 表示未建）
+#     page     教材起止页码（可选；{ from: 起页, to: 止页 }，均正整数，from ≤ to）
 #     concepts 本章关联概念名列表（须在 concepts.yaml 登记）
 #     curriculum 课标取值「领域·主题」（字典见 taxonomy.yaml）
 #     kind      chapter/unit（可选；小学缺省 unit，中学缺省 chapter）
@@ -83,7 +84,7 @@
     - no: 7
       title: 相交线与平行线
       slug: renjiao-qixia-xiang-jiao-xian-yu-ping-xing-xian
-      concepts: [相交线, 对顶角, 邻补角, 垂线, 垂线段, 点到直线的距离, 同位角, 内错角, 同旁内角, 平行线, 平行线的判定, 平行线的性质, 命题, 定理, 证明, 平移]
+      concepts: [相交线, 对顶角, 邻补角, 垂线, 垂线段, 点到直线的距离, 三线八角, 同位角, 内错角, 同旁内角, 平行线, 平行线的判定, 平行线的性质, 命题, 定理, 证明, 平移]
       curriculum: [图形与几何·图形的性质]
       counterparts: [beishida-qixia-xiang-jiao-xian-yu-ping-xing-xian, zhejiao-qixia-xiang-jiao-xian-yu-ping-xing-xian]
     - no: 8
@@ -113,7 +114,7 @@
     - no: 12
       title: 数据的收集、整理与描述
       slug: renjiao-qixia-shu-ju-de-shou-ji-zheng-li-yu-miao-shu
-      concepts: [全面调查, 抽样调查, 总体, 个体, 样本, 样本容量, 扇形图, 条形图, 折线图, 直方图, 趋势图, 扇形统计图, 频数分布直方图]
+      concepts: [全面调查, 抽样调查, 总体, 个体, 样本, 样本容量, 扇形图, 条形图, 折线图, 直方图, 趋势图]
       curriculum: [统计与概率·抽样与数据分析]
       counterparts: [beishida-qishang-shu-ju-de-shou-ji-yu-zheng-li, suke-baxia-shu-ju-de-shou-ji-zheng-li-miao-shu, zhejiao-qixia-shu-ju-yu-tong-ji-tu-biao]
 
@@ -341,7 +342,7 @@
     - no: 9
       title: 统计
       slug: renjiao-bixiu-er-tong-ji
-      concepts: [随机抽样, 用样本估计总体, 统计案例]
+      concepts: [随机抽样, 用样本估计总体]
       curriculum: [统计与概率·概率与统计]
     - no: 10
       title: 概率
@@ -680,7 +681,7 @@
     - no: 1
       title: 四则运算
       slug: renjiao-sixia-si-ze-yun-suan
-      concepts: [加、减法的意义和各部分间的关系, 乘、除法的意义和各部分间的关系, 括号, 解决问题]
+      concepts: [整数加减法, 整数乘除法, 加、减法的意义和各部分间的关系, 乘、除法的意义和各部分间的关系, 括号, 解决问题]
       curriculum: [数与代数·数与运算]
     - no: 2
       title: 观察物体（二）
@@ -764,7 +765,7 @@
     - no: 4
       title: 图形的面积
       slug: renjiao-sanxia-tu-xing-de-mian-ji
-      concepts: [长方形面积]
+      concepts: [长方形面积, 平方米]
       curriculum: [图形与几何·图形的认识与测量]
       counterparts: [beishida-sanxia-dong-shou-zuo]
     - no: 5
@@ -865,7 +866,7 @@
     - no: 3
       title: 1~6的表内除法
       slug: renjiao-ershang-biao-nei-chu-fa-yi
-      concepts: [平均分, 除法的初步认识, 用2~6的乘法口诀求商]
+      concepts: [表内除法, 平均分, 除法的初步认识, 用2~6的乘法口诀求商]
       curriculum: [数与代数·数与运算]
       counterparts: [beishida-ershang-fen-yi-fen-yu-chu-fa]
     - no: 4
@@ -1738,7 +1739,7 @@
     - no: 2
       title: 三角形的再认识
       slug: beishida-wushang-san-jiao-xing-de-zai-ren-shi
-      concepts: [三角形的认识, 三角形三边关系, 三角形内角和定理, 三角形的分类]
+      concepts: [三角形的认识, 三角形三边关系, 内角和, 三角形的分类]
       curriculum: [图形与几何·图形的认识与测量]
       counterparts: [renjiao-sixia-san-jiao-xing]
     - no: 3
@@ -2893,7 +2894,7 @@
     - no: 2
       title: 图形与坐标
       slug: xiangjiao-baxia-tu-xing-yu-zuo-biao
-      concepts: [平面直角坐标系]
+      concepts: [平面直角坐标系, 轴对称, 平移]
       curriculum: [图形与几何·图形与坐标]
     - no: 3
       title: 一次函数

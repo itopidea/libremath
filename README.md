@@ -46,11 +46,12 @@
 ```bash
 pnpm install        # 安装依赖
 pnpm dev            # 本地开发（draft/review 页面可见）
-pnpm build          # 同步题库 → astro build → GEO 文件 → 导出数据 → 审校包 → pagefind 索引
-pnpm sync:qbank     # 单独刷新题库缓存（缺 QBANK_APP_ID / QBANK_APP_SECRET 时跳过）
+pnpm build          # astro build → GEO 文件 → 导出数据 → 审校包 → pagefind 索引
+pnpm build:sync     # 先刷新题库缓存再构建（等价于 pnpm sync:qbank && pnpm build）
+pnpm sync:qbank     # 单独刷新题库缓存（缺 QBANK_APP_ID / QBANK_APP_SECRET 或网络失败时沿用缓存）
 pnpm preview        # 预览构建产物
 pnpm check          # astro check：TypeScript + 模板类型
-pnpm validate       # 内容校验（33 条规则，C 级页面阻断）
+pnpm validate       # 内容校验（35 条规则，C 级页面阻断）
 pnpm check:katex    # 全站公式真实渲染检查（发现红字/裸源码级缺陷即阻断）
 pnpm content:ci     # Entropy 跨页概念审计（需 ../entropy 与 PHP 8.4；新增 major 阻断）
 pnpm check:links    # dist 死链与锚点检查
@@ -111,6 +112,7 @@ pnpm test           # vitest
 - **`volume` 不是全局唯一**：`qishang` 等 15 个册次 id 在不同版本重复，请以 `volume_key`（形如 `renjiao/qishang`）作主键，或使用 `edition_slug` + `volume` 复合键。
 - **`chapters[].concepts` 是概念名，`concept_slugs` 才是主键**：名 → slug 已由本站完成映射（含别名）。尚未建页的概念只出现在 `concepts` 里、不会出现在 `concept_slugs` 中，可在 `gaps.json` 查看缺口与优先级。
 - 所有结构化文件都带 `schemaVersion`（当前 `1.5`）与 `contentVersion`（内容日期）；`schemaVersion` 递增表示字段有不兼容变更。概念主键用 `concept_index[].id`（落盘在 `concepts.yaml`，改名不变）；`examples` / `misconceptions` 的 `source` 标明聚合来源页面。
+- `page`（教材起止页）与 `reviewedAt`（复核日期）是数据源可选字段：`textbook-map.yaml` 章节可填 `page: { from, to }`，页面 frontmatter 可填 `reviewedAt: YYYY-MM-DD`；未登记时导出为 `null`，不伪造。
 
 ## 部署（Cloudflare Pages）
 

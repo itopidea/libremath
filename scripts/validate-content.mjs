@@ -530,6 +530,56 @@ for (const vol of textbookMap) {
   }
 }
 
+/* ---------- 规则 35：textbook 页 concepts 与总账章节 concepts 一致 ----------
+   规则 22 只检查总账概念是否已登记；这里防止页面 frontmatter 与总账各改一边造成漂移。
+   比较前按 concepts.yaml 的 name/aliases 归一到规范名。 */
+{
+  const canonMap = new Map();
+  for (const c of conceptsList) {
+    canonMap.set(c.name, c.name);
+    for (const a of c.aliases ?? []) if (!canonMap.has(a)) canonMap.set(a, c.name);
+  }
+  const canon = (n) => canonMap.get(n) ?? n;
+  const textbookPageBySlug = new Map(
+    pages.filter((p) => p.type === 'textbook').map((p) => [p.d.slug, p]),
+  );
+  for (const vol of textbookMap) {
+    const volName = `${CN_NUM[vol.grade] ?? vol.grade}年级${vol.term}册`;
+    for (const ch of vol.chapters ?? []) {
+      if (ch.page != null) {
+        const ok =
+          ch.page &&
+          Number.isInteger(ch.page.from) &&
+          Number.isInteger(ch.page.to) &&
+          ch.page.from >= 1 &&
+          ch.page.to >= ch.page.from;
+        if (!ok) {
+          addErr(
+            'textbook-map.yaml',
+            `${volName} 第 ${ch.no} 章《${ch.title}》的 page 应为 { from, to } 正整数且 from ≤ to（规则 35）`,
+          );
+        }
+      }
+      if (!ch.slug) continue;
+      const p = textbookPageBySlug.get(ch.slug);
+      if (!p) continue; // 规则 21 已报缺页
+      const pageSet = new Set((p.d.concepts ?? []).map(canon));
+      const mapSet = new Set((ch.concepts ?? []).map(canon));
+      const onlyPage = [...pageSet].filter((x) => !mapSet.has(x));
+      const onlyMap = [...mapSet].filter((x) => !pageSet.has(x));
+      if (onlyPage.length || onlyMap.length) {
+        const parts = [];
+        if (onlyPage.length) parts.push(`页面多出：${onlyPage.join('、')}`);
+        if (onlyMap.length) parts.push(`总账多出：${onlyMap.join('、')}`);
+        addErr(
+          'textbook-map.yaml',
+          `${volName} 第 ${ch.no} 章《${ch.title}》（${ch.slug}）页面 frontmatter concepts 与总账不一致（${parts.join('；')}）（规则 35）`,
+        );
+      }
+    }
+  }
+}
+
 /* ---------- 规则 23：版本字典的 slug 可用性与唯一性 ---------- */
 const editions = editionsList.editions ?? [];
 const editionIdSet = new Set(editions.map((e) => e.id));

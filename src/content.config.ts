@@ -41,6 +41,7 @@ const baseFields = {
   reviewer: z.string(),
   status: z.enum(['draft', 'review', 'published']).default('draft'),
   updated: dateString,
+  reviewedAt: dateString.optional(), // 最近一次内容复核日期（可选；导出到契约 reviewedAt）
 };
 
 /** story 类型专用字段 */

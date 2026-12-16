@@ -107,8 +107,10 @@ function loadEntries() {
         updatedAt: d.updated instanceof Date
           ? d.updated.toISOString().slice(0, 10)
           : (d.updated ?? null),
-        // 站内暂无独立的复核日期字段，显式留空由下游按 updatedAt 兜底
-        reviewedAt: null,
+        // 复核日期：优先读 frontmatter reviewedAt；未登记时保持 null，不向下游伪造
+        reviewedAt: d.reviewedAt instanceof Date
+          ? d.reviewedAt.toISOString().slice(0, 10)
+          : (d.reviewedAt ?? null),
       };
       // textbook 条目额外导出结构化教材对齐字段（对接方反馈 #2）
       if (type === 'textbook' && d.textbook?.[0]) {
@@ -769,7 +771,7 @@ function buildTextbookMap(conceptByName) {
         // 线上未发布的章不产出页面，导出链接同步置空，避免下游拿到 404
         href: chapterStatus === 'published' ? chapter.href : null,
         status: chapterStatus,
-        page: null,
+        page: chapter.page ?? null,
         concepts: chapter.concepts,
         concept_ids: conceptIds,
         // 概念名 → 规范 slug（含别名胜任）；未建页的概念在此跳过，不伪造主键。

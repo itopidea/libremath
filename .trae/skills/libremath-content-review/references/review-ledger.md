@@ -90,12 +90,13 @@
 
 > story 目录附加检查：persons/era/claim_type/timeline/sources 字段齐全，史实/传说/争议用 ClaimTag 定性，流行误传有辟谣说明。
 
-## idea（21 文件 → I01~I02）
+## idea（29 文件：21 已审 → I01~I02；新增 10 待审 → I03）
 
 | 批次 | 文件范围 | 状态 | 结论摘要 |
 | --- | --- | --- | --- |
 | I01 | 第 1–15 个 | ✓ | 15 文件：✓13、☑2；修复约 26 处（fen-lei 中垂线 BD=25/6、la-ge 偏导漏 z 项、pei-fang 恒等式、gui-na 反例 n=40、章号 21→25/22→26 多处等）；疑点 1（两大学页 curriculum 取值） |
 | I02 | 第 16–21 个 | ✓ | 6 文件全修复；修复 23 处（shu-xing-jie-he 根个数漏端点远端、tong-ji 加权 80.75 误 80、zheng-ti 正例条件不足+换元 t 混用、zuo-biao 旋转改教材拓展等） |
+| I03 | 新增 10 个（2026-12-13 创建：bian-geng-wen-ti、cai-xiang-yu-yan-zheng、dao-tui、fen-jie-yu-zu-he、fu-zhu-wen-ti、he-qing-tui-li、jie-ti-si-bu-fa、lei-bi、te-shu-hua、yi-ban-hua） | ☐ | 已通过 validate-content（E0 W0）与导出契约；**尚未做四维内容复审**，下次全站轮审从本批接续 |
 
 ## application + problem + guide（14+10+4 文件 → A01~A03）
 

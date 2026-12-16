@@ -88,7 +88,7 @@ cp .env.example .env
 示例：
 
 ```bash
-QBANK_APP_ID=xxx QBANK_APP_SECRET=yyy pnpm build
+QBANK_APP_ID=xxx QBANK_APP_SECRET=yyy pnpm build:sync
 ```
 
 > `.env.example` 目前只列统计变量；题库 / 配图变量可直接按上表注入。
@@ -127,12 +127,13 @@ pnpm build
 
 该命令依次执行（已在 `package.json` 串联）：
 
-1. `node scripts/sync-qbank.mjs` — 从 club 题库同步练习缓存；未配置 `QBANK_APP_ID` / `QBANK_APP_SECRET` 或网络失败时跳过，沿用 `src/data/qbank-practice.json`
-2. `astro build` — 生成静态 HTML/CSS/JS 到 `dist/`
-3. `node scripts/geo-files.mjs` — 生成 `dist/llms.txt`、`dist/llms-full.txt`、`dist/_redirects`
-4. `node scripts/export-data.mjs` — 生成 `dist/libremath.json`、`dist/libremath.csv`、`dist/concept_index.json`、`dist/textbook-map.json`
-5. `node scripts/build-review-packs.mjs` — 生成 `dist/fuxi/data/g{7,8,9}*.json` 复习卡数据
-6. `pagefind --site dist` — 生成站内搜索索引 `dist/pagefind/`
+1. `astro build` — 生成静态 HTML/CSS/JS 到 `dist/`
+2. `node scripts/geo-files.mjs` — 生成 `dist/llms.txt`、`dist/llms-full.txt`、`dist/_redirects`
+3. `node scripts/export-data.mjs` — 生成 `dist/libremath.json`、`dist/libremath.csv`、`dist/concept_index.json`、`dist/textbook-map.json`
+4. `node scripts/build-review-packs.mjs` — 生成 `dist/fuxi/data/g{7,8,9}*.json` 复习卡数据
+5. `pagefind --site dist` — 生成站内搜索索引 `dist/pagefind/`
+
+题库缓存同步不再默认放进 `pnpm build`（避免外部接口波动影响构建可复现性）：日常直接用 `src/data/qbank-practice.json` 缓存；需要刷新时显式运行 `pnpm sync:qbank && pnpm build`，或使用 `pnpm build:sync`。未配置 `QBANK_APP_ID` / `QBANK_APP_SECRET` 或网络失败时，同步脚本会自动沿用旧缓存。
 
 成功标志：结尾出现 `Finished in x.x seconds`，无报错退出。
 

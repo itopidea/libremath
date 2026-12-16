@@ -23,6 +23,7 @@ pnpm-debug.log*
 
 # local AI tooling state
 .codebuddy/
+.tmp/
 
 # python cache
 __pycache__/
