@@ -25,6 +25,9 @@ pnpm-debug.log*
 .codebuddy/
 .tmp/
 
+# internal documentation (not published)
+docs/
+
 # python cache
 __pycache__/
 
