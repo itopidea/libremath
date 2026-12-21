@@ -28,6 +28,10 @@ pnpm-debug.log*
 # internal documentation (not published)
 docs/
 
+# repository automation and local editor tooling (not tracked)
+.github/
+.trae/
+
 # python cache
 __pycache__/
 
