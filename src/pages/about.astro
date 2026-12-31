@@ -113,9 +113,9 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     </div>
     <p class="note">
       初中主体已成体系（七至九年级），小学与高中主干概念持续加厚。
-      教材同步栏目现有 {all['textbook']?.length ?? 0} 个章节页，覆盖 7 个教材版本：
-      人教版（小学、初中）、人教A版（高中）、北师大版（小学 9 册 + 初中 6 册）、
-      苏科版（初中 6 册）、浙教版（初中 6 册）、青岛版（初中 6 册）、华师大版（初中 6 册），按学期与审定年份标注。
+      教材同步栏目现有 {all['textbook']?.length ?? 0} 个章节页，覆盖 12 个版本 90 册：
+      人教版（小学、初中）、人教A版（高中）、北师大版（小学、初中）、
+      苏科版、浙教版、青岛版、华东师大版、北京版、沪科版、湘教版、鲁教五四制等，按学期与审定年份标注。
       内容依据课标「领域·主题」归类，引用教材均注明版本。
     </p>
 
@@ -138,10 +138,10 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     </p>
     <h3>角色攻略</h3>
     <ul>
-      <li><a href="/guide/student"><strong>学生</strong></a>：用四块内容做预习复习、三条学习路线、打印复习单</li>
-      <li><a href="/guide/parent"><strong>家长</strong></a>：不懂数学也能用易错点帮孩子找错因</li>
-      <li><a href="/guide/teacher"><strong>教师</strong></a>：正反例用于备课提问、CC BY 合规改编讲义</li>
-      <li><a href="/guide/developer"><strong>开发者</strong></a>：四类数据文件、字段速查、系统对接方案</li>
+      <li><a href="/guide/student"><strong>学生</strong></a>：四块内容预习复习、配套自测与动态演示、三条学习路线、打印复习单</li>
+      <li><a href="/guide/parent"><strong>家长</strong></a>：不懂数学也能用易错点帮孩子找错因、陪练配套自测</li>
+      <li><a href="/guide/teacher"><strong>教师</strong></a>：正反例用于备课提问、章节配套自测与练习纸、CC BY 合规改编讲义</li>
+      <li><a href="/guide/developer"><strong>开发者</strong></a>：静态数据文件、稳定概念 ID 与字段速查、系统对接方案</li>
     </ul>
     <h3>学段学习地图</h3>
     <ul>
@@ -174,6 +174,18 @@ const groups = CATEGORY_GROUPS.map((g) => ({
         <a href="/llms-full.txt"><code>llms-full.txt</code></a>
         ：面向 AI 的页面索引与保留 LaTeX 源码的全文
       </li>
+      <li>
+        <a href="/concept_index.json"><code>concept_index.json</code></a>
+        ：概念词典与关系图谱（稳定概念 ID、前置 / 相关、思想方法、示例与易错点）
+      </li>
+      <li>
+        <a href="/textbook-map.json"><code>textbook-map.json</code></a>
+        ：12 个版本 90 册 507 章的教材章节总账（含章节锚点与跨版本对应）
+      </li>
+      <li>
+        <a href="/manifest.json"><code>manifest.json</code></a>
+        ：各数据文件的 sha256 与字节数，用于完整性校验
+      </li>
     </ul>
 
     <h2>当前阶段与路线</h2>
@@ -201,14 +213,18 @@ const groups = CATEGORY_GROUPS.map((g) => ({
     <h2>我们的承诺</h2>
     <ul>
       <li><strong>无门槛</strong>：所有内容直接可读可下载，不设分享解锁、拉新任务或打卡门槛</li>
-      <li><strong>无广告</strong>：不投放广告，不跳转第三方</li>
-      <li><strong>不收集个人信息</strong>：无需注册登录，无 Cookie、无账号体系、无后端数据库</li>
+      <li><strong>无广告</strong>：不投放广告、不设内购；动态演示、配套自测、练习作答等合作资源会明确标注来源</li>
+      <li><strong>不收集个人信息</strong>：无需注册登录，无 Cookie、无账号体系、无后端数据库；仅使用匿名访问统计了解页面使用情况</li>
       <li><strong>长期可获取</strong>：内容 CC BY 4.0，即使本项目停止维护，已有内容仍可被自由镜像与再分发</li>
     </ul>
 
     <h2>参与贡献</h2>
     <p>
-      内容开源，欢迎纠错与补写。新增一页的流程见仓库 README「如何新增一个知识页」；
+      内容开源，欢迎纠错与补写。可以到 GitHub 仓库提 Issue / PR，或到作者抖音{' '}
+      <a href="https://www.douyin.com/search/imhetun" target="_blank" rel="noopener">
+        「王河豚（imhetun）」
+      </a>{' '}
+      私信反馈问题与需求。新增一页的流程见仓库 README「如何新增一个知识页」；
       提交前请跑通本地校验，页面必须写满四块结构化内容，不得留占位文案。
     </p>
   </article>

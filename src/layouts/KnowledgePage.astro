@@ -12,9 +12,11 @@ import PrerequisiteCard from '~/components/PrerequisiteCard.astro';
 import ExamplePair from '~/components/ExamplePair.astro';
 import PitfallList from '~/components/PitfallList.astro';
 import PracticeRelated from '~/components/PracticeRelated.astro';
+import FjqDemos from '~/components/FjqDemos.astro';
 import FaqBlock from '~/components/FaqBlock.astro';
 import SourceList from '~/components/SourceList.astro';
 import RelatedList, { type RelatedLink } from '~/components/RelatedList.astro';
+import ConceptMap from '~/components/ConceptMap.astro';
 import MetaBar from '~/components/MetaBar.astro';
 import KnowledgeReviewEntry from '~/components/KnowledgeReviewEntry.astro';
 import JsonLd from '~/components/JsonLd.astro';
@@ -273,6 +275,13 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
 
       <PitfallList items={data.pitfalls} />
 
+      {['def', 'theorem', 'model', 'formula', 'idea'].includes(type) && (
+        <FjqDemos conceptNames={data.concepts ?? []} limit={3} grade={data.grade} />
+      )}
+      {type === 'textbook' && (
+        <FjqDemos chapterSlug={selfId} limit={6} grade={data.grade} />
+      )}
+
       {['def', 'theorem', 'model', 'formula', 'idea'].includes(type) && <PracticeRelated slug={selfId} />}
 
       {/* StoryBlock（可选）在 T5 的 theorem/def 页按需插入，位于此处 */}
@@ -286,6 +295,16 @@ const jsonld = buildJsonLd({ type, data, url, crumbLabel, crumbUrl });
       <summary>更多：依据、相关页面与版本对照</summary>
       <div class="more-info-body">
         <SourceList items={sources} title={sourceTitle} />
+
+        {type !== 'textbook' && (
+          <ConceptMap
+            type={type}
+            selfId={selfId}
+            title={data.title}
+            priorConcepts={data.priorConcepts ?? []}
+            relatedLinks={relatedLinks}
+          />
+        )}
 
         <RelatedList items={relatedLinks} />
 

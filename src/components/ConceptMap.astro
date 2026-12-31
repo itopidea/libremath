@@ -1,0 +1,214 @@
+---
+/**
+ * 概念关系图（局部）：以当前页为中心，左列前置知识、右列相关页面。
+ * 数据来自 concepts.yaml 的 prereq 与页面 priorConcepts / related，链接经 resolveLinks 解析，
+ * 未建页或未解析的条目不展示，杜绝死链。
+ */
+import { getAllEntries } from '~/utils/collections';
+import {
+  loadConcepts,
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+import type { RelatedLink } from '~/components/RelatedList.astro';
+
+interface Props {
+  type: string;
+  selfId: string;
+  title: string;
+  priorConcepts?: string[];
+  relatedLinks?: RelatedLink[];
+}
+
+const { type, selfId, title, priorConcepts = [], relatedLinks = [] } = Astro.props;
+const selfHref = `/${type}/${selfId}`;
+
+const concepts = loadConcepts() as any[];
+const selfConcepts = concepts.filter((c) => c.type === type && c.slug === selfId);
+const selfName = selfConcepts.length === 1 ? selfConcepts[0].name : title;
+
+const prereqNames: string[] = [];
+for (const c of selfConcepts) {
+  for (const name of c.prereq ?? []) {
+    if (!prereqNames.includes(name)) prereqNames.push(name);
+  }
+}
+for (const name of priorConcepts) {
+  if (!prereqNames.includes(name)) prereqNames.push(name);
+}
+
+const all = await getAllEntries();
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+const prereqs = resolveLinks(prereqNames, pageIndex, conceptIndex, selfHref)
+  .filter((link) => link.href && link.href !== selfHref)
+  .slice(0, 5);
+
+const seen = new Set<string>([selfHref]);
+const related: RelatedLink[] = [];
+for (const link of relatedLinks) {
+  if (!link.href || seen.has(link.href)) continue;
+  seen.add(link.href);
+  related.push(link);
+  if (related.length >= 5) break;
+}
+
+const hasGraph = prereqs.length > 0 || related.length > 0;
+---
+
+{
+  hasGraph && (
+    <section class="concept-map" aria-labelledby="concept-map-title">
+      <h2 id="concept-map-title">概念关系图</h2>
+      <p class="cm-hint">
+        从左到右就是建议的学习顺序：左侧前置没学牢先补左侧，读完本页再向右延伸。
+      </p>
+      <div class="cm-canvas">
+        <div class="cm-col">
+          <div class="cm-col-title">先学这些</div>
+          {prereqs.length > 0 ? (
+            <ul class="cm-nodes">
+              {prereqs.map((link) => (
+                <li>
+                  <a class="cm-node" href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span class="cm-empty">无前置</span>
+          )}
+        </div>
+        <div class="cm-arrow" aria-hidden="true">
+          →
+        </div>
+        <div class="cm-col cm-col-self">
+          <div class="cm-col-title">本页</div>
+          <span class="cm-node cm-node-self">{selfName}</span>
+        </div>
+        <div class="cm-arrow" aria-hidden="true">
+          →
+        </div>
+        <div class="cm-col">
+          <div class="cm-col-title">相关延伸</div>
+          {related.length > 0 ? (
+            <ul class="cm-nodes">
+              {related.map((link) => (
+                <li>
+                  <a class="cm-node" href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span class="cm-empty">暂无</span>
+          )}
+        </div>
+      </div>
+      <p class="cm-note">
+        学生：按图查前置；老师：用作课前诊断与单元串讲；家长：看孩子卡在哪一环。
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .concept-map {
+    margin: 1.4rem 0;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
+    background: var(--lm-surface);
+    padding: 0.85rem 1.1rem 1rem;
+  }
+  .concept-map h2 {
+    font-size: var(--lm-fs-h2);
+    margin: 0.2rem 0 0.3rem;
+    border: none;
+  }
+  .cm-hint {
+    margin: 0 0 0.8rem;
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-text-muted);
+    line-height: 1.7;
+  }
+  .cm-canvas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .cm-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .cm-col-title {
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+    text-align: center;
+  }
+  .cm-nodes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .cm-node {
+    display: block;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-surface-soft);
+    padding: 0.35rem 0.5rem;
+    font-size: var(--lm-fs-sm);
+    line-height: 1.5;
+    color: var(--lm-link);
+    text-decoration: none;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  a.cm-node:hover {
+    border-color: var(--lm-link);
+    background: var(--lm-surface);
+  }
+  .cm-node-self {
+    border-color: var(--lm-link);
+    background: var(--lm-link);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.55rem 0.6rem;
+    overflow-wrap: anywhere;
+  }
+  .cm-arrow {
+    color: var(--lm-text-faint);
+    font-size: var(--lm-fs-sm);
+    line-height: 1;
+  }
+  .cm-empty {
+    text-align: center;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+  }
+  .cm-note {
+    margin: 0.75rem 0 0;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+    line-height: 1.7;
+  }
+  @media (max-width: 620px) {
+    .cm-canvas {
+      grid-template-columns: 1fr;
+    }
+    .cm-arrow {
+      text-align: center;
+      transform: rotate(90deg);
+    }
+  }
+</style>

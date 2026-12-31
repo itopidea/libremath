@@ -1,0 +1,364 @@
+---
+/**
+ * fjq.org 动态演示卡片区：按概念 id（概念页）或章节 slug（教材页）自动匹配。
+ * 契约见 docs/fjq-data-requirements.md；数据来自本地缓存，点击后才加载 iframe。
+ */
+import { getFjqDemos, FJQ_TYPE_LABELS } from '~/utils/fjq-demos.mjs';
+
+interface Props {
+  conceptNames?: string[];
+  chapterSlug?: string;
+  limit?: number;
+  grade?: number;
+}
+
+const { conceptNames = [], chapterSlug, limit = 3, grade } = Astro.props;
+const { demos, total } = getFjqDemos({ conceptNames, chapterSlug, limit, grade });
+interface ViewDemo {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  typeLabel: string;
+  methods: string[];
+  grade: number;
+  term: string;
+  url: string;
+  embedUrl: string;
+  poster: string;
+  embedHeight: number;
+}
+const viewDemos: ViewDemo[] = demos.map((demo) => ({
+  id: String(demo.id),
+  slug: String(demo.slug),
+  title: String(demo.title),
+  summary: String(demo.summary),
+  typeLabel: (FJQ_TYPE_LABELS as Record<string, string>)[demo.type] ?? String(demo.type),
+  methods: Array.isArray(demo.methods)
+    ? demo.methods.map((method: unknown) => String(method))
+    : [],
+  grade: Number(demo.grade),
+  term: demo.term ? String(demo.term) : '',
+  url: String(demo.url),
+  embedUrl: String(demo.embedUrl),
+  poster: demo.poster ? String(demo.poster) : '',
+  embedHeight: Number(demo.embedHeight ?? 480),
+}));
+
+const withRef = (url: string) => `${url}${url.includes('?') ? '&' : '?'}ref=libremath`;
+const heading = chapterSlug ? '本章动态演示' : '动态演示';
+const sub = chapterSlug
+  ? `来自 fjq.org 的动态演示，本章共 ${total} 个`
+  : `来自 fjq.org 的动态演示，与本节概念相关 ${total} 个`;
+---
+
+{
+  demos.length > 0 && (
+    <section class="fjq-demos no-print" data-pagefind-ignore aria-labelledby="fjq-demos-title">
+      <div class="fjq-head">
+        <div>
+          <h2 id="fjq-demos-title">{heading}</h2>
+          <p class="fjq-sub">{sub}，拖动参数看结论怎么变。</p>
+        </div>
+        <a
+          class="fjq-more"
+          href="https://fjq.org/?ref=libremath"
+          target="_blank"
+          rel="noopener"
+        >
+          访问 fjq.org →
+        </a>
+      </div>
+
+      <ol class="fjq-list">
+        {viewDemos.map((demo) => (
+          <li
+            class="fjq-card"
+            data-fjq-card
+            data-embed-url={demo.embedUrl}
+            data-embed-height={demo.embedHeight ?? 480}
+            data-embed-title={demo.title}
+          >
+            <div class="fjq-media" data-fjq-media>
+              {demo.poster ? (
+                <img
+                  src={demo.poster}
+                  alt=""
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div class="fjq-poster-fallback" aria-hidden="true">fjq.org</div>
+              )}
+              <button class="fjq-play" type="button" data-fjq-load>
+                ▶ 在本页看演示
+              </button>
+            </div>
+            <div class="fjq-frame" data-fjq-frame hidden />
+            <div class="fjq-body">
+              <h3 class="fjq-title">
+                <a href={withRef(demo.url)} target="_blank" rel="noopener">
+                  {demo.title}
+                </a>
+              </h3>
+              <p class="fjq-summary">{demo.summary}</p>
+              <div class="fjq-tags">
+                <span class="fjq-type">{demo.typeLabel}</span>
+                {demo.methods.map((method) => (
+                  <span class="fjq-method">{method}</span>
+                ))}
+                <span class="fjq-grade">
+                  {demo.grade} 年级{demo.term ? ` · ${demo.term}` : ''}
+                </span>
+              </div>
+              <div class="fjq-actions">
+                <button class="fjq-action" type="button" data-fjq-load>
+                  在本页看演示
+                </button>
+                <a
+                  class="fjq-link"
+                  href={withRef(demo.url)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  在新标签打开 →
+                </a>
+              </div>
+              <p class="fjq-fallback">
+                嵌入未显示时，<a href={withRef(demo.url)} target="_blank" rel="noopener">到 fjq.org 打开</a>。
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p class="fjq-note">
+        动态演示来自{' '}
+        <a href="https://fjq.org/?ref=libremath" target="_blank" rel="noopener">
+          凡见奇 · 看得见的数学（fjq.org）
+        </a>
+        ，遵循 CC BY 4.0；演示在本页点击后加载。
+      </p>
+    </section>
+  )
+}
+
+<script>
+  function loadFjqDemo(button: HTMLElement) {
+    const card = button.closest<HTMLElement>('[data-fjq-card]');
+    if (!card) return;
+    const frame = card.querySelector<HTMLElement>('[data-fjq-frame]');
+    if (!frame || frame.dataset.loaded === '1') return;
+    const base = card.dataset.embedUrl || '';
+    if (!base) return;
+
+    const url = `${base}${base.includes('?') ? '&' : '?'}ref=libremath`;
+    const height = Number(card.dataset.embedHeight) || 480;
+    const iframe = document.createElement('iframe');
+    iframe.src = url;
+    iframe.loading = 'lazy';
+    iframe.title = card.dataset.embedTitle || '数学动态演示';
+    iframe.width = '100%';
+    iframe.height = String(height);
+    iframe.style.border = '0';
+    iframe.setAttribute('allowfullscreen', '');
+    frame.appendChild(iframe);
+    frame.hidden = false;
+    frame.dataset.loaded = '1';
+
+    const media = card.querySelector<HTMLElement>('[data-fjq-media]');
+    if (media) media.hidden = true;
+    card.querySelectorAll<HTMLElement>('[data-fjq-load]').forEach((el) => {
+      el.hidden = true;
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-fjq-load]').forEach((button) => {
+    button.addEventListener('click', () => loadFjqDemo(button));
+  });
+</script>
+
+<style>
+  .fjq-demos {
+    margin: 2rem 0;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
+    background: var(--lm-surface);
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .fjq-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .fjq-head h2 {
+    margin: 0.25rem 0 0;
+    font-size: var(--lm-fs-h2);
+    border: none;
+  }
+  .fjq-sub {
+    margin: 0.25rem 0 0;
+    color: var(--lm-text-muted);
+    font-size: var(--lm-fs-sm);
+  }
+  .fjq-more {
+    flex: none;
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-link);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .fjq-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .fjq-card {
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-surface-soft);
+    overflow: hidden;
+  }
+  .fjq-media {
+    position: relative;
+    aspect-ratio: 1200 / 630;
+    background: var(--lm-surface);
+    overflow: hidden;
+  }
+  .fjq-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fjq-poster-fallback {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--lm-text-faint);
+    font-size: var(--lm-fs-sm);
+  }
+  .fjq-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 999px;
+    padding: 0.55rem 1.15rem;
+    background: var(--lm-link);
+    color: #fff;
+    font-size: var(--lm-fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    white-space: nowrap;
+  }
+  .fjq-play:hover {
+    filter: brightness(1.08);
+  }
+  .fjq-frame {
+    background: var(--lm-surface);
+  }
+  .fjq-frame iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+  .fjq-body {
+    padding: 0.8rem 1rem 0.9rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .fjq-title {
+    margin: 0;
+    font-size: var(--lm-fs-h3);
+    line-height: 1.5;
+  }
+  .fjq-title a {
+    color: var(--lm-text);
+    text-decoration: none;
+  }
+  .fjq-title a:hover {
+    color: var(--lm-link);
+    text-decoration: underline;
+  }
+  .fjq-summary {
+    margin: 0;
+    color: var(--lm-text-muted);
+    font-size: var(--lm-fs-sm);
+    line-height: 1.7;
+  }
+  .fjq-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--lm-fs-xs);
+  }
+  .fjq-tags span {
+    border: 1px solid var(--lm-border-soft);
+    border-radius: 999px;
+    padding: 0.08rem 0.55rem;
+    color: var(--lm-text-muted);
+    background: var(--lm-surface);
+  }
+  .fjq-tags .fjq-type {
+    color: var(--lm-link);
+    border-color: var(--lm-link);
+  }
+  .fjq-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .fjq-action {
+    border: 0;
+    border-radius: var(--lm-radius-xs);
+    padding: 0.32rem 0.75rem;
+    background: var(--lm-surface);
+    color: var(--lm-link);
+    border: 1px solid var(--lm-link);
+    font-size: var(--lm-fs-sm);
+    cursor: pointer;
+  }
+  .fjq-action:hover {
+    background: var(--lm-surface-soft);
+  }
+  .fjq-link {
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-link);
+    text-decoration: none;
+  }
+  .fjq-link:hover {
+    text-decoration: underline;
+  }
+  .fjq-fallback {
+    margin: 0;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+  }
+  .fjq-fallback a {
+    color: var(--lm-link);
+  }
+  .fjq-note {
+    margin: 0.9rem 0 0;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+    line-height: 1.7;
+  }
+  .fjq-note a {
+    color: var(--lm-text-muted);
+  }
+  @media (min-width: 640px) {
+    .fjq-list {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+  }
+</style>

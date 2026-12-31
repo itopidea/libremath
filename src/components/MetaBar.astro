@@ -35,6 +35,16 @@ const statusLabel: Record<string, string> = {
       </div>
     )}
   </dl>
+  <p class="meta-social">
+    作者抖音：<a
+      href="https://www.douyin.com/search/imhetun"
+      target="_blank"
+      rel="noopener"
+    >
+      王河豚（imhetun）
+    </a>{' '}
+    · 有问题欢迎私信反馈，觉得有用点个关注
+  </p>
   <button type="button" class="print-btn" onclick="window.print()">
     打印本页（含出处署名）
   </button>
@@ -66,6 +76,14 @@ const statusLabel: Record<string, string> = {
     color: color-mix(in srgb, #d99a1f 70%, var(--lm-text));
   }
   .status-review {
+    color: var(--lm-link);
+  }
+  .meta-social {
+    margin: 0.75rem 0 0;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+  }
+  .meta-social a {
     color: var(--lm-link);
   }
   .print-btn {

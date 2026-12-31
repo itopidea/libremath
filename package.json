@@ -11,6 +11,7 @@
     "dev": "astro dev",
     "build": "NODE_OPTIONS=--max-old-space-size=3072 astro build && node scripts/geo-files.mjs && node scripts/export-data.mjs && node scripts/build-review-packs.mjs && pagefind --site dist --exclude-selectors '[data-pagefind-ignore], #review-entry, #reviewer, #finished, #error'",
     "sync:qbank": "node scripts/sync-qbank.mjs",
+    "sync:fjq": "node scripts/sync-fjq.mjs",
     "hls:fetch": "node scripts/fetch-hls-practice.mjs",
     "preview": "astro preview",
     "check": "astro check",
@@ -21,6 +22,7 @@
     "check:size": "node scripts/size-report.mjs",
     "test": "vitest run --passWithNoTests",
     "check:export": "node scripts/check-export-contract.mjs",
+    "check:fjq": "node scripts/check-fjq-contract.mjs",
     "build:sync": "node scripts/sync-qbank.mjs && pnpm build"
   },
   "dependencies": {

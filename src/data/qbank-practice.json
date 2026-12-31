@@ -1,13 +1,31 @@
 {
-  "generatedAt": "2026-12-16T09:24:32.368Z",
+  "generatedAt": "2026-12-28T06:07:25.684Z",
   "source": "https://club.libremath.cn",
   "schemaVersion": "1.0",
-  "conceptCount": 374,
-  "questionCount": 1242,
+  "conceptCount": 403,
+  "questionCount": 1310,
   "perConcept": 5,
   "concepts": {
+    "1-5-de-ren-shi": {
+      "total": 1,
+      "items": [
+        {
+          "id": 38,
+          "type": "blank",
+          "grade": 2,
+          "difficulty": 1,
+          "knowledge": [
+            "比较大小"
+          ],
+          "stem": "在 ○ 里填“＞”“＜”：100-30 ○ 70",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AF%94%E8%BE%83%E5%A4%A7%E5%B0%8F",
+          "detail_url": "https://club.libremath.cn/q-38.htm"
+        }
+      ]
+    },
     "a-shi-yuan-moxing": {
-      "total": 108,
+      "total": 110,
       "items": [
         {
           "id": 3082,
@@ -90,7 +108,7 @@
       ]
     },
     "a-zi-moxing": {
-      "total": 10,
+      "total": 13,
       "items": [
         {
           "id": 3082,
@@ -161,7 +179,7 @@
       ]
     },
     "an-bi-fen-pei": {
-      "total": 2,
+      "total": 4,
       "items": [
         {
           "id": 767,
@@ -175,6 +193,35 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%8C%89%E6%AF%94%E4%BE%8B%E5%88%86%E9%85%8D",
           "detail_url": "https://club.libremath.cn/q-767.htm"
+        },
+        {
+          "id": 3380,
+          "type": "blank",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "平均数",
+            "比的应用",
+            "比例统一"
+          ],
+          "stem": "甲、乙、丙三个数的平均数是70，甲:乙=2:3，乙:丙=4:5，问，乙数是____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E5%9D%87%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3380.htm"
+        },
+        {
+          "id": 3397,
+          "type": "apply",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "分数除法应用题",
+            "按比例分配"
+          ],
+          "stem": "甲、乙、丙三人合做一批零件，甲做176个，是乙、丙加工零件数量和的$\\frac{2}{5}$，乙的工作效率是丙的$\\frac{3}{7}$。乙加工多少个零件？",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E9%99%A4%E6%B3%95%E5%BA%94%E7%94%A8%E9%A2%98",
+          "detail_url": "https://club.libremath.cn/q-3397.htm"
         },
         {
           "id": 169,
@@ -192,7 +239,7 @@
       ]
     },
     "ba-zi-moxing": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -487,6 +534,59 @@
         }
       ]
     },
+    "ban-jiao-moxing": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
     "ban-jing-yu-zhi-jing": {
       "total": 98,
       "items": [
@@ -664,7 +764,7 @@
       ]
     },
     "beijing-bashang-san-jiao-xing": {
-      "total": 1,
+      "total": 2,
       "items": [
         {
           "id": 227,
@@ -678,6 +778,22 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E6%96%9C%E8%BE%B9%E4%B8%AD%E7%BA%BF",
           "detail_url": "https://club.libremath.cn/q-227.htm"
+        },
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
         }
       ]
     },
@@ -996,6 +1112,27 @@
         }
       ]
     },
+    "beijing-qixia-yin-shi-fen-jie": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3383,
+          "type": "calc",
+          "grade": 8,
+          "difficulty": 2,
+          "knowledge": [
+            "因式分解",
+            "分组分解法",
+            "提公因式法",
+            "公式法"
+          ],
+          "stem": "因式分解：$x^3-3x^2+4$",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9B%A0%E5%BC%8F%E5%88%86%E8%A7%A3",
+          "detail_url": "https://club.libremath.cn/q-3383.htm"
+        }
+      ]
+    },
     "beishida-erxia-chu-fa-de-ying-yong": {
       "total": 1,
       "items": [
@@ -1038,7 +1175,7 @@
       ]
     },
     "beishida-qixia-san-jiao-xing": {
-      "total": 190,
+      "total": 193,
       "items": [
         {
           "id": 106,
@@ -1126,8 +1263,24 @@
       ]
     },
     "beishida-qixia-tu-xing-de-zhou-dui-chen": {
-      "total": 185,
+      "total": 186,
       "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        },
         {
           "id": 88,
           "type": "judge",
@@ -1187,26 +1340,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%89%E8%A7%92%E5%BD%A2",
           "detail_url": "https://club.libremath.cn/q-703.htm"
-        },
-        {
-          "id": 885,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 1,
-          "knowledge": [
-            "平面直角坐标系",
-            "轴对称",
-            "有理数"
-          ],
-          "stem": "点$M(-3,2)$关于$y$轴对称的点的坐标为$()$",
-          "options": [
-            "$(-3,-2)$",
-            "$(3,-2)$",
-            "$(3,2)$",
-            "$(-3,2)$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E9%9D%A2%E7%9B%B4%E8%A7%92%E5%9D%90%E6%A0%87%E7%B3%BB",
-          "detail_url": "https://club.libremath.cn/q-885.htm"
         }
       ]
     },
@@ -1231,7 +1364,7 @@
       ]
     },
     "beishida-sanshang-ren-shi-tu-xing": {
-      "total": 3,
+      "total": 1,
       "items": [
         {
           "id": 12,
@@ -1245,37 +1378,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%AE%A4%E8%AF%86%E5%9B%BE%E5%BD%A2",
           "detail_url": "https://club.libremath.cn/q-12.htm"
-        },
-        {
-          "id": 35,
-          "type": "judge",
-          "grade": 2,
-          "difficulty": 1,
-          "knowledge": [
-            "角的初步认识"
-          ],
-          "stem": "角有一个顶点和两条边。（ ）",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E5%88%9D%E6%AD%A5%E8%AE%A4%E8%AF%86",
-          "detail_url": "https://club.libremath.cn/q-35.htm"
-        },
-        {
-          "id": 57,
-          "type": "single",
-          "grade": 2,
-          "difficulty": 1,
-          "knowledge": [
-            "角的分类"
-          ],
-          "stem": "比直角大的角叫？",
-          "options": [
-            "钝角",
-            "锐角",
-            "直角",
-            "平角"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E5%88%86%E7%B1%BB",
-          "detail_url": "https://club.libremath.cn/q-57.htm"
         }
       ]
     },
@@ -1303,52 +1405,8 @@
       ]
     },
     "beishida-sanxia-dong-shou-zuo": {
-      "total": 5,
+      "total": 1,
       "items": [
-        {
-          "id": 72,
-          "type": "judge",
-          "grade": 3,
-          "difficulty": 2,
-          "knowledge": [
-            "面积单位"
-          ],
-          "stem": "1平方分米比1分米大。（ ）",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9D%A2%E7%A7%AF%E5%8D%95%E4%BD%8D",
-          "detail_url": "https://club.libremath.cn/q-72.htm"
-        },
-        {
-          "id": 90,
-          "type": "single",
-          "grade": 3,
-          "difficulty": 2,
-          "knowledge": [
-            "面积单位换算"
-          ],
-          "stem": "1平方米 = ____ 平方分米",
-          "options": [
-            "10",
-            "100",
-            "1000",
-            "10000"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9D%A2%E7%A7%AF%E5%8D%95%E4%BD%8D%E6%8D%A2%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-90.htm"
-        },
-        {
-          "id": 136,
-          "type": "judge",
-          "grade": 5,
-          "difficulty": 2,
-          "knowledge": [
-            "面积单位"
-          ],
-          "stem": "1公顷 = 10000 平方米。（ ）",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9D%A2%E7%A7%AF%E5%8D%95%E4%BD%8D",
-          "detail_url": "https://club.libremath.cn/q-136.htm"
-        },
         {
           "id": 533,
           "type": "blank",
@@ -1361,22 +1419,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9D%A2%E7%A7%AF",
           "detail_url": "https://club.libremath.cn/q-533.htm"
-        },
-        {
-          "id": 3354,
-          "type": "geometry",
-          "grade": 9,
-          "difficulty": 2,
-          "knowledge": [
-            "组合图形的面积",
-            "割补法",
-            "长方形和正方形的面积",
-            "面积单位的应用"
-          ],
-          "stem": "计算下图涂色部分的面积。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%BB%84%E5%90%88%E5%9B%BE%E5%BD%A2%E7%9A%84%E9%9D%A2%E7%A7%AF",
-          "detail_url": "https://club.libremath.cn/q-3354.htm"
         }
       ]
     },
@@ -1559,7 +1601,7 @@
       ]
     },
     "beishida-wushang-yong-zi-mu-biao-shi-yi": {
-      "total": 6,
+      "total": 7,
       "items": [
         {
           "id": 3237,
@@ -1621,20 +1663,20 @@
           "detail_url": "https://club.libremath.cn/q-3349.htm"
         },
         {
-          "id": 3107,
+          "id": 3382,
           "type": "calc",
           "grade": 8,
-          "difficulty": 3,
+          "difficulty": 2,
           "knowledge": [
-            "因式分解",
-            "立方差公式",
+            "二次根式",
+            "换元法",
             "平方差公式",
             "解方程"
           ],
-          "stem": "解方程：$x^3+x^2=2$",
+          "stem": "$(a+3\\sqrt{10})(a+\\sqrt{10})=15$",
           "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9B%A0%E5%BC%8F%E5%88%86%E8%A7%A3",
-          "detail_url": "https://club.libremath.cn/q-3107.htm"
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BA%8C%E6%AC%A1%E6%A0%B9%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3382.htm"
         }
       ]
     },
@@ -1687,42 +1729,6 @@
         }
       ]
     },
-    "beishida-yishang-sheng-huo-zhong-de-shu": {
-      "total": 2,
-      "items": [
-        {
-          "id": 3,
-          "type": "judge",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "比大小"
-          ],
-          "stem": "9比7大，所以 9+3 一定比 7+3 大。（ ）",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AF%94%E5%A4%A7%E5%B0%8F",
-          "detail_url": "https://club.libremath.cn/q-3.htm"
-        },
-        {
-          "id": 7,
-          "type": "single",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "比大小"
-          ],
-          "stem": "下面哪个数最大？",
-          "options": [
-            "15",
-            "12",
-            "9",
-            "11"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AF%94%E5%A4%A7%E5%B0%8F",
-          "detail_url": "https://club.libremath.cn/q-7.htm"
-        }
-      ]
-    },
     "beishida-yishang-you-qu-de-li-ti-tu-xing": {
       "total": 1,
       "items": [
@@ -1756,6 +1762,42 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%87%91%E5%8D%81%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-1.htm"
+        }
+      ]
+    },
+    "bi-da-xiao": {
+      "total": 2,
+      "items": [
+        {
+          "id": 3,
+          "type": "judge",
+          "grade": 1,
+          "difficulty": 1,
+          "knowledge": [
+            "比大小"
+          ],
+          "stem": "9比7大，所以 9+3 一定比 7+3 大。（ ）",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AF%94%E5%A4%A7%E5%B0%8F",
+          "detail_url": "https://club.libremath.cn/q-3.htm"
+        },
+        {
+          "id": 7,
+          "type": "single",
+          "grade": 1,
+          "difficulty": 1,
+          "knowledge": [
+            "比大小"
+          ],
+          "stem": "下面哪个数最大？",
+          "options": [
+            "15",
+            "12",
+            "9",
+            "11"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AF%94%E5%A4%A7%E5%B0%8F",
+          "detail_url": "https://club.libremath.cn/q-7.htm"
         }
       ]
     },
@@ -1967,6 +2009,90 @@
         }
       ]
     },
+    "biao-nei-cheng-fa": {
+      "total": 2,
+      "items": [
+        {
+          "id": 31,
+          "type": "blank",
+          "grade": 2,
+          "difficulty": 1,
+          "knowledge": [
+            "表内乘法"
+          ],
+          "stem": "7 × 8 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A1%A8%E5%86%85%E4%B9%98%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-31.htm"
+        },
+        {
+          "id": 50,
+          "type": "blank",
+          "grade": 2,
+          "difficulty": 1,
+          "knowledge": [
+            "表内乘法口算"
+          ],
+          "stem": "6 × 9 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A1%A8%E5%86%85%E4%B9%98%E6%B3%95%E5%8F%A3%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-50.htm"
+        }
+      ]
+    },
+    "boluomojiduo-moxing": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
     "bu-deng-shi-ji-qi-xing-zhi": {
       "total": 149,
       "items": [
@@ -2069,8 +2195,23 @@
       ]
     },
     "bu-deng-shi-si-xiang": {
-      "total": 13,
+      "total": 17,
       "items": [
+        {
+          "id": 3381,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 2,
+          "knowledge": [
+            "基本不等式",
+            "代数式最值",
+            "条件最值"
+          ],
+          "stem": "已知 $x>0$，$y>0$，且 $x+y=1$，则 $\\frac{x^2}{x+2}+\\frac{y^2}{y+1}$ 的最小值为______。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3381.htm"
+        },
         {
           "id": 3100,
           "type": "calc",
@@ -2136,46 +2277,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
           "detail_url": "https://club.libremath.cn/q-3190.htm"
-        },
-        {
-          "id": 3220,
-          "type": "calc",
-          "grade": 9,
-          "difficulty": 3,
-          "knowledge": [
-            "基本不等式",
-            "最值问题",
-            "换元法"
-          ],
-          "stem": "已知 $a,b>0$ 且 $3a+b=14$，求 $\\frac{a^2}{a+2b}+\\frac{b^2}{b+2}$ 的最小值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
-          "detail_url": "https://club.libremath.cn/q-3220.htm"
-        }
-      ]
-    },
-    "bu-deng-shi-xing-zhi-yu-jie-ji": {
-      "total": 1,
-      "items": [
-        {
-          "id": 3272,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 2,
-          "knowledge": [
-            "二次根式有意义的条件",
-            "非负数的性质",
-            "不等式性质"
-          ],
-          "stem": "若 $\\sqrt{2-x}+\\sqrt{3-y}=x+y-5$，则 $x^y$ 的值是（ ）",
-          "options": [
-            "1",
-            "8",
-            "64",
-            "1024"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BA%8C%E6%AC%A1%E6%A0%B9%E5%BC%8F%E6%9C%89%E6%84%8F%E4%B9%89%E7%9A%84%E6%9D%A1%E4%BB%B6",
-          "detail_url": "https://club.libremath.cn/q-3272.htm"
         }
       ]
     },
@@ -2194,6 +2295,55 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%95%BF%E5%BA%A6%E5%8D%95%E4%BD%8D",
           "detail_url": "https://club.libremath.cn/q-42.htm"
+        }
+      ]
+    },
+    "chang-fang-ti": {
+      "total": 3,
+      "items": [
+        {
+          "id": 139,
+          "type": "blank",
+          "grade": 5,
+          "difficulty": 2,
+          "knowledge": [
+            "长方体"
+          ],
+          "stem": "长方体有 ____ 个面，____ 条棱，____ 个顶点。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%95%BF%E6%96%B9%E4%BD%93",
+          "detail_url": "https://club.libremath.cn/q-139.htm"
+        },
+        {
+          "id": 146,
+          "type": "single",
+          "grade": 5,
+          "difficulty": 2,
+          "knowledge": [
+            "长方体体积"
+          ],
+          "stem": "长方体长5、宽4、高3，体积是？",
+          "options": [
+            "60",
+            "20",
+            "12",
+            "27"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%95%BF%E6%96%B9%E4%BD%93%E4%BD%93%E7%A7%AF",
+          "detail_url": "https://club.libremath.cn/q-146.htm"
+        },
+        {
+          "id": 548,
+          "type": "blank",
+          "grade": 5,
+          "difficulty": 2,
+          "knowledge": [
+            "长方体与正方体"
+          ],
+          "stem": "一个正方体的棱长是 4 分米，它的体积是 ____ 立方分米",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%95%BF%E6%96%B9%E4%BD%93%E4%B8%8E%E6%AD%A3%E6%96%B9%E4%BD%93",
+          "detail_url": "https://club.libremath.cn/q-548.htm"
         }
       ]
     },
@@ -2332,7 +2482,7 @@
       ]
     },
     "chang-fang-xing-yu-zheng-fang-xing-mian-ji-gong-shi": {
-      "total": 5,
+      "total": 6,
       "items": [
         {
           "id": 3082,
@@ -2404,7 +2554,7 @@
       ]
     },
     "chang-fang-xing-yu-zheng-fang-xing-zhou-chang-gong-shi": {
-      "total": 10,
+      "total": 11,
       "items": [
         {
           "id": 3082,
@@ -2720,6 +2870,24 @@
         }
       ]
     },
+    "chu-fa-shu-shi": {
+      "total": 1,
+      "items": [
+        {
+          "id": 529,
+          "type": "blank",
+          "grade": 3,
+          "difficulty": 2,
+          "knowledge": [
+            "除法"
+          ],
+          "stem": "计算：96 ÷ 3 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%99%A4%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-529.htm"
+        }
+      ]
+    },
     "cun-kuan-li-xi-mo-xing": {
       "total": 15,
       "items": [
@@ -2840,7 +3008,7 @@
       ]
     },
     "dai-ding-xi-shu-fa": {
-      "total": 2,
+      "total": 3,
       "items": [
         {
           "id": 3251,
@@ -2856,6 +3024,26 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
           "detail_url": "https://club.libremath.cn/q-3251.htm"
+        },
+        {
+          "id": 3405,
+          "type": "single",
+          "grade": 8,
+          "difficulty": 2,
+          "knowledge": [
+            "多项式乘法",
+            "待定系数法",
+            "平方根"
+          ],
+          "stem": "若$(5x+2)(3-x)=-5x^2+kx+p$，则$(k-p)^2$的平方根为（ ）",
+          "options": [
+            "$7$",
+            "$-7$",
+            "$\\pm 7$",
+            "$49$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%A4%9A%E9%A1%B9%E5%BC%8F%E4%B9%98%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-3405.htm"
         },
         {
           "id": 3353,
@@ -2876,7 +3064,7 @@
       ]
     },
     "dai-shu-shi": {
-      "total": 636,
+      "total": 642,
       "items": [
         {
           "id": 181,
@@ -2964,7 +3152,7 @@
       ]
     },
     "dao-shu": {
-      "total": 1,
+      "total": 2,
       "items": [
         {
           "id": 3335,
@@ -2980,6 +3168,22 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%B9%81%E5%88%86%E6%95%B0",
           "detail_url": "https://club.libremath.cn/q-3335.htm"
+        },
+        {
+          "id": 3412,
+          "type": "calc",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "相反数",
+            "倒数",
+            "绝对值",
+            "代数式求值"
+          ],
+          "stem": "已知 $x$ 与 $y$ 互为相反数，$a$ 与 $b$ 互为倒数，$|m|$ 的值为 $3$，求 $x+y-3ab+m$ 的值。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B8%E5%8F%8D%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3412.htm"
         }
       ]
     },
@@ -3169,6 +3373,31 @@
         }
       ]
     },
+    "deng-ke-neng-xing": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3173,
+          "type": "single",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "等可能事件概率",
+            "放回抽样",
+            "分类计数"
+          ],
+          "stem": "五子棋起源于中国，是一种两人对弈的纯策略型棋类游戏。五子棋的棋子是黑白两色的，在一个不透明的盒子中放入2枚白色棋子和1枚黑色棋子，每枚棋子除颜色外都相同。从盒中随机摸出一枚棋子，记下颜色后放回，再从中随机摸出一枚棋子，则两次摸到的棋子恰好是一枚白色棋子和一枚黑色棋子的概率是（ ）",
+          "options": [
+            "$\\frac{2}{3}$",
+            "$\\frac{5}{6}$",
+            "$\\frac{1}{9}$",
+            "$\\frac{4}{9}$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AD%89%E5%8F%AF%E8%83%BD%E4%BA%8B%E4%BB%B6%E6%A6%82%E7%8E%87",
+          "detail_url": "https://club.libremath.cn/q-3173.htm"
+        }
+      ]
+    },
     "deng-liang-dai-huan": {
       "total": 1,
       "items": [
@@ -3188,8 +3417,24 @@
       ]
     },
     "deng-yao-san-jiao-xing": {
-      "total": 6,
+      "total": 10,
       "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        },
         {
           "id": 214,
           "type": "judge",
@@ -3230,42 +3475,20 @@
           "detail_url": "https://club.libremath.cn/q-2764.htm"
         },
         {
-          "id": 3303,
-          "type": "single",
-          "grade": 8,
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
           "difficulty": 2,
           "knowledge": [
-            "等腰三角形的性质",
-            "非负数的性质",
-            "二元一次方程组"
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
           ],
-          "stem": "已知等腰三角形的两边长分别为$a,b$，且$a,b$满足$\\sqrt{2a-3b+5}+(2a+3b-13)^2=0$，则此等腰三角形的周长为（ ）。",
-          "options": [
-            "7或8",
-            "6或10",
-            "6或7",
-            "7或10"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AD%89%E8%85%B0%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
-          "detail_url": "https://club.libremath.cn/q-3303.htm"
-        },
-        {
-          "id": 520,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 3,
-          "knowledge": [
-            "等腰三角形"
-          ],
-          "stem": "等腰三角形的两边长为3和7，它的周长是？",
-          "options": [
-            "17",
-            "13",
-            "17或13",
-            "无法确定"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AD%89%E8%85%B0%E4%B8%89%E8%A7%92%E5%BD%A2",
-          "detail_url": "https://club.libremath.cn/q-520.htm"
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
         }
       ]
     },
@@ -3478,8 +3701,39 @@
         }
       ]
     },
+    "duo-wei-shu-cheng-yi-wei-shu": {
+      "total": 2,
+      "items": [
+        {
+          "id": 61,
+          "type": "blank",
+          "grade": 3,
+          "difficulty": 1,
+          "knowledge": [
+            "多位数乘一位数"
+          ],
+          "stem": "24 × 3 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%A4%9A%E4%BD%8D%E6%95%B0%E4%B9%98%E4%B8%80%E4%BD%8D%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-61.htm"
+        },
+        {
+          "id": 528,
+          "type": "blank",
+          "grade": 3,
+          "difficulty": 2,
+          "knowledge": [
+            "多位数乘一位数"
+          ],
+          "stem": "计算：213 × 4 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%A4%9A%E4%BD%8D%E6%95%B0%E4%B9%98%E4%B8%80%E4%BD%8D%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-528.htm"
+        }
+      ]
+    },
     "er-ci-gen-shi": {
-      "total": 345,
+      "total": 351,
       "items": [
         {
           "id": 566,
@@ -3571,7 +3825,7 @@
       ]
     },
     "er-ci-gen-shi-de-yun-suan": {
-      "total": 277,
+      "total": 282,
       "items": [
         {
           "id": 663,
@@ -3664,7 +3918,7 @@
       ]
     },
     "er-ci-gen-shi-yun-suan-xing-zhi": {
-      "total": 9,
+      "total": 12,
       "items": [
         {
           "id": 3095,
@@ -3726,25 +3980,24 @@
           "detail_url": "https://club.libremath.cn/q-3178.htm"
         },
         {
-          "id": 3186,
+          "id": 3388,
           "type": "single",
-          "grade": 8,
-          "difficulty": 3,
+          "grade": 7,
+          "difficulty": 2,
           "knowledge": [
-            "二次根式化简",
-            "分母有理化",
-            "整数部分与小数部分",
-            "代数式求值"
+            "算术平方根",
+            "平方根",
+            "二次根式化简"
           ],
-          "stem": "(全国·八年级竞赛) 已知 $\\frac{1}{3-\\sqrt{7}}$ 的整数部分是 $m$，小数部分是 $n$，则 $m(m+\\sqrt{7}n)+mn$ 的值为（ ）。",
+          "stem": "$\\sqrt{(-2)^2}$ 的平方根是（　　）",
           "options": [
-            "10",
-            "7",
-            "6",
-            "4"
+            "$2$",
+            "$\\pm 2$",
+            "$\\sqrt{2}$",
+            "$\\pm\\sqrt{2}$"
           ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BA%8C%E6%AC%A1%E6%A0%B9%E5%BC%8F%E5%8C%96%E7%AE%80",
-          "detail_url": "https://club.libremath.cn/q-3186.htm"
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AE%97%E6%9C%AF%E5%B9%B3%E6%96%B9%E6%A0%B9",
+          "detail_url": "https://club.libremath.cn/q-3388.htm"
         }
       ]
     },
@@ -3833,7 +4086,7 @@
       ]
     },
     "er-ci-han-shu-ding-dian-yu-zui-zhi-gong-shi": {
-      "total": 140,
+      "total": 143,
       "items": [
         {
           "id": 756,
@@ -3951,21 +4204,8 @@
       ]
     },
     "er-nian-ji-yi-cuo-qing-dan": {
-      "total": 2,
+      "total": 1,
       "items": [
-        {
-          "id": 35,
-          "type": "judge",
-          "grade": 2,
-          "difficulty": 1,
-          "knowledge": [
-            "角的初步认识"
-          ],
-          "stem": "角有一个顶点和两条边。（ ）",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E5%88%9D%E6%AD%A5%E8%AE%A4%E8%AF%86",
-          "detail_url": "https://club.libremath.cn/q-35.htm"
-        },
         {
           "id": 24,
           "type": "blank",
@@ -3978,6 +4218,76 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%A7%BB%E5%A4%9A%E8%A1%A5%E5%B0%91",
           "detail_url": "https://club.libremath.cn/q-24.htm"
+        }
+      ]
+    },
+    "er-shi-yi-nei-de-jia-jian-fa": {
+      "total": 37,
+      "items": [
+        {
+          "id": 2,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 1,
+          "knowledge": [
+            "20以内加减法"
+          ],
+          "stem": "13 - 7 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=20%E4%BB%A5%E5%86%85%E5%8A%A0%E5%87%8F%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-2.htm"
+        },
+        {
+          "id": 22,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 1,
+          "knowledge": [
+            "加减法口算"
+          ],
+          "stem": "12 - 4 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-22.htm"
+        },
+        {
+          "id": 271,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 1,
+          "knowledge": [
+            "加减法口算"
+          ],
+          "stem": "9 + 10 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-271.htm"
+        },
+        {
+          "id": 273,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 1,
+          "knowledge": [
+            "加减法口算"
+          ],
+          "stem": "10 + 9 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-273.htm"
+        },
+        {
+          "id": 274,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 1,
+          "knowledge": [
+            "加减法口算"
+          ],
+          "stem": "11 + 8 = ____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-274.htm"
         }
       ]
     },
@@ -4073,7 +4383,7 @@
       ]
     },
     "er-yuan-yi-ci-fang-cheng-zu-de-ying-yong": {
-      "total": 96,
+      "total": 91,
       "items": [
         {
           "id": 662,
@@ -4164,7 +4474,7 @@
       ]
     },
     "fan-a-moxing": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -4235,7 +4545,7 @@
       ]
     },
     "fan-ba-moxing": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -4492,8 +4802,24 @@
       ]
     },
     "fan-zhe-mo-xing": {
-      "total": 72,
+      "total": 78,
       "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        },
         {
           "id": 666,
           "type": "single",
@@ -4561,31 +4887,11 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8B%BE%E8%82%A1%E5%AE%9A%E7%90%86",
           "detail_url": "https://club.libremath.cn/q-840.htm"
-        },
-        {
-          "id": 882,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 1,
-          "knowledge": [
-            "勾股定理",
-            "二次根式",
-            "实数"
-          ],
-          "stem": "若实数$m$，$n$满足$|m-3|+\\sqrt{n-4}=0$，且$m$，$n$恰好是${\\rm Rt}\\triangle ABC$的两条边长，则第三条边长为$(\\quad)$",
-          "options": [
-            "$3$或$4$",
-            "$5$或$\\sqrt{7}$",
-            "$5$",
-            "$\\sqrt{7}$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8B%BE%E8%82%A1%E5%AE%9A%E7%90%86",
-          "detail_url": "https://club.libremath.cn/q-882.htm"
         }
       ]
     },
     "fang-cha": {
-      "total": 4,
+      "total": 5,
       "items": [
         {
           "id": 130,
@@ -4645,11 +4951,26 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E9%99%A4%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-3333.htm"
+        },
+        {
+          "id": 3380,
+          "type": "blank",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "平均数",
+            "比的应用",
+            "比例统一"
+          ],
+          "stem": "甲、乙、丙三个数的平均数是70，甲:乙=2:3，乙:丙=4:5，问，乙数是____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E5%9D%87%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3380.htm"
         }
       ]
     },
     "fang-cha-jue-ce-mo-xing": {
-      "total": 4,
+      "total": 5,
       "items": [
         {
           "id": 130,
@@ -4709,11 +5030,26 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E9%99%A4%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-3333.htm"
+        },
+        {
+          "id": 3380,
+          "type": "blank",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "平均数",
+            "比的应用",
+            "比例统一"
+          ],
+          "stem": "甲、乙、丙三个数的平均数是70，甲:乙=2:3，乙:丙=4:5，问，乙数是____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E5%9D%87%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3380.htm"
         }
       ]
     },
     "fang-cheng-de-jie-yu-jie-fang-cheng": {
-      "total": 13,
+      "total": 16,
       "items": [
         {
           "id": 201,
@@ -4790,7 +5126,7 @@
       ]
     },
     "fang-cheng-si-xiang": {
-      "total": 181,
+      "total": 185,
       "items": [
         {
           "id": 665,
@@ -4882,6 +5218,75 @@
         }
       ]
     },
+    "fei-ma-dian-moxing": {
+      "total": 4,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3410,
+          "type": "blank",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "一元二次方程的根",
+            "等腰三角形的性质",
+            "三角形三边关系",
+            "分类讨论"
+          ],
+          "stem": "已知 $3$ 是关于 $x$ 的方程 $x^2-(m+1)x+2m=0$ 的一个实数根，并且这个方程的两个实数根恰好是等腰三角形 $ABC$ 的两条边的长，则 $\\triangle ABC$ 的周长为 ____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E6%A0%B9",
+          "detail_url": "https://club.libremath.cn/q-3410.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
     "fen-duan-ji-fei-mo-xing": {
       "total": 170,
       "items": [
@@ -4966,8 +5371,88 @@
         }
       ]
     },
+    "fen-jie-yu-zu-he-si-xiang": {
+      "total": 7,
+      "items": [
+        {
+          "id": 3086,
+          "type": "calc",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "一元一次方程",
+            "整体思想",
+            "因式分解"
+          ],
+          "stem": "七上数学经典题 解方程：$\\frac{x-1}{2024}+\\frac{x}{2025}+\\frac{x+1}{2026}=3$",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-3086.htm"
+        },
+        {
+          "id": 3101,
+          "type": "calc",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "一元一次方程",
+            "分数系数方程",
+            "整体思想"
+          ],
+          "stem": "解方程：$\\frac{x-27}{13}+\\frac{x-2}{19}+\\frac{x+6}{23}=5$",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-3101.htm"
+        },
+        {
+          "id": 3346,
+          "type": "calc",
+          "grade": 8,
+          "difficulty": 2,
+          "knowledge": [
+            "二次根式的混合运算",
+            "平方差公式",
+            "整体思想"
+          ],
+          "stem": "已知：$(\\sqrt{2}+\\sqrt{3}-\\sqrt{6})(\\sqrt{2}-\\sqrt{3}+\\sqrt{6})$，求其值？",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BA%8C%E6%AC%A1%E6%A0%B9%E5%BC%8F%E7%9A%84%E6%B7%B7%E5%90%88%E8%BF%90%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-3346.htm"
+        },
+        {
+          "id": 3108,
+          "type": "calc",
+          "grade": 7,
+          "difficulty": 3,
+          "knowledge": [
+            "一元一次方程",
+            "整体思想",
+            "提公因式"
+          ],
+          "stem": "解方程：$\\frac{1}{11}(2x-3)+\\frac{1}{19}(3-2x)+\\frac{2}{13}x=\\frac{3}{13}$",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-3108.htm"
+        },
+        {
+          "id": 3128,
+          "type": "calc",
+          "grade": 7,
+          "difficulty": 3,
+          "knowledge": [
+            "解一元一次方程",
+            "分数运算",
+            "整体思想"
+          ],
+          "stem": "解方程：$\\frac{x-1}{62}+\\frac{x-3}{66}+\\frac{x-5}{70}+\\frac{x-7}{74}=-2$",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%A3%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-3128.htm"
+        }
+      ]
+    },
     "fen-lei-tao-lun-si-xiang": {
-      "total": 208,
+      "total": 214,
       "items": [
         {
           "id": 665,
@@ -5060,7 +5545,7 @@
       ]
     },
     "fen-shi": {
-      "total": 150,
+      "total": 152,
       "items": [
         {
           "id": 650,
@@ -5141,7 +5626,7 @@
       ]
     },
     "fen-shi-fang-cheng": {
-      "total": 602,
+      "total": 607,
       "items": [
         {
           "id": 650,
@@ -5227,7 +5712,7 @@
       ]
     },
     "fen-shi-fang-cheng-de-ying-yong": {
-      "total": 31,
+      "total": 33,
       "items": [
         {
           "id": 228,
@@ -5302,7 +5787,7 @@
       ]
     },
     "fen-shi-yunsuan": {
-      "total": 151,
+      "total": 153,
       "items": [
         {
           "id": 650,
@@ -5383,7 +5868,7 @@
       ]
     },
     "fen-shu": {
-      "total": 2,
+      "total": 3,
       "items": [
         {
           "id": 549,
@@ -5410,6 +5895,26 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E7%9A%84%E6%84%8F%E4%B9%89%E5%92%8C%E6%80%A7%E8%B4%A8",
           "detail_url": "https://club.libremath.cn/q-852.htm"
+        },
+        {
+          "id": 3396,
+          "type": "single",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "一元一次方程",
+            "分数的基本性质",
+            "化分母为整数"
+          ],
+          "stem": "把方程$\\frac{x-1}{0.6}+\\frac{0.5x+8}{0.9}=16$的分母化为整数，结果应为（ ）。",
+          "options": [
+            "$\\frac{x-1}{6}+\\frac{5x+8}{9}=16$",
+            "$\\frac{10x-10}{6}+\\frac{5x+80}{9}=16$",
+            "$\\frac{10x-10}{6}-\\frac{5x+80}{9}=160$",
+            "$\\frac{x-1}{6}+\\frac{5x+8}{9}=160$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-3396.htm"
         }
       ]
     },
@@ -5458,7 +5963,7 @@
       ]
     },
     "fen-shu-chu-fa-de-suan-li": {
-      "total": 5,
+      "total": 7,
       "items": [
         {
           "id": 143,
@@ -5739,7 +6244,7 @@
       ]
     },
     "fen-shu-ying-yong-ti": {
-      "total": 9,
+      "total": 3,
       "items": [
         {
           "id": 151,
@@ -5753,19 +6258,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E5%BA%94%E7%94%A8%E9%A2%98",
           "detail_url": "https://club.libremath.cn/q-151.htm"
-        },
-        {
-          "id": 163,
-          "type": "blank",
-          "grade": 6,
-          "difficulty": 2,
-          "knowledge": [
-            "工程问题"
-          ],
-          "stem": "一项工程甲独做6天完成，每天完成这项工程的 ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98",
-          "detail_url": "https://club.libremath.cn/q-163.htm"
         },
         {
           "id": 559,
@@ -5792,24 +6284,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%A3%E5%86%B3%E9%97%AE%E9%A2%98",
           "detail_url": "https://club.libremath.cn/q-610.htm"
-        },
-        {
-          "id": 2124,
-          "type": "single",
-          "grade": 9,
-          "difficulty": 2,
-          "knowledge": [
-            "工程问题"
-          ],
-          "stem": "（2023·铜仁）要想富先修路。某村为了把农产品运出销售，要修一条公路。甲队单独修要15天完成，乙队单独修要10天完成。如果甲、乙两队合修，（ ）天可以修完这条公路的$ \\frac { 1 } { 2 } $。",
-          "options": [
-            "2",
-            "3",
-            "6",
-            "12"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98",
-          "detail_url": "https://club.libremath.cn/q-2124.htm"
         }
       ]
     },
@@ -6072,7 +6546,7 @@
       ]
     },
     "gong-cheng-mo-xing": {
-      "total": 9,
+      "total": 10,
       "items": [
         {
           "id": 138,
@@ -6229,7 +6703,7 @@
       ]
     },
     "gou-gu-ding-li": {
-      "total": 71,
+      "total": 74,
       "items": [
         {
           "id": 666,
@@ -6391,7 +6865,7 @@
       ]
     },
     "gua-dou-moxing": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -6757,7 +7231,7 @@
       ]
     },
     "han-shu-gai-nian-yu-xing-zhi": {
-      "total": 3,
+      "total": 2,
       "items": [
         {
           "id": 3310,
@@ -6773,22 +7247,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BA%8C%E6%AC%A1%E6%A0%B9%E5%BC%8F",
           "detail_url": "https://club.libremath.cn/q-3310.htm"
-        },
-        {
-          "id": 3266,
-          "type": "calc",
-          "grade": 7,
-          "difficulty": 3,
-          "knowledge": [
-            "正整数不定方程",
-            "放缩法",
-            "尾数法",
-            "奇偶性"
-          ],
-          "stem": "已知正整数 $x,y,z$ 满足：$38x+40y+41z=520$，求 $x+y+z$ 的值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%95%B4%E6%95%B0%E4%B8%8D%E5%AE%9A%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-3266.htm"
         },
         {
           "id": 3287,
@@ -6885,7 +7343,7 @@
       ]
     },
     "hu-bu-gui-moxing": {
-      "total": 30,
+      "total": 31,
       "items": [
         {
           "id": 653,
@@ -6970,7 +7428,7 @@
       ]
     },
     "hu-chang-yu-shan-xing-mian-ji": {
-      "total": 1,
+      "total": 2,
       "items": [
         {
           "id": 3081,
@@ -6985,6 +7443,19 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9C%86",
           "detail_url": "https://club.libremath.cn/q-3081.htm"
+        },
+        {
+          "id": 3387,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "弧长与扇形面积"
+          ],
+          "stem": "如图，已知等腰直角三角形 $ABC$，$AC=BC=2$，小明用圆规分别以 $A$、$B$、$C$ 为圆心，以 $\\frac{1}{2}AC$ 长为半径画圆，交 $AC$、$BC$、$AB$ 于 $D$、$G$、$E$、$F$ 四点。求阴影部分的面积。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%BC%A7%E9%95%BF%E4%B8%8E%E6%89%87%E5%BD%A2%E9%9D%A2%E7%A7%AF",
+          "detail_url": "https://club.libremath.cn/q-3387.htm"
         }
       ]
     },
@@ -7093,7 +7564,7 @@
       ]
     },
     "huan-yuan-si-xiang": {
-      "total": 34,
+      "total": 39,
       "items": [
         {
           "id": 3067,
@@ -7289,8 +7760,24 @@
       ]
     },
     "huke-bashang-zhou-dui-chen-tu-xing-yu-deng-yao-san-jiao-xing": {
-      "total": 7,
+      "total": 11,
       "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        },
         {
           "id": 88,
           "type": "judge",
@@ -7342,26 +7829,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AD%89%E8%85%B0%E4%B8%89%E8%A7%92%E5%BD%A2",
           "detail_url": "https://club.libremath.cn/q-2764.htm"
-        },
-        {
-          "id": 3303,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 2,
-          "knowledge": [
-            "等腰三角形的性质",
-            "非负数的性质",
-            "二元一次方程组"
-          ],
-          "stem": "已知等腰三角形的两边长分别为$a,b$，且$a,b$满足$\\sqrt{2a-3b+5}+(2a+3b-13)^2=0$，则此等腰三角形的周长为（ ）。",
-          "options": [
-            "7或8",
-            "6或10",
-            "6或7",
-            "7或10"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AD%89%E8%85%B0%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
-          "detail_url": "https://club.libremath.cn/q-3303.htm"
         }
       ]
     },
@@ -7497,7 +7964,7 @@
       ]
     },
     "huke-qishang-yi-ci-fang-cheng-yu-fang-cheng-zu": {
-      "total": 12,
+      "total": 13,
       "items": [
         {
           "id": 955,
@@ -7823,8 +8290,23 @@
       ]
     },
     "ji-ben-bu-deng-shi": {
-      "total": 11,
+      "total": 16,
       "items": [
+        {
+          "id": 3381,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 2,
+          "knowledge": [
+            "基本不等式",
+            "代数式最值",
+            "条件最值"
+          ],
+          "stem": "已知 $x>0$，$y>0$，且 $x+y=1$，则 $\\frac{x^2}{x+2}+\\frac{y^2}{y+1}$ 的最小值为______。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3381.htm"
+        },
         {
           "id": 3100,
           "type": "calc",
@@ -7890,21 +8372,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
           "detail_url": "https://club.libremath.cn/q-3190.htm"
-        },
-        {
-          "id": 3220,
-          "type": "calc",
-          "grade": 9,
-          "difficulty": 3,
-          "knowledge": [
-            "基本不等式",
-            "最值问题",
-            "换元法"
-          ],
-          "stem": "已知 $a,b>0$ 且 $3a+b=14$，求 $\\frac{a^2}{a+2b}+\\frac{b^2}{b+2}$ 的最小值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
-          "detail_url": "https://club.libremath.cn/q-3220.htm"
         }
       ]
     },
@@ -8361,7 +8828,7 @@
       ]
     },
     "jia-quan-ping-jun-mo-xing": {
-      "total": 4,
+      "total": 5,
       "items": [
         {
           "id": 130,
@@ -8421,6 +8888,21 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E9%99%A4%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-3333.htm"
+        },
+        {
+          "id": 3380,
+          "type": "blank",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "平均数",
+            "比的应用",
+            "比例统一"
+          ],
+          "stem": "甲、乙、丙三个数的平均数是70，甲:乙=2:3，乙:丙=4:5，问，乙数是____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E5%9D%87%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3380.htm"
         }
       ]
     },
@@ -8505,8 +8987,24 @@
       ]
     },
     "jiangjun-yinma": {
-      "total": 71,
+      "total": 75,
       "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        },
         {
           "id": 666,
           "type": "single",
@@ -8574,26 +9072,24 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8B%BE%E8%82%A1%E5%AE%9A%E7%90%86",
           "detail_url": "https://club.libremath.cn/q-840.htm"
-        },
+        }
+      ]
+    },
+    "jiao-de-chu-bu-ren-shi": {
+      "total": 1,
+      "items": [
         {
-          "id": 882,
-          "type": "single",
-          "grade": 8,
+          "id": 35,
+          "type": "judge",
+          "grade": 2,
           "difficulty": 1,
           "knowledge": [
-            "勾股定理",
-            "二次根式",
-            "实数"
+            "角的初步认识"
           ],
-          "stem": "若实数$m$，$n$满足$|m-3|+\\sqrt{n-4}=0$，且$m$，$n$恰好是${\\rm Rt}\\triangle ABC$的两条边长，则第三条边长为$(\\quad)$",
-          "options": [
-            "$3$或$4$",
-            "$5$或$\\sqrt{7}$",
-            "$5$",
-            "$\\sqrt{7}$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8B%BE%E8%82%A1%E5%AE%9A%E7%90%86",
-          "detail_url": "https://club.libremath.cn/q-882.htm"
+          "stem": "角有一个顶点和两条边。（ ）",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E5%88%9D%E6%AD%A5%E8%AE%A4%E8%AF%86",
+          "detail_url": "https://club.libremath.cn/q-35.htm"
         }
       ]
     },
@@ -8615,8 +9111,31 @@
         }
       ]
     },
+    "jiao-de-fen-lei": {
+      "total": 1,
+      "items": [
+        {
+          "id": 57,
+          "type": "single",
+          "grade": 2,
+          "difficulty": 1,
+          "knowledge": [
+            "角的分类"
+          ],
+          "stem": "比直角大的角叫？",
+          "options": [
+            "钝角",
+            "锐角",
+            "直角",
+            "平角"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E5%88%86%E7%B1%BB",
+          "detail_url": "https://club.libremath.cn/q-57.htm"
+        }
+      ]
+    },
     "jiao-de-gai-nian-yu-du-fen-miao": {
-      "total": 9,
+      "total": 4,
       "items": [
         {
           "id": 115,
@@ -8630,32 +9149,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92",
           "detail_url": "https://club.libremath.cn/q-115.htm"
-        },
-        {
-          "id": 196,
-          "type": "judge",
-          "grade": 7,
-          "difficulty": 1,
-          "knowledge": [
-            "角平分线"
-          ],
-          "stem": "角平分线把角分成两个相等的角。（ ）",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E5%B9%B3%E5%88%86%E7%BA%BF",
-          "detail_url": "https://club.libremath.cn/q-196.htm"
-        },
-        {
-          "id": 594,
-          "type": "blank",
-          "grade": 4,
-          "difficulty": 1,
-          "knowledge": [
-            "角的认识"
-          ],
-          "stem": "一个平角是 ____ 度",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E8%AE%A4%E8%AF%86",
-          "detail_url": "https://club.libremath.cn/q-594.htm"
         },
         {
           "id": 2946,
@@ -8687,6 +9180,42 @@
           ],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92",
           "detail_url": "https://club.libremath.cn/q-2998.htm"
+        },
+        {
+          "id": 186,
+          "type": "single",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "角"
+          ],
+          "stem": "一个角是35°，它的余角是多少度？",
+          "options": [
+            "55°",
+            "145°",
+            "35°",
+            "65°"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92",
+          "detail_url": "https://club.libremath.cn/q-186.htm"
+        }
+      ]
+    },
+    "jiao-de-ren-shi": {
+      "total": 1,
+      "items": [
+        {
+          "id": 594,
+          "type": "blank",
+          "grade": 4,
+          "difficulty": 1,
+          "knowledge": [
+            "角的认识"
+          ],
+          "stem": "一个平角是 ____ 度",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E8%AE%A4%E8%AF%86",
+          "detail_url": "https://club.libremath.cn/q-594.htm"
         }
       ]
     },
@@ -8750,8 +9279,114 @@
         }
       ]
     },
+    "jiao-pingfenxian-si-da": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
+    "jiaolajiao-moxing": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
     "jie-chang-duan-duan-moxing": {
-      "total": 1,
+      "total": 5,
       "items": [
         {
           "id": 3073,
@@ -8766,11 +9401,73 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%97%8B%E8%BD%AC%E4%B8%8E%E5%85%A8%E7%AD%89",
           "detail_url": "https://club.libremath.cn/q-3073.htm"
+        },
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3292,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "旋转与全等",
+            "特殊角的应用"
+          ],
+          "stem": "4.（★★）（2025 江苏泰州期中）如图，在矩形 $ABCD$ 中，$AC$ 与 $BD$ 交于点 $O$，分别在 $OD$ 和 $CB$ 上取点 $M,N$，使得 $OM=CN$。若 $AC=2AB=4$，则 $MN$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%97%8B%E8%BD%AC%E4%B8%8E%E5%85%A8%E7%AD%89",
+          "detail_url": "https://club.libremath.cn/q-3292.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
         }
       ]
     },
     "jie-zhi-jiao-san-jiao-xing": {
-      "total": 1,
+      "total": 2,
       "items": [
         {
           "id": 3078,
@@ -8786,6 +9483,22 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9C%86",
           "detail_url": "https://club.libremath.cn/q-3078.htm"
+        },
+        {
+          "id": 3295,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "勾股定理",
+            "等腰三角形的性质",
+            "相似三角形的判定与性质",
+            "解直角三角形"
+          ],
+          "stem": "已知 $AB=6$，$AC=8$，$BD=2$，$\\angle BAC=90^\\circ$，$\\angle ADE=45^\\circ$，求 $AE$ 的长度。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8B%BE%E8%82%A1%E5%AE%9A%E7%90%86",
+          "detail_url": "https://club.libremath.cn/q-3295.htm"
         }
       ]
     },
@@ -8956,8 +9669,23 @@
       ]
     },
     "ke-xi-bu-deng-shi": {
-      "total": 13,
+      "total": 17,
       "items": [
+        {
+          "id": 3381,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 2,
+          "knowledge": [
+            "基本不等式",
+            "代数式最值",
+            "条件最值"
+          ],
+          "stem": "已知 $x>0$，$y>0$，且 $x+y=1$，则 $\\frac{x^2}{x+2}+\\frac{y^2}{y+1}$ 的最小值为______。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3381.htm"
+        },
         {
           "id": 3100,
           "type": "calc",
@@ -9023,26 +9751,11 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
           "detail_url": "https://club.libremath.cn/q-3190.htm"
-        },
-        {
-          "id": 3220,
-          "type": "calc",
-          "grade": 9,
-          "difficulty": 3,
-          "knowledge": [
-            "基本不等式",
-            "最值问题",
-            "换元法"
-          ],
-          "stem": "已知 $a,b>0$ 且 $3a+b=14$，求 $\\frac{a^2}{a+2b}+\\frac{b^2}{b+2}$ 的最小值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
-          "detail_url": "https://club.libremath.cn/q-3220.htm"
         }
       ]
     },
     "li-fang-gen": {
-      "total": 4,
+      "total": 6,
       "items": [
         {
           "id": 3067,
@@ -9090,24 +9803,49 @@
           "detail_url": "https://club.libremath.cn/q-3210.htm"
         },
         {
-          "id": 3096,
-          "type": "calc",
-          "grade": 8,
-          "difficulty": 3,
+          "id": 3388,
+          "type": "single",
+          "grade": 7,
+          "difficulty": 2,
           "knowledge": [
-            "二次根式有意义的条件",
-            "绝对值",
+            "算术平方根",
+            "平方根",
+            "二次根式化简"
+          ],
+          "stem": "$\\sqrt{(-2)^2}$ 的平方根是（　　）",
+          "options": [
+            "$2$",
+            "$\\pm 2$",
+            "$\\sqrt{2}$",
+            "$\\pm\\sqrt{2}$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AE%97%E6%9C%AF%E5%B9%B3%E6%96%B9%E6%A0%B9",
+          "detail_url": "https://club.libremath.cn/q-3388.htm"
+        },
+        {
+          "id": 3405,
+          "type": "single",
+          "grade": 8,
+          "difficulty": 2,
+          "knowledge": [
+            "多项式乘法",
+            "待定系数法",
             "平方根"
           ],
-          "stem": "已知 $\\sqrt{(x-100)^2}+(\\sqrt{98-x})^2=200$，$y=\\sqrt{m+24}+\\sqrt{m-1}+\\sqrt{1-m}$，求 $y-x$ 的平方根。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BA%8C%E6%AC%A1%E6%A0%B9%E5%BC%8F%E6%9C%89%E6%84%8F%E4%B9%89%E7%9A%84%E6%9D%A1%E4%BB%B6",
-          "detail_url": "https://club.libremath.cn/q-3096.htm"
+          "stem": "若$(5x+2)(3-x)=-5x^2+kx+p$，则$(k-p)^2$的平方根为（ ）",
+          "options": [
+            "$7$",
+            "$-7$",
+            "$\\pm 7$",
+            "$49$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%A4%9A%E9%A1%B9%E5%BC%8F%E4%B9%98%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-3405.htm"
         }
       ]
     },
     "li-fang-he-yu-li-fang-cha-gong-shi": {
-      "total": 34,
+      "total": 38,
       "items": [
         {
           "id": 212,
@@ -9190,21 +9928,8 @@
       ]
     },
     "li-ti-ji-he-chu-bu": {
-      "total": 2,
+      "total": 1,
       "items": [
-        {
-          "id": 159,
-          "type": "blank",
-          "grade": 6,
-          "difficulty": 2,
-          "knowledge": [
-            "圆柱"
-          ],
-          "stem": "圆柱有 ____ 个底面，是圆形。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9C%86%E6%9F%B1",
-          "detail_url": "https://club.libremath.cn/q-159.htm"
-        },
         {
           "id": 167,
           "type": "blank",
@@ -9392,76 +10117,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%8F%B1%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
           "detail_url": "https://club.libremath.cn/q-221.htm"
-        }
-      ]
-    },
-    "liu-dao-shi-de-jia-jian-fa": {
-      "total": 37,
-      "items": [
-        {
-          "id": 2,
-          "type": "blank",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "20以内加减法"
-          ],
-          "stem": "13 - 7 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=20%E4%BB%A5%E5%86%85%E5%8A%A0%E5%87%8F%E6%B3%95",
-          "detail_url": "https://club.libremath.cn/q-2.htm"
-        },
-        {
-          "id": 22,
-          "type": "blank",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "加减法口算"
-          ],
-          "stem": "12 - 4 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-22.htm"
-        },
-        {
-          "id": 271,
-          "type": "blank",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "加减法口算"
-          ],
-          "stem": "9 + 10 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-271.htm"
-        },
-        {
-          "id": 273,
-          "type": "blank",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "加减法口算"
-          ],
-          "stem": "10 + 9 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-273.htm"
-        },
-        {
-          "id": 274,
-          "type": "blank",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "加减法口算"
-          ],
-          "stem": "11 + 8 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8A%A0%E5%87%8F%E6%B3%95%E5%8F%A3%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-274.htm"
         }
       ]
     },
@@ -9732,7 +10387,7 @@
       ]
     },
     "lujiao-liuxia-zheng-shi-de-cheng-chu": {
-      "total": 30,
+      "total": 35,
       "items": [
         {
           "id": 3126,
@@ -9748,6 +10403,20 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%90%8C%E5%BA%95%E6%95%B0%E5%B9%82%E7%9A%84%E4%B9%98%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-3126.htm"
+        },
+        {
+          "id": 3406,
+          "type": "blank",
+          "grade": 8,
+          "difficulty": 1,
+          "knowledge": [
+            "同底数幂的乘法",
+            "有理数的乘方"
+          ],
+          "stem": "已知 $3^m=a$，$3^n=b$，且 $ab=27$，则 $2^{m+n}=$ ______",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%90%8C%E5%BA%95%E6%95%B0%E5%B9%82%E7%9A%84%E4%B9%98%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-3406.htm"
         },
         {
           "id": 3071,
@@ -9794,21 +10463,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E6%96%B9%E5%B7%AE%E5%85%AC%E5%BC%8F",
           "detail_url": "https://club.libremath.cn/q-3105.htm"
-        },
-        {
-          "id": 3127,
-          "type": "calc",
-          "grade": 7,
-          "difficulty": 2,
-          "knowledge": [
-            "平方差公式",
-            "整体代入",
-            "整式乘法"
-          ],
-          "stem": "已知 $(x+9)^2=1001$，求 $(x+10)\\cdot(x+8)$ 的值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E6%96%B9%E5%B7%AE%E5%85%AC%E5%BC%8F",
-          "detail_url": "https://club.libremath.cn/q-3127.htm"
         }
       ]
     },
@@ -9914,7 +10568,7 @@
       ]
     },
     "mei-nie-lao-si": {
-      "total": 12,
+      "total": 14,
       "items": [
         {
           "id": 3082,
@@ -10064,37 +10718,8 @@
       ]
     },
     "mi-de-yun-suan-fa-ze": {
-      "total": 15,
+      "total": 1,
       "items": [
-        {
-          "id": 3083,
-          "type": "blank",
-          "grade": 8,
-          "difficulty": 2,
-          "knowledge": [
-            "幂的乘方",
-            "指数比较"
-          ],
-          "stem": "已知 $a=3^{55}$，$b=4^{44}$，$c=5^{33}$，则 $a、b、c$ 的关系是______。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%82%E7%9A%84%E4%B9%98%E6%96%B9",
-          "detail_url": "https://club.libremath.cn/q-3083.htm"
-        },
-        {
-          "id": 3092,
-          "type": "blank",
-          "grade": 1,
-          "difficulty": 2,
-          "knowledge": [
-            "幂的运算",
-            "积的乘方",
-            "整体代入"
-          ],
-          "stem": "已知：$m^2n=100$，$mn^2=10$，$m-n=\\underline{\\quad}$",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%82%E7%9A%84%E8%BF%90%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-3092.htm"
-        },
         {
           "id": 3103,
           "type": "calc",
@@ -10108,36 +10733,71 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%96%B9%E7%A8%8B%E6%81%92%E6%88%90%E7%AB%8B",
           "detail_url": "https://club.libremath.cn/q-3103.htm"
-        },
+        }
+      ]
+    },
+    "mian-ji-dan-wei": {
+      "total": 4,
+      "items": [
         {
-          "id": 3161,
-          "type": "calc",
-          "grade": 8,
+          "id": 72,
+          "type": "judge",
+          "grade": 3,
           "difficulty": 2,
           "knowledge": [
-            "幂的乘方",
-            "同底数幂的运算",
-            "指数方程"
+            "面积单位"
           ],
-          "stem": "$2^x+8^7=4^{11}$",
+          "stem": "1平方分米比1分米大。（ ）",
           "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%82%E7%9A%84%E4%B9%98%E6%96%B9",
-          "detail_url": "https://club.libremath.cn/q-3161.htm"
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9D%A2%E7%A7%AF%E5%8D%95%E4%BD%8D",
+          "detail_url": "https://club.libremath.cn/q-72.htm"
         },
         {
-          "id": 3183,
-          "type": "calc",
-          "grade": 7,
+          "id": 90,
+          "type": "single",
+          "grade": 3,
           "difficulty": 2,
           "knowledge": [
-            "幂的运算",
-            "同底数幂乘法",
-            "积的乘方"
+            "面积单位换算"
           ],
-          "stem": "已知：$2^m\\cdot3^n=12$，$2^n\\cdot3^m=18$，求 $m+n=$",
+          "stem": "1平方米 = ____ 平方分米",
+          "options": [
+            "10",
+            "100",
+            "1000",
+            "10000"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9D%A2%E7%A7%AF%E5%8D%95%E4%BD%8D%E6%8D%A2%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-90.htm"
+        },
+        {
+          "id": 136,
+          "type": "judge",
+          "grade": 5,
+          "difficulty": 2,
+          "knowledge": [
+            "面积单位"
+          ],
+          "stem": "1公顷 = 10000 平方米。（ ）",
           "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%82%E7%9A%84%E8%BF%90%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-3183.htm"
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9D%A2%E7%A7%AF%E5%8D%95%E4%BD%8D",
+          "detail_url": "https://club.libremath.cn/q-136.htm"
+        },
+        {
+          "id": 3354,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "组合图形的面积",
+            "割补法",
+            "长方形和正方形的面积",
+            "面积单位的应用"
+          ],
+          "stem": "计算下图涂色部分的面积。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%BB%84%E5%90%88%E5%9B%BE%E5%BD%A2%E7%9A%84%E9%9D%A2%E7%A7%AF",
+          "detail_url": "https://club.libremath.cn/q-3354.htm"
         }
       ]
     },
@@ -10204,7 +10864,7 @@
       ]
     },
     "mu-zi-xiang-si": {
-      "total": 81,
+      "total": 84,
       "items": [
         {
           "id": 3082,
@@ -10309,7 +10969,7 @@
       ]
     },
     "nian-ling-mo-xing": {
-      "total": 498,
+      "total": 501,
       "items": [
         {
           "id": 650,
@@ -10395,7 +11055,7 @@
       ]
     },
     "niao-tou-moxing": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -10646,7 +11306,7 @@
       ]
     },
     "pei-fang-fa": {
-      "total": 212,
+      "total": 224,
       "items": [
         {
           "id": 665,
@@ -10790,7 +11450,7 @@
       ]
     },
     "ping-jun-shu": {
-      "total": 4,
+      "total": 5,
       "items": [
         {
           "id": 130,
@@ -10850,11 +11510,26 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E9%99%A4%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-3333.htm"
+        },
+        {
+          "id": 3380,
+          "type": "blank",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "平均数",
+            "比的应用",
+            "比例统一"
+          ],
+          "stem": "甲、乙、丙三个数的平均数是70，甲:乙=2:3，乙:丙=4:5，问，乙数是____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E5%9D%87%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3380.htm"
         }
       ]
     },
     "ping-jun-shu-gong-shi": {
-      "total": 4,
+      "total": 5,
       "items": [
         {
           "id": 130,
@@ -10914,6 +11589,21 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E9%99%A4%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-3333.htm"
+        },
+        {
+          "id": 3380,
+          "type": "blank",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "平均数",
+            "比的应用",
+            "比例统一"
+          ],
+          "stem": "甲、乙、丙三个数的平均数是70，甲:乙=2:3，乙:丙=4:5，问，乙数是____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E5%9D%87%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3380.htm"
         }
       ]
     },
@@ -11010,7 +11700,7 @@
       ]
     },
     "ping-xing-si-bian-xing": {
-      "total": 101,
+      "total": 102,
       "items": [
         {
           "id": 98,
@@ -11085,7 +11775,7 @@
       ]
     },
     "ping-xing-si-bian-xing-mian-ji-gong-shi": {
-      "total": 101,
+      "total": 102,
       "items": [
         {
           "id": 98,
@@ -11159,8 +11849,29 @@
         }
       ]
     },
-    "ping-xing-si-bian-xing-xing-zhi-yu-pan-ding": {
+    "ping-xing-si-bian-xing-moxing": {
       "total": 1,
+      "items": [
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
+    "ping-xing-si-bian-xing-xing-zhi-yu-pan-ding": {
+      "total": 2,
       "items": [
         {
           "id": 219,
@@ -11174,6 +11885,22 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E5%88%A4%E5%AE%9A",
           "detail_url": "https://club.libremath.cn/q-219.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
         }
       ]
     },
@@ -11263,7 +11990,7 @@
       ]
     },
     "pingfangcha-gongshi": {
-      "total": 243,
+      "total": 248,
       "items": [
         {
           "id": 573,
@@ -11353,7 +12080,7 @@
       ]
     },
     "pingfanggen-vs-suanshupingfanggen": {
-      "total": 3,
+      "total": 6,
       "items": [
         {
           "id": 3067,
@@ -11386,25 +12113,81 @@
           "detail_url": "https://club.libremath.cn/q-3143.htm"
         },
         {
-          "id": 3096,
-          "type": "calc",
-          "grade": 8,
-          "difficulty": 3,
+          "id": 3388,
+          "type": "single",
+          "grade": 7,
+          "difficulty": 2,
           "knowledge": [
-            "二次根式有意义的条件",
-            "绝对值",
+            "算术平方根",
+            "平方根",
+            "二次根式化简"
+          ],
+          "stem": "$\\sqrt{(-2)^2}$ 的平方根是（　　）",
+          "options": [
+            "$2$",
+            "$\\pm 2$",
+            "$\\sqrt{2}$",
+            "$\\pm\\sqrt{2}$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%AE%97%E6%9C%AF%E5%B9%B3%E6%96%B9%E6%A0%B9",
+          "detail_url": "https://club.libremath.cn/q-3388.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3405,
+          "type": "single",
+          "grade": 8,
+          "difficulty": 2,
+          "knowledge": [
+            "多项式乘法",
+            "待定系数法",
             "平方根"
           ],
-          "stem": "已知 $\\sqrt{(x-100)^2}+(\\sqrt{98-x})^2=200$，$y=\\sqrt{m+24}+\\sqrt{m-1}+\\sqrt{1-m}$，求 $y-x$ 的平方根。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BA%8C%E6%AC%A1%E6%A0%B9%E5%BC%8F%E6%9C%89%E6%84%8F%E4%B9%89%E7%9A%84%E6%9D%A1%E4%BB%B6",
-          "detail_url": "https://club.libremath.cn/q-3096.htm"
+          "stem": "若$(5x+2)(3-x)=-5x^2+kx+p$，则$(k-p)^2$的平方根为（ ）",
+          "options": [
+            "$7$",
+            "$-7$",
+            "$\\pm 7$",
+            "$49$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%A4%9A%E9%A1%B9%E5%BC%8F%E4%B9%98%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-3405.htm"
         }
       ]
     },
     "qi-ci-hua-si-xiang": {
-      "total": 11,
+      "total": 15,
       "items": [
+        {
+          "id": 3381,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 2,
+          "knowledge": [
+            "基本不等式",
+            "代数式最值",
+            "条件最值"
+          ],
+          "stem": "已知 $x>0$，$y>0$，且 $x+y=1$，则 $\\frac{x^2}{x+2}+\\frac{y^2}{y+1}$ 的最小值为______。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3381.htm"
+        },
         {
           "id": 3100,
           "type": "calc",
@@ -11470,21 +12253,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
           "detail_url": "https://club.libremath.cn/q-3190.htm"
-        },
-        {
-          "id": 3220,
-          "type": "calc",
-          "grade": 9,
-          "difficulty": 3,
-          "knowledge": [
-            "基本不等式",
-            "最值问题",
-            "换元法"
-          ],
-          "stem": "已知 $a,b>0$ 且 $3a+b=14$，求 $\\frac{a^2}{a+2b}+\\frac{b^2}{b+2}$ 的最小值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
-          "detail_url": "https://club.libremath.cn/q-3220.htm"
         }
       ]
     },
@@ -11754,7 +12522,7 @@
       ]
     },
     "quan-deng-san-jiao-xing": {
-      "total": 36,
+      "total": 39,
       "items": [
         {
           "id": 211,
@@ -11847,8 +12615,61 @@
         }
       ]
     },
+    "quan-deng-san-jiao-xing-pan-ding": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
     "quan-deng-tu-xing": {
-      "total": 34,
+      "total": 37,
       "items": [
         {
           "id": 211,
@@ -11942,8 +12763,23 @@
       ]
     },
     "quan-fang-he-bu-deng-shi": {
-      "total": 13,
+      "total": 17,
       "items": [
+        {
+          "id": 3381,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 2,
+          "knowledge": [
+            "基本不等式",
+            "代数式最值",
+            "条件最值"
+          ],
+          "stem": "已知 $x>0$，$y>0$，且 $x+y=1$，则 $\\frac{x^2}{x+2}+\\frac{y^2}{y+1}$ 的最小值为______。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3381.htm"
+        },
         {
           "id": 3100,
           "type": "calc",
@@ -12009,21 +12845,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
           "detail_url": "https://club.libremath.cn/q-3190.htm"
-        },
-        {
-          "id": 3220,
-          "type": "calc",
-          "grade": 9,
-          "difficulty": 3,
-          "knowledge": [
-            "基本不等式",
-            "最值问题",
-            "换元法"
-          ],
-          "stem": "已知 $a,b>0$ 且 $3a+b=14$，求 $\\frac{a^2}{a+2b}+\\frac{b^2}{b+2}$ 的最小值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
-          "detail_url": "https://club.libremath.cn/q-3220.htm"
         }
       ]
     },
@@ -12047,6 +12868,27 @@
           ],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%AE%A4%E8%AF%86%E6%97%B6%E9%97%B4",
           "detail_url": "https://club.libremath.cn/q-49.htm"
+        }
+      ]
+    },
+    "renjiao-bashang-zhou-dui-chen": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
         }
       ]
     },
@@ -12094,7 +12936,7 @@
       ]
     },
     "renjiao-ershang-biao-nei-chu-fa-yi": {
-      "total": 2,
+      "total": 1,
       "items": [
         {
           "id": 32,
@@ -12108,50 +12950,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A1%A8%E5%86%85%E9%99%A4%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-32.htm"
-        },
-        {
-          "id": 529,
-          "type": "blank",
-          "grade": 3,
-          "difficulty": 2,
-          "knowledge": [
-            "除法"
-          ],
-          "stem": "计算：96 ÷ 3 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%99%A4%E6%B3%95",
-          "detail_url": "https://club.libremath.cn/q-529.htm"
-        }
-      ]
-    },
-    "renjiao-ershang-fu-xi-yu-guan-lian": {
-      "total": 2,
-      "items": [
-        {
-          "id": 31,
-          "type": "blank",
-          "grade": 2,
-          "difficulty": 1,
-          "knowledge": [
-            "表内乘法"
-          ],
-          "stem": "7 × 8 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A1%A8%E5%86%85%E4%B9%98%E6%B3%95",
-          "detail_url": "https://club.libremath.cn/q-31.htm"
-        },
-        {
-          "id": 50,
-          "type": "blank",
-          "grade": 2,
-          "difficulty": 1,
-          "knowledge": [
-            "表内乘法口算"
-          ],
-          "stem": "6 × 9 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A1%A8%E5%86%85%E4%B9%98%E6%B3%95%E5%8F%A3%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-50.htm"
         }
       ]
     },
@@ -12405,58 +13203,9 @@
         }
       ]
     },
-    "renjiao-sanshang-cao-chong-cheng-xiang-de-gu-shi": {
-      "total": 2,
-      "items": [
-        {
-          "id": 59,
-          "type": "judge",
-          "grade": 2,
-          "difficulty": 1,
-          "knowledge": [
-            "质量单位"
-          ],
-          "stem": "1千克铁和1千克棉花一样重。（ ）",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%B4%A8%E9%87%8F%E5%8D%95%E4%BD%8D",
-          "detail_url": "https://club.libremath.cn/q-59.htm"
-        },
-        {
-          "id": 86,
-          "type": "single",
-          "grade": 3,
-          "difficulty": 1,
-          "knowledge": [
-            "质量单位换算"
-          ],
-          "stem": "1千克 = ____ 克",
-          "options": [
-            "100克",
-            "1000克",
-            "10克",
-            "10000克"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%B4%A8%E9%87%8F%E5%8D%95%E4%BD%8D%E6%8D%A2%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-86.htm"
-        }
-      ]
-    },
     "renjiao-sanshang-duo-wei-shu-cheng-yi-wei-shu": {
-      "total": 3,
+      "total": 1,
       "items": [
-        {
-          "id": 61,
-          "type": "blank",
-          "grade": 3,
-          "difficulty": 1,
-          "knowledge": [
-            "多位数乘一位数"
-          ],
-          "stem": "24 × 3 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%A4%9A%E4%BD%8D%E6%95%B0%E4%B9%98%E4%B8%80%E4%BD%8D%E6%95%B0",
-          "detail_url": "https://club.libremath.cn/q-61.htm"
-        },
         {
           "id": 67,
           "type": "blank",
@@ -12469,37 +13218,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%89%E4%BD%8D%E6%95%B0%E4%B9%98%E4%B8%80%E4%BD%8D%E6%95%B0",
           "detail_url": "https://club.libremath.cn/q-67.htm"
-        },
-        {
-          "id": 528,
-          "type": "blank",
-          "grade": 3,
-          "difficulty": 2,
-          "knowledge": [
-            "多位数乘一位数"
-          ],
-          "stem": "计算：213 × 4 = ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%A4%9A%E4%BD%8D%E6%95%B0%E4%B9%98%E4%B8%80%E4%BD%8D%E6%95%B0",
-          "detail_url": "https://club.libremath.cn/q-528.htm"
-        }
-      ]
-    },
-    "renjiao-sanshang-xian-he-jiao": {
-      "total": 1,
-      "items": [
-        {
-          "id": 594,
-          "type": "blank",
-          "grade": 4,
-          "difficulty": 1,
-          "knowledge": [
-            "角的认识"
-          ],
-          "stem": "一个平角是 ____ 度",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%92%E7%9A%84%E8%AE%A4%E8%AF%86",
-          "detail_url": "https://club.libremath.cn/q-594.htm"
         }
       ]
     },
@@ -12685,24 +13403,6 @@
         }
       ]
     },
-    "renjiao-sixia-zong-fu-xi": {
-      "total": 1,
-      "items": [
-        {
-          "id": 538,
-          "type": "blank",
-          "grade": 4,
-          "difficulty": 1,
-          "knowledge": [
-            "小数的意义和性质"
-          ],
-          "stem": "0.5 里面有 ____ 个 0.1",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B0%8F%E6%95%B0%E7%9A%84%E6%84%8F%E4%B9%89%E5%92%8C%E6%80%A7%E8%B4%A8",
-          "detail_url": "https://club.libremath.cn/q-538.htm"
-        }
-      ]
-    },
     "renjiao-wushang-jian-yi-fang-cheng": {
       "total": 1,
       "items": [
@@ -12740,7 +13440,7 @@
       ]
     },
     "renjiao-wuxia-fen-shu-de-yi-yi-he-xing-zhi": {
-      "total": 2,
+      "total": 3,
       "items": [
         {
           "id": 549,
@@ -12767,6 +13467,26 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E7%9A%84%E6%84%8F%E4%B9%89%E5%92%8C%E6%80%A7%E8%B4%A8",
           "detail_url": "https://club.libremath.cn/q-852.htm"
+        },
+        {
+          "id": 3396,
+          "type": "single",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "一元一次方程",
+            "分数的基本性质",
+            "化分母为整数"
+          ],
+          "stem": "把方程$\\frac{x-1}{0.6}+\\frac{0.5x+8}{0.9}=16$的分母化为整数，结果应为（ ）。",
+          "options": [
+            "$\\frac{x-1}{6}+\\frac{5x+8}{9}=16$",
+            "$\\frac{10x-10}{6}+\\frac{5x+80}{9}=16$",
+            "$\\frac{10x-10}{6}-\\frac{5x+80}{9}=160$",
+            "$\\frac{x-1}{6}+\\frac{5x+8}{9}=160$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-3396.htm"
         }
       ]
     },
@@ -12916,29 +13636,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=20%E4%BB%A5%E5%86%85%E9%80%80%E4%BD%8D%E5%87%8F%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-10.htm"
-        }
-      ]
-    },
-    "renjiao-yixia-fu-xi-yu-guan-lian": {
-      "total": 1,
-      "items": [
-        {
-          "id": 25,
-          "type": "single",
-          "grade": 1,
-          "difficulty": 1,
-          "knowledge": [
-            "100以内数的认识"
-          ],
-          "stem": "和 89 相邻的两个数是？",
-          "options": [
-            "88和90",
-            "90和91",
-            "79和99",
-            "88和91"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=100%E4%BB%A5%E5%86%85%E6%95%B0%E7%9A%84%E8%AE%A4%E8%AF%86",
-          "detail_url": "https://club.libremath.cn/q-25.htm"
         }
       ]
     },
@@ -13170,7 +13867,7 @@
       ]
     },
     "sai-wa-ding-li": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -13241,7 +13938,7 @@
       ]
     },
     "san-chui-zhi-moxing": {
-      "total": 10,
+      "total": 15,
       "items": [
         {
           "id": 3082,
@@ -13420,7 +14117,7 @@
       ]
     },
     "san-jiao-xing-de-san-bian-guan-xi-yu-nei-jiao-he": {
-      "total": 191,
+      "total": 194,
       "items": [
         {
           "id": 106,
@@ -13507,8 +14204,50 @@
         }
       ]
     },
+    "san-jiao-xing-mian-ji-yu-deng-ji-bian-huan": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        }
+      ]
+    },
+    "san-jiao-xing-san-bian-guan-xi": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3410,
+          "type": "blank",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "一元二次方程的根",
+            "等腰三角形的性质",
+            "三角形三边关系",
+            "分类讨论"
+          ],
+          "stem": "已知 $3$ 是关于 $x$ 的方程 $x^2-(m+1)x+2m=0$ 的一个实数根，并且这个方程的两个实数根恰好是等腰三角形 $ABC$ 的两条边的长，则 $\\triangle ABC$ 的周长为 ____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E6%A0%B9",
+          "detail_url": "https://club.libremath.cn/q-3410.htm"
+        }
+      ]
+    },
     "san-jiao-xing-zhong-wei-xian": {
-      "total": 2,
+      "total": 3,
       "items": [
         {
           "id": 2695,
@@ -13540,6 +14279,22 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%89%E8%A7%92%E5%BD%A2%E4%B8%AD%E4%BD%8D%E7%BA%BF",
           "detail_url": "https://club.libremath.cn/q-230.htm"
+        },
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
         }
       ]
     },
@@ -13692,7 +14447,7 @@
       ]
     },
     "sha-lou-moxing": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -13785,8 +14540,28 @@
         }
       ]
     },
+    "shi-ji-wen-ti-yu-fang-cheng": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3370,
+          "type": "apply",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "一元一次方程的应用",
+            "盈亏问题",
+            "列方程解应用题"
+          ],
+          "stem": "有一些人共同买一件商品，每人出11元还剩8元，每人出9元，则差12元，问这件商品价格是多少？",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E5%BA%94%E7%94%A8",
+          "detail_url": "https://club.libremath.cn/q-3370.htm"
+        }
+      ]
+    },
     "shi-shu": {
-      "total": 712,
+      "total": 713,
       "items": [
         {
           "id": 181,
@@ -13855,6 +14630,112 @@
         }
       ]
     },
+    "shizi-jia-moxing": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
+    "shou-la-shou": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
     "shu-de-shun-xu": {
       "total": 1,
       "items": [
@@ -13879,7 +14760,7 @@
       ]
     },
     "shu-ju-de-shou-ji-yu-zheng-li": {
-      "total": 51,
+      "total": 50,
       "items": [
         {
           "id": 661,
@@ -14246,7 +15127,7 @@
       ]
     },
     "shu-zhou": {
-      "total": 575,
+      "total": 576,
       "items": [
         {
           "id": 181,
@@ -14312,6 +15193,27 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%9C%89%E7%90%86%E6%95%B0%E5%8A%A0%E5%87%8F",
           "detail_url": "https://club.libremath.cn/q-601.htm"
+        }
+      ]
+    },
+    "shuang-zhong-dian": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
         }
       ]
     },
@@ -14455,7 +15357,7 @@
       ]
     },
     "suke-qixia-mi-de-yun-suan": {
-      "total": 21,
+      "total": 22,
       "items": [
         {
           "id": 3126,
@@ -14529,6 +15431,76 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%9B%B6%E6%8C%87%E6%95%B0%E5%B9%82",
           "detail_url": "https://club.libremath.cn/q-3094.htm"
+        }
+      ]
+    },
+    "tan-suo-gui-lv": {
+      "total": 10,
+      "items": [
+        {
+          "id": 1517,
+          "type": "blank",
+          "grade": 7,
+          "difficulty": 1,
+          "knowledge": [
+            "找规律"
+          ],
+          "stem": "用$●$表示实心圆，用$○$表示空心圆，现有若干个实心圆与空心圆，按一定的规律排列如下：$●○●●○●●●○●○●●○●●●○●○●●○●●●○…$问：前$2016$个圆中，有 ______ 个空心圆．",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%89%BE%E8%A7%84%E5%BE%8B",
+          "detail_url": "https://club.libremath.cn/q-1517.htm"
+        },
+        {
+          "id": 1782,
+          "type": "blank",
+          "grade": 7,
+          "difficulty": 1,
+          "knowledge": [
+            "找规律"
+          ],
+          "stem": "下面是按一定规律排列的一列数3，7，11，15，19…那么第n个数是 ______ ．",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%89%BE%E8%A7%84%E5%BE%8B",
+          "detail_url": "https://club.libremath.cn/q-1782.htm"
+        },
+        {
+          "id": 513,
+          "type": "blank",
+          "grade": 5,
+          "difficulty": 2,
+          "knowledge": [
+            "找规律"
+          ],
+          "stem": "按规律填数：1、4、9、16、25、____",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%89%BE%E8%A7%84%E5%BE%8B",
+          "detail_url": "https://club.libremath.cn/q-513.htm"
+        },
+        {
+          "id": 1071,
+          "type": "blank",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "找规律"
+          ],
+          "stem": "比$-1$小的整数如下列这样排列 第一列 第二列 第三列 第四列 第五列 $-2-3-4-5-9-8-7-6-10-11-12-13-17-16-15 -14…………$ 在上述的这些数中，观察它们的规律，回答数$-178$将在________列．",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%89%BE%E8%A7%84%E5%BE%8B",
+          "detail_url": "https://club.libremath.cn/q-1071.htm"
+        },
+        {
+          "id": 1411,
+          "type": "blank",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "找规律"
+          ],
+          "stem": "现在我们定义一个数学运算符号“※”，使下列算式成立：4※8=16，10※6=26，6※10=22，18※14=50．求（100※800）※8= ．",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%89%BE%E8%A7%84%E5%BE%8B",
+          "detail_url": "https://club.libremath.cn/q-1411.htm"
         }
       ]
     },
@@ -14632,6 +15604,41 @@
         }
       ]
     },
+    "tiao-jian-zui-zhi": {
+      "total": 2,
+      "items": [
+        {
+          "id": 3381,
+          "type": "blank",
+          "grade": 1,
+          "difficulty": 2,
+          "knowledge": [
+            "基本不等式",
+            "代数式最值",
+            "条件最值"
+          ],
+          "stem": "已知 $x>0$，$y>0$，且 $x+y=1$，则 $\\frac{x^2}{x+2}+\\frac{y^2}{y+1}$ 的最小值为______。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9F%BA%E6%9C%AC%E4%B8%8D%E7%AD%89%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3381.htm"
+        },
+        {
+          "id": 3377,
+          "type": "calc",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "均值不等式",
+            "条件最值",
+            "代数变形"
+          ],
+          "stem": "已知 $a>0$，$b>0$，且 $\\frac{1}{a}+\\frac{2}{b^2}=1$，求 $a+2b$ 的最小值。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9D%87%E5%80%BC%E4%B8%8D%E7%AD%89%E5%BC%8F",
+          "detail_url": "https://club.libremath.cn/q-3377.htm"
+        }
+      ]
+    },
     "tiao-xing-tong-ji-tu": {
       "total": 1,
       "items": [
@@ -14651,7 +15658,7 @@
       ]
     },
     "tizi-moxing": {
-      "total": 71,
+      "total": 74,
       "items": [
         {
           "id": 666,
@@ -14798,7 +15805,7 @@
       ]
     },
     "tong-ji-si-xiang": {
-      "total": 4,
+      "total": 5,
       "items": [
         {
           "id": 130,
@@ -14858,6 +15865,21 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E9%99%A4%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-3333.htm"
+        },
+        {
+          "id": 3380,
+          "type": "blank",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "平均数",
+            "比的应用",
+            "比例统一"
+          ],
+          "stem": "甲、乙、丙三个数的平均数是70，甲:乙=2:3，乙:丙=4:5，问，乙数是____。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E5%9D%87%E6%95%B0",
+          "detail_url": "https://club.libremath.cn/q-3380.htm"
         }
       ]
     },
@@ -14996,7 +16018,7 @@
       ]
     },
     "wan-quan-ping-fang": {
-      "total": 257,
+      "total": 265,
       "items": [
         {
           "id": 573,
@@ -15086,7 +16108,7 @@
       ]
     },
     "wei-da-dingli": {
-      "total": 182,
+      "total": 186,
       "items": [
         {
           "id": 665,
@@ -15196,6 +16218,27 @@
         }
       ]
     },
+    "xian-duan-de-zhong-dian": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3326,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "勾股定理",
+            "相似三角形的判定与性质",
+            "线段中点性质",
+            "等积法"
+          ],
+          "stem": "如图，在 $\\mathrm{Rt}\\triangle ABC$ 中，$\\angle ABC=90^\\circ$，$AB=3$，$BC=4$，$D$ 为 $BC$ 中点，$BE\\perp AD$ 于点 $F$，求 $BE$ 的长。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%8B%BE%E8%82%A1%E5%AE%9A%E7%90%86",
+          "detail_url": "https://club.libremath.cn/q-3326.htm"
+        }
+      ]
+    },
     "xian-duan-zhi-xian-she-xian": {
       "total": 1,
       "items": [
@@ -15250,7 +16293,7 @@
       ]
     },
     "xian-tu-moxing": {
-      "total": 71,
+      "total": 76,
       "items": [
         {
           "id": 666,
@@ -15343,7 +16386,7 @@
       ]
     },
     "xiang-fan-shu": {
-      "total": 606,
+      "total": 609,
       "items": [
         {
           "id": 181,
@@ -15499,7 +16542,7 @@
       ]
     },
     "xiang-si-san-jiao-xing": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -15570,7 +16613,7 @@
       ]
     },
     "xiang-si-san-jiao-xing-de-xing-zhi": {
-      "total": 11,
+      "total": 13,
       "items": [
         {
           "id": 3082,
@@ -15641,7 +16684,7 @@
       ]
     },
     "xiang-si-san-jiao-xing-de-ying-yong": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -15712,7 +16755,7 @@
       ]
     },
     "xiang-yu-mo-xing": {
-      "total": 498,
+      "total": 501,
       "items": [
         {
           "id": 650,
@@ -15833,7 +16876,7 @@
       ]
     },
     "xiao-shou-ying-kui-mo-xing": {
-      "total": 495,
+      "total": 498,
       "items": [
         {
           "id": 650,
@@ -16073,6 +17116,24 @@
         }
       ]
     },
+    "xiao-shu-de-yi-yi-he-xing-zhi": {
+      "total": 1,
+      "items": [
+        {
+          "id": 538,
+          "type": "blank",
+          "grade": 4,
+          "difficulty": 1,
+          "knowledge": [
+            "小数的意义和性质"
+          ],
+          "stem": "0.5 里面有 ____ 个 0.1",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B0%8F%E6%95%B0%E7%9A%84%E6%84%8F%E4%B9%89%E5%92%8C%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-538.htm"
+        }
+      ]
+    },
     "xiao-shu-dian-yi-dong": {
       "total": 2,
       "items": [
@@ -16105,7 +17166,30 @@
       ]
     },
     "xing-cheng-gong-cheng-wen-ti": {
-      "total": 11,
+      "total": 1,
+      "items": [
+        {
+          "id": 142,
+          "type": "single",
+          "grade": 5,
+          "difficulty": 3,
+          "knowledge": [
+            "牛吃草"
+          ],
+          "stem": "一池水，甲管注满需6小时，乙管放空需12小时，两管同开几小时注满？",
+          "options": [
+            "12小时",
+            "18小时",
+            "6小时",
+            "4小时"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%89%9B%E5%90%83%E8%8D%89",
+          "detail_url": "https://club.libremath.cn/q-142.htm"
+        }
+      ]
+    },
+    "xing-cheng-wen-ti-mo-xing": {
+      "total": 4,
       "items": [
         {
           "id": 82,
@@ -16126,37 +17210,6 @@
           "detail_url": "https://club.libremath.cn/q-82.htm"
         },
         {
-          "id": 163,
-          "type": "blank",
-          "grade": 6,
-          "difficulty": 2,
-          "knowledge": [
-            "工程问题"
-          ],
-          "stem": "一项工程甲独做6天完成，每天完成这项工程的 ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98",
-          "detail_url": "https://club.libremath.cn/q-163.htm"
-        },
-        {
-          "id": 2124,
-          "type": "single",
-          "grade": 9,
-          "difficulty": 2,
-          "knowledge": [
-            "工程问题"
-          ],
-          "stem": "（2023·铜仁）要想富先修路。某村为了把农产品运出销售，要修一条公路。甲队单独修要15天完成，乙队单独修要10天完成。如果甲、乙两队合修，（ ）天可以修完这条公路的$ \\frac { 1 } { 2 } $。",
-          "options": [
-            "2",
-            "3",
-            "6",
-            "12"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98",
-          "detail_url": "https://club.libremath.cn/q-2124.htm"
-        },
-        {
           "id": 3132,
           "type": "apply",
           "grade": 7,
@@ -16172,19 +17225,34 @@
           "detail_url": "https://club.libremath.cn/q-3132.htm"
         },
         {
-          "id": 3134,
+          "id": 3166,
           "type": "apply",
-          "grade": 6,
+          "grade": 7,
           "difficulty": 2,
           "knowledge": [
-            "工程问题",
-            "分数四则运算",
-            "一元一次方程"
+            "行程问题",
+            "一元一次方程",
+            "速度时间路程"
           ],
-          "stem": "将一批工业最新动态信息输入管理储存网络，甲单独做需要 6 小时，乙单独做需要 4 小时，甲先做半小时，然后甲、乙一起做，则甲、乙一起做还需要多长时间才能完成工作？",
+          "stem": "甲、乙两人从A、B两地同时出发，甲骑自行车，乙骑摩托车，沿同一条直线公路相向匀速行驶，出发后经3小时两人相遇。已知在相遇时乙比甲多行驶了90千米，且摩托车的速度是自行车速度的3倍。(1) 问甲、乙行驶的速度分别是多少？",
           "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98",
-          "detail_url": "https://club.libremath.cn/q-3134.htm"
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A1%8C%E7%A8%8B%E9%97%AE%E9%A2%98",
+          "detail_url": "https://club.libremath.cn/q-3166.htm"
+        },
+        {
+          "id": 3167,
+          "type": "apply",
+          "grade": 7,
+          "difficulty": 3,
+          "knowledge": [
+            "行程问题",
+            "一元一次方程",
+            "分类讨论"
+          ],
+          "stem": "甲、乙两人从A、B两地同时出发，甲骑自行车，乙骑摩托车，沿同一条直线公路相向匀速行驶，出发后经3小时两人相遇。已知在相遇时乙比甲多行驶了90千米，且摩托车的速度是自行车速度的3倍。(2) 甲、乙行驶多少小时，两车相距30千米？",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A1%8C%E7%A8%8B%E9%97%AE%E9%A2%98",
+          "detail_url": "https://club.libremath.cn/q-3167.htm"
         }
       ]
     },
@@ -16351,7 +17419,7 @@
       ]
     },
     "xuan-zhuan-xiang-si": {
-      "total": 10,
+      "total": 12,
       "items": [
         {
           "id": 3082,
@@ -16455,7 +17523,7 @@
       ]
     },
     "yi-bai-yi-nei-shu-de-da-xiao-bi-jiao": {
-      "total": 2,
+      "total": 1,
       "items": [
         {
           "id": 17,
@@ -16474,19 +17542,29 @@
           ],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%95%B0%E7%9A%84%E6%AF%94%E8%BE%83",
           "detail_url": "https://club.libremath.cn/q-17.htm"
-        },
+        }
+      ]
+    },
+    "yi-bai-yi-nei-shu-de-ren-shi": {
+      "total": 1,
+      "items": [
         {
-          "id": 38,
-          "type": "blank",
-          "grade": 2,
+          "id": 25,
+          "type": "single",
+          "grade": 1,
           "difficulty": 1,
           "knowledge": [
-            "比较大小"
+            "100以内数的认识"
           ],
-          "stem": "在 ○ 里填“＞”“＜”：100-30 ○ 70",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AF%94%E8%BE%83%E5%A4%A7%E5%B0%8F",
-          "detail_url": "https://club.libremath.cn/q-38.htm"
+          "stem": "和 89 相邻的两个数是？",
+          "options": [
+            "88和90",
+            "90和91",
+            "79和99",
+            "88和91"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=100%E4%BB%A5%E5%86%85%E6%95%B0%E7%9A%84%E8%AE%A4%E8%AF%86",
+          "detail_url": "https://club.libremath.cn/q-25.htm"
         }
       ]
     },
@@ -16682,7 +17760,7 @@
       ]
     },
     "yi-fen-mu-fen-shu-jia-jian-fa": {
-      "total": 9,
+      "total": 8,
       "items": [
         {
           "id": 3212,
@@ -16698,19 +17776,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E8%A3%82%E9%A1%B9",
           "detail_url": "https://club.libremath.cn/q-3212.htm"
-        },
-        {
-          "id": 127,
-          "type": "blank",
-          "grade": 5,
-          "difficulty": 2,
-          "knowledge": [
-            "通分"
-          ],
-          "stem": "1/2 和 2/3 通分后分母是 ____",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%80%9A%E5%88%86",
-          "detail_url": "https://club.libremath.cn/q-127.htm"
         },
         {
           "id": 131,
@@ -16752,6 +17817,21 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%A7%A3%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
           "detail_url": "https://club.libremath.cn/q-3135.htm"
+        },
+        {
+          "id": 3213,
+          "type": "calc",
+          "grade": 6,
+          "difficulty": 2,
+          "knowledge": [
+            "分数裂项",
+            "分数加减法",
+            "裂项相消"
+          ],
+          "stem": "$\\frac{1}{1\\times3}+\\frac{1}{3\\times5}+\\frac{1}{5\\times7}+\\cdots+\\frac{1}{97\\times99}$",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%88%86%E6%95%B0%E8%A3%82%E9%A1%B9",
+          "detail_url": "https://club.libremath.cn/q-3213.htm"
         }
       ]
     },
@@ -16787,7 +17867,7 @@
       ]
     },
     "yi-xian-san-deng-jiao": {
-      "total": 10,
+      "total": 15,
       "items": [
         {
           "id": 3082,
@@ -16902,192 +17982,6 @@
       ]
     },
     "yi-yuan-er-ci-bu-deng-shi": {
-      "total": 180,
-      "items": [
-        {
-          "id": 665,
-          "type": "blank",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "一元一次方程"
-          ],
-          "stem": "若关于$x$的方程$2x^{2}-3x+c=0$的一个根是$1$，则另一个根是 ______ ．",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-665.htm"
-        },
-        {
-          "id": 673,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "一元一次方程",
-            "不等式与不等式组"
-          ],
-          "stem": "$10$、已知关于 $x$ 的一元二次方程$( a-1)x{\\,\\!}^{2}-2x+1=0$有两个不相等的实数根，则 $a$ 的取值范围是$()$",
-          "options": [
-            "$a > 2$",
-            "$a < 2$",
-            "$a < 2$且 $a\\neq 1$",
-            "$a < -2$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-673.htm"
-        },
-        {
-          "id": 681,
-          "type": "single",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "一元一次方程",
-            "二次根式"
-          ],
-          "stem": "用公式法解方程$3x^{2}+4=12x$，下列代入公式正确的是$(\\quad)$",
-          "options": [
-            "$x=\\dfrac{12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
-            "$x=\\dfrac{-12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
-            "$x=\\dfrac{\\underset{\\_}{-12±\\sqrt{-(-12{)}^{2}-4×3×4}}}{2×3}$",
-            "$x=\\dfrac{-(-12)±\\sqrt{(-12{)}^{2}-4×3×4}}{2×3}$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-681.htm"
-        },
-        {
-          "id": 693,
-          "type": "single",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元一次方程",
-            "整式的乘法与因式分解",
-            "一元二次方程"
-          ],
-          "stem": "方程$4x{\\,\\!}^{2}=8x$ 的解是",
-          "options": [
-            "$x=2$",
-            "$x=0$",
-            "$x{\\,\\!}_{1}=0$， $x{\\,\\!}_{2}=2$",
-            "$x{\\,\\!}_{1}=-2$， $x{\\,\\!}_{2}=2$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-693.htm"
-        },
-        {
-          "id": 696,
-          "type": "blank",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "整式的加减"
-          ],
-          "stem": "$x_{1}$，$x_{2}$是一元二次方程$x^{2}-x-2022=0$的两根，则$x_{1}+x_{2}+x_{1}x_{2}+2022=$______.",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-696.htm"
-        }
-      ]
-    },
-    "yi-yuan-er-ci-fang-cheng": {
-      "total": 212,
-      "items": [
-        {
-          "id": 665,
-          "type": "blank",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "一元一次方程"
-          ],
-          "stem": "若关于$x$的方程$2x^{2}-3x+c=0$的一个根是$1$，则另一个根是 ______ ．",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-665.htm"
-        },
-        {
-          "id": 673,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "一元一次方程",
-            "不等式与不等式组"
-          ],
-          "stem": "$10$、已知关于 $x$ 的一元二次方程$( a-1)x{\\,\\!}^{2}-2x+1=0$有两个不相等的实数根，则 $a$ 的取值范围是$()$",
-          "options": [
-            "$a > 2$",
-            "$a < 2$",
-            "$a < 2$且 $a\\neq 1$",
-            "$a < -2$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-673.htm"
-        },
-        {
-          "id": 681,
-          "type": "single",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "一元一次方程",
-            "二次根式"
-          ],
-          "stem": "用公式法解方程$3x^{2}+4=12x$，下列代入公式正确的是$(\\quad)$",
-          "options": [
-            "$x=\\dfrac{12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
-            "$x=\\dfrac{-12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
-            "$x=\\dfrac{\\underset{\\_}{-12±\\sqrt{-(-12{)}^{2}-4×3×4}}}{2×3}$",
-            "$x=\\dfrac{-(-12)±\\sqrt{(-12{)}^{2}-4×3×4}}{2×3}$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-681.htm"
-        },
-        {
-          "id": 693,
-          "type": "single",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元一次方程",
-            "整式的乘法与因式分解",
-            "一元二次方程"
-          ],
-          "stem": "方程$4x{\\,\\!}^{2}=8x$ 的解是",
-          "options": [
-            "$x=2$",
-            "$x=0$",
-            "$x{\\,\\!}_{1}=0$， $x{\\,\\!}_{2}=2$",
-            "$x{\\,\\!}_{1}=-2$， $x{\\,\\!}_{2}=2$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-693.htm"
-        },
-        {
-          "id": 696,
-          "type": "blank",
-          "grade": 9,
-          "difficulty": 1,
-          "knowledge": [
-            "一元二次方程",
-            "整式的加减"
-          ],
-          "stem": "$x_{1}$，$x_{2}$是一元二次方程$x^{2}-x-2022=0$的两根，则$x_{1}+x_{2}+x_{1}x_{2}+2022=$______.",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
-          "detail_url": "https://club.libremath.cn/q-696.htm"
-        }
-      ]
-    },
-    "yi-yuan-er-ci-fang-cheng-de-ying-yong": {
       "total": 184,
       "items": [
         {
@@ -17180,8 +18074,194 @@
         }
       ]
     },
+    "yi-yuan-er-ci-fang-cheng": {
+      "total": 219,
+      "items": [
+        {
+          "id": 665,
+          "type": "blank",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "一元一次方程"
+          ],
+          "stem": "若关于$x$的方程$2x^{2}-3x+c=0$的一个根是$1$，则另一个根是 ______ ．",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-665.htm"
+        },
+        {
+          "id": 673,
+          "type": "single",
+          "grade": 8,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "一元一次方程",
+            "不等式与不等式组"
+          ],
+          "stem": "$10$、已知关于 $x$ 的一元二次方程$( a-1)x{\\,\\!}^{2}-2x+1=0$有两个不相等的实数根，则 $a$ 的取值范围是$()$",
+          "options": [
+            "$a > 2$",
+            "$a < 2$",
+            "$a < 2$且 $a\\neq 1$",
+            "$a < -2$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-673.htm"
+        },
+        {
+          "id": 681,
+          "type": "single",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "一元一次方程",
+            "二次根式"
+          ],
+          "stem": "用公式法解方程$3x^{2}+4=12x$，下列代入公式正确的是$(\\quad)$",
+          "options": [
+            "$x=\\dfrac{12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
+            "$x=\\dfrac{-12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
+            "$x=\\dfrac{\\underset{\\_}{-12±\\sqrt{-(-12{)}^{2}-4×3×4}}}{2×3}$",
+            "$x=\\dfrac{-(-12)±\\sqrt{(-12{)}^{2}-4×3×4}}{2×3}$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-681.htm"
+        },
+        {
+          "id": 693,
+          "type": "single",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元一次方程",
+            "整式的乘法与因式分解",
+            "一元二次方程"
+          ],
+          "stem": "方程$4x{\\,\\!}^{2}=8x$ 的解是",
+          "options": [
+            "$x=2$",
+            "$x=0$",
+            "$x{\\,\\!}_{1}=0$， $x{\\,\\!}_{2}=2$",
+            "$x{\\,\\!}_{1}=-2$， $x{\\,\\!}_{2}=2$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-693.htm"
+        },
+        {
+          "id": 696,
+          "type": "blank",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "整式的加减"
+          ],
+          "stem": "$x_{1}$，$x_{2}$是一元二次方程$x^{2}-x-2022=0$的两根，则$x_{1}+x_{2}+x_{1}x_{2}+2022=$______.",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-696.htm"
+        }
+      ]
+    },
+    "yi-yuan-er-ci-fang-cheng-de-ying-yong": {
+      "total": 188,
+      "items": [
+        {
+          "id": 665,
+          "type": "blank",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "一元一次方程"
+          ],
+          "stem": "若关于$x$的方程$2x^{2}-3x+c=0$的一个根是$1$，则另一个根是 ______ ．",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-665.htm"
+        },
+        {
+          "id": 673,
+          "type": "single",
+          "grade": 8,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "一元一次方程",
+            "不等式与不等式组"
+          ],
+          "stem": "$10$、已知关于 $x$ 的一元二次方程$( a-1)x{\\,\\!}^{2}-2x+1=0$有两个不相等的实数根，则 $a$ 的取值范围是$()$",
+          "options": [
+            "$a > 2$",
+            "$a < 2$",
+            "$a < 2$且 $a\\neq 1$",
+            "$a < -2$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-673.htm"
+        },
+        {
+          "id": 681,
+          "type": "single",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "一元一次方程",
+            "二次根式"
+          ],
+          "stem": "用公式法解方程$3x^{2}+4=12x$，下列代入公式正确的是$(\\quad)$",
+          "options": [
+            "$x=\\dfrac{12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
+            "$x=\\dfrac{-12\\pm\\sqrt{12^{2}-3\\times 4}}{2}$",
+            "$x=\\dfrac{\\underset{\\_}{-12±\\sqrt{-(-12{)}^{2}-4×3×4}}}{2×3}$",
+            "$x=\\dfrac{-(-12)±\\sqrt{(-12{)}^{2}-4×3×4}}{2×3}$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-681.htm"
+        },
+        {
+          "id": 693,
+          "type": "single",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元一次方程",
+            "整式的乘法与因式分解",
+            "一元二次方程"
+          ],
+          "stem": "方程$4x{\\,\\!}^{2}=8x$ 的解是",
+          "options": [
+            "$x=2$",
+            "$x=0$",
+            "$x{\\,\\!}_{1}=0$， $x{\\,\\!}_{2}=2$",
+            "$x{\\,\\!}_{1}=-2$， $x{\\,\\!}_{2}=2$"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-693.htm"
+        },
+        {
+          "id": 696,
+          "type": "blank",
+          "grade": 9,
+          "difficulty": 1,
+          "knowledge": [
+            "一元二次方程",
+            "整式的加减"
+          ],
+          "stem": "$x_{1}$，$x_{2}$是一元二次方程$x^{2}-x-2022=0$的两根，则$x_{1}+x_{2}+x_{1}x_{2}+2022=$______.",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B",
+          "detail_url": "https://club.libremath.cn/q-696.htm"
+        }
+      ]
+    },
     "yi-yuan-yi-ci-bu-deng-shi": {
-      "total": 498,
+      "total": 501,
       "items": [
         {
           "id": 650,
@@ -17267,7 +18347,7 @@
       ]
     },
     "yi-yuan-yi-ci-fang-cheng": {
-      "total": 500,
+      "total": 503,
       "items": [
         {
           "id": 650,
@@ -17353,7 +18433,7 @@
       ]
     },
     "yin-shi-fen-jie": {
-      "total": 256,
+      "total": 259,
       "items": [
         {
           "id": 573,
@@ -17606,7 +18686,7 @@
       ]
     },
     "ying-kui-mo-xing": {
-      "total": 7,
+      "total": 8,
       "items": [
         {
           "id": 85,
@@ -17650,6 +18730,21 @@
           "detail_url": "https://club.libremath.cn/q-3221.htm"
         },
         {
+          "id": 3370,
+          "type": "apply",
+          "grade": 7,
+          "difficulty": 2,
+          "knowledge": [
+            "一元一次方程的应用",
+            "盈亏问题",
+            "列方程解应用题"
+          ],
+          "stem": "有一些人共同买一件商品，每人出11元还剩8元，每人出9元，则差12元，问这件商品价格是多少？",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E5%BA%94%E7%94%A8",
+          "detail_url": "https://club.libremath.cn/q-3370.htm"
+        },
+        {
           "id": 499,
           "type": "blank",
           "grade": 4,
@@ -17661,24 +18756,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%88%E4%BA%8F%E9%97%AE%E9%A2%98",
           "detail_url": "https://club.libremath.cn/q-499.htm"
-        },
-        {
-          "id": 500,
-          "type": "single",
-          "grade": 4,
-          "difficulty": 3,
-          "knowledge": [
-            "盈亏问题"
-          ],
-          "stem": "分苹果每人5个多12个，每人7个多2个，有多少人？",
-          "options": [
-            "5人",
-            "7人",
-            "6人",
-            "4人"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%88%E4%BA%8F%E9%97%AE%E9%A2%98",
-          "detail_url": "https://club.libremath.cn/q-500.htm"
         }
       ]
     },
@@ -17758,88 +18835,6 @@
         }
       ]
     },
-    "yong-zi-mu-biao-shi-shu": {
-      "total": 61,
-      "items": [
-        {
-          "id": 1332,
-          "type": "single",
-          "grade": 7,
-          "difficulty": 1,
-          "knowledge": [
-            "代数式求值"
-          ],
-          "stem": "定义：$[x]$表示不大于$x$的最大整数，例如：$[2.3]=2$，$[1]=1.$以下结论：①$[-1.21]=-2$；②$[a-1]=[a]-1$；③当$-1 < x < 1$时，$[1+x]+[1-x]$的值是$1$；④$2a < [2a]+1$；⑤$x=-1.75$是方程$4x-2[x]+3=0$的唯一解，其中正确的有$(\\:\\:\\:\\:)$",
-          "options": [
-            "$1$个",
-            "$2$个",
-            "$3$个",
-            "$4$个"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BB%A3%E6%95%B0%E5%BC%8F%E6%B1%82%E5%80%BC",
-          "detail_url": "https://club.libremath.cn/q-1332.htm"
-        },
-        {
-          "id": 3126,
-          "type": "calc",
-          "grade": 8,
-          "difficulty": 1,
-          "knowledge": [
-            "同底数幂的乘法",
-            "幂的运算",
-            "代数式求值"
-          ],
-          "stem": "已知 $3^{n-1}=101$，求 $3^{n+1}$ 的值。",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%90%8C%E5%BA%95%E6%95%B0%E5%B9%82%E7%9A%84%E4%B9%98%E6%B3%95",
-          "detail_url": "https://club.libremath.cn/q-3126.htm"
-        },
-        {
-          "id": 733,
-          "type": "single",
-          "grade": 9,
-          "difficulty": 2,
-          "knowledge": [
-            "代数式求值"
-          ],
-          "stem": "若a=2，b=-1，则a+2b+3的值为（ ）",
-          "options": [
-            "-1",
-            "3",
-            "6",
-            "5"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BB%A3%E6%95%B0%E5%BC%8F%E6%B1%82%E5%80%BC",
-          "detail_url": "https://club.libremath.cn/q-733.htm"
-        },
-        {
-          "id": 754,
-          "type": "blank",
-          "grade": 7,
-          "difficulty": 2,
-          "knowledge": [
-            "代数式求值"
-          ],
-          "stem": "星期天上午，小明看一本书，他从第a页开始看到b页结束，则他这天上午共看书 页．",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BB%A3%E6%95%B0%E5%BC%8F%E6%B1%82%E5%80%BC",
-          "detail_url": "https://club.libremath.cn/q-754.htm"
-        },
-        {
-          "id": 1269,
-          "type": "apply",
-          "grade": 9,
-          "difficulty": 2,
-          "knowledge": [
-            "代数式求值"
-          ],
-          "stem": "规定：a△b=-|b|，a○b=-a，如当a=3，b=4时，a△b=-|4|=-4，a○b=-3．根据以上规定，比较5△（-7）与5○（-7）的大小．",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%BB%A3%E6%95%B0%E5%BC%8F%E6%B1%82%E5%80%BC",
-          "detail_url": "https://club.libremath.cn/q-1269.htm"
-        }
-      ]
-    },
     "you-hua-ce-lve": {
       "total": 1,
       "items": [
@@ -17859,7 +18854,7 @@
       ]
     },
     "you-li-shu": {
-      "total": 606,
+      "total": 609,
       "items": [
         {
           "id": 181,
@@ -17947,7 +18942,7 @@
       ]
     },
     "you-li-shu-de-cheng-fang": {
-      "total": 6,
+      "total": 7,
       "items": [
         {
           "id": 54,
@@ -17981,6 +18976,20 @@
           "detail_url": "https://club.libremath.cn/q-108.htm"
         },
         {
+          "id": 3406,
+          "type": "blank",
+          "grade": 8,
+          "difficulty": 1,
+          "knowledge": [
+            "同底数幂的乘法",
+            "有理数的乘方"
+          ],
+          "stem": "已知 $3^m=a$，$3^n=b$，且 $ab=27$，则 $2^{m+n}=$ ______",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%90%8C%E5%BA%95%E6%95%B0%E5%B9%82%E7%9A%84%E4%B9%98%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-3406.htm"
+        },
+        {
           "id": 187,
           "type": "blank",
           "grade": 7,
@@ -18005,29 +19014,11 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%A7%91%E5%AD%A6%E8%AE%B0%E6%95%B0%E6%B3%95",
           "detail_url": "https://club.libremath.cn/q-193.htm"
-        },
-        {
-          "id": 2001,
-          "type": "single",
-          "grade": 7,
-          "difficulty": 2,
-          "knowledge": [
-            "近似数"
-          ],
-          "stem": "将4.34059精确到千分位是（ ）",
-          "options": [
-            "4.341",
-            "4.34",
-            "4.3406",
-            "4.340"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BF%91%E4%BC%BC%E6%95%B0",
-          "detail_url": "https://club.libremath.cn/q-2001.htm"
         }
       ]
     },
     "you-li-shu-de-hun-he-yun-suan": {
-      "total": 9,
+      "total": 10,
       "items": [
         {
           "id": 1523,
@@ -18056,6 +19047,20 @@
           "detail_url": "https://club.libremath.cn/q-2097.htm"
         },
         {
+          "id": 3406,
+          "type": "blank",
+          "grade": 8,
+          "difficulty": 1,
+          "knowledge": [
+            "同底数幂的乘法",
+            "有理数的乘方"
+          ],
+          "stem": "已知 $3^m=a$，$3^n=b$，且 $ab=27$，则 $2^{m+n}=$ ______",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%90%8C%E5%BA%95%E6%95%B0%E5%B9%82%E7%9A%84%E4%B9%98%E6%B3%95",
+          "detail_url": "https://club.libremath.cn/q-3406.htm"
+        },
+        {
           "id": 187,
           "type": "blank",
           "grade": 7,
@@ -18080,24 +19085,11 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%9C%89%E7%90%86%E6%95%B0%E6%B7%B7%E5%90%88%E8%BF%90%E7%AE%97",
           "detail_url": "https://club.libremath.cn/q-203.htm"
-        },
-        {
-          "id": 1862,
-          "type": "blank",
-          "grade": 7,
-          "difficulty": 2,
-          "knowledge": [
-            "有理数混合运算"
-          ],
-          "stem": "根据“二十四点”游戏的规则，用仅含有加、减、乘、除及括号的运算式，使3，-6，4，10的运算结果等于24： （只要写出一个算式即可）．",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%9C%89%E7%90%86%E6%95%B0%E6%B7%B7%E5%90%88%E8%BF%90%E7%AE%97",
-          "detail_url": "https://club.libremath.cn/q-1862.htm"
         }
       ]
     },
     "you-li-shu-de-jia-jian-fa": {
-      "total": 30,
+      "total": 32,
       "items": [
         {
           "id": 601,
@@ -18239,7 +19231,7 @@
       ]
     },
     "yu-xian-ding-li": {
-      "total": 71,
+      "total": 74,
       "items": [
         {
           "id": 666,
@@ -18813,7 +19805,7 @@
       ]
     },
     "yuan-zhui-qu-xian-she-bu-qiu-mo-xing": {
-      "total": 3,
+      "total": 4,
       "items": [
         {
           "id": 3273,
@@ -18862,6 +19854,21 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B%E6%A0%B9%E4%B8%8E%E7%B3%BB%E6%95%B0%E7%9A%84%E5%85%B3%E7%B3%BB",
           "detail_url": "https://club.libremath.cn/q-3297.htm"
+        },
+        {
+          "id": 3389,
+          "type": "calc",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "一元二次方程根与系数的关系",
+            "一元二次方程的解",
+            "代数式求值"
+          ],
+          "stem": "已知 $x_1,x_2$ 是方程 $x^2-5x+3=0$ 的两个根，求 $x_1^2+5x_2$ 的值。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%80%E5%85%83%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B%E6%A0%B9%E4%B8%8E%E7%B3%BB%E6%95%B0%E7%9A%84%E5%85%B3%E7%B3%BB",
+          "detail_url": "https://club.libremath.cn/q-3389.htm"
         }
       ]
     },
@@ -19057,7 +20064,7 @@
       ]
     },
     "zeng-zhang-lu-mo-xing": {
-      "total": 180,
+      "total": 184,
       "items": [
         {
           "id": 665,
@@ -19225,7 +20232,7 @@
       ]
     },
     "zhe-xian-ding-li": {
-      "total": 1,
+      "total": 4,
       "items": [
         {
           "id": 3065,
@@ -19241,6 +20248,54 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%9C%86",
           "detail_url": "https://club.libremath.cn/q-3065.htm"
+        },
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
         }
       ]
     },
@@ -19389,7 +20444,7 @@
       ]
     },
     "zheng-fang-xing-xing-zhi-yu-pan-ding": {
-      "total": 4,
+      "total": 5,
       "items": [
         {
           "id": 3082,
@@ -19444,11 +20499,27 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2",
           "detail_url": "https://club.libremath.cn/q-3077.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
         }
       ]
     },
     "zheng-shi": {
-      "total": 67,
+      "total": 73,
       "items": [
         {
           "id": 200,
@@ -19530,7 +20601,7 @@
       ]
     },
     "zheng-shi-de-jia-jian": {
-      "total": 897,
+      "total": 898,
       "items": [
         {
           "id": 181,
@@ -19649,7 +20720,7 @@
       ]
     },
     "zheng-ti-si-xiang": {
-      "total": 55,
+      "total": 64,
       "items": [
         {
           "id": 2773,
@@ -19817,7 +20888,7 @@
       ]
     },
     "zhengshi-chengfa": {
-      "total": 246,
+      "total": 249,
       "items": [
         {
           "id": 573,
@@ -19924,6 +20995,42 @@
         }
       ]
     },
+    "zhi-liang-dan-wei": {
+      "total": 2,
+      "items": [
+        {
+          "id": 59,
+          "type": "judge",
+          "grade": 2,
+          "difficulty": 1,
+          "knowledge": [
+            "质量单位"
+          ],
+          "stem": "1千克铁和1千克棉花一样重。（ ）",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%B4%A8%E9%87%8F%E5%8D%95%E4%BD%8D",
+          "detail_url": "https://club.libremath.cn/q-59.htm"
+        },
+        {
+          "id": 86,
+          "type": "single",
+          "grade": 3,
+          "difficulty": 1,
+          "knowledge": [
+            "质量单位换算"
+          ],
+          "stem": "1千克 = ____ 克",
+          "options": [
+            "100克",
+            "1000克",
+            "10克",
+            "10000克"
+          ],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%B4%A8%E9%87%8F%E5%8D%95%E4%BD%8D%E6%8D%A2%E7%AE%97",
+          "detail_url": "https://club.libremath.cn/q-86.htm"
+        }
+      ]
+    },
     "zhi-shu-han-shu": {
       "total": 1,
       "items": [
@@ -20020,7 +21127,7 @@
       ]
     },
     "zhi-shu-wen-ti": {
-      "total": 5,
+      "total": 6,
       "items": [
         {
           "id": 502,
@@ -20034,6 +21141,21 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%A4%8D%E6%A0%91%E9%97%AE%E9%A2%98",
           "detail_url": "https://club.libremath.cn/q-502.htm"
+        },
+        {
+          "id": 3386,
+          "type": "blank",
+          "grade": 4,
+          "difficulty": 2,
+          "knowledge": [
+            "间隔问题",
+            "爬楼问题",
+            "整数四则混合运算"
+          ],
+          "stem": "从一楼爬到五楼，爬完一层休息 $30$ 秒，一共要 $210$ 秒，那么从一楼爬到七楼，需要______秒。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E9%97%B4%E9%9A%94%E9%97%AE%E9%A2%98",
+          "detail_url": "https://club.libremath.cn/q-3386.htm"
         },
         {
           "id": 60,
@@ -20078,19 +21200,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%A4%8D%E6%A0%91%E9%97%AE%E9%A2%98",
           "detail_url": "https://club.libremath.cn/q-504.htm"
-        },
-        {
-          "id": 615,
-          "type": "blank",
-          "grade": 3,
-          "difficulty": 3,
-          "knowledge": [
-            "植树问题"
-          ],
-          "stem": "一条 100 米长的小路，两端都要栽树，每隔 5 米栽一棵，一共要栽 ____ 棵树",
-          "options": [],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%A4%8D%E6%A0%91%E9%97%AE%E9%A2%98",
-          "detail_url": "https://club.libremath.cn/q-615.htm"
         }
       ]
     },
@@ -20224,6 +21333,117 @@
         }
       ]
     },
+    "zhi-xian-yu-xian-duan-de-ji-ben-shi-shi": {
+      "total": 1,
+      "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        }
+      ]
+    },
+    "zhong-dian-si-bian-xing": {
+      "total": 2,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
+    "zhong-dian-si-da-moxing": {
+      "total": 3,
+      "items": [
+        {
+          "id": 3293,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "直角三角形的性质",
+            "全等三角形的判定与性质",
+            "等腰三角形的判定与性质",
+            "三角形中位线定理"
+          ],
+          "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ACB=90^\\circ$，$E$ 是 $BC$ 边的中点，$D$ 点是边 $AB$ 上一点，且 $AD=BE$，$F$ 是 $DE$ 的中点，连结 $AF$。求证：$\\angle BDE=\\angle FAC$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E7%9B%B4%E8%A7%92%E4%B8%89%E8%A7%92%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3293.htm"
+        },
+        {
+          "id": 3390,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 2,
+          "knowledge": [
+            "正方形的性质",
+            "算术平方根",
+            "三角形面积公式",
+            "全等三角形的判定与性质"
+          ],
+          "stem": "如图，在同一平面内，直线 $l$ 同侧有三个正方形 $A,B,C$，若正方形 $A,C$ 的面积分别为 $25$ 和 $9$，则阴影部分的总面积为$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E6%AD%A3%E6%96%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3390.htm"
+        },
+        {
+          "id": 3327,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "平行四边形的性质与判定",
+            "全等三角形的判定与性质",
+            "勾股定理",
+            "动点最值问题（两点之间线段最短）"
+          ],
+          "stem": "（2024 西安爱知中学模拟）如图，在平行四边形 $ABCD$ 中，$AB=4\\sqrt{3}$，$BC=3\\sqrt{7}$，$\\angle ABC=60^\\circ$，$E$，$F$ 分别为边 $AD$，$BC$ 上的点，且 $AE=CF$，连接 $BE$，$AF$，则 $AF+BE$ 的最小值为 $______$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E8%A1%8C%E5%9B%9B%E8%BE%B9%E5%BD%A2%E7%9A%84%E6%80%A7%E8%B4%A8%E4%B8%8E%E5%88%A4%E5%AE%9A",
+          "detail_url": "https://club.libremath.cn/q-3327.htm"
+        }
+      ]
+    },
     "zhong-xin-dui-chen-de-xing-zhi": {
       "total": 1,
       "items": [
@@ -20307,8 +21527,24 @@
       ]
     },
     "zhou-dui-chen-de-xing-zhi": {
-      "total": 186,
+      "total": 187,
       "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        },
         {
           "id": 88,
           "type": "judge",
@@ -20368,32 +21604,28 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%89%E8%A7%92%E5%BD%A2",
           "detail_url": "https://club.libremath.cn/q-703.htm"
-        },
-        {
-          "id": 885,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 1,
-          "knowledge": [
-            "平面直角坐标系",
-            "轴对称",
-            "有理数"
-          ],
-          "stem": "点$M(-3,2)$关于$y$轴对称的点的坐标为$()$",
-          "options": [
-            "$(-3,-2)$",
-            "$(3,-2)$",
-            "$(3,2)$",
-            "$(-3,2)$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E9%9D%A2%E7%9B%B4%E8%A7%92%E5%9D%90%E6%A0%87%E7%B3%BB",
-          "detail_url": "https://club.libremath.cn/q-885.htm"
         }
       ]
     },
     "zhou-dui-chen-yu-zhou-dui-chen-tu-xing": {
-      "total": 185,
+      "total": 186,
       "items": [
+        {
+          "id": 3328,
+          "type": "geometry",
+          "grade": 9,
+          "difficulty": 3,
+          "knowledge": [
+            "轴对称的性质",
+            "最短路径问题",
+            "等边三角形的判定与性质",
+            "两点之间线段最短"
+          ],
+          "stem": "已知 $\\angle AOB=30^\\circ$，在 $\\angle AOB$ 内有一定点 $P$，点 $M$、$N$ 分别是 $OA$、$OB$ 上的动点，若 $\\triangle PMN$ 的周长最小值是 $3$，则 $OP$ 长$____$。",
+          "options": [],
+          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E8%BD%B4%E5%AF%B9%E7%A7%B0%E7%9A%84%E6%80%A7%E8%B4%A8",
+          "detail_url": "https://club.libremath.cn/q-3328.htm"
+        },
         {
           "id": 88,
           "type": "judge",
@@ -20453,26 +21685,6 @@
           "options": [],
           "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E4%B8%89%E8%A7%92%E5%BD%A2",
           "detail_url": "https://club.libremath.cn/q-703.htm"
-        },
-        {
-          "id": 885,
-          "type": "single",
-          "grade": 8,
-          "difficulty": 1,
-          "knowledge": [
-            "平面直角坐标系",
-            "轴对称",
-            "有理数"
-          ],
-          "stem": "点$M(-3,2)$关于$y$轴对称的点的坐标为$()$",
-          "options": [
-            "$(-3,-2)$",
-            "$(3,-2)$",
-            "$(3,2)$",
-            "$(-3,2)$"
-          ],
-          "source_url": "https://club.libremath.cn/qbank.htm?pq=list&knowledge=%E5%B9%B3%E9%9D%A2%E7%9B%B4%E8%A7%92%E5%9D%90%E6%A0%87%E7%B3%BB",
-          "detail_url": "https://club.libremath.cn/q-885.htm"
         }
       ]
     },
@@ -20526,7 +21738,7 @@
       ]
     },
     "zhui-ji-mo-xing": {
-      "total": 498,
+      "total": 501,
       "items": [
         {
           "id": 650,

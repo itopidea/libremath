@@ -33,7 +33,7 @@
 - pnpm 9（`corepack enable` 后自动可用）
 - 同级目录 `../geofigure-astro`（`@geofigure/astro` 是 `file:` 本地依赖，缺了装不上）
 
-构建**不需要任何密钥**：题库读 `src/data/qbank-practice.json` 缓存，配图读 `public/geo/models/*.svg` 缓存。需要刷新时再在构建环境注入（均可选；题库脚本不自动读 `.env`，需 shell 导出）：
+构建**不需要任何密钥**：题库读 `src/data/qbank-practice.json` 缓存，动态演示读 `src/data/fjq-demos.json` 缓存，配图读 `public/geo/models/*.svg` 缓存。需要刷新时再在构建环境注入（均可选；题库脚本不自动读 `.env`，需 shell 导出）：
 
 | 变量 | 用途 |
 | --- | --- |
@@ -49,6 +49,8 @@ pnpm dev            # 本地开发（draft/review 页面可见）
 pnpm build          # astro build → GEO 文件 → 导出数据 → 审校包 → pagefind 索引
 pnpm build:sync     # 先刷新题库缓存再构建（等价于 pnpm sync:qbank && pnpm build）
 pnpm sync:qbank     # 单独刷新题库缓存（缺 QBANK_APP_ID / QBANK_APP_SECRET 或网络失败时沿用缓存）
+pnpm sync:fjq       # 单独刷新 fjq.org 动态演示目录缓存（契约校验通过才覆盖，失败保留旧缓存）
+pnpm check:fjq      # 校验 fjq 动态演示目录契约（概念 id / 章节 slug / 8 类方法 / 封面）
 pnpm preview        # 预览构建产物
 pnpm check          # astro check：TypeScript + 模板类型
 pnpm validate       # 内容校验（35 条规则，C 级页面阻断）

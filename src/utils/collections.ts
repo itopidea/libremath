@@ -91,9 +91,9 @@ export const CATEGORY_GROUPS: {
     externalLinks: [
       {
         name: '好老师工作台',
-        href: 'https://hls.cc/',
-        note: '教师备课与班级管理工作台，注册时填写邀请码 V9NNVJM8',
-        cta: '前往 ↗',
+        href: 'https://hls.cc/login?mode=register&ref=V9NNVJM8',
+        note: '按章节出题、生成练习纸、建班级自动批改；注册链接已自动带入邀请码 V9NNVJM8',
+        cta: '免费注册 ↗',
       },
       {
         name: '练习纸',

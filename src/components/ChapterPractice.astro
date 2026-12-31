@@ -89,6 +89,21 @@ function rich(text?: string): string {
           HLS（hls.cc）
         </a>，依据 CC BY 4.0 授权提供。
       </p>
+      <aside class="practice-cta" aria-label="更多练习">
+        <div class="practice-cta-text">
+          <strong>还想多练几道？</strong>
+          <p>用「好老师工作台」按本章一键出题、生成可打印练习纸，还能建班级、自动批改——老师备课、家长陪练都省事。</p>
+        </div>
+        <a
+          class="practice-cta-btn"
+          href="https://hls.cc/login?mode=register&ref=V9NNVJM8"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          免费注册 hls.cc →
+        </a>
+        <span class="practice-cta-code">邀请码已随链接带入：V9NNVJM8</span>
+      </aside>
     </section>
   )
 }
@@ -149,6 +164,50 @@ function rich(text?: string): string {
   }
   .practice-source {
     margin-top: 0.9rem;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+  }
+  .practice-cta {
+    margin-top: 1.1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-surface-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+  }
+  .practice-cta-text {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .practice-cta-text strong {
+    font-size: var(--lm-fs-sm);
+  }
+  .practice-cta-text p {
+    margin: 0.2rem 0 0;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-muted);
+    line-height: 1.7;
+  }
+  .practice-cta-btn {
+    flex: none;
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--lm-radius-xs);
+    background: var(--lm-link);
+    color: #fff;
+    font-size: var(--lm-fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .practice-cta-btn:hover {
+    filter: brightness(1.08);
+  }
+  .practice-cta-code {
+    flex-basis: 100%;
     font-size: var(--lm-fs-xs);
     color: var(--lm-text-faint);
   }

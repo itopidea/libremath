@@ -8436,3 +8436,84 @@
   type: idea
   prereq: []
   curriculum: [数与代数·方程与不等式]
+
+- name: 同一律
+  id: concept_d0f76d9dd993
+  aliases: []
+  slug: luo-ji-si-wei-de-ji-ben-gui-lv
+  type: def
+  prereq: [命题、定理与证明]
+  prereq_strength: {命题、定理与证明: hard}
+  curriculum: [数与代数·函数]
+
+- name: 矛盾律
+  id: concept_b6640bfcd31b
+  aliases: [不矛盾律]
+  slug: luo-ji-si-wei-de-ji-ben-gui-lv
+  type: def
+  prereq: [命题、定理与证明, 同一律]
+  prereq_strength: {命题、定理与证明: hard, 同一律: soft}
+  curriculum: [数与代数·函数]
+
+- name: 排中律
+  id: concept_8aee8ca36c23
+  aliases: []
+  slug: luo-ji-si-wei-de-ji-ben-gui-lv
+  type: def
+  prereq: [命题、定理与证明, 矛盾律]
+  prereq_strength: {命题、定理与证明: hard, 矛盾律: soft}
+  curriculum: [数与代数·函数]
+
+- name: 演绎推理
+  id: concept_ec45a9a2472f
+  aliases: [演绎法, 演绎]
+  slug: yan-yi-tui-li-yu-san-duan-lun
+  type: def
+  prereq: [命题、定理与证明, 同一律]
+  prereq_strength: {命题、定理与证明: hard, 同一律: soft}
+  curriculum: [数与代数·函数]
+
+- name: 三段论
+  id: concept_51ccbd12b2dc
+  aliases: [三段论推理, 直言三段论]
+  slug: yan-yi-tui-li-yu-san-duan-lun
+  type: def
+  prereq: [演绎推理]
+  prereq_strength: {演绎推理: hard}
+  curriculum: [数与代数·函数]
+
+- name: 直接证明
+  id: concept_d21b6b34cd82
+  aliases: [直接证法]
+  slug: zhi-jie-zheng-ming-zong-he-fa-yu-fen-xi-fa
+  type: def
+  prereq: [命题、定理与证明, 演绎推理]
+  prereq_strength: {命题、定理与证明: hard, 演绎推理: soft}
+  curriculum: [数与代数·函数]
+
+- name: 综合法
+  id: concept_db3670535897
+  aliases: [由因导果法]
+  slug: zhi-jie-zheng-ming-zong-he-fa-yu-fen-xi-fa
+  type: def
+  prereq: [直接证明]
+  prereq_strength: {直接证明: hard}
+  curriculum: [数与代数·函数]
+
+- name: 分析法
+  id: concept_8c30d6f2eb4f
+  aliases: [执果索因法]
+  slug: zhi-jie-zheng-ming-zong-he-fa-yu-fen-xi-fa
+  type: def
+  prereq: [直接证明]
+  prereq_strength: {直接证明: hard}
+  curriculum: [数与代数·函数]
+
+- name: 公理化思想
+  id: concept_67a9fc434444
+  aliases: [公理化方法, 公理体系]
+  slug: gong-li-hua-si-xiang
+  type: idea
+  prereq: [命题、定理与证明, 演绎推理]
+  prereq_strength: {命题、定理与证明: hard, 演绎推理: hard}
+  curriculum: [综合与实践·数学建模活动与数学探究活动]

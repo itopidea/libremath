@@ -21,6 +21,7 @@ const conceptsPath = path.join(process.cwd(), 'src/data/concepts.yaml');
 const useCache = process.env.NODE_ENV === 'production' || process.argv.includes('build');
 let conceptsCache = null;
 let conceptIndexCache = null;
+let conceptIdIndexCache = null;
 let pageIndexCache = null;
 let pageIndexSource = null;
 
@@ -70,6 +71,20 @@ export function buildConceptIndex(concepts = loadConcepts()) {
   }
   const index = assembleIndex(items);
   if (useCache) conceptIndexCache = index;
+  return index;
+}
+
+/** concepts.yaml 的 name/aliases → 稳定概念 id（供 fjq.org 演示等外部 id 对齐） */
+export function buildConceptIdIndex(concepts = loadConcepts()) {
+  if (useCache && conceptIdIndexCache) return conceptIdIndexCache;
+  const index = new Map();
+  const claim = (term, id) => {
+    if (term && !index.has(term)) index.set(term, id);
+  };
+  const withId = concepts.filter((c) => c.id);
+  for (const c of withId) claim(c.name, c.id);
+  for (const c of withId) for (const alias of c.aliases ?? []) claim(alias, c.id);
+  if (useCache) conceptIdIndexCache = index;
   return index;
 }
 
