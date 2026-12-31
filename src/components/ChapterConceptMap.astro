@@ -1,0 +1,320 @@
+---
+/**
+ * 章节概念关系图（中观层）：跨章前置 + 本章概念链。
+ * 概念顺序取自 textbook-map 总账（缺省用页面 frontmatter 的 concepts）；
+ * 跨章前置由 concepts.yaml 的 prereq 推导，按「同版本已上线章节优先」定位承载章节。
+ * 未建页或未上线的章节不生成链接，避免死链。
+ */
+import {
+  getChapterBySlug,
+  getChaptersByConcept,
+  formatChapterLabel,
+} from '~/utils/textbook-map.mjs';
+import {
+  loadConcepts,
+  buildPageIndex,
+  buildConceptIndex,
+  resolveLinks,
+} from '~/utils/resolve-links.mjs';
+import { getAllEntries } from '~/utils/collections';
+
+interface Props {
+  slug: string;
+  concepts?: string[];
+}
+
+interface PrereqNode {
+  name: string;
+  href: string | null;
+  chapterLabel: string | null;
+  chapterHref: string | null;
+  editionLabel: string | null;
+}
+
+const { slug, concepts: fallbackConcepts = [] } = Astro.props;
+const chapter = getChapterBySlug(slug) as any;
+const selfConcepts: string[] = (chapter?.concepts?.length ? chapter.concepts : fallbackConcepts) as string[];
+
+const all = await getAllEntries();
+const liveTextbookSlugs = new Set<string>(
+  ((all.textbook ?? []) as any[]).map((entry) => entry.id),
+);
+const pageIndex = buildPageIndex(all);
+const conceptIndex = buildConceptIndex();
+
+const conceptList = loadConcepts() as any[];
+const byTerm = new Map<string, any>();
+for (const item of conceptList) {
+  if (item?.name && !byTerm.has(item.name)) byTerm.set(item.name, item);
+}
+for (const item of conceptList) {
+  for (const alias of item?.aliases ?? []) {
+    if (alias && !byTerm.has(alias)) byTerm.set(alias, item);
+  }
+}
+const canon = (name: string): string => byTerm.get(name)?.name ?? name;
+const selfSet = new Set(selfConcepts.map(canon));
+
+const selfLinks = resolveLinks(selfConcepts, pageIndex, conceptIndex, `/textbook/${slug}`) as any[];
+const selfHrefByName = new Map<string, string>();
+for (const link of selfLinks) {
+  if (link?.href) selfHrefByName.set(link.label, link.href);
+}
+const chain = selfConcepts.map((name, index) => ({
+  name,
+  href: selfHrefByName.get(name) ?? null,
+  index: index + 1,
+}));
+
+const prereqNames: string[] = [];
+for (const name of selfConcepts) {
+  const item = byTerm.get(name);
+  for (const pre of item?.prereq ?? []) {
+    const normalized = canon(pre);
+    if (selfSet.has(normalized)) continue;
+    if (!prereqNames.includes(normalized)) prereqNames.push(normalized);
+  }
+}
+
+const sameEdition = chapter?.editionSlug ?? null;
+const findHostChapters = (name: string) => {
+  const names = [name];
+  const canonical = byTerm.get(name)?.name;
+  if (canonical && canonical !== name) names.push(canonical);
+  for (const candidateName of names) {
+    const candidates = (getChaptersByConcept(candidateName) as any[]).filter(
+      (item) => item.slug && item.slug !== slug && liveTextbookSlugs.has(item.slug),
+    );
+    if (candidates.length > 0) {
+      return candidates.sort((a, b) => {
+        const aSame = a.editionSlug === sameEdition ? 0 : 1;
+        const bSame = b.editionSlug === sameEdition ? 0 : 1;
+        if (aSame !== bSame) return aSame - bSame;
+        return (a.volumeOrder ?? 0) - (b.volumeOrder ?? 0) || (a.order ?? 0) - (b.order ?? 0);
+      });
+    }
+  }
+  return [];
+};
+
+const prereqNodes: PrereqNode[] = prereqNames.map((name) => {
+  const host = findHostChapters(name)[0] ?? null;
+  const href =
+    (resolveLinks([name], pageIndex, conceptIndex, `/textbook/${slug}`)[0] as any)?.href ?? null;
+  return {
+    name,
+    href,
+    chapterLabel: host ? formatChapterLabel(host) : null,
+    chapterHref: host ? `/textbook/${host.slug}` : null,
+    editionLabel: host && host.editionSlug !== sameEdition ? host.editionLabel : null,
+  };
+});
+
+const MAX_PREREQS = 8;
+const shownPrereqs = prereqNodes.slice(0, MAX_PREREQS);
+const hiddenPrereqCount = prereqNodes.length - shownPrereqs.length;
+const hasGraph = chain.length > 0 || shownPrereqs.length > 0;
+---
+
+{
+  hasGraph && (
+    <section class="ccm no-print" aria-labelledby="ccm-title">
+      <h2 id="ccm-title">章节概念关系图</h2>
+      <p class="ccm-hint">
+        先看跨章前置，再沿本章概念链从左到右学；概念按教材小节顺序排列，点概念可看详细讲解。
+      </p>
+
+      {shownPrereqs.length > 0 && (
+        <>
+          <div class="ccm-row">
+            <div class="ccm-row-title">跨章前置（先学）</div>
+            <ul class="ccm-prereqs">
+              {shownPrereqs.map((node) => (
+                <li class="ccm-chip">
+                  {node.href ? (
+                    <a class="ccm-chip-name" href={node.href}>
+                      {node.name}
+                    </a>
+                  ) : (
+                    <span class="ccm-chip-name ccm-off">{node.name}</span>
+                  )}
+                  {node.chapterHref && (
+                    <a class="ccm-chip-src" href={node.chapterHref}>
+                      {node.editionLabel ? `${node.editionLabel} · ` : ''}
+                      {node.chapterLabel}
+                    </a>
+                  )}
+                </li>
+              ))}
+              {hiddenPrereqCount > 0 && (
+                <li class="ccm-more">还有 {hiddenPrereqCount} 个前置概念，可在各概念页查看</li>
+              )}
+            </ul>
+          </div>
+          <div class="ccm-arrow" aria-hidden="true">
+            ↓
+          </div>
+        </>
+      )}
+
+      {chain.length > 0 && (
+        <div class="ccm-row">
+          <div class="ccm-row-title">本章概念链（按学习顺序）</div>
+          <ol class="ccm-chain">
+            {chain.map((node) => (
+              <li class="ccm-step">
+                <span class="ccm-num" aria-hidden="true">
+                  {node.index}
+                </span>
+                {node.href ? (
+                  <a class="ccm-node" href={node.href}>
+                    {node.name}
+                  </a>
+                ) : (
+                  <span class="ccm-node ccm-off">{node.name}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      <p class="ccm-note">
+        学生：顺着链检查哪一节没学牢；老师：用作大单元备课与跨章衔接；家长：看清这一章先要会什么、按什么顺序学。
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .ccm {
+    margin: 1.4rem 0;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius);
+    background: var(--lm-surface);
+    padding: 0.85rem 1.1rem 1rem;
+  }
+  .ccm h2 {
+    font-size: var(--lm-fs-h2);
+    margin: 0.2rem 0 0.3rem;
+    border: none;
+  }
+  .ccm-hint {
+    margin: 0 0 0.8rem;
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-text-muted);
+    line-height: 1.7;
+  }
+  .ccm-row {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .ccm-row-title {
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+  }
+  .ccm-prereqs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .ccm-chip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-surface-soft);
+    padding: 0.3rem 0.55rem;
+    max-width: 100%;
+  }
+  .ccm-chip-name {
+    font-size: var(--lm-fs-sm);
+    color: var(--lm-link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ccm-chip-name:hover {
+    text-decoration: underline;
+  }
+  .ccm-chip-src {
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-muted);
+    text-decoration: none;
+  }
+  .ccm-chip-src:hover {
+    color: var(--lm-link);
+    text-decoration: underline;
+  }
+  .ccm-more {
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+    align-self: center;
+  }
+  .ccm-arrow {
+    color: var(--lm-text-faint);
+    font-size: var(--lm-fs-sm);
+    text-align: center;
+    margin: 0.4rem 0;
+  }
+  .ccm-chain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0;
+  }
+  .ccm-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-right: 0.15rem;
+  }
+  .ccm-step + .ccm-step::before {
+    content: '→';
+    color: var(--lm-text-faint);
+    font-size: var(--lm-fs-xs);
+    margin-right: 0.3rem;
+  }
+  .ccm-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: var(--lm-surface-soft);
+    border: 1px solid var(--lm-border-soft);
+    color: var(--lm-text-muted);
+    font-size: var(--lm-fs-xs);
+    flex: none;
+  }
+  .ccm-node {
+    border: 1px solid var(--lm-border-soft);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-surface-soft);
+    padding: 0.3rem 0.55rem;
+    font-size: var(--lm-fs-sm);
+    line-height: 1.5;
+    color: var(--lm-link);
+    text-decoration: none;
+  }
+  a.ccm-node:hover {
+    border-color: var(--lm-link);
+    background: var(--lm-surface);
+  }
+  .ccm-off {
+    color: var(--lm-text-faint);
+  }
+  .ccm-note {
+    margin: 0.75rem 0 0;
+    font-size: var(--lm-fs-xs);
+    color: var(--lm-text-faint);
+    line-height: 1.7;
+  }
+</style>
